@@ -1,0 +1,908 @@
+/* Kapitola 3 – Chromozomy, geny a alely */
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ───────── Karyogram ───────── */
+
+.karyoWrap {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.karyoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+  min-width: 0;
+}
+
+@container (min-width: 820px) {
+  .karyoGrid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+}
+
+.karyoMain {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.karyoTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.karyoInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  min-height: 2.9em;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-2);
+}
+
+.count[data-dim="true"] {
+  opacity: 0.4;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.op {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.karyoInfoText {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.karyoSvgWrap {
+  min-width: 0;
+  width: 100%;
+}
+
+.karyoSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.pair {
+  cursor: pointer;
+  outline: none;
+}
+
+.hoverBg {
+  opacity: 0;
+  transition: opacity var(--dur-1);
+}
+
+.pair:hover .hoverBg {
+  opacity: 1;
+}
+
+.focusRing {
+  opacity: 0;
+}
+
+.pair:focus-visible .focusRing {
+  opacity: 1;
+}
+
+.pairLabel {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.pairLabel[data-active="true"] {
+  fill: var(--accent);
+  font-weight: 760;
+}
+
+/* ───────── Detail chromozomu ───────── */
+
+.detailWrap {
+  display: grid;
+  min-width: 0;
+}
+
+.detail {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.detailTitle {
+  font-size: var(--fs-lg);
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+}
+
+@container (max-width: 380px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.stat dt {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* vysvětlivka ke „podílu genomu“ – drobně, těsně pod čísly */
+.statsNote {
+  margin-top: calc(-1 * var(--sp-1));
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.shape,
+.sexNote {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.shape strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.sexNote {
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+}
+
+.detailBody {
+  display: grid;
+  grid-template-columns: minmax(130px, 200px) minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  min-width: 0;
+}
+
+.detailBodyNarrow {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.detailSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.detailSvgWide {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rulerText {
+  fill: var(--ink-3);
+  font-family: var(--font-mono);
+}
+
+.armText {
+  fill: var(--ink-3);
+  font-family: var(--font-display);
+  font-weight: 650;
+}
+
+.geneMark {
+  cursor: pointer;
+}
+
+.geneMarkText {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.geneMarkText[data-selected="true"] {
+  fill: var(--accent-ink);
+}
+
+.geneList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.geneItem {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  min-width: 0;
+  transition: border-color var(--dur-1);
+}
+
+.geneItem + .geneItem {
+  margin-top: 0;
+}
+
+.geneItem[data-selected="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.geneBtn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+.geneBtn:hover .geneSym {
+  color: var(--accent);
+}
+
+.geneSym {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.geneBand {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  justify-self: end;
+}
+
+.geneTrait {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.geneMore :global(.bl-chapter-link) {
+  white-space: normal;
+}
+
+.geneMore {
+  display: grid;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-3) var(--sp-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.geneName {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.geneFacts {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.geneFacts dt {
+  font-size: var(--fs-2xs);
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.geneFacts dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* ───────── Stavba chromozomu ───────── */
+
+.anatomy {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.anatomyScene {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.anatomySvg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sceneLabel {
+  font-family: var(--font-display);
+  font-weight: 650;
+  fill: var(--ink-2);
+  cursor: pointer;
+}
+
+.sceneLabel[data-active="true"] {
+  fill: var(--accent);
+  font-weight: 760;
+}
+
+.sceneNum {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  fill: var(--ink-3);
+}
+
+.partBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.partCard {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  min-height: 7.5em;
+  max-width: 72ch;
+  width: 100%;
+  justify-self: center;
+}
+
+.partCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.partTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+
+.partCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.partText {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.telo {
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+/* ───────── Buněčný cyklus ───────── */
+
+.cycle {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.timeline {
+  container-type: inline-size;
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+  width: 100%;
+  justify-self: center;
+  padding-top: 8px;
+}
+
+.timelineBar {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 14px;
+}
+
+.timelineSeg {
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  transition: background var(--dur-2);
+}
+
+.timelineSeg[data-m="true"] {
+  background: repeating-linear-gradient(135deg, var(--ink-3) 0 2px, var(--surface-3) 2px 4px);
+}
+
+.timelineSeg[data-active="true"] {
+  background: var(--accent);
+}
+
+.timelineMarker {
+  position: absolute;
+  top: -9px;
+  width: 0;
+  height: 0;
+  margin-left: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--ink);
+}
+
+.timelineLabels {
+  position: relative;
+  height: 1.3em;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.timelineLabel {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.timelineLabel[data-last="true"] {
+  right: 0;
+  transform: none;
+}
+
+@container (max-width: 480px) {
+  .timelineLabels {
+    height: 2.6em;
+  }
+
+  .timelineLabel[data-last="true"] {
+    top: 1.3em;
+  }
+}
+
+.timelineLabel strong {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.timelineLabel[data-active="true"],
+.timelineLabel[data-active="true"] strong {
+  color: var(--accent);
+}
+
+.timelineNote {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.cycleScene {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.cycleSvg {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  overflow: visible;
+}
+
+.sceneSmall {
+  font-family: var(--font-display);
+  fill: var(--ink-3);
+  font-weight: 600;
+}
+
+.sceneCaption {
+  margin-top: calc(-1 * var(--sp-2));
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+/* ───────── Lokus a alely ───────── */
+
+.locus {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.locusTop {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.locusSub {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.locusSub strong {
+  color: var(--ink);
+}
+
+.locusGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4) var(--sp-6);
+  align-items: start;
+  min-width: 0;
+}
+
+@container (min-width: 640px) {
+  .locusGrid {
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  }
+}
+
+.locusSvg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.locusHead {
+  font-family: var(--font-display);
+  font-weight: 650;
+  fill: var(--ink-2);
+}
+
+.locusFoot {
+  font-family: var(--font-display);
+  fill: var(--ink-3);
+}
+
+.locusName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.locusBand {
+  font-family: var(--font-mono);
+  fill: var(--ink-3);
+}
+
+.chipText {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.locusPanel {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.alleleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.alleleList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.alleleList li {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0, 1fr);
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.alleleSym {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.alleleRole {
+  color: var(--ink-3);
+}
+
+.result {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.resultRow {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+.resultLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.resultValue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  min-width: 0;
+}
+
+.resultValue :global(.mono) {
+  font-weight: 700;
+  font-size: var(--fs-lg);
+}
+
+.zyg {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.phen {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.explain {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.dnaNote,
+.locusLink {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.dnaNote strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ───────── Čísla: graf a kartičky ───────── */
+
+.facts {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.factCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+@container (max-width: 560px) {
+  .factCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.factCard {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: left;
+  font-family: var(--font-display);
+  transition: border-color var(--dur-1), background var(--dur-1);
+}
+
+.factCard:hover {
+  border-color: var(--ink-3);
+}
+
+.factCard[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.factTitle {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.factSub {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.factBody {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  min-height: 3em;
+  max-width: 78ch;
+}
+
+.factBody strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.barGroup {
+  outline: none;
+}
+
+.barGroup:focus-visible rect:first-child {
+  stroke: var(--focus-ring);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+
+/* ───────── Shrnutí ───────── */
+
+.summary {
+  display: grid;
+  gap: var(--sp-2);
+  padding-left: 1.2em;
+}
+
+.summary li + li {
+  margin-top: 0;
+}
+
+.summary li::marker {
+  color: var(--accent);
+}
+
+.next {
+  font-family: var(--font-display);
+  font-weight: 650;
+  margin-top: var(--sp-2);
+}
+
+.nextList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.nextList li + li {
+  margin-top: 0;
+}
+
+.nextList :global(.bl-chapter-link) {
+  white-space: normal;
+}

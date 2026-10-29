@@ -1,0 +1,518 @@
+/* Od člověka k DNA */
+
+/* ───────── Zoom: rozvržení ───────── */
+
+.zoomWrap {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.zoomWrap[data-side='true'] {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: stretch;
+}
+
+.stageCol {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+  align-content: start;
+}
+
+.zoomStage {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  outline: none;
+  touch-action: pan-y;
+}
+
+.zoomStage:focus-visible {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-ring);
+}
+
+.zoomSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.stageBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+}
+
+@media (max-width: 560px) {
+  .stageBadge {
+    display: none;
+  }
+}
+
+.stageBadgeNum {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+/* měřítko */
+
+.scaleBg {
+  fill: color-mix(in srgb, var(--surface) 86%, transparent);
+  stroke: var(--line);
+}
+
+.scaleBar {
+  fill: var(--ink);
+}
+
+.scaleTick {
+  stroke: var(--ink);
+}
+
+.scaleText {
+  fill: var(--ink);
+  font-family: var(--font-display);
+}
+
+/* rámeček, kam se přibližuje */
+
+.focusBox {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2px;
+}
+
+.focusClickable {
+  cursor: zoom-in;
+}
+
+.focusClickable:hover .focusBox {
+  stroke-width: 3px;
+}
+
+.focusBtn {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2px;
+}
+
+.focusPlus {
+  stroke: var(--accent-ink);
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* panel s popisem úrovně */
+
+.zoomPanel {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.zoomText {
+  min-height: 11.5em;
+}
+
+.zoomTextInner {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  animation: zoomTextIn 260ms var(--ease-out) both;
+}
+
+@keyframes zoomTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoomTextInner {
+    animation: none;
+  }
+}
+
+.zoomKicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.zoomTitle {
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+
+.zoomSize {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.zoomFact {
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.zoomStats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-3);
+  margin: 0;
+  padding: var(--sp-3) 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.zoomStats div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zoomStats dt {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.zoomStats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* „skok“ místo čísla během symbolického přechodu člověk → buňky (vodorovný okraj nemění výšku řádku) */
+.jumpValue {
+  padding: 0 0.4em;
+  border-radius: var(--radius-sm);
+  background: var(--highlight);
+  color: var(--highlight-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--highlight-ink) 30%, transparent);
+}
+
+.zoomButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* ovládání pod obrázkem */
+
+.zoomControls {
+  display: grid;
+  gap: var(--sp-3);
+  width: 100%;
+  min-width: 0;
+}
+
+.sliderRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.sliderTrack {
+  --thumb: 16px;
+  position: relative;
+  min-width: 0;
+  padding-bottom: 10px;
+}
+
+.zoomSlider {
+  min-width: 0;
+  display: block;
+}
+
+.ticks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  pointer-events: none;
+}
+
+.tickMark {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 7px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--line-strong);
+}
+
+.tickMark[data-active='true'] {
+  background: var(--accent);
+  height: 8px;
+}
+
+.levelChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.levelChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 11px 0 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  transition: background var(--dur-1), border-color var(--dur-1), color var(--dur-1);
+}
+
+.levelChip:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+.levelChip[aria-pressed='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.levelChipNum {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  color: var(--ink-2);
+}
+
+.levelChip[aria-pressed='true'] .levelChipNum {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ───────── kresby úrovní ───────── */
+
+.labels {
+  opacity: var(--zoom-labels, 1);
+}
+
+.artLabel {
+  pointer-events: none;
+}
+
+.leader {
+  stroke: var(--ink-3);
+}
+
+.leaderDot {
+  fill: var(--ink-2);
+}
+
+.labelText {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 620;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-linejoin: round;
+}
+
+.cell {
+  fill: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+  stroke: var(--line-strong);
+}
+
+.nucleus {
+  fill: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  stroke: color-mix(in srgb, var(--accent) 70%, var(--ink));
+  stroke-width: 1.2;
+}
+
+.nucleolus {
+  fill: color-mix(in srgb, var(--accent) 80%, var(--ink));
+  opacity: 0.75;
+}
+
+.rbc {
+  fill: var(--surface-3);
+  stroke: var(--ink-3);
+}
+
+.rbcCenter {
+  fill: var(--surface-2);
+}
+
+.nucleusBig {
+  fill: var(--surface);
+}
+
+.nucleolusBig {
+  fill: color-mix(in srgb, var(--accent) 35%, var(--surface));
+}
+
+.territory {
+  opacity: 0.92;
+}
+
+.fuzz {
+  opacity: 0.38;
+}
+
+.jumpBadge {
+  fill: var(--highlight);
+  stroke: color-mix(in srgb, var(--highlight-ink) 30%, transparent);
+}
+
+.jumpText {
+  fill: var(--highlight-ink);
+  font-family: var(--font-display);
+}
+
+.histone {
+  fill: var(--surface-3);
+  stroke: var(--ink-3);
+}
+
+.histoneLobe {
+  fill: color-mix(in srgb, var(--ink-3) 30%, var(--surface-3));
+}
+
+.dnaFront {
+  stroke: var(--origin-mom);
+}
+
+/* ───────── kapitola ───────── */
+
+.callouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.callouts > * {
+  max-width: none;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--sp-5) var(--sp-6);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sum;
+}
+
+.summaryList li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 2.2em;
+  counter-increment: sum;
+}
+
+.summaryList li::before {
+  content: counter(sum);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  display: inline-grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.next {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.next p {
+  color: var(--ink-2);
+}
+
+@media (max-width: 560px) {
+  .levelChips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    margin: 0 -2px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .levelChip {
+    flex: none;
+  }
+}

@@ -1,0 +1,502 @@
+/* Rodokmen – styly kapitoly (sdílené i se Zvláštními případy dědičnosti) */
+
+.pedSvg {
+  display: block;
+  margin-inline: auto;
+  overflow: visible;
+  max-width: none;
+  touch-action: pan-x pan-y;
+}
+
+.genLabel {
+  font-family: var(--font-mono);
+  fill: var(--ink-3);
+  letter-spacing: 0.04em;
+}
+
+.person {
+  cursor: pointer;
+  outline: none;
+}
+
+.focusRing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-1);
+}
+
+.person:focus-visible .focusRing {
+  opacity: 1;
+}
+
+.personLabel {
+  font-family: var(--font-display);
+  fill: var(--ink-2);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.personSub {
+  font-family: var(--font-mono);
+  fill: var(--ink);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.pedLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.pedLegend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+/* vodorovně posuvná plocha pro široký rodokmen */
+.scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-width: 0;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+/* na telefonu rodokmen využije i vnitřní okraj panelu – každý pixel šířky zvětší symboly */
+@media (max-width: 560px) {
+  .scroller {
+    margin-inline: calc(-1 * var(--sp-4));
+  }
+}
+
+.scrollHint {
+  display: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+/* telefon a dotykový tablet: strom, který se nevejde ani zmenšený, se posouvá prstem */
+@media (max-width: 700px), (hover: none) {
+  .scrollHint[data-show="true"] {
+    display: block;
+  }
+}
+
+.stageStack {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.modeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-4);
+  min-width: 0;
+}
+
+.traitNote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.traitNote strong {
+  color: var(--ink);
+}
+
+/* karta s detailem člověka */
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-3);
+  align-items: start;
+  min-height: 84px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+}
+
+.cardEmpty {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 84px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  border: 1px dashed var(--line-strong);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+.cardId {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.cardBody {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cardRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--sp-3);
+  color: var(--ink-2);
+}
+
+.cardRow b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.allele {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  height: 1.6em;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+}
+
+.alleleMom {
+  background: var(--origin-mom);
+  color: var(--origin-mom-ink);
+}
+
+.alleleDad {
+  background: var(--origin-dad);
+  color: var(--origin-dad-ink);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.stats b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.founderRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+  align-items: flex-end;
+}
+
+.genButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+/* průvodce vzorci */
+.clues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.narration {
+  display: grid;
+  gap: 4px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  min-height: 92px;
+}
+
+.narrationTitle {
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+.narration p {
+  color: var(--ink-2);
+}
+
+.narration .count {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* kvíz */
+.quizChoices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+@media (max-width: 640px) {
+  .quizChoices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.choice {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  text-align: left;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  transition: border-color var(--dur-1), background var(--dur-1), transform var(--dur-1);
+}
+
+.choice:hover:not([disabled]) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.choice:active:not([disabled]) {
+  transform: translateY(1px);
+}
+
+.choice[disabled] {
+  cursor: default;
+}
+
+.choiceTitle {
+  font-weight: 650;
+  font-size: var(--fs-sm);
+}
+
+.choiceHint {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.choice[data-state="right"] {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.choice[data-state="wrong"] {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.choice[data-state="dim"] {
+  opacity: 0.55;
+}
+
+.verdict {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  background: var(--surface-2);
+}
+
+.verdict[data-ok="true"] {
+  background: var(--good-soft);
+}
+
+.verdict[data-ok="false"] {
+  background: var(--bad-soft);
+}
+
+.verdictHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+.verdictHead svg {
+  flex: none;
+}
+
+.verdict ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+  color: var(--ink);
+}
+
+.verdict li + li {
+  margin-top: 0;
+}
+
+.verdict .mono {
+  font-weight: 700;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.score b {
+  font-family: var(--font-mono);
+  color: var(--ink);
+}
+
+.quizPrompt {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+/* příbuzenské sňatky */
+.consGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .consGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.riskBox {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  min-width: 0;
+}
+
+.riskTitle {
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+.riskRow {
+  display: grid;
+  gap: 4px;
+}
+
+.riskLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  color: var(--ink-2);
+}
+
+.riskLabel b {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.riskTrack {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.riskBar {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.riskRatio {
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.riskRatio b {
+  font-family: var(--font-mono);
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: var(--prose-w);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-family: var(--font-display);
+}
+
+.labelShort {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .labelLong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .labelShort {
+    display: inline;
+  }
+}

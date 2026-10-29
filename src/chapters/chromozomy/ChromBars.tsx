@@ -1,0 +1,200 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
+import s from './chromozomy.module.css';
+
+export interface ChromBar {
+  key: string;
+  label: string;
+  value: number;
+  highlight?: boolean;
+  /** doplněk do bublinové nápovědy */
+  note?: string;
+}
+
+/** Pěkný krok osy (1, 2, 2,5 nebo 5 × 10ⁿ), aby vyšlo zhruba 4–6 čar mřížky. */
+const TIP_W = 210;
+
+function niceStep(max: number): number {
+  if (max <= 0) return 1;
+  const raw = max / 5;
+  const exp = Math.pow(10, Math.floor(Math.log10(raw)));
+  const f = raw / exp;
+  const nice = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+  return nice * exp;
+}
+
+/**
+ * Sloupcový graf všech 24 chromozomů. Vychází ze sdíleného BarChart (stejný vzhled), ale popisky
+ * má u každého sloupce (na úzké obrazovce střídavě ve dvou řádcích) a umí sloupce plynule přeřadit.
+ */
+export function ChromBars({
+  bars,
+  format,
+  axisFormat,
+  ariaLabel,
+  yLabel,
+  sorted,
+  reference,
+  height = 250,
+}: {
+  bars: readonly ChromBar[];
+  format: (v: number) => string;
+  axisFormat?: (v: number) => string;
+  ariaLabel: string;
+  yLabel: string;
+  sorted: boolean;
+  /** vodorovná čárkovaná značka (např. průměr) */
+  reference?: { value: number; label: string };
+  height?: number;
+}) {
+  const [ref, size] = useElementSize<HTMLDivElement>();
+  const [hover, setHover] = useState<string | null>(null);
+  const reduced = useReducedMotionPref();
+  const width = Math.max(260, size.width || 600);
+  const n = bars.length;
+  const left = 42;
+  const right = 6;
+  const innerW = width - left - right;
+  const band = innerW / Math.max(1, n);
+  const stagger = band < 19;
+  const top = 34;
+  const bottom = stagger ? 36 : 24;
+  const innerH = height - top - bottom;
+  const dataMax = Math.max(...bars.map((b) => b.value), reference?.value ?? 0);
+  const step = niceStep(dataMax);
+  const maxV = Math.ceil(dataMax / step) * step;
+  const ticks = Array.from({ length: Math.round(maxV / step) + 1 }, (_, i) => i * step);
+  const y = (v: number) => top + innerH - (v / maxV) * innerH;
+  const barW = Math.max(4, Math.min(30, band * 0.66));
+  const fmtAxis = axisFormat ?? format;
+  const t = { duration: reduced ? 0 : 0.6, ease: [0.4, 0, 0.2, 1] as const };
+
+  const order = useMemo(() => {
+    const keys = bars.map((b) => b.key);
+    if (!sorted) return keys;
+    return [...bars].sort((a, b) => b.value - a.value).map((b) => b.key);
+  }, [bars, sorted]);
+  const slot = (key: string) => order.indexOf(key);
+
+  // hodnota nad sloupcem nesmí vylézt přes osu y ani přes pravý okraj
+  const labelShift = (i: number, text: string) => {
+    const w = text.length * 6.4;
+    const c = left + band * i + band / 2;
+    const lo = left + w / 2 + 2;
+    const hi = width - right - w / 2;
+    return Math.min(Math.max(c, lo), hi) - c;
+  };
+
+  const hovered = hover ? bars.find((b) => b.key === hover) : undefined;
+  const tipX = hovered ? left + band * slot(hovered.key) + band / 2 : 0;
+  const tipY = hovered ? y(hovered.value) : 0;
+
+  return (
+    <div className="bl-chart" ref={ref}>
+      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}>
+        <text x={4} y={13} fontSize={11} style={{ fill: 'var(--ink-3)' }}>
+          {yLabel}
+        </text>
+        {ticks.map((v, i) => (
+          <g key={i}>
+            <line x1={left} x2={width - right} y1={y(v)} y2={y(v)} strokeWidth={1} style={{ stroke: i === 0 ? 'var(--axis)' : 'var(--grid)' }} />
+            <text x={left - 7} y={y(v) + 4} fontSize={11} textAnchor="end" className="tabular" style={{ fill: 'var(--ink-3)' }}>
+              {fmtAxis(v)}
+            </text>
+          </g>
+        ))}
+        {bars.map((b) => {
+          const i = slot(b.key);
+          const yy = y(b.value);
+          const h = top + innerH - yy;
+          const active = hover === b.key;
+          const labelRow = stagger && i % 2 === 1 ? 1 : 0;
+          return (
+            <motion.g
+              key={b.key}
+              initial={false}
+              animate={{ x: left + band * i }}
+              transition={t}
+              onMouseEnter={() => setHover(b.key)}
+              onMouseLeave={() => setHover(null)}
+              onFocus={() => setHover(b.key)}
+              onBlur={() => setHover(null)}
+              tabIndex={0}
+              aria-label={`chromozom ${b.label}: ${format(b.value)}`}
+              className={s.barGroup}
+            >
+              <rect x={0} y={top} width={band} height={innerH} fill="transparent" />
+              {/* barvu a průhlednost nese obyčejné <g> (výplň se v SVG dědí); motion.rect si styl při změně nepřepočítá */}
+              <g
+                style={{
+                  fill: b.highlight ? 'var(--accent)' : 'var(--ink-3)',
+                  opacity: b.highlight ? 1 : hover === null || active ? 0.42 : 0.28,
+                  transition: 'opacity 120ms',
+                }}
+              >
+                <motion.rect
+                  x={(band - barW) / 2}
+                  width={barW}
+                  rx={Math.min(4, barW / 2)}
+                  initial={false}
+                  animate={{ y: yy, height: Math.max(0, h) }}
+                  transition={t}
+                />
+              </g>
+              {b.highlight && (
+                <motion.text
+                  x={band / 2 + labelShift(i, format(b.value))}
+                  initial={false}
+                  animate={{ y: yy - 6 }}
+                  transition={t}
+                  fontSize={11}
+                  textAnchor="middle"
+                  className="tabular"
+                  // obrys v barvě pozadí, ať je hodnota čitelná i přes čáru průměru
+                  style={{ fill: 'var(--ink)', fontWeight: 650, stroke: 'var(--surface)', strokeWidth: 3, strokeLinejoin: 'round', paintOrder: 'stroke' }}
+                >
+                  {format(b.value)}
+                </motion.text>
+              )}
+              <text
+                x={band / 2}
+                y={top + innerH + 15 + labelRow * 12}
+                fontSize={stagger ? 10.5 : 11.5}
+                textAnchor="middle"
+                style={{ fill: b.highlight ? 'var(--accent)' : 'var(--ink-2)', fontWeight: b.highlight ? 750 : 500 }}
+              >
+                {b.label}
+              </text>
+            </motion.g>
+          );
+        })}
+        {reference && (
+          <g pointerEvents="none">
+            <line x1={left} x2={width - right} y1={y(reference.value)} y2={y(reference.value)} strokeWidth={1.5} strokeDasharray="5 4" style={{ stroke: 'var(--ink)' }} />
+            <text
+              x={width - right}
+              y={y(reference.value) - 6}
+              fontSize={11}
+              textAnchor="end"
+              style={{ fill: 'var(--ink)', stroke: 'var(--surface)', strokeWidth: 3, strokeLinejoin: 'round', paintOrder: 'stroke' }}
+            >
+              {reference.label}
+            </text>
+          </g>
+        )}
+      </svg>
+      {hovered && (
+        <div className="bl-chart__tip" style={{ left: Math.min(Math.max(tipX, TIP_W / 2 + 2), width - TIP_W / 2 - 2), top: tipY, width: TIP_W, whiteSpace: 'normal' }}>
+          <strong>chromozom {hovered.label}</strong>: {format(hovered.value)}
+          {hovered.note && (
+            <>
+              <br />
+              {hovered.note}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

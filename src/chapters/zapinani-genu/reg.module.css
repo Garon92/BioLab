@@ -1,0 +1,663 @@
+/* Kapitola 16, oddíl 1 – jak se gen zapíná (genový vypínač, laktáza) */
+
+/* ───────── společné ───────── */
+
+.calloutRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--sp-4);
+  align-items: start;
+  min-width: 0;
+}
+
+.calloutRow > * {
+  max-width: none;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.svg text {
+  font-family: var(--font-display);
+}
+
+/* ───────── glyfy ───────── */
+
+.activator {
+  fill: var(--accent);
+  stroke: var(--accent-strong);
+  stroke-width: 1;
+}
+
+.activatorSign {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.repressor {
+  fill: var(--ink-2);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.repressorSign {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.pol {
+  fill: color-mix(in srgb, var(--accent) 20%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 3;
+}
+
+.nucCore {
+  fill: var(--surface-3);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+}
+
+.nucWrap {
+  fill: none;
+  stroke: var(--backbone);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.badge {
+  fill: var(--surface);
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+}
+
+.badgeCross {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.methylStem {
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+
+.methylHead {
+  fill: var(--ink-2);
+}
+
+.rna {
+  fill: none;
+  stroke: var(--base-u);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ───────── genový vypínač ───────── */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+  min-width: 0;
+  width: 100%;
+}
+
+.ctrlGroup {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ctrlLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.presetBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  min-height: 34px;
+}
+
+.sceneWrap {
+  min-width: 0;
+}
+
+/* na úzkém displeji scéna využije i okraje panelu */
+@media (max-width: 560px) {
+  .sceneWrap {
+    margin-inline: calc(-1 * var(--sp-3));
+  }
+}
+
+.dnaOuter {
+  fill: none;
+  stroke: var(--backbone);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dnaInner {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.breakMark {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.enhancer {
+  fill: color-mix(in srgb, var(--accent) 30%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.promoter {
+  fill: color-mix(in srgb, var(--ink-3) 32%, var(--surface));
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+}
+
+.exon {
+  fill: var(--ink-2);
+}
+
+.regionLabels text {
+  fill: var(--ink-2);
+  font-weight: 600;
+}
+
+.regionLabels .spacerLabel {
+  fill: var(--ink-3);
+  font-weight: 500;
+}
+
+.protLabel {
+  fill: var(--ink);
+  font-weight: 650;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.nucLabel {
+  fill: var(--ink-3);
+  font-weight: 600;
+}
+
+/* text barvou písma (růžová base-u má na světlém podkladu jen 3:1); k mRNA ho váže poloha u odplouvajících vláken */
+.mrnaLabel {
+  fill: var(--ink-2);
+  font-weight: 650;
+}
+
+.contact {
+  fill: var(--accent);
+}
+
+.contactRing {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4) var(--sp-6);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.meterBox {
+  display: grid;
+  gap: 8px;
+  /* pod 260 px se „Kolik mRNA z genu vzniká“ a stav nevejdou na jeden řádek */
+  flex: 1 1 260px;
+  max-width: 320px;
+  min-width: 0;
+}
+
+.meterHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.meterHead strong {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.meterTrack {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.sameSeq {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.sameSeq svg {
+  color: var(--good);
+  flex: none;
+}
+
+.story {
+  display: grid;
+  gap: 4px;
+  flex: 999 1 300px;
+  min-width: 0;
+  min-height: 6.2em;
+  max-width: 62ch;
+}
+
+.storyTitle {
+  font-family: var(--font-display);
+  font-weight: 680;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.storyText {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+
+/* ───────── laktáza ───────── */
+
+.lctStage {
+  display: grid;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.lctTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--sp-4) var(--sp-6);
+  min-width: 0;
+}
+
+.lctGenotype {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lctHint {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.lctGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.lctGrid[data-two="true"] {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+.lctPanel {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  min-width: 0;
+}
+
+/* v jednom sloupci (tablet) by graf přes celou šířku narostl do obří velikosti */
+.lctGrid:not([data-two="true"]) .lctChartPanel {
+  max-width: 460px;
+}
+
+.panelTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.lctStory {
+  margin: 0;
+  min-height: 3.2em;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.copyHead {
+  fill: var(--ink);
+  font-weight: 650;
+}
+
+.copyHeadSoft {
+  fill: var(--ink-3);
+  font-weight: 500;
+}
+
+.copyAllele {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.copyStatus text {
+  font-weight: 650;
+  fill: var(--ink-2);
+}
+
+.copyStatus[data-state="on"] text {
+  fill: var(--ink);
+}
+
+.copyStatus[data-state="off"] text {
+  fill: var(--ink-3);
+}
+
+.lctGlow {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.copyDna {
+  stroke: var(--backbone);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mcm6Exon {
+  fill: var(--line-strong);
+}
+
+.tssArrow {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alleleChip {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.oct1Label {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+.copyLabels text {
+  fill: var(--ink-3);
+  font-weight: 600;
+}
+
+.axisTitle {
+  fill: var(--ink-2);
+  font-weight: 600;
+}
+
+.grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--ink-3);
+}
+
+.threshold {
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.thresholdLabel {
+  fill: var(--ink-3);
+  font-weight: 600;
+}
+
+.curveOn path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.curveOn text {
+  fill: var(--ink);
+  font-weight: 700;
+}
+
+.curveOff path {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.curveOff text {
+  fill: var(--ink-3);
+  font-weight: 600;
+}
+
+.ageLine {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.ageDot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.ageValue {
+  fill: var(--ink);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* ── střevo ── */
+
+.gutPanel {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.gutBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.gutControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.lumen {
+  fill: color-mix(in srgb, var(--surface-2) 70%, transparent);
+}
+
+.gutWall {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.colon {
+  fill: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  stroke: var(--line-strong);
+  stroke-width: 2.4;
+}
+
+.bacterium {
+  fill: color-mix(in srgb, var(--ink-3) 45%, var(--surface));
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.blood {
+  fill: var(--surface-2);
+  stroke: var(--line);
+  stroke-width: 1.2;
+}
+
+.enzyme {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.enzymeDot {
+  fill: var(--accent);
+}
+
+.glucose {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+
+.galactose {
+  fill: var(--ink-3);
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+
+.bubble {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+}
+
+.gutLabels text {
+  fill: var(--ink-2);
+  font-weight: 600;
+}
+
+.gutLabels .gutLabelAccent {
+  fill: var(--accent);
+  font-weight: 700;
+}
+
+.gutLabelSoft {
+  fill: var(--ink-3);
+  font-weight: 600;
+}
+
+.gasLabel {
+  fill: var(--ink-2);
+  font-weight: 650;
+}
+
+.gutLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.gutLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gutOutcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+  min-height: 4.8em;
+}
+
+.gutOutcome p {
+  margin: 0;
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: 70ch;
+  font-size: 0.97rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}

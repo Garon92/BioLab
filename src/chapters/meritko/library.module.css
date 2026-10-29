@@ -1,0 +1,390 @@
+/* Genom jako knihovna */
+
+.cellPicker {
+  margin-bottom: var(--sp-4);
+}
+
+.library {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.shelves {
+  display: grid;
+  gap: var(--sp-5);
+  transition: opacity var(--dur-3) var(--ease-out), filter var(--dur-3);
+}
+
+.library[data-empty='true'] .shelves {
+  opacity: 0.12;
+  filter: grayscale(1);
+}
+
+.shelf {
+  display: grid;
+  gap: 10px;
+}
+
+.shelfTitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 36px;
+  border-bottom: 5px solid var(--line-strong);
+  border-radius: 0 0 2px 2px;
+}
+
+.book {
+  position: relative;
+  flex: none;
+  margin-right: 2px;
+  height: 62px;
+  border-radius: 3px 3px 1px 1px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  box-shadow: inset -2px 0 0 color-mix(in srgb, var(--overlay) 45%, transparent), inset 0 6px 0 -3px color-mix(in srgb, var(--bg) 30%, transparent);
+}
+
+.book:nth-child(3n) {
+  height: 56px;
+}
+
+.book:nth-child(4n + 1) {
+  height: 66px;
+}
+
+.book[data-origin='mom'] {
+  background: var(--origin-mom);
+  color: var(--origin-mom-ink);
+}
+
+.book[data-origin='dad'] {
+  background: var(--origin-dad);
+  color: var(--origin-dad-ink);
+}
+
+.bookNum {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.mark {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 8px);
+  width: 9px;
+  height: 22px;
+  margin-left: -4.5px;
+  background: var(--highlight);
+  border: 1px solid var(--highlight-ink);
+  border-radius: 2px 2px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  animation: markIn 420ms var(--ease-out) both;
+}
+
+.markLabel {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  animation: markIn 420ms var(--ease-out) both;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.book[data-open='true']::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--highlight);
+  pointer-events: none;
+}
+
+@keyframes markIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  text-align: center;
+  font-family: var(--font-display);
+  color: var(--ink-2);
+}
+
+.empty strong {
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+.empty span {
+  max-width: 52ch;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.recipes {
+  display: grid;
+  gap: 6px;
+  margin: var(--sp-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recipes li {
+  display: grid;
+  grid-template-columns: 5.5em 9.5em minmax(0, 1fr);
+  gap: 2px var(--sp-3);
+  align-items: baseline;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--highlight) 40%, var(--surface));
+  animation: recipeIn 360ms var(--ease-out) both;
+}
+
+.recipes li:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.recipes li:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+@keyframes recipeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.recipeGene {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.recipeChr {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.recipeWhat {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .row {
+    padding-top: 32px;
+  }
+
+  .book {
+    height: 50px;
+  }
+
+  .book:nth-child(3n) {
+    height: 46px;
+  }
+
+  .book:nth-child(4n + 1) {
+    height: 54px;
+  }
+
+  .bookNum {
+    font-size: 9px;
+  }
+
+  .recipes li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .recipeWhat {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark,
+  .markLabel,
+  .recipes li {
+    animation: none;
+  }
+}
+
+/* ───────── vytištěný genom ───────── */
+
+.print {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .print {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.printStats {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.printStats div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.printStats div:first-child {
+  padding-top: 0;
+}
+
+.printStats dt {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.printStats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.printStats strong {
+  font-weight: 750;
+  font-size: 1.15em;
+  color: var(--accent);
+}
+
+.bookGrid {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  min-width: 0;
+}
+
+.bookGridLabel,
+.bookGridNote {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bookSet {
+  display: grid;
+  gap: 6px;
+}
+
+.bookSetTitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.bookIcons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.bookIcon {
+  --coding: 0%;
+  --book: var(--origin-mom);
+  width: 9px;
+  height: 14px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(to top, var(--accent) var(--coding), var(--book) var(--coding));
+  animation: recipeIn 300ms var(--ease-out) both;
+}
+
+.bookIcon[data-origin='dad'] {
+  --book: var(--origin-dad);
+}
+
+.codingSwatch {
+  display: inline-block;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* umlčené X (inaktivace X u ženy): bledý, šrafovaný svazek */
+.book[data-silent='true'] {
+  color: var(--ink-2);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface) 70%, transparent) 0 3px,
+    transparent 3px 7px
+  );
+}
+
+.book[data-silent='true'][data-origin='dad'] {
+  background-color: color-mix(in srgb, var(--origin-dad) 35%, var(--surface));
+}
+
+.book[data-silent='true'][data-origin='mom'] {
+  background-color: color-mix(in srgb, var(--origin-mom) 35%, var(--surface));
+}
+
+.silentLabel {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookIcon {
+    animation: none;
+  }
+}

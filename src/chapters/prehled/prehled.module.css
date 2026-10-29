@@ -1,0 +1,523 @@
+/* Velký obraz – úvodní stránka */
+
+/* ───────── Mapa koloběhu ───────── */
+
+.heroFigure {
+  box-shadow: var(--shadow-2);
+}
+
+.mapActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mapRoot {
+  display: grid;
+  min-width: 0;
+}
+
+/* tablet: úzká mapa a vyprávění vedle sebe */
+.mapRoot[data-side='true'] {
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.mapRoot[data-side='true'] .mapBox {
+  border-radius: var(--radius-lg) 0 0 0;
+}
+
+.mapRoot[data-side='true'] .panel {
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 0;
+  border-left: 1px solid var(--line);
+  min-height: 100%;
+}
+
+.mapBox {
+  min-width: 0;
+  padding: var(--sp-4) var(--sp-4) var(--sp-2);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--line) 85%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--surface);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.mapBox[data-kind='tall'] {
+  padding: var(--sp-3) var(--sp-2) var(--sp-2);
+}
+
+.mapSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.railOuter {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.railInner {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.railSingle {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chevron {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.forkLabel {
+  fill: var(--ink-3);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.pill {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 2.2;
+  transition: fill var(--dur-2), stroke var(--dur-2);
+}
+
+.pill[data-active='true'] {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+
+.dot {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 2.4;
+  transition: fill var(--dur-2), stroke var(--dur-2);
+}
+
+.dot[data-active='true'] {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+/* karty stanic */
+
+.card {
+  cursor: pointer;
+  outline: none;
+}
+
+.cardBg {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  transition: fill var(--dur-2), stroke var(--dur-2), stroke-width var(--dur-2);
+}
+
+.card:hover .cardBg {
+  stroke: var(--ink-3);
+}
+
+.card[data-active='true'] .cardBg {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.card:focus-visible .cardBg {
+  stroke: var(--focus-ring);
+  stroke-width: 3;
+}
+
+.cardTick {
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 3;
+}
+
+.cardTick[data-active='true'] {
+  stroke: var(--accent);
+}
+
+.iconBg {
+  fill: var(--surface-2);
+}
+
+.card[data-active='true'] .iconBg {
+  fill: var(--surface);
+}
+
+.numBg {
+  fill: var(--surface-3);
+}
+
+.card[data-active='true'] .numBg {
+  fill: var(--accent);
+}
+
+.numText {
+  fill: var(--ink-2);
+  font-family: var(--font-mono);
+}
+
+.card[data-active='true'] .numText {
+  fill: var(--accent-ink);
+}
+
+.cardTitle {
+  fill: var(--ink);
+  font-family: var(--font-display);
+}
+
+.cardSub {
+  fill: var(--ink-2);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+}
+
+.cardSub2 {
+  fill: var(--ink-3);
+  font-family: var(--font-display);
+}
+
+/* štítky rozmanitosti a mutací */
+
+.marker {
+  cursor: pointer;
+  outline: none;
+}
+
+.markerBg {
+  stroke-width: 1.2;
+  transition: stroke var(--dur-2), stroke-width var(--dur-2);
+}
+
+.marker[data-kind='variace'] .markerBg {
+  fill: var(--accent-soft);
+  stroke: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.marker[data-kind='mutace'] .markerBg {
+  fill: var(--highlight);
+  stroke: color-mix(in srgb, var(--highlight-ink) 35%, transparent);
+}
+
+.marker[data-kind='variace'] .markerInk,
+.marker[data-kind='variace'] .markerText {
+  color: var(--accent);
+  fill: var(--accent);
+}
+
+.marker[data-kind='mutace'] .markerInk,
+.marker[data-kind='mutace'] .markerText {
+  color: var(--highlight-ink);
+  fill: var(--highlight-ink);
+}
+
+.markerText {
+  font-family: var(--font-display);
+}
+
+.marker:hover .markerBg,
+.marker[data-active='true'] .markerBg {
+  stroke-width: 2;
+}
+
+.marker[data-kind='variace'][data-active='true'] .markerBg {
+  stroke: var(--accent);
+}
+
+.marker[data-kind='mutace'][data-active='true'] .markerBg {
+  stroke: var(--highlight-ink);
+}
+
+.marker:focus-visible .markerBg {
+  stroke: var(--focus-ring);
+  stroke-width: 3;
+}
+
+.markerLead {
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}
+
+/* velké počitadlo */
+
+.countLabel {
+  fill: var(--ink-3);
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+.countBig {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.countOp {
+  fill: var(--accent);
+  font-weight: 500;
+}
+
+.countNote {
+  fill: var(--ink-2);
+  font-family: var(--font-display);
+}
+
+/* žetony */
+
+.chip {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+
+.chipGhost {
+  fill: var(--surface);
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+}
+
+/* panel se zastávkou */
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--sp-4) var(--sp-6);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  border-top: 1px solid var(--line);
+  min-height: 190px;
+  align-items: start;
+}
+
+.panelCount {
+  display: grid;
+  gap: 2px;
+  grid-column: 1 / -1;
+}
+
+.panelCountLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.panelCountBig {
+  display: flex;
+  gap: 0.35em;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 760;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.countOpHtml {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.panelCountNote {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.panelMain {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.panelKicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-weight: 680;
+  font-size: var(--fs-lg);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.panelText {
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.panelLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  font-family: var(--font-display);
+}
+
+.panelNotes {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.note {
+  display: grid;
+  gap: 4px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: border-color var(--dur-2), box-shadow var(--dur-2);
+}
+
+.note[data-kind='variace'] {
+  background: var(--accent-soft);
+}
+
+.note[data-kind='mutace'] {
+  background: color-mix(in srgb, var(--highlight) 55%, var(--surface));
+}
+
+.note[data-focus='true'][data-kind='variace'] {
+  border-color: var(--accent);
+}
+
+.note[data-focus='true'][data-kind='mutace'] {
+  border-color: var(--highlight-ink);
+}
+
+.noteLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: var(--fs-sm);
+}
+
+.note[data-kind='variace'] .noteLabel {
+  color: var(--accent);
+}
+
+.note[data-kind='mutace'] .noteLabel {
+  color: var(--highlight-ink);
+}
+
+.noteLabel svg {
+  fill: currentColor;
+  flex: none;
+}
+
+.noteText {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--sp-4);
+  }
+}
+
+/* legenda */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  margin: 0;
+  padding: var(--sp-3) 0 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  border-top: 1px dashed var(--line);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.legend svg {
+  overflow: visible;
+}
+
+.sw2 {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.sw2 i {
+  width: 10px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legendMarker {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.legendMarker[data-kind='variace'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.legendMarker[data-kind='mutace'] {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+
+.legendMarker svg {
+  fill: currentColor;
+}
+
+.panel[data-notes='false'] .panelMain {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,740 @@
+/* Kapitola Punnettův čtverec a náhoda */
+
+.momText {
+  color: var(--origin-mom);
+  font-weight: 700;
+}
+
+.dadText {
+  color: var(--origin-dad);
+  font-weight: 700;
+}
+
+.chartTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.resultSentence {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ───────── Punnettův čtverec ───────── */
+
+.builder {
+  display: grid;
+  gap: var(--sp-4);
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.builderTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.traitInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  padding-bottom: 4px;
+}
+
+.parents {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-3);
+}
+
+@container (max-width: 560px) {
+  .parents {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.parent {
+  --who: var(--origin-mom);
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--who);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.parent[data-who="dad"] {
+  --who: var(--origin-dad);
+}
+
+.parentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.parentIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--who);
+  color: var(--surface);
+  font-size: 15px;
+  line-height: 1;
+  font-family: var(--font-display);
+}
+
+.parentTitle {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: var(--fs-sm);
+}
+
+.builderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@container (max-width: 860px) {
+  .builderGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.squareCol {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+  justify-items: center;
+}
+
+.squareWrap {
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.squareSvg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.cell {
+  cursor: pointer;
+  outline: none;
+}
+
+/* obrys políčka: jen podkladový obdélník (kostičky alel uvnitř obrys nedostanou) */
+.cellBg {
+  stroke: var(--line);
+  stroke-width: 1px;
+  transition: stroke var(--dur-1), stroke-width var(--dur-1);
+}
+
+@media (hover: hover) {
+  .cell:hover .cellBg {
+    stroke: var(--line-strong);
+    stroke-width: 2px;
+  }
+}
+
+.cell[aria-pressed="true"] .cellBg {
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+}
+
+.cell:focus-visible .cellBg {
+  stroke: var(--focus-ring);
+  stroke-width: 3px;
+}
+
+.cellExplain {
+  width: 100%;
+  max-width: 460px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  min-height: 4.5em;
+}
+
+.cellExplain strong {
+  color: var(--ink);
+}
+
+.results {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.chartBlock {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sexCharts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+}
+
+/* ───────── Porodnice ───────── */
+
+.births {
+  display: grid;
+  gap: var(--sp-4);
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.birthsTop {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.parentsLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+}
+
+.parentsLabel {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.parentsTrait {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.birthsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@container (max-width: 720px) {
+  .birthsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nursery {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: start;
+  min-width: 0;
+}
+
+.babyGrid {
+  display: grid;
+  grid-template-columns: repeat(10, 28px);
+  gap: 3px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+@container (max-width: 360px) {
+  .babyGrid {
+    grid-template-columns: repeat(10, 26px);
+    gap: 2px;
+    padding: 6px;
+  }
+}
+
+.babySlot {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+}
+
+@container (max-width: 360px) {
+  .babySlot {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.babyEmpty {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--line-strong);
+}
+
+.nurseryButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.nurseryStats {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.bigCount {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bigCountNum {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 720;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.bigCountLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.familiesCol {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.familyList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.family {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.family + .family {
+  margin-top: 0;
+}
+
+.familyName {
+  min-width: 82px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.familyKids {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.familyHits {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink);
+}
+
+.familyMatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xs);
+  font-weight: 650;
+}
+
+/* ───────── Hráčský omyl ───────── */
+
+.fallacy {
+  display: grid;
+  gap: var(--sp-4);
+  container-type: inline-size;
+}
+
+.fallacyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fallacyArrow {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--ink-3);
+  margin-inline: 4px;
+}
+
+.fallacyQ {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1.5px dashed var(--line-strong);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.fallacyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--sp-5);
+  align-items: center;
+}
+
+@container (max-width: 600px) {
+  .fallacyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fallacyStats {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+/* ───────── Dva geny ───────── */
+
+.freeNote {
+  flex: 1 1 260px;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  align-self: center;
+}
+
+.cq {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@container (max-width: 820px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.labScene {
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.labSide {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.hapStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 26px;
+}
+
+.hapChip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--origin-dad-ink);
+  text-shadow: 0 1px 1px var(--overlay);
+  letter-spacing: 0.04em;
+}
+
+.hapChip[data-rec="true"] {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--accent);
+}
+
+.hapChipSmall {
+  min-width: 30px;
+  height: 22px;
+  font-size: var(--fs-2xs);
+}
+
+.dihybrid {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@container (max-width: 780px) {
+  .dihybrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dihybridSquare {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.dihybridSquare svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.dihybridSide {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.ratioBar {
+  display: flex;
+  height: 26px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.ratioSeg,
+.classSwatch {
+  display: block;
+  height: 100%;
+  background: var(--surface-2);
+}
+
+.ratioSeg[data-a="true"],
+.classSwatch[data-a="true"] {
+  background-color: color-mix(in oklab, var(--accent) 38%, var(--surface));
+}
+
+.ratioSeg[data-b="true"],
+.classSwatch[data-b="true"] {
+  background-image: repeating-linear-gradient(45deg, color-mix(in oklab, var(--accent) 55%, transparent) 0 2.4px, transparent 2.4px 7px);
+}
+
+.ratioSeg + .ratioSeg {
+  box-shadow: inset 1.5px 0 0 var(--surface);
+}
+
+.classList {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classList li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+}
+
+.classSwatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.className {
+  color: var(--ink);
+}
+
+.classGeno {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.classPct {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  min-width: 3.6em;
+  text-align: right;
+}
+
+.ratioText {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.ratioText strong {
+  color: var(--ink);
+  font-size: var(--fs-md);
+}
+
+/* ───────── Shrnutí ───────── */
+
+.summary {
+  display: grid;
+  gap: var(--sp-3);
+  max-width: var(--prose-w);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: sum;
+}
+
+.summary li {
+  position: relative;
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4) var(--sp-3) 52px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  counter-increment: sum;
+  line-height: 1.5;
+}
+
+.summary li::before {
+  content: counter(sum);
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-family: var(--font-display);
+}
+
+.linksLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+/* přepínače: při zalomení do více řádků méně oblé */
+.builder :global(.bl-seg__track),
+.births :global(.bl-seg__track),
+.fallacy :global(.bl-seg__track) {
+  border-radius: 18px;
+}
+
+/* gamety rodiče pod výběrem genotypu */
+.gameteLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.gameteLineLabel {
+  color: var(--ink-3);
+}
+
+.gameteItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gameteDot {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--origin-mom);
+  color: var(--origin-mom-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--fs-2xs);
+}
+
+.gameteDot sup {
+  font-size: 0.75em;
+  margin-left: 1px;
+}
+
+.gameteDot[data-who="dad"] {
+  background: var(--origin-dad);
+  color: var(--origin-dad-ink);
+  border-radius: 11px 999px 999px 11px;
+}

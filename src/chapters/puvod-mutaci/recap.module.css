@@ -1,0 +1,385 @@
+/* Kapitola 14 – shrnutí: kde všude vznikají mutace */
+
+.recap {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  gap: var(--sp-5) var(--sp-6);
+  align-items: center;
+  min-width: 0;
+}
+
+.stage {
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 1100px) {
+  .recap {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* úzké a dost vysoké okno: obrázek nad kartami se při procházení karet drží nahoře (pod mobilní lištou),
+   aby bylo po klepnutí na kartu vidět, co se v něm zvýraznilo */
+@media (max-width: 1100px) and (min-height: 600px) {
+  .stage {
+    position: sticky;
+    top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+    z-index: 2;
+    padding-block: var(--sp-2);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .svg {
+    width: auto;
+    max-width: 100%;
+    height: min(540px, 56dvh);
+  }
+}
+
+.svg text {
+  font-family: var(--font-display);
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 650;
+  fill: var(--ink-2);
+}
+
+.small {
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+
+.boxLabel,
+.boxLabelGerm {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.boxLabel {
+  fill: var(--ink-3);
+}
+
+.boxLabelGerm {
+  fill: var(--accent);
+}
+
+.body {
+  fill: var(--surface-2);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.germArea {
+  fill: var(--accent-soft);
+  stroke: color-mix(in srgb, var(--accent) 30%, transparent);
+  stroke-width: 1;
+  transition: stroke var(--dur-2), stroke-width var(--dur-2);
+}
+
+.germArea[data-hl] {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.divider {
+  stroke: color-mix(in srgb, var(--accent) 45%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.cell {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+
+.nucleus {
+  fill: var(--ink-3);
+  opacity: 0.5;
+}
+
+.edgeSoma,
+.edgeGerm,
+.edgeGermSide,
+.edgeMeiosis,
+.edgeOther,
+.tail {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke var(--dur-2), stroke-width var(--dur-2), opacity var(--dur-2);
+}
+
+.edgeSoma {
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+}
+
+.edgeGerm,
+.edgeMeiosis {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+
+.edgeGermSide {
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.edgeOther {
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.edgeGerm[data-hl],
+.edgeMeiosis[data-hl] {
+  stroke: var(--highlight-ink);
+  stroke-width: 3;
+}
+
+.edgeMeiosis[data-hl] {
+  stroke-dasharray: none;
+}
+
+.node,
+.nodeGerm {
+  stroke-width: 1.2;
+  transition: fill var(--dur-2), stroke var(--dur-2);
+}
+
+.node {
+  fill: var(--surface);
+  stroke: var(--ink-3);
+}
+
+.nodeGerm {
+  fill: var(--surface);
+  stroke: var(--accent);
+}
+
+.node[data-hl],
+.nodeGerm[data-hl] {
+  fill: var(--highlight);
+  stroke: var(--highlight-ink);
+}
+
+.somaTree {
+  transition: opacity var(--dur-2);
+}
+
+.somaTree[data-dim] {
+  opacity: 0.55;
+}
+
+.endBar {
+  stroke: var(--ink-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.endText {
+  font-size: 12.5px;
+  font-weight: 650;
+  fill: var(--ink-2);
+}
+
+.endText[data-hl] {
+  fill: var(--ink);
+}
+
+.damage circle,
+.damage line,
+.damage polygon {
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  fill: none;
+  transition: stroke var(--dur-2);
+}
+
+.damage[data-hl] circle {
+  fill: var(--highlight);
+}
+
+.damage[data-hl] polygon {
+  fill: var(--highlight);
+}
+
+.damage[data-hl] circle,
+.damage[data-hl] line,
+.damage[data-hl] polygon {
+  stroke: var(--highlight-ink);
+}
+
+.sperm ellipse {
+  fill: var(--surface);
+  stroke: var(--origin-dad);
+  stroke-width: 1.5;
+}
+
+.tail {
+  stroke: var(--origin-dad);
+  stroke-width: 1.4;
+}
+
+.egg {
+  fill: var(--surface);
+  stroke: var(--origin-mom);
+  stroke-width: 1.6;
+}
+
+/* značky */
+
+.badge {
+  cursor: pointer;
+  outline: none;
+}
+
+.badgeHit {
+  fill: transparent;
+  stroke: var(--focus-ring);
+  stroke-width: 2;
+  stroke-opacity: 0;
+}
+
+.badge:focus-visible .badgeHit {
+  stroke-opacity: 1;
+}
+
+.badgeGlyph {
+  opacity: 0.55;
+  transition: opacity var(--dur-2);
+}
+
+.badgeGlyph[data-on],
+.badge:hover .badgeGlyph {
+  opacity: 1;
+}
+
+.badgeNum {
+  fill: var(--surface);
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+
+.badgeNum[data-on] {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.badgeNumText {
+  font-family: var(--font-mono) !important;
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--ink-2);
+}
+
+.badgeNumText[data-on] {
+  fill: var(--surface);
+}
+
+/* karty */
+
+.cards {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-1), background var(--dur-1);
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.card[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cardNum {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--highlight-ink);
+  box-shadow: inset 0 0 0 1.2px var(--highlight-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.cardBody {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--font-display);
+}
+
+.cardTitle {
+  font-size: var(--fs-sm);
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.cardText {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* odkazy */
+
+.nextLinks {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: var(--prose-w);
+  font-family: var(--font-display);
+}
+
+.nextLinks a {
+  width: fit-content;
+}

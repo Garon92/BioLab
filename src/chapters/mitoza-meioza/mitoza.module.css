@@ -1,0 +1,215 @@
+/* Kapitola Mitóza a meióza – vlastní styly */
+
+.panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.panels[data-stacked="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  min-width: 0;
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--sp-3);
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.panelSub {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--sp-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.readout strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footer {
+  min-height: 2.8em;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.footer svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--good);
+}
+
+.player {
+  margin-top: var(--sp-4);
+}
+
+/* ───────── Tabulka ───────── */
+
+.table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.table th:first-child {
+  width: 26%;
+}
+
+.table td,
+.table tbody th {
+  line-height: 1.45;
+}
+
+.table tbody th {
+  font-weight: 650;
+  font-size: var(--fs-sm);
+  letter-spacing: 0;
+  color: var(--ink-2);
+  background: transparent;
+}
+
+.table thead th:not(:first-child) {
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.table tbody tr:hover td,
+.table tbody tr:hover th {
+  background: var(--surface-2);
+}
+
+/* na úzké obrazovce: název řádku nad dvojicí hodnot */
+@media (max-width: 620px) {
+  .table thead tr,
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .table thead .corner {
+    display: none;
+  }
+
+  .table th:first-child {
+    width: auto;
+  }
+
+  .table tbody th {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+    border-bottom: 0;
+    color: var(--ink);
+  }
+
+  .table tbody td {
+    padding-top: 4px;
+  }
+}
+
+.yes {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.no {
+  color: var(--ink-3);
+}
+
+/* ───────── Kombinace ───────── */
+
+.comboLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .comboLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.comboCol {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  min-width: 0;
+}
+
+.comboHead {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.comboHead span {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.comboSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.drawn {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  min-height: 1.5em;
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}

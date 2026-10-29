@@ -1,0 +1,13 @@
+// Sdílené komponenty BioLabu – importuj odsud: import { Figure, Callout } from '@/components';
+export { ChapterShell, Section, Prose, Split } from './layout';
+export { Figure } from './Figure';
+export { Callout, type CalloutKind } from './Callout';
+export { Term, ChapterLink } from './Term';
+export { Button, Segmented, Slider, Switch, Select, type ButtonProps, type SegmentedOption } from './controls';
+export { StepPlayer, type StepInfo } from './StepPlayer';
+export { Legend, Stat, Pill, GenotypeLabel, type LegendItem } from './bits';
+export { SequenceView, type SeqMark } from './SequenceView';
+export { BarChart, Histogram, type BarDatum } from './BarChart';
+export { ChromosomeGlyph, ORIGIN_COLOR, ORIGIN_LABEL, originColor, type Locus, type ChromosomeGlyphProps } from './ChromosomeGlyph';
+export { CellShape } from './Cell';
+export { Icon, type IconName } from './Icon';

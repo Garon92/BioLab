@@ -1,0 +1,403 @@
+/* Kapitola Meióza krok za krokem – vlastní styly */
+
+.sceneWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fadeIn {
+  animation: fadeIn 520ms ease 650ms both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fadeIn {
+    animation: none;
+  }
+}
+
+.hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.hit:focus-visible .hitRing {
+  stroke: var(--focus-ring);
+  stroke-opacity: 1;
+}
+
+.hitRing {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0;
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+  transition: stroke-opacity var(--dur-1);
+}
+
+.hit:hover .hitRing {
+  stroke-opacity: 0.85;
+}
+
+/* ───────── Údaje pod scénou ───────── */
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  margin: var(--sp-2) 0 var(--sp-4);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.readoutItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* doplněk k hodnotě („druhé právě vzniká“) – obyčejným písmem jako popisek; krátká závorka se nedělí,
+   na úzké obrazovce přejde celá na další řádek */
+.readoutNote {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.readoutLabel {
+  white-space: nowrap;
+}
+
+.readoutValue {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.readoutWarn {
+  align-items: center;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+/* úzká obrazovka: tlačítka přehrávače a ovládání kroku hned pod scénou, vyprávění pod nimi */
+.narrowPlayer {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.narrowControls {
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) 0;
+  border-block: 1px solid var(--line);
+}
+
+/* bez spodního panelu ovládání oddělí legendu od vyprávění aspoň linka */
+.narrowLegend {
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+/* ───────── Ovládání kroku ───────── */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  min-height: 44px;
+  width: 100%;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  min-width: 0;
+}
+
+.hint svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.notice {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.mathLine {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.mathLine strong {
+  font-family: var(--font-display);
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.legendX {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 12px;
+  width: 12px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.legendChromatid {
+  display: inline-block;
+  width: 22px;
+  height: 9px;
+  border-radius: 5px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.legendTag {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: none;
+}
+
+/* ───────── Továrna na gamety ───────── */
+
+.factoryTop {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: var(--sp-4);
+}
+
+.gameteGrid {
+  min-width: 0;
+}
+
+.singleGamete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-6);
+}
+
+.singleGamete > div:first-child {
+  flex: 0 0 auto;
+  width: 200px;
+}
+
+.singleInfo {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: center;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.gameteScroll {
+  max-height: 440px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: var(--sp-2);
+}
+
+.gameteGridSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--sp-4) var(--sp-6);
+}
+
+.tallyGroup {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.tallyHead {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+
+.tallyRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 2.6em;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tallyRow[data-impossible="true"] {
+  cursor: default;
+}
+
+.tallyRow[data-active="true"] {
+  background: var(--accent-soft);
+}
+
+.tallyRow[data-impossible="true"] {
+  opacity: 0.5;
+}
+
+.tallyBarTrack {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.tallyBar {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--accent);
+  transition: width var(--dur-3) var(--ease-out);
+}
+
+.tallyCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chips {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chipGroup {
+  display: inline-flex;
+  gap: 2px;
+  padding: 1px;
+  border-radius: 5px;
+}
+
+.chipGroup[data-recombinant="true"] {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 18px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chip[data-origin="mom"] {
+  background: var(--origin-mom);
+  color: var(--origin-mom-ink);
+}
+
+.chip[data-origin="dad"] {
+  background: var(--origin-dad);
+  color: var(--origin-dad-ink);
+}
+
+/* ───────── Člověk: 23 chromozomů ───────── */
+
+.humanStage {
+  min-width: 0;
+}
+
+.humanSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bigNumbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--sp-5);
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}
+
+/* závorka a pojem v ní se nerozdělí na dva řádky */
+.nobr {
+  white-space: nowrap;
+}

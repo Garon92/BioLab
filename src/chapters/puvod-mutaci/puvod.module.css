@@ -1,0 +1,694 @@
+/* Kapitola 14 – Kde a kdy mutace vznikají */
+
+/* ───────── společné ───────── */
+
+.calloutRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--sp-4);
+  align-items: start;
+  min-width: 0;
+}
+
+.calloutRow > * {
+  max-width: none;
+}
+
+.legendRow :global(.bl-legend__swatch) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+/* ───────── rodokmen buněk ───────── */
+
+.treeWrap {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.treeControls {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.treeNote {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--ink-2);
+  min-height: 2.9em;
+  display: flex;
+  align-items: center;
+  max-width: 62ch;
+}
+
+.fireRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.picked {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  line-height: 1.4;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.pickedLabel {
+  color: var(--ink-3);
+}
+
+.treeSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.treeText text {
+  font-family: var(--font-display);
+}
+
+.stageLabel {
+  fill: var(--ink-2);
+  font-weight: 650;
+}
+
+.stageSub {
+  fill: var(--ink-3);
+}
+
+.groupLabel,
+.groupLabelGerm {
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.08em;
+}
+
+.groupLabel {
+  fill: var(--ink-3);
+}
+
+.groupLabelGerm {
+  fill: var(--accent);
+}
+
+.laneLabel {
+  fill: var(--ink);
+  font-weight: 650;
+}
+
+.laneLabelGerm {
+  fill: var(--accent);
+  font-weight: 650;
+}
+
+.laneStatus {
+  fill: var(--highlight-ink);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--highlight);
+  stroke-width: 7px;
+  stroke-linejoin: round;
+}
+
+.guide {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.divider {
+  stroke: color-mix(in srgb, var(--accent) 45%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+.lane {
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.soma {
+  fill: var(--surface-2);
+  stroke: var(--line);
+}
+
+.germ {
+  fill: var(--accent-soft);
+  stroke: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.hlFill {
+  fill: var(--highlight);
+  stroke: color-mix(in srgb, var(--highlight-ink) 35%, transparent);
+  stroke-width: 0.8;
+}
+
+.edges path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.edgeEarly {
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+}
+
+.edgeMix {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  opacity: 0.42;
+}
+
+.edgeMixGerm {
+  stroke: var(--accent);
+  stroke-width: 1.1;
+  opacity: 0.55;
+}
+
+.edgeSoma {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+.edgeGerm {
+  stroke: var(--accent);
+  stroke-width: 1.1;
+  opacity: 0.8;
+}
+
+.edgeLink {
+  stroke: var(--accent);
+  stroke-width: 0.9;
+  opacity: 0.45;
+}
+
+.hlEdges path {
+  fill: none;
+  stroke: var(--highlight-ink);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+.forkSoma {
+  fill: var(--ink-3);
+}
+
+.forkGerm {
+  fill: var(--accent);
+}
+
+.founder {
+  fill: var(--surface);
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+}
+
+.founderGerm {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.cellNode {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+
+.gamete {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.1;
+}
+
+.hlNode {
+  fill: var(--highlight);
+  stroke: var(--highlight-ink);
+  stroke-width: 1.5;
+}
+
+.hlNodeSmall {
+  fill: var(--highlight-ink);
+}
+
+.selRing,
+.selRingPending {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-dasharray: 3.5 2.5;
+  pointer-events: none;
+}
+
+.selRingPending {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.hitArea {
+  fill: transparent;
+}
+
+.hitRing {
+  fill: none;
+  stroke: var(--focus-ring);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.hit:hover .hitRing {
+  opacity: 0.45;
+}
+
+/* výsledek */
+
+.outcome {
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+.outcomePending {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.outcomeKicker {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.outcomeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  margin-bottom: var(--sp-3);
+}
+
+.outcomeTitle {
+  font-family: var(--font-display);
+  font-weight: 680;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.outcomeTag {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--highlight-ink);
+  white-space: nowrap;
+}
+
+.outcomeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.outcomeCell {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.outcomeLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.answer {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  background: var(--surface);
+}
+
+.answer[data-answer='ano'],
+.answer[data-answer='možná'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.outcomeText {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.hlEdges path.hlThin {
+  stroke-width: 1.25;
+}
+
+.nucleus {
+  fill: var(--ink-3);
+  opacity: 0.45;
+}
+
+.hlNucleus {
+  fill: var(--highlight-ink);
+  opacity: 0.7;
+}
+
+.laneGauge {
+  fill: var(--highlight);
+  stroke: var(--highlight-ink);
+  stroke-width: 0.8;
+}
+
+.groupLabel,
+.groupLabelGerm,
+.stageLabel,
+.stageSub {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.gaugeTrack {
+  fill: var(--surface-3);
+}
+
+.outcomeQ {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+/* ───────── nové mutace a věk rodičů ───────── */
+
+.modelBadge {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.dnWrap {
+  display: grid;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+
+.dnSliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+}
+
+.dnMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--sp-5) var(--sp-6);
+  align-items: center;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .dnMain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dnField {
+  min-width: 0;
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.dnFieldSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.dnSlot {
+  fill: var(--surface-3);
+}
+
+.dnStats {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+  font-family: var(--font-display);
+}
+
+.dnTotal {
+  display: grid;
+  gap: 2px;
+}
+
+.dnBig {
+  font-size: var(--fs-3xl);
+  font-weight: 720;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.dnBigLabel {
+  font-size: var(--fs-md);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.dnHint {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.shareBar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+.shareBar > span {
+  display: block;
+  height: 100%;
+  transition: width var(--dur-3) var(--ease-out);
+}
+
+.dnSplit {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.dnSplit > div {
+  display: grid;
+  grid-template-columns: minmax(0, 10em) minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: baseline;
+}
+
+.dnSplit dt {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.dnSplit dd {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--ink-3);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+}
+
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dnWhy {
+  display: grid;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.dnWhyTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.dnBars {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.barLabel {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--ink-2);
+}
+
+.barValue {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 650;
+  fill: var(--ink);
+}
+
+.barPre {
+  opacity: 0.7;
+}
+
+.dnWhyText {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 72ch;
+}
+
+/* srovnání: kolikrát víc dělení vs. kolikrát víc mutací */
+.dnRatio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  margin: var(--sp-1) 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.dnRatioItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.dnRatioNum {
+  flex: none;
+  min-width: 2.6em;
+  font-size: var(--fs-lg);
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.dnSibs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.dnSibsList {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sibPill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.6em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dnBarsBox {
+  min-width: 0;
+  width: 100%;
+}
+
+.ddHint {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--ink-3);
+  line-height: 1.4;
+  margin-top: 2px;
+}

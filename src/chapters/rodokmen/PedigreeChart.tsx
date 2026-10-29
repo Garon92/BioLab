@@ -1,0 +1,321 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import type { KeyboardEvent, ReactNode } from 'react';
+import { useReducedMotionPref } from '@/lib/hooks';
+import type { PedSex } from './layout';
+import s from './rodokmen.module.css';
+
+/**
+ * Kreslení rodokmenu podle standardních značek: čtverec = muž, kruh = žena, kosočtverec =
+ * pohlaví neurčeno, plná výplň = vlastnost se projevuje, tečka = přenašeč. Pozice dodává
+ * `layoutPedigree` (nebo ruční rozvržení). Sdílí ho i kapitola Zvláštní případy dědičnosti.
+ */
+
+export interface ChartPerson {
+  id: string;
+  x: number;
+  y: number;
+  sex: PedSex;
+  /** CSS barva plné výplně; null = prázdný symbol */
+  fill?: string | null;
+  fillOpacity?: number;
+  /** barva tečky přenašeče */
+  dot?: string | null;
+  /** barva zvýrazňujícího prstence */
+  ring?: string | null;
+  /** čárkovaný prstenec (např. zakladatel, na kterého jde kliknout) */
+  dashedRing?: string | null;
+  dim?: boolean;
+  /** silnější obrys */
+  strong?: boolean;
+  /** text pod symbolem (víc řádků = pole) */
+  label?: string | readonly string[];
+  /** druhý řádek – genotyp apod. */
+  sublabel?: ReactNode;
+  sublabelColor?: string;
+  ariaLabel: string;
+  /** odkud nový člověk „přijede“ (animace vzniku) */
+  from?: { x: number; y: number };
+  /** libovolný obsah nad symbolem (souřadnice vztažené ke středu symbolu) */
+  overlay?: ReactNode;
+}
+
+export interface ChartLine {
+  id: string;
+  d: string;
+  /** barva zvýraznění; jinak běžná linka */
+  color?: string | null;
+  width?: number;
+  dim?: boolean;
+  dash?: string;
+  /** zpoždění vykreslení zvýraznění (s) */
+  delay?: number;
+}
+
+export interface PedigreeChartProps {
+  width: number;
+  height: number;
+  /** velikost symbolu */
+  size: number;
+  people: readonly ChartPerson[];
+  lines: readonly ChartLine[];
+  /** zvýrazněné cesty nad běžnými linkami (vykreslí se animovaně) */
+  highlights?: readonly ChartLine[];
+  genLabels?: readonly { y: number; label: string }[];
+  ariaLabel: string;
+  onHover?: (id: string | null) => void;
+  onSelect?: (id: string) => void;
+  /** posun celého stromu vodorovně (vycentrování v širším plátně) */
+  offsetX?: number;
+  /** obsah navíc (nad vším ostatním) v souřadnicích stromu */
+  children?: ReactNode;
+  /** popisky pod symboly menším písmem */
+  compactLabels?: boolean;
+  /** zvětšení celého plátna (viewBox zůstává v jednotkách rozvržení) */
+  scale?: number;
+  /**
+   * zvětšení popisků (čísla lidí, genotypy, generace) vůči symbolům – na úzkém displeji, kde je
+   * celý strom zmenšený, aby písmo zůstalo čitelné
+   */
+  textScale?: number;
+}
+
+const EASE = [0.2, 0.7, 0.2, 1] as const;
+
+export function Symbol({
+  sex,
+  size,
+  fill,
+  fillOpacity = 1,
+  dot,
+  strong,
+}: {
+  sex: PedSex;
+  size: number;
+  fill?: string | null;
+  fillOpacity?: number;
+  dot?: string | null;
+  strong?: boolean;
+}) {
+  const h = size / 2;
+  const style = {
+    fill: fill ?? 'var(--surface)',
+    fillOpacity: fill ? fillOpacity : 1,
+    stroke: strong ? 'var(--ink)' : 'var(--ink-2)',
+  };
+  const sw = strong ? 2.4 : 1.7;
+  return (
+    <>
+      {fill && fillOpacity < 1 && <SymbolShape sex={sex} size={size} style={{ fill: 'var(--surface)' }} />}
+      <SymbolShape sex={sex} size={size} style={style} strokeWidth={sw} />
+      {dot && <circle r={Math.max(3.2, h * 0.32)} style={{ fill: dot }} />}
+    </>
+  );
+}
+
+export function SymbolShape({
+  sex,
+  size,
+  style,
+  strokeWidth = 0,
+  inflate = 0,
+  dash,
+}: {
+  sex: PedSex;
+  size: number;
+  style: React.CSSProperties;
+  strokeWidth?: number;
+  inflate?: number;
+  dash?: string;
+}) {
+  const h = size / 2 + inflate;
+  if (sex === 'M')
+    return <rect x={-h} y={-h} width={h * 2} height={h * 2} rx={2.5 + inflate * 0.6} strokeWidth={strokeWidth} strokeDasharray={dash} style={style} />;
+  if (sex === 'F') return <circle r={h} strokeWidth={strokeWidth} strokeDasharray={dash} style={style} />;
+  const d = h * 1.18;
+  return <polygon points={`0,${-d} ${d},0 0,${d} ${-d},0`} strokeWidth={strokeWidth} strokeDasharray={dash} strokeLinejoin="round" style={style} />;
+}
+
+export function PedigreeChart({
+  width,
+  height,
+  size,
+  people,
+  lines,
+  highlights = [],
+  genLabels = [],
+  ariaLabel,
+  onHover,
+  onSelect,
+  offsetX = 0,
+  children,
+  compactLabels = false,
+  scale = 1,
+  textScale = 1,
+}: PedigreeChartProps) {
+  const reduced = useReducedMotionPref();
+  const dur = reduced ? 0 : 0.55;
+  const half = size / 2;
+  const labelSize = (compactLabels ? 10.5 : 11) * textScale;
+  const lineGap = (compactLabels ? 11.5 : 12.5) * textScale;
+  /** účaří prvního řádku popisku pod symbolem */
+  const labelTop = half + 6 + labelSize;
+
+  const onKey = (id: string) => (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onSelect?.(id);
+    }
+  };
+
+  return (
+    <svg
+      className={s.pedSvg}
+      width={width * scale}
+      height={height * scale}
+      viewBox={`0 0 ${width} ${height}`}
+      role="group"
+      aria-label={ariaLabel}
+      onMouseLeave={() => onHover?.(null)}
+    >
+      <g transform={`translate(${offsetX} 0)`}>
+        {genLabels.map((g) => (
+          <text key={g.label} x={7} y={g.y + 4 * Math.min(1.25, textScale)} fontSize={12 * Math.min(1.25, textScale)} className={s.genLabel}>
+            {g.label}
+          </text>
+        ))}
+        <g>
+          <AnimatePresence initial={false}>
+            {lines.map((l) => (
+              <motion.path
+                key={l.id}
+                initial={{ opacity: 0, d: l.d }}
+                animate={{ opacity: l.dim ? 0.3 : 1, d: l.d }}
+                exit={{ opacity: 0, transition: { duration: dur * 0.4 } }}
+                transition={{ duration: dur, ease: EASE }}
+                fill="none"
+                strokeWidth={l.width ?? 1.6}
+                strokeDasharray={l.dash}
+                strokeLinecap="round"
+                style={{ stroke: l.color ?? 'var(--line-strong)' }}
+              />
+            ))}
+          </AnimatePresence>
+        </g>
+        <g>
+          <AnimatePresence>
+            {highlights.map((l) => (
+              <motion.path
+                key={`${l.id}|${l.d}`}
+                d={l.d}
+                initial={{ pathLength: reduced ? 1 : 0, opacity: 1 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.2 } }}
+                transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : l.delay ?? 0, ease: EASE }}
+                fill="none"
+                strokeWidth={l.width ?? 3.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ stroke: l.color ?? 'var(--accent)' }}
+              />
+            ))}
+          </AnimatePresence>
+        </g>
+        <AnimatePresence initial={false}>
+          {people.map((p) => {
+            const labelLines = p.label === undefined ? [] : typeof p.label === 'string' ? [p.label] : p.label;
+            const start = p.from ?? { x: p.x, y: p.y - 10 };
+            return (
+              <motion.g
+                key={p.id}
+                initial={{ x: start.x, y: start.y, opacity: 0 }}
+                animate={{ x: p.x, y: p.y, opacity: p.dim ? 0.32 : 1 }}
+                exit={{ opacity: 0, transition: { duration: dur * 0.4 } }}
+                transition={{ duration: dur, ease: EASE }}
+              >
+                <g
+                  className={onSelect ? s.person : undefined}
+                  role={onSelect ? 'button' : 'img'}
+                  tabIndex={onSelect ? 0 : undefined}
+                  aria-label={p.ariaLabel}
+                  onClick={onSelect ? () => onSelect(p.id) : undefined}
+                  onKeyDown={onSelect ? onKey(p.id) : undefined}
+                  onMouseEnter={onHover ? () => onHover(p.id) : undefined}
+                  onFocus={onHover ? () => onHover(p.id) : undefined}
+                  onBlur={onHover ? () => onHover(null) : undefined}
+                >
+                  <rect x={-half - 9} y={-half - 9} width={size + 18} height={size + 18 + labelLines.length * 6 * textScale} fill="transparent" />
+                  {p.dashedRing && <SymbolShape sex={p.sex} size={size} inflate={3.5} strokeWidth={1.5} dash="3 2.5" style={{ fill: 'none', stroke: p.dashedRing }} />}
+                  {p.ring && <SymbolShape sex={p.sex} size={size} inflate={5.5} strokeWidth={2.8} style={{ fill: 'none', stroke: p.ring }} />}
+                  <g className={s.focusRing}>
+                    <SymbolShape sex={p.sex} size={size} inflate={9} strokeWidth={2} dash="4 3" style={{ fill: 'none', stroke: 'var(--focus-ring)' }} />
+                  </g>
+                  <Symbol sex={p.sex} size={size} fill={p.fill} fillOpacity={p.fillOpacity} dot={p.dot} strong={p.strong} />
+                  {labelLines.map((t, i) => (
+                    <text key={i} y={labelTop + i * lineGap} fontSize={labelSize} textAnchor="middle" className={s.personLabel}>
+                      {t}
+                    </text>
+                  ))}
+                  {p.sublabel !== undefined && p.sublabel !== null && (
+                    <text
+                      y={labelTop + labelLines.length * lineGap + 1}
+                      fontSize={11 * textScale}
+                      textAnchor="middle"
+                      className={s.personSub}
+                      style={p.sublabelColor ? { fill: p.sublabelColor } : undefined}
+                    >
+                      {p.sublabel}
+                    </text>
+                  )}
+                  {p.overlay}
+                </g>
+              </motion.g>
+            );
+          })}
+        </AnimatePresence>
+        {children}
+      </g>
+    </svg>
+  );
+}
+
+/** Legenda značek rodokmenu (malé symboly + text). */
+export function PedLegend({
+  items,
+}: {
+  items: readonly { label: ReactNode; sex: PedSex; fill?: string | null; dot?: string | null; ring?: string | null; fillOpacity?: number }[];
+}) {
+  return (
+    <ul className={s.pedLegend} aria-label="Legenda značek">
+      {items.map((it, i) => (
+        <li key={i}>
+          <svg width={22} height={22} viewBox="-11 -11 22 22" aria-hidden="true">
+            {it.ring && <SymbolShape sex={it.sex} size={13} inflate={3.5} strokeWidth={2} style={{ fill: 'none', stroke: it.ring }} />}
+            <Symbol sex={it.sex} size={13} fill={it.fill} dot={it.dot} fillOpacity={it.fillOpacity} />
+          </svg>
+          <span>{it.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Genotyp jako obsah SVG <text> (horní index u genů na X). */
+export function GenotypeTspans({ parts, shift = 4 }: { parts: readonly { base: string; sup?: string }[]; shift?: number }) {
+  const spaced = parts.some((p) => p.sup);
+  return (
+    <>
+      {parts.map((p, i) => (
+        <tspan key={i}>
+          {spaced && i > 0 ? ' ' : ''}
+          {p.base}
+          {p.sup && (
+            <tspan fontSize="0.75em" dy={-shift}>
+              {p.sup}
+            </tspan>
+          )}
+          {p.sup && <tspan dy={shift}>{'​'}</tspan>}
+        </tspan>
+      ))}
+    </>
+  );
+}

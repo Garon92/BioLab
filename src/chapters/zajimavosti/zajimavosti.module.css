@@ -1,0 +1,578 @@
+/* Zvláštní případy dědičnosti – styly kapitoly */
+
+.rowBetween {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  min-width: 0;
+}
+
+.hint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  max-width: 46ch;
+}
+
+.lineageInfo {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+  min-height: 68px;
+}
+
+.lineageInfo strong {
+  color: var(--ink);
+}
+
+.trail {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.inlineStop {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.4px solid var(--ink-2);
+  vertical-align: -1px;
+  position: relative;
+}
+
+.inlineStop::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 4.2px;
+  height: 1.6px;
+  border-radius: 1px;
+  background: var(--ink-2);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--sp-4);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .twoCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: var(--prose-w);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-family: var(--font-display);
+}
+
+.miniLegend {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.miniLegend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.mitoSwatch {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+
+/* inaktivace X */
+.xiGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) auto minmax(0, 1.4fr);
+  gap: var(--sp-4);
+  align-items: center;
+}
+
+@media (max-width: 700px) {
+  .xiGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xiArrow {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+}
+
+.xiPanel {
+  display: grid;
+  gap: var(--sp-2);
+  justify-items: center;
+  min-width: 0;
+}
+
+.xiArrow {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--ink-3);
+  line-height: 1;
+}
+
+.panelLabel {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.tissueWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.tissueWrap canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.tissueNote {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-4);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+}
+
+.cellSwatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.barr {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline: 2.5px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  flex: none;
+}
+
+.splitBar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+.splitBar span {
+  display: block;
+  height: 100%;
+}
+
+.statLine {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink);
+  min-height: 3em;
+}
+
+/* dvojčata */
+.twinLanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+@media (max-width: 720px) {
+  .twinLanes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.twinLane {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  min-width: 0;
+}
+
+.laneTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+/* příbuznost */
+.relGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .relGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.relTree,
+.relSide {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.relCard {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+}
+
+.relTitle {
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+.relBig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+}
+
+.relPct {
+  font-weight: 760;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.relFrac {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.relText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.relNote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--ink-3);
+  min-height: 3em;
+}
+
+.ladder {
+  display: grid;
+  gap: 2px;
+}
+
+.ladderRow {
+  display: grid;
+  grid-template-columns: minmax(0, 12.5em) minmax(0, 1fr) 4.2em;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  text-align: left;
+}
+
+.ladderRow:hover {
+  background: var(--surface-2);
+}
+
+.ladderRow[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* tučná jen hodnota – tučný popisek by se na telefonu nevešel („bratranec / sestře…“) */
+.ladderRow[aria-pressed="true"] .ladderValue {
+  font-weight: 700;
+}
+
+.ladderLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ladderTrack {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.ladderBand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.45;
+}
+
+.ladderTick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+}
+
+.ladderValue {
+  font-family: var(--font-mono);
+  text-align: right;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.bigNumber {
+  font-family: var(--font-display);
+  font-weight: 760;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* imprinting */
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.geneTally {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.geneTally strong {
+  color: var(--ink);
+}
+
+.verdictBox {
+  display: grid;
+  gap: 4px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  min-height: 120px;
+  align-content: start;
+}
+
+.verdictBox[data-tone="good"] {
+  background: var(--good-soft);
+}
+
+.verdictBox[data-tone="bad"] {
+  background: var(--bad-soft);
+}
+
+.verdictBox p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.verdictTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--ink);
+}
+
+/* epigenetika */
+.geneList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.geneItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  transition: background var(--dur-2);
+}
+
+.geneItem[data-on="true"] {
+  background: var(--good-soft);
+}
+
+.geneText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+.geneText .mono {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+}
+
+.geneState {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.geneItem[data-on="true"] .geneState {
+  color: var(--good);
+}
+
+.factGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--sp-4);
+}
+
+.fact {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-family: var(--font-display);
+}
+
+.factValue {
+  font-weight: 720;
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.factLabel {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.factHint {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+
+.cellHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.cellHead p {
+  flex: 1 1 260px;
+}
+
+@media (max-width: 520px) {
+  .geneItem {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .geneState {
+    grid-column: 2;
+  }
+
+  .ladderRow {
+    grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.8em;
+    gap: var(--sp-2);
+  }
+}

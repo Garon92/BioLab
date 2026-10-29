@@ -1,0 +1,71 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-4) var(--sp-4) var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.card + .card {
+  margin-top: 0;
+}
+
+.num {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.num::before {
+  content: '0';
+}
+
+.art {
+  padding: var(--sp-4) var(--sp-1) var(--sp-1);
+  min-height: 112px;
+  display: grid;
+  align-items: center;
+}
+
+.art svg {
+  display: block;
+  max-height: 120px;
+}
+
+.title {
+  font-size: var(--fs-md);
+  line-height: 1.25;
+}
+
+.text {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--sp-3);
+  font-size: var(--fs-sm);
+  padding-top: var(--sp-1);
+}
