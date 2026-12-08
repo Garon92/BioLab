@@ -43,7 +43,7 @@ export default function Chapter() {
           <p>
             Varianta, která udrží <Term id="laktaza">laktázu</Term> zapnutou i v dospělosti, byla podle staré DNA ještě před několika
             tisíci lety v Evropě vzácná. Dnes ji mají v severní a střední Evropě skoro všichni nebo většina dospělých. Tak rychlé
-            rozšíření vyžaduje velkou výhodu – odhady se pohybují zhruba od 1 do 15 % na generaci. Jak ta varianta funguje, ukazuje
+            rozšíření vyžaduje velkou výhodu – odhady se pohybují zhruba od 1 do 19 % na generaci. Jak ta varianta funguje, ukazuje
             kapitola <ChapterLink to="zapinani-genu" />.
           </p>
         </Callout>

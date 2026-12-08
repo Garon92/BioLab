@@ -20,6 +20,6 @@ export const CHECK: readonly CheckQuestion[] = [
     options: ['Rakovinu prsu určitě dostane', 'Nic, BRCA1 se rakoviny netýká', 'Má mnohem vyšší riziko rakoviny prsu a vaječníků, ale onemocnět nemusí'],
     correct: 2,
     explain:
-      'Ve všech jejích buňkách už je jedna kopie brzdy vyřazená a stačí jeden zásah navíc. Riziko rakoviny prsu do 70–80 let je asi 55–72 % proti zhruba 13 % u ostatních žen.',
+      'Ve všech jejích buňkách už je jedna kopie brzdy vyřazená a stačí jeden zásah navíc. Riziko rakoviny prsu do 80 let je asi 70 % proti zhruba 13 % u ostatních žen.',
   },
 ];

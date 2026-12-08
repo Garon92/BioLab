@@ -66,8 +66,8 @@ export default function Chapter() {
         </Prose>
         <div className={s.riskStats}>
           <Stat value="asi 13 %" label="všechny ženy" hint="riziko rakoviny prsu během života" />
-          <Stat value="55–72 %" label="se škodlivou variantou BRCA1" hint="do 70–80 let" />
-          <Stat value="45–69 %" label="se škodlivou variantou BRCA2" hint="do 70–80 let" />
+          <Stat value="asi 72 %" label="se škodlivou variantou BRCA1" hint="do 80 let (Kuchenbaecker a kol. 2017)" />
+          <Stat value="asi 69 %" label="se škodlivou variantou BRCA2" hint="do 80 let (Kuchenbaecker a kol. 2017)" />
         </div>
         <Callout kind="priklad" title="Co s tím">
           <p>
