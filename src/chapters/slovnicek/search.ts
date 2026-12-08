@@ -67,6 +67,12 @@ export function stemVariants(token: string): string[] {
   return out.filter((v) => v.length >= 3 && v !== token && v !== k);
 }
 
+/**
+ * Slova se stejným významem (bez diakritiky, jako začátky slov): hledané slovo, které začíná jedním
+ * z nich, najde i slova začínající ostatními. Slovníček píše „nemoc“, lidé hledají i „choroby“.
+ */
+const SYNONYMS: readonly (readonly string[])[] = [['nemoc', 'chorob', 'onemocn']];
+
 /** Je na pozici `at` začátek slova? */
 function wordStartAt(folded: string, at: number): boolean {
   return at === 0 || !/[\p{L}\p{N}]/u.test(folded[at - 1]);
@@ -92,6 +98,19 @@ export function findToken(folded: string, token: string): [number, number][] {
       let end = at + v.length;
       for (let n = 0; n < 3 && end < folded.length && /\p{L}/u.test(folded[end]); n++) end++;
       out.push([at, end]);
+    }
+  }
+  // slovo se stejným významem („dědičné choroby“ najde „dědičné nemoci“)
+  for (const group of SYNONYMS) {
+    if (!group.some((g) => token.startsWith(g))) continue;
+    for (const alt of group) {
+      if (token.startsWith(alt)) continue;
+      for (let at = folded.indexOf(alt); at >= 0; at = folded.indexOf(alt, at + 1)) {
+        if (!wordStartAt(folded, at)) continue;
+        let end = at + alt.length;
+        while (end < folded.length && /\p{L}/u.test(folded[end])) end++;
+        out.push([at, end]);
+      }
     }
   }
   return out;
@@ -122,6 +141,80 @@ export function sameWord(a: string, b: string): boolean {
   let cp = 0;
   while (cp < a.length && cp < b.length && a[cp] === b[cp]) cp++;
   return cp >= 4 && cp >= Math.max(a.length, b.length) - 2;
+}
+
+/**
+ * Kolik úprav dělí dvě slova (výměna, přidání či ubrání písmene, prohození dvou sousedních).
+ * Počítá jen do `max`; větší vzdálenost vrátí jako `max + 1`.
+ */
+export function editDistance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      let d = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+      cur.push(d);
+      rowMin = Math.min(rowMin, d);
+    }
+    if (rowMin > max) return max + 1;
+    prev2 = prev;
+    prev = cur;
+  }
+  return Math.min(prev[b.length], max + 1);
+}
+
+/**
+ * Oprava překlepu, když dotaz nenajde nic: slovo dotazu, které samo nic nenajde, nahradí nejbližším
+ * slovem z názvů pojmů a souvisejících slov („chromozon“ → „chromozom“, „punet“ → „Punnettův“).
+ * Slovo musí mít aspoň 5 písmen; povolená je 1 úprava, u slov od 8 písmen 2. Porovnává se celé slovo
+ * i jeho začátek stejně dlouhý jako dotaz nebo o písmeno delší (dotaz bývá useknutý). Vrátí opravená slova dotazu
+ * a dotaz k zobrazení, nebo null, když není co opravit nebo oprava stejně nic nenajde.
+ */
+export function correctTypos(items: readonly GlossaryEntry[], query: string): { tokens: string[]; shown: string } | null {
+  const tokens = queryTokens(query);
+  if (!tokens.length || items.some((e) => matches(e, tokens))) return null;
+  const vocab = new Map<string, string>();
+  for (const e of items) {
+    for (const name of [e.term, ...(e.aliases ?? [])]) {
+      for (const word of name.split(/[^\p{L}\p{N}]+/u)) {
+        const w = fold(word);
+        if (w.length >= 4 && !vocab.has(w)) vocab.set(w, word);
+      }
+    }
+  }
+  const words = query.trim().split(/[\s,;]+/).filter(Boolean);
+  let changed = false;
+  const fixed = tokens.map((t, i) => {
+    if (t.length < 5 || items.some((e) => matches(e, [t]))) return { token: t, shown: words[i] ?? t };
+    const max = t.length >= 8 ? 2 : 1;
+    let best: string | null = null;
+    let bestD = max + 1;
+    let bestPrefix = 0;
+    for (const w of vocab.keys()) {
+      let d = editDistance(t, w, max);
+      // useknutý dotaz: začátek slova stejně dlouhý (nebo o písmeno delší, chybí-li písmeno)
+      for (const len of [t.length, t.length + 1]) if (w.length > len) d = Math.min(d, editDistance(t, w.slice(0, len), max));
+      if (d > max) continue;
+      // při stejné vzdálenosti vyhraje slovo se shodným delším začátkem (překlep bývá spíš dál ve slově), pak kratší
+      let prefix = 0;
+      while (prefix < t.length && t[prefix] === w[prefix]) prefix++;
+      if (d < bestD || (d === bestD && (prefix > bestPrefix || (prefix === bestPrefix && best !== null && w.length < best.length)))) {
+        best = w;
+        bestD = d;
+        bestPrefix = prefix;
+      }
+    }
+    if (best === null) return { token: t, shown: words[i] ?? t };
+    changed = true;
+    return { token: best, shown: vocab.get(best) ?? best };
+  });
+  const out = fixed.map((f) => f.token);
+  if (!changed || !items.some((e) => matches(e, out))) return null;
+  return { tokens: out, shown: fixed.map((f) => f.shown).join(' ') };
 }
 
 /** Každé slovo fráze `a` má svůj tvar ve slovech `b`. */

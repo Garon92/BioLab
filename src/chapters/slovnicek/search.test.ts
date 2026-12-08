@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { GLOSSARY } from '@/content/glossary';
 import { getChapter, type ChapterId } from '@/content/chapters';
 import {
+  correctTypos,
+  editDistance,
   findToken,
   fold,
   groupByLetter,
@@ -160,6 +162,47 @@ describe('pořadí výsledků hledání', () => {
   it('vrátí stejné pojmy jako filtr', () => {
     const t = queryTokens('x');
     expect(rankByMatch(GLOSSARY, t)).toHaveLength(GLOSSARY.filter((e) => matches(e, t)).length);
+  });
+});
+
+describe('překlepy a slova se stejným významem', () => {
+  const ids = (tokens: readonly string[]) => rankByMatch(GLOSSARY, tokens).map((r) => r.entry.id);
+
+  it('vzdálenost slov počítá výměnu, přidání i prohození sousedních písmen', () => {
+    expect(editDistance('chromozon', 'chromozom', 2)).toBe(1);
+    expect(editDistance('mitzoa', 'mitoza', 2)).toBe(1);
+    expect(editDistance('punet', 'punnet', 2)).toBe(1);
+    expect(editDistance('alela', 'alela', 1)).toBe(0);
+    expect(editDistance('gen', 'genotyp', 1)).toBe(2);
+  });
+
+  it('opraví překlep, když dotaz nic nenajde', () => {
+    const fix = correctTypos(GLOSSARY, 'chromozon');
+    expect(fix?.tokens).toEqual(['chromozom']);
+    expect(fix?.shown.toLowerCase()).toBe('chromozom');
+    expect(ids(fix!.tokens).length).toBeGreaterThan(0);
+    const punnett = correctTypos(GLOSSARY, 'punet');
+    expect(punnett?.shown).toMatch(/^Punnett/);
+    // druhé slovo bez překlepu zůstane, jak ho čtenář napsal
+    expect(correctTypos(GLOSSARY, 'srpkovita anemye')?.shown).toBe('srpkovita anémie');
+  });
+
+  it('dotaz, který něco najde, ani nesmysl neopravuje', () => {
+    expect(correctTypos(GLOSSARY, 'chromozom')).toBeNull();
+    expect(correctTypos(GLOSSARY, 'dna')).toBeNull();
+    expect(correctTypos(GLOSSARY, 'xyzxyzxyz')).toBeNull();
+    expect(correctTypos(GLOSSARY, '')).toBeNull();
+  });
+
+  it('„choroby“ najde pojmy, které píšou „nemoc“', () => {
+    expect(matches(GLOSSARY.find((e) => e.id === 'hemolyticka-nemoc')!, queryTokens('choroba'))).toBe(true);
+    expect(ids(queryTokens('dedicne choroby')).length).toBeGreaterThan(0);
+    expect(findToken(fold('Vážné onemocnění'), 'choroby')).toEqual([[6, 16]]);
+  });
+
+  it('krevní skupina podle toho, jak se jí říká („0 negativní“, „Rh pozitivní“)', () => {
+    expect(ids(queryTokens('0 negativni'))[0]).toBe('krevni-skupina');
+    expect(ids(queryTokens('rh pozitivni'))[0]).toBe('rh-faktor');
   });
 });
 

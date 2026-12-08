@@ -1338,14 +1338,14 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'Krevní skupina',
     short: 'Zděděné značky na povrchu červených krvinek (A, B, D a další). Proti značkám AB0, které člověk nemá, má v plazmě protilátky – proto musí krev dárce k příjemci pasovat.',
     chapter: 'krevni-skupiny',
-    aliases: ['AB0', 'krevní skupiny', 'transfuze', 'dárce krve'],
+    aliases: ['AB0', 'krevní skupiny', 'transfuze', 'dárce krve', '0 negativní'],
   },
   {
     id: 'rh-faktor',
     term: 'Rh faktor (antigen D)',
     short: 'Značka D na červených krvinkách. Kdo ji má, je Rh+; kdo ne, je Rh−. Protilátky anti-D si Rh− člověk vytvoří až po setkání s Rh+ krví.',
     chapter: 'krevni-skupiny',
-    aliases: ['Rh', 'Rh+', 'Rh−', 'antigen D', 'anti-D'],
+    aliases: ['Rh', 'Rh+', 'Rh−', 'Rh pozitivní', 'Rh negativní', 'antigen D', 'anti-D'],
   },
   {
     id: 'hemolyticka-nemoc',
