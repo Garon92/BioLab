@@ -1,4 +1,5 @@
-import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { optionOrder } from './checkOrder';
 import { Button } from './controls';
 import { Icon } from './Icon';
 
@@ -25,16 +26,19 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
   const done = answers.filter((a) => a !== null).length;
   const right = answers.filter((a, i) => a === questions[i].correct).length;
   const answer = (i: number, k: number) => setAnswers((prev) => (prev[i] !== null ? prev : prev.map((v, j) => (j === i ? k : v))));
+  // možnosti v zamíchaném pořadí (správná odpověď jinak často stála uprostřed); odpovědi se dál
+  // ukládají jako původní index, pořadí na obrazovce je „pos“
+  const orders = useMemo(() => questions.map((item) => optionOrder(item.q, item.options)), [questions]);
   // klávesnice: každá otázka je jedna zastávka Tabu, mezi odpověďmi šipky; vybírá až Enter nebo
   // mezerník – samotný pohyb šipkami nic neprozradí
   const [rove, setRove] = useState<number[]>(() => questions.map(() => 0));
-  const onOptKey = (i: number, k: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
+  const onOptKey = (i: number, pos: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
     const n = questions[i].options.length;
     const next =
       e.key === 'ArrowDown' || e.key === 'ArrowRight'
-        ? (k + 1) % n
+        ? (pos + 1) % n
         : e.key === 'ArrowUp' || e.key === 'ArrowLeft'
-          ? (k - 1 + n) % n
+          ? (pos - 1 + n) % n
           : e.key === 'Home'
             ? 0
             : e.key === 'End'
@@ -62,7 +66,8 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
                 {item.q}
               </p>
               <div className="bl-check__opts" role="group" aria-labelledby={qId} aria-describedby={`${baseId}-hint`}>
-                {item.options.map((o, k) => {
+                {orders[i].map((k, pos) => {
+                  const o = item.options[k];
                   const state = !answered ? undefined : k === item.correct ? 'right' : k === a ? 'wrong' : 'dim';
                   return (
                     <button
@@ -72,12 +77,12 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
                       data-state={state}
                       aria-pressed={a === k}
                       aria-disabled={answered || undefined}
-                      tabIndex={k === (answered ? a : rove[i]) ? 0 : -1}
+                      tabIndex={pos === (answered ? orders[i].indexOf(a) : rove[i]) ? 0 : -1}
                       onClick={() => answer(i, k)}
-                      onKeyDown={onOptKey(i, k)}
+                      onKeyDown={onOptKey(i, pos)}
                     >
                       <span className="bl-check__mark" aria-hidden="true">
-                        {state === 'right' ? <Icon name="check" size={15} /> : state === 'wrong' ? <Icon name="close" size={15} /> : String.fromCharCode(65 + k)}
+                        {state === 'right' ? <Icon name="check" size={15} /> : state === 'wrong' ? <Icon name="close" size={15} /> : String.fromCharCode(65 + pos)}
                       </span>
                       <span>{o}</span>
                     </button>
