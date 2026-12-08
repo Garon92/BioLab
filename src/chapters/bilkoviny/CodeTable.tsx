@@ -22,6 +22,27 @@ const LADDER = (() => {
   return [...byCount.entries()].sort((a, b) => b[0] - a[0]);
 })();
 
+/** Šipky v žebříčku: vlevo/vpravo po řadě, nahoru/dolů na stejné místo v sousedním řádku. */
+function ladderTarget(code1: string, key: string): string | null {
+  const r = LADDER.findIndex(([, list]) => list.includes(code1));
+  if (r < 0) return null;
+  const row = LADDER[r][1];
+  const i = row.indexOf(code1);
+  const flat = LADDER.flatMap(([, list]) => list);
+  const f = flat.indexOf(code1);
+  if (key === 'ArrowRight') return flat[Math.min(flat.length - 1, f + 1)];
+  if (key === 'ArrowLeft') return flat[Math.max(0, f - 1)];
+  if (key === 'Home') return flat[0];
+  if (key === 'End') return flat[flat.length - 1];
+  if (key === 'ArrowDown' || key === 'ArrowUp') {
+    const nr = key === 'ArrowDown' ? r + 1 : r - 1;
+    if (nr < 0 || nr >= LADDER.length) return null;
+    const next = LADDER[nr][1];
+    return next[Math.min(next.length - 1, i)];
+  }
+  return null;
+}
+
 function tint(color: string, pct: number): string {
   return `color-mix(in srgb, ${color} ${pct}%, var(--surface))`;
 }
@@ -279,8 +300,8 @@ export function CodeTable() {
         </div>
       </div>
 
-      <div className={s.ladder}>
-        <span className={s.ladderTitle}>Kolik kodonů má která aminokyselina</span>
+      <div className={s.ladder} role="group" aria-label="Kolik kodonů má která aminokyselina – mezi aminokyselinami se pohybuješ šipkami">
+        <span className={s.ladderTitle} aria-hidden="true">Kolik kodonů má která aminokyselina</span>
         {LADDER.map(([n, list]) => (
           <div key={n} className={s.ladderRow}>
             <span className={s.ladderCount}>{n}×</span>
@@ -293,7 +314,17 @@ export function CodeTable() {
                     type="button"
                     className={s.ladderBtn}
                     aria-pressed={a.code1 === aa.code1}
+                    data-aa={code1}
+                    tabIndex={a.code1 === aa.code1 ? 0 : -1}
                     onClick={() => choose(codonsFor(code1)[0])}
+                    onKeyDown={(e) => {
+                      const t = ladderTarget(code1, e.key);
+                      if (!t) return;
+                      e.preventDefault();
+                      choose(codonsFor(t)[0]);
+                      setHover(null);
+                      e.currentTarget.closest('[role="group"]')?.querySelector<HTMLButtonElement>(`[data-aa="${CSS.escape(t)}"]`)?.focus();
+                    }}
                     aria-label={`${a.code1 === '*' ? 'STOP' : a.nameCs}: ${countLabel(n, 'kodon', 'kodony', 'kodonů')}`}
                   >
                     <AaChip aa={a} size="sm" mark={a.code1 === aa.code1 ? 'focus' : undefined} />
