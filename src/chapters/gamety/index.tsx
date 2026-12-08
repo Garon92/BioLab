@@ -1,7 +1,8 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS, germlineDivisions } from '@/content/facts';
 import { AUTOSOME_SET_MB, chromosome } from '@/lib/genetics/chromosomes';
 import { formatInt, formatPercent } from '@/lib/format';
+import { CHECK } from './check';
 import { ChromosomeSort } from './ChromosomeSort';
 import { GenesisCompare } from './GenesisCompare';
 import { LifeTimeline } from './LifeTimeline';
@@ -201,6 +202,9 @@ export default function Chapter() {
           <ChapterLink to="puvod-mutaci">Kde a kdy mutace vznikají – proč záleží na věku rodičů</ChapterLink>
           <ChapterLink to="meioza">Meióza krok za krokem – jak se chromozomy promíchají</ChapterLink>
         </nav>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

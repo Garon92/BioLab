@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { TRAITS } from '@/lib/genetics/inheritance';
+import { CHECK } from './check';
 import { PunnettBuilder, type CrossState } from './PunnettBuilder';
 import { Births } from './Births';
 import { Fallacy } from './Fallacy';
@@ -110,6 +111,9 @@ export default function Chapter() {
           <ChapterLink to="dominance" />
           <ChapterLink to="meioza" />
         </div>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

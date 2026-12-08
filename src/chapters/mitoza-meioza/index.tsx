@@ -1,6 +1,7 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
+import { CHECK } from './check';
 import { SideBySide } from './SideBySide';
 import { Combinations } from './Combinations';
 import s from './mitoza.module.css';
@@ -127,6 +128,9 @@ export default function Chapter() {
             <ChapterLink to="chromozomy" />
           </p>
         </Prose>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

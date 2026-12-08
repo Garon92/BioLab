@@ -1,6 +1,7 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Stat, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Stat, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
+import { CHECK } from './check';
 import { CodeTable } from './CodeTable';
 import { DogmaOverview } from './DogmaOverview';
 import { GeneToTrait, HemoglobinO2 } from './Hemoglobin';
@@ -170,6 +171,9 @@ export default function Chapter() {
           Pokračuj: <ChapterLink to="mutace">Typy mutací</ChapterLink> · <ChapterLink to="dominance">Dominance a recesivita</ChapterLink> ·{' '}
           <ChapterLink to="replikace">Kopírování DNA</ChapterLink>
         </p>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );
