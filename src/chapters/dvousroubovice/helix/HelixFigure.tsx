@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject } from 'react';
 import { Button, ChapterLink, Figure, Legend, Slider, Stat, Switch, Term } from '@/components';
 import { BASES, type DnaBase } from '@/lib/genetics/dna';
 import { FACTS } from '@/content/facts';
@@ -254,8 +254,29 @@ export function PairStrip({
   const per = size.width ? divisorAtMost(n, Math.floor((size.width - 48) / 25)) : n;
   const rows: number[][] = [];
   for (let i = 0; i < n; i += per) rows.push(Array.from({ length: Math.min(per, n - i) }, (_, k) => i + k));
+  // klávesnice: proužek je jedna zastávka Tabu, mezi páry se chodí šipkami (výběr jde s fokusem)
+  const onPairKey = (i: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
+    const next =
+      e.key === 'ArrowRight'
+        ? Math.min(n - 1, i + 1)
+        : e.key === 'ArrowLeft'
+          ? Math.max(0, i - 1)
+          : e.key === 'ArrowDown' && i + per < n
+            ? i + per
+            : e.key === 'ArrowUp' && i - per >= 0
+              ? i - per
+              : e.key === 'Home'
+                ? 0
+                : e.key === 'End'
+                  ? n - 1
+                  : null;
+    if (next === null) return;
+    e.preventDefault();
+    onSelect(next);
+    e.currentTarget.closest('[role="group"]')?.querySelector<HTMLButtonElement>(`[data-pair="${next}"]`)?.focus();
+  };
   return (
-    <div ref={ref} className={s.strip} role="group" aria-label="Páry bází modelu">
+    <div ref={ref} className={s.strip} role="group" aria-label="Páry bází modelu – mezi páry se pohybuješ šipkami">
       {rows.map((row, r) => (
         <div className={s.stripRow} key={r}>
           <span className={s.stripEnd} aria-hidden="true">
@@ -275,7 +296,10 @@ export function PairStrip({
                 data-hover={i === hovered || undefined}
                 aria-pressed={i === selected}
                 aria-label={`Pár ${i + 1}: ${top}–${bottom}`}
+                data-pair={i}
+                tabIndex={i === selected ? 0 : -1}
                 onClick={() => onSelect(i)}
+                onKeyDown={onPairKey(i)}
                 onMouseEnter={() => onHover(i)}
                 onMouseLeave={() => onHover(null)}
               >

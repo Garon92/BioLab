@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Figure, Pill, Segmented } from '@/components';
 import { BASES, DNA_BASES, type DnaBase } from '@/lib/genetics/dna';
@@ -257,7 +257,7 @@ export function PairingTester() {
           <Segmented label="Báze vpravo" options={opts} value={right} onChange={setRight} />
           <div className={s.matrixBlock}>
             <span className={s.matrixLabel}>Všech 16 kombinací (vlevo × vpravo)</span>
-            <div className={s.matrix} role="group" aria-label="Všechny kombinace bází">
+            <div className={s.matrix} role="group" aria-label="Všechny kombinace bází – mezi políčky se pohybuješ šipkami">
               <span />
               {DNA_BASES.map((b) => (
                 <span key={b} className={s.matrixHead}>
@@ -277,6 +277,24 @@ export function PairingTester() {
 }
 
 function MatrixRow({ l, left, right, onPick }: { l: DnaBase; left: DnaBase; right: DnaBase; onPick: (a: DnaBase, b: DnaBase) => void }) {
+  // klávesnice: matice je jedna zastávka Tabu, mezi políčky se chodí šipkami (výběr jde s fokusem)
+  const onKey = (r: DnaBase) => (e: KeyboardEvent<HTMLButtonElement>) => {
+    const last = DNA_BASES.length - 1;
+    let li = DNA_BASES.indexOf(l);
+    let ri = DNA_BASES.indexOf(r);
+    if (e.key === 'ArrowDown') li = Math.min(last, li + 1);
+    else if (e.key === 'ArrowUp') li = Math.max(0, li - 1);
+    else if (e.key === 'ArrowRight') ri = Math.min(last, ri + 1);
+    else if (e.key === 'ArrowLeft') ri = Math.max(0, ri - 1);
+    else if (e.key === 'Home') ri = 0;
+    else if (e.key === 'End') ri = last;
+    else return;
+    e.preventDefault();
+    const a = DNA_BASES[li];
+    const b = DNA_BASES[ri];
+    onPick(a, b);
+    e.currentTarget.parentElement?.querySelector<HTMLButtonElement>(`[data-pair="${a}${b}"]`)?.focus();
+  };
   return (
     <>
       <span className={s.matrixHead}>{l}</span>
@@ -291,7 +309,10 @@ function MatrixRow({ l, left, right, onPick }: { l: DnaBase; left: DnaBase; righ
             data-ok={ok || undefined}
             aria-pressed={l === left && r === right}
             aria-label={`${l}–${r}: ${ok ? `sedí, ${ev.bonds} vodíkové můstky` : 'nesedí'}`}
+            data-pair={`${l}${r}`}
+            tabIndex={l === left && r === right ? 0 : -1}
             onClick={() => onPick(l, r)}
+            onKeyDown={onKey(r)}
           >
             {ok ? ev.bonds : '×'}
           </button>

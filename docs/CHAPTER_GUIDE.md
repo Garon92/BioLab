@@ -96,10 +96,15 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
     `--origin-dad` od otce / děda z otcovy strany. V kódu klíče `mom`, `dad`, `mgm`, `mgf`,
     `pgm`, `pgf` (mapa `ORIGIN_COLOR`, popisky `ORIGIN_LABEL`).
   - **Báze**: `--base-a` (zelená), `--base-c` (modrá), `--base-g` (žlutá), `--base-t`/`--base-u`
-    (růžovo-červená); text na výplni `--base-*-ink`. Funkce `baseColor`, `baseInk`.
+    (růžovo-červená); text na výplni `--base-*-ink`; samotné písmeno báze jako barevný text na
+    běžné ploše `--base-*-text` (žluté G a růžové T jsou jako text moc světlé). Funkce `baseColor`,
+    `baseInk`, `baseText`.
   - **Aminokyseliny**: `--aa-nonpolar`, `--aa-polar`, `--aa-acidic`, `--aa-basic`, `--aa-stop`.
   - **Stav**: `--good` zdravý, `--warn` přenašeč, `--bad` projev nemoci (+ `-soft` pozadí) –
-    vždy s textem nebo ikonou, nikdy jen barvou.
+    vždy s textem nebo ikonou, nikdy jen barvou. Barevný **text** (štítek, popisek, ikona u textu)
+    piš přes `--good-text`, `--warn-text`, `--bad-text` – výplně jsou pro text na `-soft` pozadí
+    málo kontrastní. Totéž původ: text „od matky / od otce“ přes `--origin-mom-text`,
+    `--origin-dad-text`. Malý text potřebuje kontrast aspoň 4,5 : 1 v obou motivech.
   - **UI akcent**: `--accent` (tlačítka, výběr, stisknutý stav). Plochy `--bg`, `--surface`,
     `--surface-2`, `--surface-3`; linky `--line`, `--line-strong`; písmo `--ink`, `--ink-2`,
     `--ink-3`; zvýraznění `--highlight`.
@@ -148,6 +153,10 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   na konci oddíl se shrnutím (3–5 bodů) a odkazy `<ChapterLink to="…">` na navazující kapitoly.
 - Tlačítka mají text nebo `aria-label`; SVG scény `role="img"` + `aria-label`; ovládání jde
   klávesnicí; měnící se vyprávění má `aria-live` (StepPlayer ho má).
+- Mřížka nebo řada mnoha stejných tlačítek (tabulka, matice, proužek bází) je **jedna zastávka
+  Tabu**: `tabIndex={vybrané ? 0 : -1}` a mezi políčky šipky (Home/End na kraj) – vzor
+  `DonorMatrix`, `PairStrip`, `CodeTable`. Vybraný stav kresli kroužkem uvnitř (`box-shadow`),
+  ne `outline`, jinak přebije obrys fokusu.
 - Odkazy jen na kapitoly (`#meioza`) – routing je přes hash, kotvy uvnitř stránky nepoužívej.
 - Obsah kapitoly („Na této stránce“) dělá aplikace sama: každý `<Section>` se zapíše do seznamu
   oddílů pod odkazem kapitoly v postranním panelu (na mobilu ve vysouvacím seznamu; horní lišta

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { Figure, Icon, Segmented } from '@/components';
 import { TYPES, label, plasma, redCells, type BloodType } from './model';
 import s from './krevni.module.css';
@@ -14,6 +14,29 @@ export function DonorMatrix() {
   const recipient = TYPES[sel[1]];
   const v = check(donor, recipient);
   const okCount = TYPES.filter((r) => check(donor, r).ok).length;
+  // klávesnice: tabulka je jedna zastávka Tabu, mezi políčky se chodí šipkami (výběr jde s fokusem)
+  const tableRef = useRef<HTMLTableElement>(null);
+  const last = TYPES.length - 1;
+  const onCellKey = (i: number, k: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
+    const next: [number, number] | null =
+      e.key === 'ArrowDown'
+        ? [Math.min(last, i + 1), k]
+        : e.key === 'ArrowUp'
+          ? [Math.max(0, i - 1), k]
+          : e.key === 'ArrowRight'
+            ? [i, Math.min(last, k + 1)]
+            : e.key === 'ArrowLeft'
+              ? [i, Math.max(0, k - 1)]
+              : e.key === 'Home'
+                ? [e.ctrlKey ? 0 : i, 0]
+                : e.key === 'End'
+                  ? [e.ctrlKey ? last : i, last]
+                  : null;
+    if (!next) return;
+    e.preventDefault();
+    setSel(next);
+    tableRef.current?.querySelector<HTMLButtonElement>(`[data-cell="${next[0]}-${next[1]}"]`)?.focus();
+  };
 
   return (
     <Figure
@@ -33,8 +56,10 @@ export function DonorMatrix() {
       caption="Zjednodušeno na skupiny AB0 a Rh(D). Před každou transfuzí se navíc dělá zkouška snášenlivosti krve dárce a příjemce."
     >
       <div className={s.matrixLayout}>
-        <table className={s.matrix}>
-          <caption className={s.matrixCaption}>Řádky: dárce · sloupce: příjemce</caption>
+        <table ref={tableRef} className={s.matrix}>
+          <caption className={s.matrixCaption}>
+            Řádky: dárce · sloupce: příjemce<span className="visually-hidden">. Mezi políčky se pohybuješ šipkami.</span>
+          </caption>
           <thead>
             <tr>
               <th scope="col" aria-label="Dárce / příjemce" />
@@ -60,7 +85,10 @@ export function DonorMatrix() {
                         data-ok={ok || undefined}
                         aria-pressed={active}
                         aria-label={`Dárce ${label(d)}, příjemce ${label(r)}: ${ok ? 'lze' : 'nelze'}`}
+                        data-cell={`${i}-${k}`}
+                        tabIndex={active ? 0 : -1}
                         onClick={() => setSel([i, k])}
+                        onKeyDown={onCellKey(i, k)}
                       >
                         <Icon name={ok ? 'check' : 'close'} size={14} />
                       </button>
