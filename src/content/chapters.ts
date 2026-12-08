@@ -230,7 +230,6 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     lead: 'Genové nůžky umějí přestřihnout DNA na jediném zvoleném místě z miliard. Vyzkoušej je na genu pro hemoglobin a podívej se, kde dnes léčí a kde končí to, co je dovolené.',
     summary: 'Jak CRISPR najde a přestřihne gen, dva způsoby opravy, léčba a etika.',
     load: () => import('../chapters/crispr'),
-    draft: true,
   },
   {
     id: 'slovnicek',

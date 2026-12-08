@@ -1278,6 +1278,42 @@ const ENTRIES: GlossaryEntry[] = [
     chapter: 'rakovina',
     aliases: ['BRCA1', 'BRCA2'],
   },
+
+  // ── úpravy genů ──
+  {
+    id: 'crispr',
+    term: 'CRISPR–Cas9',
+    short: 'Nástroj na úpravy genů převzatý z obrany bakterií proti virům: bílkovina Cas9 s vodicí RNA najde v DNA zvolené místo a přestřihne ho.',
+    chapter: 'crispr',
+    aliases: ['CRISPR', 'Cas9', 'genové nůžky'],
+  },
+  {
+    id: 'vodici-rna',
+    term: 'Vodicí RNA',
+    short: 'Krátká RNA (asi 20 písmen), která zavede Cas9 na místo v DNA s doplňkovým pořadím bází – jako adresa.',
+    chapter: 'crispr',
+    aliases: ['gRNA', 'guide RNA'],
+  },
+  {
+    id: 'pam',
+    term: 'PAM',
+    short: 'Krátký úsek DNA hned vedle cílového místa (u Cas9 NGG). Bez něj Cas9 nestříhá, ani když vodicí RNA sedí.',
+    chapter: 'crispr',
+  },
+  {
+    id: 'nhej-hdr',
+    term: 'Oprava přestřižené DNA (NHEJ a HDR)',
+    short: 'Buňka přestřiženou DNA buď rychle slepí (NHEJ), často s malou chybou, nebo ji přesně spraví podle předlohy (HDR) – a tu jí vědci můžou dodat.',
+    chapter: 'crispr',
+    aliases: ['NHEJ', 'HDR', 'slepení konců'],
+  },
+  {
+    id: 'zarodecna-uprava',
+    term: 'Úprava zárodečné linie',
+    short: 'Úprava DNA v embryu, vajíčku nebo spermii. Na rozdíl od úpravy tělních buněk ji zdědí i potomci; v Česku a ve většině Evropy je zakázaná.',
+    chapter: 'crispr',
+    aliases: ['úprava embrya', 'dědičná úprava genomu'],
+  },
 ];
 
 /** Slovníček s českou typografií (nezlomitelné mezery v číslech a za předložkami). */
