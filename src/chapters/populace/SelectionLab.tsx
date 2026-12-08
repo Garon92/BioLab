@@ -50,13 +50,6 @@ export function SelectionLab() {
     <Figure
       title="Přirozený výběr: jak se šíří výhodná alela"
       controlsPosition="top"
-      actions={
-        chance ? (
-          <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())}>
-            Jiná náhoda
-          </Button>
-        ) : undefined
-      }
       controls={
         <>
           <Slider
@@ -81,6 +74,12 @@ export function SelectionLab() {
             ]}
           />
           <Switch id="sel-chance" label={`Přidat náhodu (${DRIFT_RUNS} populací po ${formatInt(DRIFT_N)} lidech)`} checked={chance} onChange={setChance} />
+          {/* až za přepínačem: v liště nadpisu by se lišta na telefonu zalomila a přepínač uskočil */}
+          {chance && (
+            <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())}>
+              Jiná náhoda
+            </Button>
+          )}
         </>
       }
       caption={`Alela začíná u 1 % lidí. Plná čára je průměrný vývoj v obrovské populaci, kde náhoda nehraje roli. Roky jsou přepočtené zhruba po ${YEARS_PER_GENERATION} letech na generaci.`}
