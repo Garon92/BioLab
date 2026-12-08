@@ -35,6 +35,14 @@ const ENTRIES: GlossaryEntry[] = [
     chapter: 'bilkoviny',
   },
   {
+    id: 'mrna-vakcina',
+    term: 'mRNA vakcína',
+    short: 'Do buněk dodá mRNA s návodem na jednu bílkovinu viru. Buňky ji podle něj chvíli vyrábějí a imunitní systém se ji naučí poznávat.',
+    more: 'Do jádra, kde je DNA, se mRNA nedostane a do DNA se nezapisuje. Buňka ji během několika dní rozloží, stejně jako vlastní mRNA.',
+    chapter: 'bilkoviny',
+    aliases: ['vakcína', 'očkování'],
+  },
+  {
     id: 'trna',
     term: 'tRNA (transferová RNA)',
     short: 'Malá RNA, která k ribozomu přináší aminokyselinu. Svým antikodonem se páruje s kodonem v mRNA.',
@@ -454,6 +462,14 @@ const ENTRIES: GlossaryEntry[] = [
     aliases: ['gonozomální dědičnost', 'barvoslepost', 'hemofilie'],
   },
   {
+    id: 'plesatost',
+    term: 'Plešatost',
+    short: 'Mužská plešatost je hodně dědičná a ovlivňuje ji mnoho genů. Jeden z důležitých leží na chromozomu X, který muž dědí od matky – odtud pověra, že se plešatost dědí „po dědovi z matčiny strany“.',
+    more: 'Většina variant, které k plešatosti přispívají, ale leží na jiných chromozomech, takže svůj díl přidává i otec. Plešatý otec riziko také zvyšuje.',
+    chapter: 'rodokmen',
+    aliases: ['pleš', 'padání vlasů', 'androgenetická alopecie'],
+  },
+  {
     id: 'rodokmen',
     term: 'Rodokmen',
     short: 'Schéma rodiny se značkami: čtverec = muž, kruh = žena, plná výplň = vlastnost se projevuje.',
@@ -555,6 +571,14 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Nová mutace, kterou má dítě, ale žádný z rodičů ji nemá ve svém těle. Vznikla ve spermii, ve vajíčku nebo krátce po oplození.',
     chapter: 'puvod-mutaci',
     aliases: ['věk otce'],
+  },
+  {
+    id: 'vrozena-vada',
+    term: 'Vrozená vada',
+    short: 'Vada, kterou má dítě už při narození – vrozená ale neznamená dědičná. Příčinou může být změna v genech nebo chromozomech (často nová, de novo) i prostředí v těhotenství, třeba alkohol nebo infekce. Často se příčinu zjistit nepodaří.',
+    more: 'Závažnou vrozenou vadu má zhruba 3 ze 100 novorozenců. Některým lze předejít – například kyselina listová před otěhotněním a na jeho začátku snižuje riziko rozštěpu páteře.',
+    chapter: 'puvod-mutaci',
+    aliases: ['vrozené vady', 'alkohol v těhotenství'],
   },
   {
     id: 'nondisjunkce',
