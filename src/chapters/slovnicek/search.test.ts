@@ -140,6 +140,12 @@ describe('pořadí výsledků hledání', () => {
     expect(rankByMatch(GLOSSARY, queryTokens('transfuze'))[0].entry.id).toBe('krevni-skupina');
     expect(rankByMatch(GLOSSARY, queryTokens('Casgevy'))[0].entry.id).toBe('crispr');
   });
+  it('najde i běžná slova, kterými lidé hledají (barvoslepost, rakovina)', () => {
+    expect(rankByMatch(GLOSSARY, queryTokens('barvoslepost'))[0].entry.id).toBe('x-vazana');
+    expect(rankByMatch(GLOSSARY, queryTokens('hemofilie'))[0].entry.id).toBe('x-vazana');
+    expect(rankByMatch(GLOSSARY, queryTokens('rakovina'))[0].entry.id).toBe('rakovina');
+    expect(rankByMatch(GLOSSARY, queryTokens('rakoviny'))[0].entry.id).toBe('rakovina');
+  });
   it('vrátí stejné pojmy jako filtr', () => {
     const t = queryTokens('x');
     expect(rankByMatch(GLOSSARY, t)).toHaveLength(GLOSSARY.filter((e) => matches(e, t)).length);

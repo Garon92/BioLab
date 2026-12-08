@@ -444,7 +444,7 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'Dědičnost vázaná na X',
     short: 'Gen leží na chromozomu X. Muži mají jen jeden X, proto se u nich recesivní alely projeví mnohem častěji než u žen.',
     chapter: 'rodokmen',
-    aliases: ['gonozomální dědičnost'],
+    aliases: ['gonozomální dědičnost', 'barvoslepost', 'hemofilie'],
   },
   {
     id: 'rodokmen',
@@ -1250,6 +1250,13 @@ const ENTRIES: GlossaryEntry[] = [
   },
 
   // ── mutace a rakovina ──
+  {
+    id: 'rakovina',
+    term: 'Rakovina (zhoubný nádor)',
+    short: 'Nemoc, při které se buňky vymknou kontrole: dělí se bez zastavení a prorůstají do okolí. Vzniká postupným hromaděním mutací v jedné linii tělních buněk.',
+    chapter: 'rakovina',
+    aliases: ['nádorové onemocnění', 'nádor'],
+  },
   {
     id: 'onkogen',
     term: 'Onkogen',
