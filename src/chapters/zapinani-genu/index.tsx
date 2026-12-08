@@ -1,6 +1,7 @@
-import { ChapterLink, ChapterShell, Section } from '@/components';
+import { ChapterLink, ChapterShell, Section, SelfCheck } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatNumber } from '@/lib/format';
+import { CHECK } from './check';
 import { CZ_HEIGHT } from './envModel';
 import { SectionEnvironment } from './SectionEnvironment';
 import { SectionRegulation } from './SectionRegulation';
@@ -64,6 +65,9 @@ export default function Chapter() {
             </p>
           </nav>
         </div>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

@@ -1,4 +1,5 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { CHECK } from './check';
 import { Consanguinity } from './Consanguinity';
 import { PatternGuide } from './PatternGuide';
 import { InheritanceQuiz } from './Quiz';
@@ -119,6 +120,9 @@ export default function Chapter() {
           <ChapterLink to="zajimavosti" />
           <ChapterLink to="mutace" />
         </div>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

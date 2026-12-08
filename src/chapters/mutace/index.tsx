@@ -1,5 +1,6 @@
-import { Callout, ChapterLink, ChapterShell, Pill, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Pill, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS } from '@/content/facts';
+import { CHECK } from './check';
 import { ChromosomeMutations } from './ChromosomeMutations';
 import { DamageRepair } from './DamageRepair';
 import { MutationLab } from './MutationLab';
@@ -165,6 +166,9 @@ export default function Chapter() {
           Pokračuj: <ChapterLink to="puvod-mutaci">Kde a kdy mutace vznikají</ChapterLink> · <ChapterLink to="dominance">Dominance a recesivita</ChapterLink> ·{' '}
           <ChapterLink to="bilkoviny">Od genu k bílkovině</ChapterLink>
         </p>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

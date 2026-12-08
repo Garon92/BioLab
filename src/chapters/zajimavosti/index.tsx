@@ -1,9 +1,10 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { MITOCHONDRIAL_DNA } from '@/lib/genetics/chromosomes';
 import { formatInt } from '@/lib/format';
 // sbalitelný blok sdílíme se sesterskou kapitolou (stejný vzhled jako Callout)
 import { Fold } from '../zapinani-genu/Fold';
+import { CHECK } from './check';
 import { Epigenetics } from './Epigenetics';
 import { IdentityGrid } from './Identity';
 import { Imprinting } from './Imprinting';
@@ -196,6 +197,9 @@ export default function Chapter() {
           <ChapterLink to="gamety" />
           <ChapterLink to="puvod-mutaci" />
         </div>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );
