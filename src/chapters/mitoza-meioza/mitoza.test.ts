@@ -1,11 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { INITIAL_SIDE_STATE, PANEL_COMPACT, PANEL_WIDE, layoutSide, randomSideState, sideAllDistinct, sideAlleles, sideTrace } from './sideLayout';
+import { INITIAL_SIDE_STATE, PANEL_COMPACT, PANEL_WIDE, SIDE_PAIRS, layoutSide, randomSideState, sideAllDistinct, sideAlleles, sideTrace } from './sideLayout';
 
 describe('mitóza a meióza vedle sebe', () => {
   it('výchozí meióza dá 4 různé gamety se 4 různými kombinacemi alel', () => {
     const tr = sideTrace(INITIAL_SIDE_STATE);
     expect(sideAllDistinct(tr)).toBe(true);
     expect(new Set(sideAlleles(tr).map((a) => a.join(''))).size).toBe(4);
+  });
+
+  it('ve výchozím stavu × crossing-overu nezajede pod štítky s alelami', () => {
+    for (const g of [PANEL_WIDE, PANEL_COMPACT]) {
+      SIDE_PAIRS.forEach((p, i) => {
+        const ch = INITIAL_SIDE_STATE.chiasmata[i][0];
+        expect([ch.a, ch.b]).toEqual([1, 2]);
+        // × leží mezi vnitřními chromatidami, štítky na jejich ose; bílý podklad × má poloměr marker + 3,2, štítek tagR + půl obrysu
+        const across = g.w / 2 + g.hom / 2;
+        const along = Math.abs(p.locus.pos - ch.pos) * g.L[i];
+        expect(Math.hypot(across, along)).toBeGreaterThanOrEqual(g.marker + 3.2 + g.tagR + 0.5);
+      });
+    }
   });
 
   it('s jedním chiasmatem na pár jsou mozaiky gamet vždy různé', () => {

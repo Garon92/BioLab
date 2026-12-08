@@ -121,7 +121,7 @@ function Panel({
           tagR={g.tagR}
           tagFont={g.tagFont}
           instant={reduced}
-          markerSize={g.key === 'compact' ? 4.6 : 5.4}
+          markerSize={g.marker}
         />
       </svg>
       <div className={s.readout}>
@@ -157,7 +157,8 @@ export function SideBySide() {
   const [ref, size] = useElementSize<HTMLDivElement>();
   const stacked = size.width > 0 && size.width < 700;
   const panelW = stacked ? size.width : (size.width - 16) / 2;
-  const g = panelW > 0 && panelW < 400 ? PANEL_COMPACT : PANEL_WIDE;
+  // menší viewBox se vykreslí větší; širokou variantu bereme, až když se vejde zhruba v měřítku 1 : 1
+  const g = panelW > 0 && panelW < 480 ? PANEL_COMPACT : PANEL_WIDE;
   const [state, setState] = useState<SideState>(INITIAL_SIDE_STATE);
   const [rolledAt, setRolledAt] = useState<number | null>(null);
   const stepper = useStepper({ count: STEPS.length, intervalMs: (i) => [4800, 4800, 6400, 6400, 7400][i] ?? 5000 });

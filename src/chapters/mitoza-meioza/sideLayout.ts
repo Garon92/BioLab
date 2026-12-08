@@ -28,7 +28,7 @@ export interface SidePair {
 /** dlouhý a krátký pár; geny A a B */
 export const SIDE_PAIRS: readonly SidePair[] = [
   { id: '1', cen: 0.4, locus: { gene: 'A', pos: 0.74, mom: 'A', dad: 'a' } },
-  { id: '2', cen: 0.3, locus: { gene: 'B', pos: 0.72, mom: 'B', dad: 'b' } },
+  { id: '2', cen: 0.3, locus: { gene: 'B', pos: 0.74, mom: 'B', dad: 'b' } },
 ];
 
 export interface SideState {
@@ -38,7 +38,7 @@ export interface SideState {
 }
 
 export const INITIAL_SIDE_STATE: SideState = {
-  chiasmata: [[{ pos: 0.6, a: 1, b: 2 }], [{ pos: 0.52, a: 1, b: 2 }]],
+  chiasmata: [[{ pos: 0.54, a: 1, b: 2 }], [{ pos: 0.475, a: 1, b: 2 }]],
   orientI: [true, false],
   orientII: [
     [true, false],
@@ -49,12 +49,15 @@ export const INITIAL_SIDE_STATE: SideState = {
 /** nová náhodná meióza: 1 chiasmum na pár (mezi libovolnými nesesterskými chromatidami), náhodné orientace */
 export function randomSideState(seed: number): SideState {
   const rng = createRng(seed);
-  // chiasma na dlouhém raménku, aby byla výměna dobře vidět (mimo samotný gen)
-  const chiasmata = SIDE_PAIRS.map((p) => {
+  // chiasma na dlouhém raménku, aby byla výměna dobře vidět; od centromery i od genu aspoň kousek,
+  // aby × nezajelo pod štítek s alelou (počítáno pro kratší chromozomy úzkého rozvržení)
+  const chiasmata = SIDE_PAIRS.map((p, i) => {
+    const L = PANEL_COMPACT.L[i];
+    const from = p.cen + Math.max(0.1, 8.5 / L);
     let pos = 0.5;
     for (let k = 0; k < 50; k++) {
-      pos = p.cen + 0.1 + rng.next() * (0.92 - p.cen - 0.1);
-      if (Math.abs(pos - p.locus.pos) > 0.05) break;
+      pos = from + rng.next() * (0.92 - from);
+      if (Math.abs(pos - p.locus.pos) * L >= 9) break;
     }
     return [{ pos, a: rng.int(0, 1) as 0 | 1, b: rng.int(2, 3) as 2 | 3 }];
   });
@@ -100,12 +103,15 @@ export interface PanelGeom {
   hom: number;
   tagR: number;
   tagFont: number;
+  /** velikost značky crossing-overu × */
+  marker: number;
   font: number;
   gap: number;
 }
 
-export const PANEL_WIDE: PanelGeom = { key: 'wide', W: 460, H: 410, U: 410, V: 460, L: [100, 60], w: 14, sis: 16, hom: 3, tagR: 6.4, tagFont: 9.5, font: 12, gap: 12 };
-export const PANEL_COMPACT: PanelGeom = { key: 'compact', W: 340, H: 330, U: 330, V: 340, L: [76, 46], w: 13, sis: 15, hom: 3, tagR: 6, tagFont: 9, font: 11.5, gap: 9 };
+// sesterské chromatidy i vnitřní chromatidy homologů jsou od sebe 17 jednotek, takže se kolečka s alelami (r 7,5 + obrys) nepřekrývají
+export const PANEL_WIDE: PanelGeom = { key: 'wide', W: 460, H: 410, U: 410, V: 460, L: [100, 72], w: 14, sis: 17, hom: 3, tagR: 7.5, tagFont: 11, marker: 5.4, font: 12, gap: 12 };
+export const PANEL_COMPACT: PanelGeom = { key: 'compact', W: 340, H: 330, U: 330, V: 340, L: [76, 54], w: 13, sis: 17, hom: 4, tagR: 7.5, tagFont: 11, marker: 4.6, font: 11.5, gap: 9 };
 
 export type PanelKind = 'mitosis' | 'meiosis';
 
@@ -210,7 +216,8 @@ export function layoutSide(kind: PanelKind, step: number, g: PanelGeom, state: S
   const homTracks = (h: 'A' | 'B'): [Track, Track] => (h === 'A' ? [0, 1] : [2, 3]);
   const mitoOrder = [0, 1, 0, 1];
   const mitoHom: ('A' | 'B')[] = ['A', 'B', 'B', 'A'];
-  const mitoRow = row(mitoOrder, vc);
+  // užší mezery: řada čtyř chromozomů se musí vejít i do zploštělých jader dceřiných buněk
+  const mitoRow = row(mitoOrder, vc, g.gap * 0.6);
   const meioRow = row([0, 1], vc, g.gap * 2);
 
   if (step <= 1) {
