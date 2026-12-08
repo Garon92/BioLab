@@ -3,6 +3,7 @@ import { GLOSSARY } from '@/content/glossary';
 import { getChapter, type ChapterId } from '@/content/chapters';
 // stejné hledání jako na stránce slovníčku (bez diakritiky, české tvary slov, pořadí podle shody v názvu)
 import { queryTokens, rankByMatch } from '@/chapters/slovnicek/search';
+import { handGlossaryQuery } from '@/lib/glossaryHandoff';
 import { Icon } from './Icon';
 
 const MAX_RESULTS = 5;
@@ -16,7 +17,8 @@ export function GlossarySearch({ onNavigate }: { onNavigate?: () => void }) {
   const id = useId();
   const tokens = useMemo(() => queryTokens(query), [query]);
   const active = query.trim().length >= 2;
-  const results = useMemo(() => (active ? rankByMatch(GLOSSARY, tokens).slice(0, MAX_RESULTS) : []), [active, tokens]);
+  const ranked = useMemo(() => (active ? rankByMatch(GLOSSARY, tokens) : []), [active, tokens]);
+  const results = ranked.slice(0, MAX_RESULTS);
 
   return (
     <div className="bl-gsearch" role="search">
@@ -41,23 +43,38 @@ export function GlossarySearch({ onNavigate }: { onNavigate?: () => void }) {
       <div id={id} aria-live="polite">
         {active &&
           (results.length ? (
-            <ul className="bl-gsearch__list">
-              {results.map(({ entry }) => {
-                const chapter = entry.chapter ? getChapter(entry.chapter as ChapterId) : null;
-                return (
-                  <li key={entry.id} className="bl-gsearch__item">
-                    <span className="bl-gsearch__term">{entry.term}</span>
-                    <span className="bl-gsearch__short">{entry.short}</span>
-                    {chapter && (
-                      <a href={`#${chapter.id}`} className="bl-gsearch__link" onClick={onNavigate}>
-                        {chapter.number !== null ? `Kapitola ${chapter.number}: ` : ''}
-                        {chapter.title} →
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+            <>
+              <ul className="bl-gsearch__list">
+                {results.map(({ entry }) => {
+                  const chapter = entry.chapter ? getChapter(entry.chapter as ChapterId) : null;
+                  return (
+                    <li key={entry.id} className="bl-gsearch__item">
+                      <span className="bl-gsearch__term">{entry.term}</span>
+                      <span className="bl-gsearch__short">{entry.short}</span>
+                      {chapter && (
+                        <a href={`#${chapter.id}`} className="bl-gsearch__link" onClick={onNavigate}>
+                          {chapter.number !== null ? `Kapitola ${chapter.number}: ` : ''}
+                          {chapter.title} →
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              {ranked.length > MAX_RESULTS && (
+                <p className="bl-gsearch__empty">
+                  <a
+                    href="#slovnicek"
+                    onClick={() => {
+                      handGlossaryQuery(query.trim());
+                      onNavigate?.();
+                    }}
+                  >
+                    Zobrazit všech {ranked.length} ve slovníčku →
+                  </a>
+                </p>
+              )}
+            </>
           ) : (
             <p className="bl-gsearch__empty">
               Nic nenalezeno.{' '}

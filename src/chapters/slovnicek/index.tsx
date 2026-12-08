@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { clearGlossaryQuery, GLOSSARY_QUERY_EVENT, peekGlossaryQuery } from '@/lib/glossaryHandoff';
 import { Button, ChapterLink, ChapterShell, Icon } from '@/components';
 import { GLOSSARY, type GlossaryEntry } from '@/content/glossary';
 import { PARTS, getChapter, type ChapterId, type PartId } from '@/content/chapters';
@@ -34,7 +35,17 @@ function Hl({ text, tokens }: { text: string; tokens: readonly string[] }) {
 }
 
 export default function Chapter() {
-  const [query, setQuery] = useState('');
+  // slovo předané z rychlého hledání v panelu („Zobrazit všech … ve slovníčku“)
+  const [query, setQuery] = useState(peekGlossaryQuery);
+  useEffect(() => {
+    clearGlossaryQuery();
+    const onQuery = (e: Event) => {
+      setQuery((e as CustomEvent<string>).detail);
+      clearGlossaryQuery();
+    };
+    window.addEventListener(GLOSSARY_QUERY_EVENT, onQuery);
+    return () => window.removeEventListener(GLOSSARY_QUERY_EVENT, onQuery);
+  }, []);
   const [part, setPart] = useState<PartFilter>('all');
   const inputRef = useRef<HTMLInputElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
