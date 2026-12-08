@@ -33,6 +33,7 @@ export type ChapterId =
   | 'zapinani-genu'
   | 'populace'
   | 'crispr'
+  | 'krevni-skupiny'
   | 'slovnicek';
 
 export interface ChapterMeta {
@@ -230,6 +231,16 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     lead: 'Genové nůžky umějí přestřihnout DNA na jediném zvoleném místě z miliard. Vyzkoušej je na genu pro hemoglobin a podívej se, kde dnes léčí a kde končí to, co je dovolené.',
     summary: 'Jak CRISPR najde a přestřihne gen, dva způsoby opravy, léčba a etika.',
     load: () => import('../chapters/crispr'),
+  },
+  {
+    id: 'krevni-skupiny',
+    number: 20,
+    part: 'navic',
+    title: 'Krevní skupiny a transfuze',
+    lead: 'Proč nejde dát krev komukoli? Na krvinkách jsou zděděné značky a v plazmě protilátky. Vyzkoušej, kdo může darovat komu, a podívej se, proč je Rh faktor důležitý v těhotenství.',
+    summary: 'Značky na krvinkách, protilátky, transfuze a Rh faktor v těhotenství.',
+    load: () => import('../chapters/krevni-skupiny'),
+    draft: true,
   },
   {
     id: 'slovnicek',

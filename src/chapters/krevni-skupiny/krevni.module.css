@@ -1,0 +1,113 @@
+/* Krevní skupiny a transfuze */
+
+.matrixLayout {
+  display: grid;
+  grid-template-columns: auto minmax(220px, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .matrixLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.matrix {
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+}
+
+.matrixCaption {
+  caption-side: bottom;
+  padding-top: 6px;
+  text-align: left;
+  color: var(--ink-3);
+}
+
+.matrix th {
+  padding: 2px 4px;
+  font-weight: 650;
+  color: var(--ink-2);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cellBtn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  cursor: pointer;
+}
+
+.cellBtn[data-ok] {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.cellBtn[aria-pressed="true"] {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 420px) {
+  .cellBtn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .matrix {
+    border-spacing: 2px;
+  }
+}
+
+.verdict {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--bad);
+  background: var(--surface-2);
+  font-size: var(--fs-sm);
+}
+
+.verdict[data-ok] {
+  border-left-color: var(--good);
+}
+
+.verdict p {
+  margin: 0;
+}
+
+.verdictHead {
+  font-family: var(--font-display);
+}
+
+.verdictNote {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: var(--prose-w);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-family: var(--font-display);
+}
