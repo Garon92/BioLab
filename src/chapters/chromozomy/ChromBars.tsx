@@ -110,11 +110,11 @@ export function ChromBars({
 
   /**
    * Výška hodnot nad zvýrazněnými sloupci. Na úzkém grafu se popisky sousedních sloupců podobné výšky
-   * (21 a 22) překryjí – popisek vyššího sloupce pak posuneme o řádek výš, nad ten nižší.
+   * (21 a 22) překryjí – popisek vyššího sloupce pak posuneme o řádek výš, nad ten nižší. Stejně se
+   * vyhnou popisku čárkované značky (průměr vpravo nad čarou), který je na místě od začátku.
    */
   const labelY = new Map<string, number>();
-  const placed: { x0: number; x1: number; y: number }[] = [];
-  bars
+  const valueBoxes = bars
     .filter((b) => b.highlight)
     .map((b) => {
       const i = slot(b.key);
@@ -122,11 +122,27 @@ export function ChromBars({
       const half = (text.length * 6.4) / 2;
       const cx = left + band * i + band / 2 + labelShift(i, text);
       return { key: b.key, x0: cx - half, x1: cx + half, y: y(b.value) - 6 };
-    })
+    });
+  // popisek značky stojí vpravo; když tam překáží hodnotě zvýrazněného sloupce (X a Y na konci),
+  // přesune se doleva – hodnota pak zůstane přímo nad svým sloupcem
+  const refW = reference ? reference.label.length * 6.4 : 0;
+  const refY = reference ? y(reference.value) - 6 : 0;
+  const refHits = (x0: number, x1: number) => valueBoxes.some((v) => v.x0 < x1 + 3 && x0 < v.x1 + 3 && Math.abs(v.y - refY) < 13);
+  const refLeft = !!reference && refHits(width - right - refW, width - right) && !refHits(left + 4, left + 4 + refW);
+  const refX0 = refLeft ? left + 4 : width - right - refW;
+  const placed: { x0: number; x1: number; y: number }[] = reference ? [{ x0: refX0, x1: refX0 + refW, y: refY }] : [];
+  valueBoxes
     .sort((a, b) => b.y - a.y)
     .forEach((it) => {
-      for (const p of placed) {
-        if (it.x0 < p.x1 + 3 && p.x0 < it.x1 + 3 && Math.abs(it.y - p.y) < 13) it.y = Math.min(it.y, p.y - 13);
+      // posun nahoru může popisek přivést k jinému už umístěnému – opakuj, dokud nic nekoliduje
+      for (let moved = true, guard = 0; moved && guard < 8; guard++) {
+        moved = false;
+        for (const p of placed) {
+          if (it.x0 < p.x1 + 3 && p.x0 < it.x1 + 3 && Math.abs(it.y - p.y) < 13) {
+            it.y = p.y - 13;
+            moved = true;
+          }
+        }
       }
       placed.push(it);
       labelY.set(it.key, it.y);
@@ -227,10 +243,10 @@ export function ChromBars({
           <g pointerEvents="none">
             <line x1={left} x2={width - right} y1={y(reference.value)} y2={y(reference.value)} strokeWidth={1.5} strokeDasharray="5 4" style={{ stroke: 'var(--ink)' }} />
             <text
-              x={width - right}
-              y={y(reference.value) - 6}
+              x={refLeft ? left + 4 : width - right}
+              y={refY}
               fontSize={11}
-              textAnchor="end"
+              textAnchor={refLeft ? 'start' : 'end'}
               style={{ fill: 'var(--ink)', stroke: 'var(--surface)', strokeWidth: 3, strokeLinejoin: 'round', paintOrder: 'stroke' }}
             >
               {reference.label}
