@@ -503,13 +503,18 @@
 }
 
 @media (max-width: 560px) {
+  /* řádek úrovní se posouvá prstem; zeslabené okraje ukážou, že pokračuje (jako filtry ve slovníčku) –
+     záporný okraj s paddingem nechá první a poslední štítek na kraji celý */
   .levelChips {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding: 2px 2px 6px;
-    margin: 0 -2px;
+    overscroll-behavior-x: contain;
+    padding: 2px 16px 6px;
+    margin: 0 -16px;
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, var(--ink) 16px, var(--ink) calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, var(--ink) 16px, var(--ink) calc(100% - 28px), transparent 100%);
   }
 
   .levelChip {
