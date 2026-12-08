@@ -44,13 +44,13 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bad-soft);
-  color: var(--bad);
+  color: var(--bad-text);
   cursor: pointer;
 }
 
 .cellBtn[data-ok] {
   background: var(--good-soft);
-  color: var(--good);
+  color: var(--good-text);
 }
 
 .cellBtn[aria-pressed="true"] {

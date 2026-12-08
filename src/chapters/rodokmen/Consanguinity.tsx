@@ -221,7 +221,7 @@ export function Consanguinity() {
                 const hidden = step === 0 && side === 'R';
                 return (
                   <motion.g key={side} initial={false} animate={{ x: p.x, y: p.y, opacity: hidden ? 0 : 1 }} transition={t}>
-                    <rect x={-9} y={-9} width={18} height={18} rx={5} style={{ fill: 'var(--warn)' }} />
+                    <rect x={-9} y={-9} width={18} height={18} rx={5} style={{ fill: 'var(--warn-text)' }} />
                     <text y={4.5} fontSize={12.5} textAnchor="middle" style={{ fill: 'var(--surface)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
                       a
                     </text>

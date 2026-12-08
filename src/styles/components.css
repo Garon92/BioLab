@@ -151,7 +151,7 @@
 
 .bl-callout--omyl .bl-callout__icon,
 .bl-callout--omyl .bl-callout__label {
-  color: var(--bad);
+  color: var(--bad-text);
 }
 
 .bl-callout--zajimavost {
@@ -179,7 +179,7 @@
 
 .bl-callout--priklad .bl-callout__icon,
 .bl-callout--priklad .bl-callout__label {
-  color: var(--warn);
+  color: var(--warn-text);
 }
 
 /* ───────── Termín se slovníčkovou nápovědou ───────── */
@@ -718,11 +718,11 @@
   width: 0.9em;
 }
 
-.bl-seq--text .bl-seq__base[data-base="A"] { color: var(--base-a); }
-.bl-seq--text .bl-seq__base[data-base="C"] { color: var(--base-c); }
-.bl-seq--text .bl-seq__base[data-base="G"] { color: var(--base-g); }
-.bl-seq--text .bl-seq__base[data-base="T"] { color: var(--base-t); }
-.bl-seq--text .bl-seq__base[data-base="U"] { color: var(--base-u); }
+.bl-seq--text .bl-seq__base[data-base="A"] { color: var(--base-a-text); }
+.bl-seq--text .bl-seq__base[data-base="C"] { color: var(--base-c-text); }
+.bl-seq--text .bl-seq__base[data-base="G"] { color: var(--base-g-text); }
+.bl-seq--text .bl-seq__base[data-base="T"] { color: var(--base-t-text); }
+.bl-seq--text .bl-seq__base[data-base="U"] { color: var(--base-u-text); }
 
 .bl-seq__base[data-mark="mutation"] {
   outline: 2px solid var(--ink);
@@ -815,9 +815,9 @@ button.bl-seq__base:hover {
   white-space: nowrap;
 }
 
-.bl-pill--good { background: var(--good-soft); color: var(--good); }
-.bl-pill--warn { background: var(--warn-soft); color: var(--warn); }
-.bl-pill--bad { background: var(--bad-soft); color: var(--bad); }
+.bl-pill--good { background: var(--good-soft); color: var(--good-text); }
+.bl-pill--warn { background: var(--warn-soft); color: var(--warn-text); }
+.bl-pill--bad { background: var(--bad-soft); color: var(--bad-text); }
 .bl-pill--accent { background: var(--accent-soft); color: var(--accent); }
 
 /* ───────── Tabulka ───────── */

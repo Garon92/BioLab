@@ -75,7 +75,7 @@ function GeneBox({
         strokeWidth={state === 'missing' ? 1.5 : 0}
         strokeDasharray={state === 'missing' ? '5 4' : undefined}
         style={{
-          fill: state === 'on' ? 'var(--good)' : state === 'off' ? 'var(--surface-3)' : 'transparent',
+          fill: state === 'on' ? 'var(--good-text)' : state === 'off' ? 'var(--surface-3)' : 'transparent',
           stroke: 'var(--ink-3)',
           transition: reduced ? undefined : 'fill 0.35s ease',
         }}
@@ -83,7 +83,7 @@ function GeneBox({
       <text x={x + w / 2} y={y + 16} fontSize={13} textAnchor="middle" style={{ fill: state === 'on' ? 'var(--surface)' : 'var(--ink-2)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
         {label}
       </text>
-      <text x={x + w / 2} y={y + 30} fontSize={11} textAnchor="middle" style={{ fill: state === 'on' ? 'var(--surface)' : 'var(--ink-3)', fontWeight: 600 }}>
+      <text x={x + w / 2} y={y + 30} fontSize={11} textAnchor="middle" style={{ fill: state === 'on' ? 'var(--surface)' : 'var(--ink-2)', fontWeight: 600 }}>
         {state === 'on' ? 'aktivní' : state === 'off' ? 'umlčený' : 'chybí'}
       </text>
       {/* značky umlčení se při přepnutí situace „usadí“ na gen (methylace), resp. vlnka RNA se vykreslí */}
@@ -191,7 +191,7 @@ export function Imprinting() {
               <g key={i}>
                 <text x={X + L} y={y - 22} fontSize={W < 360 ? 13 : 14} textAnchor="end" style={{ fill: 'var(--ink-2)', fontWeight: 650 }}>
                   chromozom 15{' '}
-                  <tspan style={{ fill: color, fontWeight: 750 }}>{copy.from === 'mom' ? 'od matky' : 'od otce'}</tspan>
+                  <tspan style={{ fill: copy.from === 'mom' ? 'var(--origin-mom-text)' : 'var(--origin-dad-text)', fontWeight: 750 }}>{copy.from === 'mom' ? 'od matky' : 'od otce'}</tspan>
                 </text>
                 {/* krátké raménko, centromera, dlouhé raménko */}
                 <rect x={X} y={y - 9} width={L * 0.17} height={18} rx={9} style={{ fill: color }} />

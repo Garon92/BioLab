@@ -149,7 +149,7 @@ export function SeqNipt() {
         </p>
         <div className={s.niTop}>
           <section className={s.niPanel} aria-label="Krev matky">
-            <h4 className={s.niHead}>V krvi matky</h4>
+            <h3 className={s.niHead}>V krvi matky</h3>
             <Plasma placentaCount={placentaCount} placentaTri={placentaTrisomic(kase)} reduced={reduced} />
             <ul className={s.niKey}>
               <li>
@@ -161,7 +161,7 @@ export function SeqNipt() {
             </ul>
           </section>
           <section className={s.niPanel} aria-label="Úlomky z chromozomu 21">
-            <h4 className={s.niHead}>Kolik úlomků je z chromozomu 21</h4>
+            <h3 className={s.niHead}>Kolik úlomků je z chromozomu 21</h3>
             <DoseBars ff={ff} reduced={reduced} />
             <p className={s.niNote}>
               Buňky matky i zdravé placenty mají chromozom 21 dvakrát. Placenta s trisomií ho má třikrát, a tak od ní přijde z chromozomu 21
@@ -172,7 +172,7 @@ export function SeqNipt() {
         </div>
 
         <section className={s.niPanel} aria-label="Výsledek testu">
-          <h4 className={s.niHead}>Výsledek: tvůj vzorek proti zdravým těhotenstvím</h4>
+          <h3 className={s.niHead}>Výsledek: tvůj vzorek proti zdravým těhotenstvím</h3>
           <div className={s.niResult}>
             <ZPlot ff={ff} z={sample.z} reduced={reduced} lowFf={sample.verdict === 'bez-vysledku'} />
             <div className={s.niVerdict} data-verdict={sample.verdict}>

@@ -928,7 +928,7 @@ h2[tabindex="-1"]:focus-visible {
 }
 
 .bl-crash__icon {
-  color: var(--bad);
+  color: var(--bad-text);
   margin-top: 2px;
 }
 

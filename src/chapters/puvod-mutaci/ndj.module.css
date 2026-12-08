@@ -310,7 +310,7 @@
 
 .aeMarker[data-v='rare'] {
   background: var(--warn-soft);
-  color: var(--warn);
+  color: var(--warn-text);
   box-shadow: inset 0 0 0 1.5px var(--warn);
 }
 

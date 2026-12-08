@@ -271,7 +271,7 @@ function Square({ trait, traitId, cells, eggs, sperms, width, play, reduced, sel
                     {c.sex === 'M' ? 'syn' : 'dcera'}
                   </text>
                 )}
-                <text x={x + C - 13} y={y + C - 12} fontSize={10} textAnchor="end" style={{ fill: 'var(--ink-3)' }} className="tabular">
+                <text x={x + C - 13} y={y + C - 12} fontSize={10} textAnchor="end" style={{ fill: 'var(--ink-2)' }} className="tabular">
                   25 %
                 </text>
               </motion.g>

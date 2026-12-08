@@ -154,7 +154,7 @@ export function SectionTests() {
         </div>
 
         <div className={s.limits}>
-          <h4 className={s.limitsTitle}>Test čte DNA, ne osud</h4>
+          <h3 className={s.limitsTitle}>Test čte DNA, ne osud</h3>
           <ul className={s.limitsList}>
             {LIMITS.map((l) => (
               <li key={l.title}>

@@ -1,12 +1,12 @@
 /* Kapitola Punnettův čtverec a náhoda */
 
 .momText {
-  color: var(--origin-mom);
+  color: var(--origin-mom-text);
   font-weight: 700;
 }
 
 .dadText {
-  color: var(--origin-dad);
+  color: var(--origin-dad-text);
   font-weight: 700;
 }
 
@@ -118,6 +118,7 @@
 
 .parent {
   --who: var(--origin-mom);
+  --who-ink: var(--origin-mom-ink);
   display: grid;
   gap: var(--sp-2);
   align-content: start;
@@ -131,6 +132,7 @@
 
 .parent[data-who="dad"] {
   --who: var(--origin-dad);
+  --who-ink: var(--origin-dad-ink);
 }
 
 .parentHead {
@@ -147,7 +149,7 @@
   height: 24px;
   border-radius: 50%;
   background: var(--who);
-  color: var(--surface);
+  color: var(--who-ink);
   font-size: 15px;
   line-height: 1;
   font-family: var(--font-display);

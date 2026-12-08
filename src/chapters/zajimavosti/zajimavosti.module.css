@@ -575,7 +575,7 @@
 }
 
 .geneItem[data-on="true"] .geneState {
-  color: var(--good);
+  color: var(--good-text);
 }
 
 .factGrid {

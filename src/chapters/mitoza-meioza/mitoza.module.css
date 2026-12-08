@@ -80,7 +80,7 @@
 .footer svg {
   flex: none;
   margin-top: 2px;
-  color: var(--good);
+  color: var(--good-text);
 }
 
 /* oznámení po „Jiná meióza“: obyčejné písmo, ikona v barvě akcentu (ne zelená „hotovo“) */

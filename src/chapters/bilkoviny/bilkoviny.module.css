@@ -41,7 +41,7 @@
   font-family: var(--font-display);
   font-size: calc(12px * var(--label-k, 1));
   font-weight: 600;
-  fill: var(--ink-3);
+  fill: var(--ink-2);
 }
 
 .sceneLabelStrong {
@@ -462,7 +462,7 @@
 .codonNum {
   font-family: var(--font-mono);
   font-size: calc(10px * var(--label-k, 1));
-  fill: var(--ink-3);
+  fill: var(--ink-2);
 }
 
 .codonNumStrong {
@@ -775,6 +775,7 @@
 
 .codon[data-syn] .codonAa {
   font-weight: 800;
+  color: var(--ink);
 }
 
 .codonLetters {
@@ -965,12 +966,12 @@
 .ladderChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 2px;
 }
 
 .ladderBtn {
   display: inline-grid;
-  padding: 3px;
+  padding: 4px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -1082,7 +1083,7 @@ li.level + li.level {
 
 .level[data-changed] .levelIndex {
   background: var(--bad-soft);
-  color: var(--bad);
+  color: var(--bad-text);
 }
 
 .levelHead {

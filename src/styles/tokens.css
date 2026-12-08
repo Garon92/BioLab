@@ -47,6 +47,9 @@
   --origin-mgf-ink: #191629;
   --origin-pgm-ink: #191629;
   --origin-dad-ink: #ffffff;
+  /* původ jako barva textu (písmena alel „od matky / od otce“) */
+  --origin-mom-text: #b02a5e;
+  --origin-dad-text: #3a4fc4;
 
   /* — báze DNA/RNA (konvence sekvenačních chromatogramů: A zelená, C modrá, G žlutá, T červená) — */
   --base-a: #1a7f45;
@@ -59,13 +62,19 @@
   --base-g-ink: #191629;
   --base-t-ink: #191629;
   --base-u-ink: #191629;
+  /* písmeno báze jako barevný text na běžné ploše (G a T jsou jako text moc světlé) – kontrast ≥ 4,5 : 1 */
+  --base-a-text: #166b3a;
+  --base-c-text: #2459b8;
+  --base-g-text: #7d5800;
+  --base-t-text: #b02d63;
+  --base-u-text: #b02d63;
   --backbone: #8b85a3;
   --hbond: #b9b3cc;
 
   /* — aminokyseliny podle vlastností postranního řetězce — */
-  --aa-nonpolar: #8a7f66;
+  --aa-nonpolar: #938870;
   --aa-polar: #1d9a8a;
-  --aa-acidic: #cf453b;
+  --aa-acidic: #c43e35;
   --aa-basic: #3a63d0;
   --aa-stop: #191629;
 
@@ -76,6 +85,10 @@
   --warn-soft: #faf0d9;
   --bad: #c0343c;
   --bad-soft: #f9e3e4;
+  /* stav jako barva textu (štítky, popisky) – tmavší než výplň, aby měl kontrast ≥ 4,5 : 1 i na --*-soft a --surface-3 */
+  --good-text: #166b3a;
+  --warn-text: #875a08;
+  --bad-text: #b02a32;
 
   /* — grafy — */
   --grid: #e6e3ef;
@@ -154,7 +167,7 @@
     --highlight: #4d4100;
     --highlight-ink: #fff3b0;
 
-    --origin-mom: #d6467a;
+    --origin-mom: #dc5186;
     --origin-mgf: #c2840f;
     --origin-pgm: #25a0cc;
     --origin-dad: #5b5ee8;
@@ -163,6 +176,8 @@
     --origin-mgf-ink: #191629;
     --origin-pgm-ink: #191629;
     --origin-dad-ink: #ffffff;
+    --origin-mom-text: #ec7ca4;
+    --origin-dad-text: #9a9cf4;
 
     --base-a: #1f7f45;
     --base-c: #5a8cf0;
@@ -174,6 +189,11 @@
     --base-g-ink: #191629;
     --base-t-ink: #191629;
     --base-u-ink: #191629;
+    --base-a-text: #3cc27a;
+    --base-c-text: #6f9cf5;
+    --base-g-text: #d19a2a;
+    --base-t-text: #ee77a3;
+    --base-u-text: #ee77a3;
     --backbone: #6e6a8c;
     --hbond: #4a4e6e;
 
@@ -189,6 +209,9 @@
     --warn-soft: #2d2410;
     --bad: #f06b6b;
     --bad-soft: #321619;
+    --good-text: var(--good);
+    --warn-text: var(--warn);
+    --bad-text: var(--bad);
 
     --grid: #23263b;
     --axis: #40456a;
@@ -221,7 +244,7 @@
   --highlight: #4d4100;
   --highlight-ink: #fff3b0;
 
-  --origin-mom: #d6467a;
+  --origin-mom: #dc5186;
   --origin-mgf: #c2840f;
   --origin-pgm: #25a0cc;
   --origin-dad: #5b5ee8;
@@ -230,6 +253,8 @@
   --origin-mgf-ink: #191629;
   --origin-pgm-ink: #191629;
   --origin-dad-ink: #ffffff;
+  --origin-mom-text: #ec7ca4;
+  --origin-dad-text: #9a9cf4;
 
   --base-a: #1f7f45;
   --base-c: #5a8cf0;
@@ -241,6 +266,11 @@
   --base-g-ink: #191629;
   --base-t-ink: #191629;
   --base-u-ink: #191629;
+  --base-a-text: #3cc27a;
+  --base-c-text: #6f9cf5;
+  --base-g-text: #d19a2a;
+  --base-t-text: #ee77a3;
+  --base-u-text: #ee77a3;
   --backbone: #6e6a8c;
   --hbond: #4a4e6e;
 
@@ -256,6 +286,9 @@
   --warn-soft: #2d2410;
   --bad: #f06b6b;
   --bad-soft: #321619;
+  --good-text: var(--good);
+  --warn-text: var(--warn);
+  --bad-text: var(--bad);
 
   --grid: #23263b;
   --axis: #40456a;

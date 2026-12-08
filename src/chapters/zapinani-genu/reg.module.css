@@ -294,7 +294,7 @@
 }
 
 .sameSeq svg {
-  color: var(--good);
+  color: var(--good-text);
   flex: none;
 }
 

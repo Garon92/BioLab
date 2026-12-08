@@ -187,11 +187,11 @@
 }
 
 .genoMom {
-  color: var(--origin-mom);
+  color: var(--origin-mom-text);
 }
 
 .genoDad {
-  color: var(--origin-dad);
+  color: var(--origin-dad-text);
 }
 
 .zyg {
@@ -452,11 +452,11 @@
 }
 
 .quizAllele[data-origin="mom"] .quizAlleleSym {
-  color: var(--origin-mom);
+  color: var(--origin-mom-text);
 }
 
 .quizAllele[data-origin="dad"] .quizAlleleSym {
-  color: var(--origin-dad);
+  color: var(--origin-dad-text);
 }
 
 .quizAlleleFrom {
@@ -508,7 +508,7 @@
 }
 
 .quizOpts .optBtn.optBtn[data-state="right"] svg {
-  color: var(--good);
+  color: var(--good-text);
 }
 
 .quizOpts .optBtn.optBtn[data-state="wrong"] {
@@ -518,7 +518,7 @@
 }
 
 .quizOpts .optBtn.optBtn[data-state="wrong"] svg {
-  color: var(--bad);
+  color: var(--bad-text);
 }
 
 .optBtn[data-state="idle"] {
@@ -541,11 +541,11 @@
 }
 
 .verdict[data-ok="true"] svg {
-  color: var(--good);
+  color: var(--good-text);
 }
 
 .verdict[data-ok="false"] svg {
-  color: var(--bad);
+  color: var(--bad-text);
 }
 
 .quizFoot {

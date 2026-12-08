@@ -123,7 +123,7 @@
 
 .readoutWarn {
   align-items: center;
-  color: var(--warn);
+  color: var(--warn-text);
   font-weight: 600;
 }
 
@@ -189,7 +189,7 @@
   gap: 8px;
   font-family: var(--font-display);
   font-size: var(--fs-sm);
-  color: var(--warn);
+  color: var(--warn-text);
   font-weight: 600;
 }
 

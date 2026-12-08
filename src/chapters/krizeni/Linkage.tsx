@@ -27,6 +27,14 @@ const HAP_COLOR: Record<Hap, string> = {
   aB: 'var(--accent)',
 };
 
+/** Stejné barvy pro popisky (text): tmavší / světlejší odstín kvůli čitelnosti */
+const HAP_TEXT: Record<Hap, string> = {
+  AB: 'var(--origin-mom-text)',
+  ab: 'var(--origin-dad-text)',
+  Ab: 'var(--accent)',
+  aB: 'var(--accent)',
+};
+
 export function rOf(st: LinkState): number {
   return st.mode === 'free' ? 0.5 : cmToRecombination(st.cM);
 }
@@ -299,7 +307,7 @@ export function GameteLab({ st, onChange }: { st: LinkState; onChange: (s: LinkS
               gameta{' '}
               {last &&
                 last.hap.split('').map((ch, k) => (
-                  <tspan key={k} style={{ fill: ch === ch.toUpperCase() ? 'var(--origin-mom)' : 'var(--origin-dad)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
+                  <tspan key={k} style={{ fill: ch === ch.toUpperCase() ? 'var(--origin-mom-text)' : 'var(--origin-dad-text)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
                     {ch}
                   </tspan>
                 ))}
@@ -411,7 +419,7 @@ export function DihybridSquare({ st, onChange }: { st: LinkState; onChange: (s: 
                 <g key={g}>
                   <motion.g initial={false} animate={{ opacity: visible ? 1 : 0 }} transition={t}>
                     <motion.g initial={false} animate={{ x: HD + (starts[i] + p[g] / 2) * S, y: HD / 2 }} transition={t}>
-                      <text y={-2} fontSize={fs} textAnchor="middle" fontWeight={700} style={{ fill: HAP_COLOR[g], fontFamily: 'var(--font-mono)' }}>
+                      <text y={-2} fontSize={fs} textAnchor="middle" fontWeight={700} style={{ fill: HAP_TEXT[g], fontFamily: 'var(--font-mono)' }}>
                         {g}
                       </text>
                       <text y={12} fontSize={9.5} textAnchor="middle" style={{ fill: 'var(--ink-3)' }}>
@@ -419,7 +427,7 @@ export function DihybridSquare({ st, onChange }: { st: LinkState; onChange: (s: 
                       </text>
                     </motion.g>
                     <motion.g initial={false} animate={{ x: HD / 2, y: HD + (starts[i] + p[g] / 2) * S }} transition={t}>
-                      <text y={size < 26 ? 4 : 2} fontSize={fs} textAnchor="middle" fontWeight={700} style={{ fill: HAP_COLOR[g], fontFamily: 'var(--font-mono)' }}>
+                      <text y={size < 26 ? 4 : 2} fontSize={fs} textAnchor="middle" fontWeight={700} style={{ fill: HAP_TEXT[g], fontFamily: 'var(--font-mono)' }}>
                         {g}
                       </text>
                       <text y={15} fontSize={9.5} textAnchor="middle" style={{ fill: 'var(--ink-3)' }}>

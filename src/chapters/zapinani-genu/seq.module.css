@@ -394,7 +394,7 @@
 .rdNum[data-status="nekdy"] {
   background: var(--warn-soft);
   border-color: var(--warn);
-  color: var(--warn);
+  color: var(--warn-text);
 }
 
 .rdNum[data-status="ne"] {
@@ -441,7 +441,7 @@
 
 .rdStatus[data-status="nekdy"] {
   background: var(--warn-soft);
-  color: var(--warn);
+  color: var(--warn-text);
 }
 
 .rdRowWhat {
@@ -988,7 +988,7 @@
 
 .niOutcome[data-tone="bad"] {
   background: var(--bad-soft);
-  color: var(--bad);
+  color: var(--bad-text);
 }
 
 .niDetect {

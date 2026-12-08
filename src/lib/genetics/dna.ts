@@ -23,14 +23,16 @@ export interface BaseInfo {
   color: string;
   /** CSS barva textu na výplni */
   ink: string;
+  /** CSS barva písmene báze jako barevného textu na běžné ploše (čitelnější odstín než výplň) */
+  text: string;
 }
 
 export const BASES: Readonly<Record<AnyBase, BaseInfo>> = {
-  A: { letter: 'A', nameCs: 'adenin', kind: 'purin', pairsWith: 'T', hBonds: 2, color: 'var(--base-a)', ink: 'var(--base-a-ink)' },
-  T: { letter: 'T', nameCs: 'thymin', kind: 'pyrimidin', pairsWith: 'A', hBonds: 2, color: 'var(--base-t)', ink: 'var(--base-t-ink)' },
-  G: { letter: 'G', nameCs: 'guanin', kind: 'purin', pairsWith: 'C', hBonds: 3, color: 'var(--base-g)', ink: 'var(--base-g-ink)' },
-  C: { letter: 'C', nameCs: 'cytosin', kind: 'pyrimidin', pairsWith: 'G', hBonds: 3, color: 'var(--base-c)', ink: 'var(--base-c-ink)' },
-  U: { letter: 'U', nameCs: 'uracil', kind: 'pyrimidin', pairsWith: 'A', hBonds: 2, color: 'var(--base-u)', ink: 'var(--base-u-ink)' },
+  A: { letter: 'A', nameCs: 'adenin', kind: 'purin', pairsWith: 'T', hBonds: 2, color: 'var(--base-a)', ink: 'var(--base-a-ink)', text: 'var(--base-a-text)' },
+  T: { letter: 'T', nameCs: 'thymin', kind: 'pyrimidin', pairsWith: 'A', hBonds: 2, color: 'var(--base-t)', ink: 'var(--base-t-ink)', text: 'var(--base-t-text)' },
+  G: { letter: 'G', nameCs: 'guanin', kind: 'purin', pairsWith: 'C', hBonds: 3, color: 'var(--base-g)', ink: 'var(--base-g-ink)', text: 'var(--base-g-text)' },
+  C: { letter: 'C', nameCs: 'cytosin', kind: 'pyrimidin', pairsWith: 'G', hBonds: 3, color: 'var(--base-c)', ink: 'var(--base-c-ink)', text: 'var(--base-c-text)' },
+  U: { letter: 'U', nameCs: 'uracil', kind: 'pyrimidin', pairsWith: 'A', hBonds: 2, color: 'var(--base-u)', ink: 'var(--base-u-ink)', text: 'var(--base-u-text)' },
 };
 
 /** CSS barva pro libovolné písmeno báze; neznámé znaky dostanou neutrální barvu */
@@ -42,6 +44,12 @@ export function baseColor(letter: string): string {
 export function baseInk(letter: string): string {
   const info = BASES[letter as AnyBase];
   return info ? info.ink : 'var(--ink)';
+}
+
+/** Barva písmene báze, když je samo barevným textem (ne textem na barevné výplni) */
+export function baseText(letter: string): string {
+  const info = BASES[letter as AnyBase];
+  return info ? info.text : 'var(--ink-2)';
 }
 
 const DNA_COMPLEMENT: Readonly<Record<string, string>> = { A: 'T', T: 'A', G: 'C', C: 'G' };

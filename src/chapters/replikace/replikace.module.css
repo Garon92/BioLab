@@ -389,7 +389,7 @@
 
 .layer:not([data-on]) .layerFactor,
 .layerFactor[data-muted] {
-  color: var(--bad);
+  color: var(--bad-text);
 }
 
 .flow {

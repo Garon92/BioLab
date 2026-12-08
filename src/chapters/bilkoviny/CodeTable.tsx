@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { ChapterLink, Figure, Legend, Segmented, Switch } from '@/components';
-import { AA_KIND_LABEL, AMINO_ACIDS, GENETIC_CODE, START_CODON, baseColor, baseInk, codonToAa, codonsFor } from '@/lib/genetics/dna';
+import { AA_KIND_LABEL, AMINO_ACIDS, GENETIC_CODE, START_CODON, baseColor, baseInk, baseText, codonToAa, codonsFor } from '@/lib/genetics/dna';
 import { countLabel } from '@/lib/format';
 import { AA_LEGEND_ITEMS, AaChip } from './aa';
 import s from './bilkoviny.module.css';
@@ -152,7 +152,7 @@ export function CodeTable() {
             </span>
             {ORDER.map((b, c) => (
               <div key={b} className={s.codeColHead} data-hit={b === b2 || undefined} style={{ gridRow: 2, gridColumn: c + 3 }}>
-                <span className={s.codeHeadLetter} style={{ color: baseColor(b) }}>
+                <span className={s.codeHeadLetter} style={{ color: baseText(b) }}>
                   {b}
                 </span>
               </div>
@@ -160,7 +160,7 @@ export function CodeTable() {
             {ORDER.map((first, r) => (
               <div key={first} className={s.codeRowGroup}>
                 <div className={s.codeRowHead} data-hit={first === b1 || undefined} style={{ gridRow: r + 3, gridColumn: 2 }}>
-                  <span className={s.codeHeadLetter} style={{ color: baseColor(first) }}>
+                  <span className={s.codeHeadLetter} style={{ color: baseText(first) }}>
                     {first}
                   </span>
                 </div>
