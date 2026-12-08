@@ -215,19 +215,21 @@ function PairInfo({ index, onStep, hovering }: { index: number; onStep: (d: numb
           {index + 1}. báze, kodon {codon} <span className="mono">{codonSeq}</span>
         </dd>
       </dl>
-      {index === 19 ? (
-        <p className={s.pairNote}>
+      {/* všechny tři varianty textu v jedné buňce: panel má pořád stejnou výšku, takže řada párů pod ním
+          po klepnutí (a na počítači při najetí myší) neposkočí */}
+      <div className={s.pairTextBox}>
+        <p className={s.pairNote} data-off={index !== 19 || undefined} aria-hidden={index !== 19 || undefined}>
           Právě tady záměna A→T způsobuje <Term id="srpkovita-anemie">srpkovitou anémii</Term>: z <Term id="kodon">kodonu</Term> GAG
           (kyselina glutamová) je GTG (valin). V hotové bílkovině je to 6. <Term id="aminokyselina">aminokyselina</Term>, protože úvodní
           methionin se odstraní. <ChapterLink to="bilkoviny" /> · <ChapterLink to="mutace" />
         </p>
-      ) : (
-        <p className={s.pairHint}>
-          {bonds === 3
-            ? `${GC} drží pevněji než ${AT}. Pomáhá třetí můstek, ale ještě víc to, že se páry ${GC} silněji „lepí“ k sousedním párům nad sebou a pod sebou. Úseky bohaté na ${GC} se proto rozplétají hůř.`
-            : `${AT} drží slaběji než ${GC}: má jen dva můstky a slabší je i jeho „lepení“ k sousedním párům. Úseky bohaté na ${AT} se rozplétají snáz.`}
+        <p className={s.pairHint} data-off={index === 19 || bonds !== 3 || undefined} aria-hidden={index === 19 || bonds !== 3 || undefined}>
+          {`${GC} drží pevněji než ${AT}. Pomáhá třetí můstek, ale ještě víc to, že se páry ${GC} silněji „lepí“ k sousedním párům nad sebou a pod sebou. Úseky bohaté na ${GC} se proto rozplétají hůř.`}
         </p>
-      )}
+        <p className={s.pairHint} data-off={index === 19 || bonds !== 2 || undefined} aria-hidden={index === 19 || bonds !== 2 || undefined}>
+          {`${AT} drží slaběji než ${GC}: má jen dva můstky a slabší je i jeho „lepení“ k sousedním párům. Úseky bohaté na ${AT} se rozplétají snáz.`}
+        </p>
+      </div>
     </div>
   );
 }

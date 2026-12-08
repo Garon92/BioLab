@@ -249,6 +249,8 @@ export function PrintedGenome() {
   return (
     <Figure
       title="Kdybys knihovnu vytiskl"
+      // posuvníky nahoře: počet ikon knih pod nimi se mění a ovládání dole by při tažení ujíždělo
+      controlsPosition="top"
       controls={
         <>
           <Slider

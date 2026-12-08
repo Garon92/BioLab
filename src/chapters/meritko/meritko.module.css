@@ -531,3 +531,16 @@
     flex: none;
   }
 }
+
+/* popisky tlačítka v jedné buňce: šířka podle nejdelšího */
+.stackLabel {
+  display: inline-grid;
+}
+
+.stackLabel > * {
+  grid-area: 1 / 1;
+}
+
+.stackLabel > [data-off] {
+  visibility: hidden;
+}

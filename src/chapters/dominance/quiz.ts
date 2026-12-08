@@ -103,6 +103,13 @@ export function questionKey(q: QuizQuestion): string {
   return `${q.traitId}:${q.sex}:${q.mom}${q.dad}`;
 }
 
+/** Všechna vysvětlení, která u vlastnosti můžou padnout (obrázek podle nich vyhradí místo). */
+export function explainVariants(traitId: QuizTraitId): string[] {
+  const trait = quizTrait(traitId);
+  const sexes: Sex[] = ['F', 'M'];
+  return [...new Set(sexes.flatMap((sex) => possibleGenotypes(trait, sex).map((g) => explain(traitId, g, sex))))];
+}
+
 /** Krátké vysvětlení, proč má daný genotyp daný fenotyp. */
 export function explain(traitId: QuizTraitId, g: Genotype, sex: Sex): string {
   const trait = quizTrait(traitId);

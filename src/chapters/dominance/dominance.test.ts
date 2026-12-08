@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '@/lib/random';
 import { possibleGenotypes } from '@/lib/genetics/inheritance';
 import { SCENARIOS, SCENARIO_ORDER, fhLdlFold } from './scenarios';
-import { QUIZ_TRAITS, explain, makeQuestion, questionKey, quizTrait } from './quiz';
+import { QUIZ_TRAITS, explain, explainVariants, makeQuestion, questionKey, quizTrait } from './quiz';
 
 const total = (segs: { value: number }[]) => segs.reduce((s, x) => s + x.value, 0);
 
@@ -121,5 +121,18 @@ describe('polygenní model', () => {
     expect(heightDistribution(1, false).length).toBe(3);
     const env = heightDistribution(5, true);
     expect(env.reduce((a, b) => a + b.p, 0)).toBeGreaterThan(0.99);
+  });
+});
+
+describe('Urči fenotyp: vyhrazené místo pro vysvětlení', () => {
+  it('explainVariants obsahuje vysvětlení každé otázky, kterou kvíz může dát', () => {
+    const rng = createRng(11);
+    for (const t of QUIZ_TRAITS) {
+      const all = explainVariants(t);
+      for (let i = 0; i < 60; i++) {
+        const q = makeQuestion(rng, t);
+        expect(all).toContain(explain(t, q.genotype, q.sex));
+      }
+    }
   });
 });

@@ -14,6 +14,7 @@ import {
   QUIZ_TRAIT_LABEL,
   ZYGOSITY_LABEL,
   explain,
+  explainVariants,
   makeQuestion,
   questionKey,
   quizTrait,
@@ -81,6 +82,24 @@ function Verdict({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   );
 }
 
+/**
+ * Místo pro vysvětlení je vyhrazené už před odpovědí – na výšku nejdelšího, které u vlastnosti může
+ * padnout. Po odpovědi ani po dalším genotypu se tak otázky a tlačítka pod ním neposunou.
+ */
+function VerdictSlot({ texts, children }: { texts: readonly string[]; children: React.ReactNode }) {
+  return (
+    <div className={s.verdictSlot}>
+      {texts.map((t) => (
+        <p key={t} className={s.verdict} data-ghost aria-hidden="true">
+          <Icon name="check" size={16} />
+          <span>{t}</span>
+        </p>
+      ))}
+      {children ?? <p className={s.verdictWait}>Po odpovědi tu uvidíš vysvětlení.</p>}
+    </div>
+  );
+}
+
 export function PhenotypeQuiz() {
   const reduced = useReducedMotionPref();
   const rng = useRef(createRng(2024));
@@ -115,6 +134,8 @@ export function PhenotypeQuiz() {
   };
   const done = zyg !== null && pheno !== null;
   const why = useMemo(() => explain(q.traitId, q.genotype, q.sex), [q]);
+  const zygTexts = useMemo(() => q.zygosityOptions.map(zygosityExplain), [q.zygosityOptions]);
+  const whyTexts = useMemo(() => explainVariants(q.traitId), [q.traitId]);
   const person = trait.mode === 'x-linked' ? (q.sex === 'M' ? ' · muž' : ' · žena') : '';
 
   return (
@@ -183,7 +204,7 @@ export function PhenotypeQuiz() {
                   );
                 })}
               </div>
-              {zyg && <Verdict ok={zyg === q.zygosity}>{zygosityExplain(q.zygosity)}</Verdict>}
+              <VerdictSlot texts={zygTexts}>{zyg && <Verdict ok={zyg === q.zygosity}>{zygosityExplain(q.zygosity)}</Verdict>}</VerdictSlot>
             </div>
             <div className={s.quizQ}>
               <span className={s.quizQTitle}>2. Jaký bude fenotyp?</span>
@@ -197,11 +218,7 @@ export function PhenotypeQuiz() {
                   );
                 })}
               </div>
-              {pheno && (
-                <Verdict ok={pheno === q.phenotype.id}>
-                  {why}
-                </Verdict>
-              )}
+              <VerdictSlot texts={whyTexts}>{pheno && <Verdict ok={pheno === q.phenotype.id}>{why}</Verdict>}</VerdictSlot>
             </div>
             <div className={s.quizFoot}>
               {done && (

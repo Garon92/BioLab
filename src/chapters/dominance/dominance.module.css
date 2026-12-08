@@ -535,6 +535,27 @@
   color: var(--ink);
 }
 
+/* vyhrazené místo pro vysvětlení (výška podle nejdelšího možného) */
+.verdictSlot {
+  display: grid;
+}
+
+.verdictSlot > * {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.verdictSlot > [data-ghost] {
+  visibility: hidden;
+}
+
+.verdictWait {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
 .verdict svg {
   flex: none;
   margin-top: 2px;

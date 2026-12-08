@@ -168,6 +168,18 @@
   color: inherit;
 }
 
+.pairTextBox {
+  display: grid;
+}
+
+.pairTextBox > * {
+  grid-area: 1 / 1;
+}
+
+.pairTextBox > [data-off] {
+  visibility: hidden;
+}
+
 .statGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
