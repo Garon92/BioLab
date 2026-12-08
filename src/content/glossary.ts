@@ -473,6 +473,22 @@ const ENTRIES: GlossaryEntry[] = [
     chapter: 'dominance',
     aliases: ['zrzavost', 'zrzek', 'MC1R', 'barva vlasů'],
   },
+  {
+    id: 'albinismus',
+    term: 'Albinismus',
+    short: 'Vrozený nedostatek pigmentu melaninu v kůži, vlasech a očích. Nejčastější typy se dědí autozomálně recesivně: každé dítě dvou zdravých přenašečů ho má s pravděpodobností 25 %.',
+    more: 'Lidé s albinismem jsou citliví na slunce a hůř vidí, protože pigment chybí i v oku. Má ho asi 1 z 17 000–20 000 lidí, v některých oblastech Afriky výrazně víc.',
+    chapter: 'dominance',
+    aliases: ['albín', 'albíni'],
+  },
+  {
+    id: 'mendelovy-zakony',
+    term: 'Mendelovy zákony',
+    short: 'Pravidla dědičnosti, která Gregor Johann Mendel odvodil v Brně z křížení hrachu: potomci dvou čistých linií jsou všichni stejní, alely jednoho genu se rozcházejí do různých gamet a alely různých genů se kombinují nezávisle.',
+    more: 'Výsledky Mendel přednesl v roce 1865 a o rok později vydal tiskem; svět je docenil až v roce 1900. Třetí zákon platí jen pro geny, které leží na různých chromozomech nebo daleko od sebe – geny těsně vedle sebe se dědí spolu (genová vazba).',
+    chapter: 'dominance',
+    aliases: ['Mendel', 'Gregor Johann Mendel', 'Mendelova pravidla', 'mendelovská dědičnost', 'hrách'],
+  },
 
   // ── mutace ──
   {
@@ -1055,7 +1071,7 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'Příbuzenský sňatek',
     short: 'Partnerství pokrevních příbuzných, třeba bratrance a sestřenice. Zvyšuje šanci, že se u dítěte potkají dvě kopie téže vzácné recesivní alely od společného předka.',
     chapter: 'rodokmen',
-    aliases: ['příbuzenské sňatky', 'konsangvinita'],
+    aliases: ['příbuzenské sňatky', 'příbuzenství', 'příbuzní partneři', 'incest', 'konsangvinita'],
   },
   {
     id: 'polorody-sourozenec',
@@ -1378,6 +1394,14 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Zděděné značky na povrchu červených krvinek (A, B, D a další). Proti značkám AB0, které člověk nemá, má v plazmě protilátky – proto musí krev dárce k příjemci pasovat.',
     chapter: 'krevni-skupiny',
     aliases: ['AB0', 'krevní skupiny', 'transfuze', 'dárce krve', '0 negativní'],
+  },
+  {
+    id: 'test-otcovstvi',
+    term: 'Test otcovství',
+    short: 'Porovná DNA dítěte a možného otce zhruba na 20 místech genomu, kde se lidé hodně liší. Dítě má na každém místě jednu alelu od matky a jednu od otce – když muž nesedí na několika místech, otcem není.',
+    more: 'Shoda na všech místech potvrdí otcovství s pravděpodobností přes 99,99 %. Krevní skupiny otcovství potvrdit neumějí, jen někdy vyloučit: matka A a otec B mohou mít dítě s kteroukoli skupinou.',
+    chapter: 'krevni-skupiny',
+    aliases: ['otcovství', 'určení otcovství'],
   },
   {
     id: 'rh-faktor',
