@@ -972,3 +972,79 @@ h2[tabindex="-1"]:focus-visible {
   max-height: 240px;
   overflow: auto;
 }
+
+/* ── Tisk (Ctrl+P): jen obsah kapitoly ve světlých barvách, obrázky a otázky se netrhají ── */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  .bl-app {
+    display: block;
+  }
+
+  body::before,
+  .bl-sidebar,
+  .bl-topbar,
+  .bl-scrim,
+  .bl-skip,
+  .bl-pager {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .bl-main,
+  .bl-main__inner {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* mřížky kostry stránky jako obyčejný tok: obrázek, který se přelomí na další stránku,
+     pak neodsune text pod sebou přes sebe (v mřížce ho Chrome při tisku překryje) */
+  .bl-main__inner,
+  .bl-chapter,
+  .bl-chapter__body,
+  .bl-section {
+    display: block;
+  }
+
+  .bl-main__inner > * + *,
+  .bl-chapter > * + *,
+  .bl-chapter__body > * + * {
+    margin-top: var(--sp-8);
+  }
+
+  .bl-section > * + * {
+    margin-top: var(--sp-5);
+  }
+
+  /* obrázek bývá vyšší než stránka: blokové rozvržení se láme spolehlivěji než flex
+     a „nelámat“ by jen nechalo prázdnou půlku předchozí stránky */
+  .bl-figure {
+    display: block;
+    box-shadow: none;
+  }
+
+  .bl-callout,
+  .bl-check__item,
+  .bl-stat {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .bl-section__head,
+  .bl-figure__bar {
+    break-after: avoid;
+  }
+
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}

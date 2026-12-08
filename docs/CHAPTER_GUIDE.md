@@ -145,9 +145,14 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
 
 ## Rozvržení a přístupnost
 
-- Musí fungovat na šířce 390 px bez vodorovného posunu stránky. SVG s `viewBox` a
-  `width="100%"`; široké diagramy dej do `<Figure scroll>` nebo je na úzké obrazovce přeskládej
-  (`useElementSize`).
+- Musí fungovat na šířce 390 px bez vodorovného posunu stránky – a nic nesmí vyčnívat ani při
+  320 px (nejužší telefony, 400% lupa na počítači). SVG s `viewBox` a `width="100%"`; široké
+  diagramy dej do `<Figure scroll>` nebo je na úzké obrazovce přeskládej (`useElementSize`);
+  mřížky pevných políček (`repeat(10, 28px)`) na úzkém kontejneru zúž (`minmax(0, 28px)`).
+- Tisk (Ctrl+P) řeší `base.css` (`@media print`): bez lišty a panelu, vždy světlé barvy, kostra
+  stránky jako obyčejný tok. Vlastní blok, který se nemá přelomit mezi stránky (heslo, karta),
+  dostane v modulu `@media print { … break-inside: avoid; }` – celému obrázku ho nedávej, bývá
+  vyšší než stránka.
 - Struktura: `<ChapterShell>` → 3–6× `<Section title kicker intro>` → v každém krátká
   `<Prose>` (2–4 odstavce) + `<Figure>`; klíčové myšlenky v `<Callout kind="pointa">`;
   na konci oddíl se shrnutím (3–5 bodů) a odkazy `<ChapterLink to="…">` na navazující kapitoly.

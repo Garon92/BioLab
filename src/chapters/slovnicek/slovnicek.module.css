@@ -452,3 +452,10 @@
   font-size: var(--fs-sm);
   color: var(--ink-2);
 }
+
+/* tisk: heslo se nepřelomí mezi dvě stránky */
+@media print {
+  .entry {
+    break-inside: avoid;
+  }
+}
