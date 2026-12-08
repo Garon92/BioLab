@@ -139,7 +139,9 @@ const ENTRIES: GlossaryEntry[] = [
     id: 'telomera',
     term: 'Telomera',
     short: 'Ochranná čepička na konci chromozomu ze stovek až tisíců opakování sekvence TTAGGG.',
+    more: 'Při každém dělení buňky se telomery trochu zkrátí; když jsou příliš krátké, buňka se přestane dělit. Proto souvisejí se stárnutím. Kmenové buňky, buňky zárodečné linie a většina nádorových buněk je umějí prodlužovat enzymem telomerázou.',
     chapter: 'chromozomy',
+    aliases: ['telomery', 'telomeráza', 'stárnutí'],
   },
   {
     id: 'ramenka',
@@ -694,8 +696,9 @@ const ENTRIES: GlossaryEntry[] = [
     id: 'sdilena-dna',
     term: 'Sdílená DNA (IBD)',
     short: 'Podíl genomu, který dva příbuzní zdědili po stejném předkovi. Sourozenci ho mají v průměru 50 %, bratranci a sestřenice asi 12,5 %.',
+    more: 'Po každém prarodiči – dědovi i babičce – máš v průměru asi 25 % DNA. Jen v průměru: chromozomy se při tvorbě gamet promíchají jen několika crossing-overy, takže to může být třeba 20 nebo 30 % a každý sourozenec má podíl trochu jiný.',
     chapter: 'zajimavosti',
-    aliases: ['příbuznost', 'IBD'],
+    aliases: ['příbuznost', 'IBD', 'prarodič'],
   },
 
   // ── doplněno podle potřeb kapitol: buňka a chromozomy ──
@@ -1118,6 +1121,14 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Skupina lidí se společným předkem v čistě mateřské (mtDNA) nebo čistě otcovské (chromozom Y) linii, kterou poznáme podle sdílených mutací.',
     chapter: 'zajimavosti',
     aliases: ['předci', 'příjmení', 'původ'],
+  },
+  {
+    id: 'neandrtalci',
+    term: 'Neandrtálská DNA',
+    short: 'Lidé, jejichž předkové žili mimo Afriku, mají asi 1–2 % DNA od neandrtálců: naši předkové se s nimi zhruba před 50 000 lety křížili. Některé zděděné varianty dodnes ovlivňují třeba imunitu.',
+    more: 'Starou DNA z kostí neandrtálců přečetl tým Svanteho Pääba, který za to v roce 2022 dostal Nobelovu cenu. Kousky neandrtálské DNA mají i dnešní Afričané – lidé s neandrtálskými předky se zčásti vrátili do Afriky.',
+    chapter: 'zajimavosti',
+    aliases: ['neandrtálec', 'neandertálec', 'neandrtálci', 'Pääbo'],
   },
   {
     id: 'barrovo-telisko',

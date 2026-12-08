@@ -206,7 +206,7 @@ export default function Chapter() {
               id="gl-search"
               type="search"
               className={s.search}
-              placeholder="Hledej pojem, např. meioza"
+              placeholder="Hledej pojem nebo otázku"
               autoComplete="off"
               autoCapitalize="none"
               autoCorrect="off"
