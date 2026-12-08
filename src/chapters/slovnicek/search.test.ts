@@ -208,15 +208,25 @@ describe('překlepy a slova se stejným významem', () => {
   });
 
   it('otázka celou větou hledá podle slov, na kterých záleží („proč mám modré oči“)', () => {
-    expect(ids(searchTokens(GLOSSARY, 'proč mám modré oči'))[0]).toBe('barva-oci');
-    expect(ids(searchTokens(GLOSSARY, 'jak se dědí barva očí'))).toContain('barva-oci');
-    expect(ids(searchTokens(GLOSSARY, 'po kom mám krevní skupinu'))[0]).toBe('krevni-skupina');
-    expect(ids(searchTokens(GLOSSARY, 'kolik máme chromozomů')).length).toBeGreaterThan(0);
+    expect(ids(searchTokens('proč mám modré oči'))[0]).toBe('barva-oci');
+    expect(ids(searchTokens('jak se dědí barva očí'))).toContain('barva-oci');
+    expect(ids(searchTokens('po kom mám krevní skupinu'))[0]).toBe('krevni-skupina');
+    expect(ids(searchTokens('kolik máme chromozomů')).length).toBeGreaterThan(0);
     // dotaz, který celý něco najde, zůstane celý; dotaz jen ze slov otázky se nezahodí
-    expect(searchTokens(GLOSSARY, 'meioza 23')).toEqual(['meioza', '23']);
-    expect(searchTokens(GLOSSARY, 'co je')).toEqual(['co', 'je']);
+    expect(searchTokens('meioza 23')).toEqual(['meioza', '23']);
+    expect(searchTokens('co je')).toEqual(['co', 'je']);
     // překlep se opravuje jen ve slovech, na kterých záleží
     expect(correctTypos(GLOSSARY, 'proč mám chromozon')?.shown.toLowerCase()).toBe('chromozom');
+    // „jsou“ v popisu jiného pojmu nesmí zúžit výsledky
+    expect(ids(searchTokens('jsou dvojčata stejná'))).toContain('dvojcata');
+  });
+
+  it('dlouhá otázka, která celá nic nenajde, ukáže nejbližší pojmy bez obecných slov', () => {
+    const fix = correctTypos(GLOSSARY, 'může mít dítě jinou krevní skupinu než rodiče');
+    expect(fix).not.toBeNull();
+    expect(fix!.tokens).toEqual(expect.arrayContaining(['dite', 'krevni', 'skupinu']));
+    expect(ids(fix!.tokens).length).toBeGreaterThan(0);
+    expect(correctTypos(GLOSSARY, 'kdo určuje pohlaví dítěte')?.tokens).toEqual(['pohlavi', 'ditete']);
   });
 
   it('krevní skupina podle toho, jak se jí říká („0 negativní“, „Rh pozitivní“)', () => {

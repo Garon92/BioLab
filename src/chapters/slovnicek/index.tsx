@@ -58,7 +58,7 @@ export default function Chapter() {
 
   // překlep („chromozon“): když dotaz nic nenajde, hledá se nejbližší slovo z názvů pojmů
   const fix = useMemo(() => correctTypos(GLOSSARY, query), [query]);
-  const tokens = useMemo(() => fix?.tokens ?? searchTokens(GLOSSARY, query), [fix, query]);
+  const tokens = useMemo(() => fix?.tokens ?? searchTokens(query), [fix, query]);
   const searching = tokens.length > 0;
   const matching = useMemo(() => GLOSSARY.filter((e) => matches(e, tokens)), [tokens]);
   const visible = useMemo(() => (part === 'all' ? matching : matching.filter((e) => partOf(e) === part)), [matching, part]);

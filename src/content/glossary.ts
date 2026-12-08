@@ -1193,6 +1193,14 @@ const ENTRIES: GlossaryEntry[] = [
     aliases: ['IQ'],
   },
   {
+    id: 'cukrovka',
+    term: 'Cukrovka (diabetes)',
+    short: 'Oba hlavní typy mají dědičnou složku, ale nedědí se jako jeden gen. U typu 1 imunita zničí buňky, které tvoří inzulin, a hlavní roli hrají geny HLA; u typu 2 mnoho genů s malým účinkem a k tomu váha a pohyb.',
+    more: 'Kdo má rodiče nebo sourozence s cukrovkou typu 2, má vyšší riziko, ale zdravým životem ho může výrazně snížit. Vzácné formy (MODY, asi 1–2 % případů) způsobuje změna v jediném genu a dědí se dominantně.',
+    chapter: 'zapinani-genu',
+    aliases: ['diabetes', 'cukrovka typu 1', 'cukrovka typu 2', 'inzulin'],
+  },
+  {
     id: 'fenylketonurie',
     term: 'Fenylketonurie (PKU)',
     short: 'Recesivní dědičná porucha: tělo neumí odbourat aminokyselinu fenylalanin. Bez diety poškodí mozek, s dietou od prvních dnů života se dítě vyvíjí normálně. Proto se hledá u všech novorozenců.',

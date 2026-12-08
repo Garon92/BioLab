@@ -44,7 +44,7 @@ export function queryTokens(query: string): string[] {
 const QUESTION_WORDS = new Set(
   ('a i k o s u v z ze ve ke se si na do od po za pro pri pred pod nad bez mezi nebo ani ale je jsou jsem byt bude by ' +
     'jak jaky jaka jake jakou co proc kdy kde kdo kom koho cim kolik ktery ktera ktere kterou mam mame mas ma maji mit ' +
-    'muj moje me mi to ten ta ty tak uz jen tedy muze muzu mohu lze jestli zda li ' +
+    'muj moje me mi to ten ta ty tak uz jen tedy muze muzu mohu lze da jestli zda li nez jiny jina jine jinou ' +
     'dedi dedit zdedi zdedit zdedil zdedila dedicny dedicna dedicne dedicnou').split(' '),
 );
 
@@ -55,12 +55,11 @@ function coreIndexes(tokens: readonly string[]): number[] {
 }
 
 /**
- * Slova, podle kterých se hledá. Když celý dotaz nic nenajde, hledá se bez slov otázky
- * („proč mám modré oči“ → modré oči) – lidé se často ptají celou větou.
+ * Slova, podle kterých se hledá: dotaz bez slov otázky („proč mám modré oči“ → modré oči) –
+ * lidé se často ptají celou větou a „jsou“ nebo „mám“ by jinak muselo stát v popisu pojmu.
  */
-export function searchTokens(items: readonly GlossaryEntry[], query: string): string[] {
+export function searchTokens(query: string): string[] {
   const tokens = queryTokens(query);
-  if (items.some((e) => matches(e, tokens))) return tokens;
   return coreIndexes(tokens).map((i) => tokens[i]);
 }
 
@@ -101,7 +100,7 @@ export function stemVariants(token: string): string[] {
  */
 const SYNONYMS: readonly (readonly string[])[] = [
   ['nemoc', 'chorob', 'onemocn'],
-  ['lecb', 'lecen', 'terapi'],
+  ['lecb', 'lecen', 'terapi', 'vylec', 'lecit'],
   ['vlastnost', 'znak'],
 ];
 
@@ -203,16 +202,16 @@ export function editDistance(a: string, b: string, max: number): number {
  * Oprava překlepu, když dotaz nenajde nic: slovo dotazu, které samo nic nenajde, nahradí nejbližším
  * slovem z názvů pojmů a souvisejících slov („chromozon“ → „chromozom“, „punet“ → „Punnettův“).
  * Slovo musí mít aspoň 5 písmen; povolená je 1 úprava, u slov od 8 písmen 2. Porovnává se celé slovo
- * i jeho začátek stejně dlouhý jako dotaz nebo o písmeno delší (dotaz bývá useknutý). Vrátí opravená slova dotazu
- * a dotaz k zobrazení, nebo null, když není co opravit nebo oprava stejně nic nenajde.
+ * i jeho začátek stejně dlouhý jako dotaz nebo o písmeno delší (dotaz bývá useknutý). Když ani tak dotaz nic
+ * nenajde, vynechá obecnější slova. Vrátí slova, podle kterých se má hledat, a dotaz k zobrazení, nebo null,
+ * když dotaz něco najde sám nebo když nepomůže nic.
  */
 export function correctTypos(items: readonly GlossaryEntry[], query: string): { tokens: string[]; shown: string } | null {
+  // slova otázky („proč mám …“) se nehledají ani neopravují
   const all = queryTokens(query);
-  if (!all.length || items.some((e) => matches(e, all))) return null;
-  // slova otázky („proč mám …“) se neopravují; když bez nich dotaz něco najde, není co opravovat
   const core = coreIndexes(all);
   const tokens = core.map((i) => all[i]);
-  if (items.some((e) => matches(e, tokens))) return null;
+  if (!tokens.length || items.some((e) => matches(e, tokens))) return null;
   const vocab = new Map<string, string>();
   for (const e of items) {
     for (const name of [e.term, ...(e.aliases ?? [])]) {
@@ -249,9 +248,27 @@ export function correctTypos(items: readonly GlossaryEntry[], query: string): { 
     changed = true;
     return { token: best, shown: vocab.get(best) ?? best };
   });
-  const out = fixed.map((f) => f.token);
-  if (!changed || !items.some((e) => matches(e, out))) return null;
-  return { tokens: out, shown: fixed.map((f) => f.shown).join(' ') };
+  // dlouhá otázka („může mít dítě jinou krevní skupinu než rodiče“) málokdy sedí celá: hledá se podle největší
+  // skupiny jejích slov, která stojí pohromadě aspoň u jednoho pojmu; při shodě vyhrají delší slova
+  // (krátké „da“ najde začátkem slova skoro cokoli), pak ta, která najdou víc pojmů
+  const n = Math.min(fixed.length, 10);
+  const hitSets = fixed.slice(0, n).map((f) => new Set(items.filter((e) => matches(e, [f.token]))));
+  let best: number[] = [];
+  let bestScore = [0, 0, 0];
+  for (let mask = 1; mask < 1 << n; mask++) {
+    const idx = hitSets.flatMap((_, i) => (mask & (1 << i) ? [i] : []));
+    const hits = items.filter((e) => idx.every((i) => hitSets[i].has(e))).length;
+    if (!hits) continue;
+    const score = [idx.length, idx.reduce((sum, i) => sum + fixed[i].token.length, 0), hits];
+    const k = score.findIndex((v, j) => v !== bestScore[j]);
+    if (k >= 0 && score[k] > bestScore[k]) {
+      best = idx;
+      bestScore = score;
+    }
+  }
+  if (!best.length || (!changed && best.length === fixed.length)) return null;
+  const kept = best.map((i) => fixed[i]);
+  return { tokens: kept.map((f) => f.token), shown: kept.map((f) => f.shown).join(' ') };
 }
 
 /** Každé slovo fráze `a` má svůj tvar ve slovech `b`. */
