@@ -423,10 +423,10 @@
   font-weight: 700;
 }
 
+/* dlouhý popisek („bratranec z 2. kolena“) se při větším písmu nebo rozestupech zalomí, neusekne */
 .ladderLabel {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .ladderTrack {

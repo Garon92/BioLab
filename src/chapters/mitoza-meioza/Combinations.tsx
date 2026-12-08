@@ -155,8 +155,9 @@ export function Combinations() {
             {drawnText}
           </span>
           <div className="bl-grid">
-            <Stat value={`2${sup(n)}${NB}=${NB}${formatInt(total)}`} label="kombinací v jedné gametě" hint={`${n} ${plural(n, 'pár', 'páry', 'párů')}, každý se natočí 2 způsoby`} />
-            <Stat value={`2²³${NB}=${NB}${formatInt(FACTS.assortmentCombinations.value)}`} label="u člověka" hint="23 párů – a to ještě bez crossing-overu" />
+            {/* za rovnítkem se smí zalomit: velké číslo se při větším písmu nevejde na řádek */}
+            <Stat value={`2${sup(n)}${NB}= ${formatInt(total)}`} label="kombinací v jedné gametě" hint={`${n} ${plural(n, 'pár', 'páry', 'párů')}, každý se natočí 2 způsoby`} />
+            <Stat value={`2²³${NB}= ${formatInt(FACTS.assortmentCombinations.value)}`} label="u člověka" hint="23 párů – a to ještě bez crossing-overu" />
           </div>
         </div>
       </div>
