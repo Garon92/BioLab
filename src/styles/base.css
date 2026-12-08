@@ -595,6 +595,13 @@ h2[tabindex="-1"]:focus-visible {
   }
 }
 
+/* na telefonu stačí okraj stránky (16 px) – druhý vnitřní okraj by obrázkům bral ~20 px šířky */
+@media (max-width: 600px) {
+  .bl-main__inner {
+    padding-inline: 0;
+  }
+}
+
 @media (min-width: 961px) {
   .bl-scrim {
     display: none;

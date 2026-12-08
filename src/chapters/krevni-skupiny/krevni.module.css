@@ -68,6 +68,22 @@
   .matrix {
     border-spacing: 2px;
   }
+
+  .matrix td {
+    padding: 0;
+  }
+}
+
+/* nejužší telefony (a 400% lupa): 9 sloupců × 25 px se vejde i do 320 px */
+@media (max-width: 360px) {
+  .cellBtn {
+    width: 25px;
+    height: 25px;
+  }
+
+  .matrix th {
+    padding: 2px 1px;
+  }
 }
 
 .verdict {

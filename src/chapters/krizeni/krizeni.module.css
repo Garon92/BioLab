@@ -342,11 +342,14 @@
   background: var(--surface-2);
 }
 
+/* úzký displej: sloupce se plynule zúží (nejvýš 26 px) a symboly dětí se zmenší s nimi,
+   ať mřížka nikdy nevyčnívá z panelu */
 @container (max-width: 360px) {
   .babyGrid {
-    grid-template-columns: repeat(10, 26px);
+    grid-template-columns: repeat(10, minmax(0, 26px));
     gap: 2px;
     padding: 6px;
+    max-width: 100%;
   }
 }
 
@@ -359,8 +362,16 @@
 
 @container (max-width: 360px) {
   .babySlot {
-    width: 26px;
-    height: 26px;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+    min-width: 0;
+  }
+
+  .babySlot svg {
+    width: 100%;
+    max-width: 22px;
+    height: auto;
   }
 }
 
