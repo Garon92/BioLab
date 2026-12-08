@@ -95,6 +95,11 @@
   fill: var(--ink-2);
 }
 
+/* na telefonu je scéna zmenšená na 0,72 – popisek PAM zvětšíme, aby měl aspoň 10 px */
+.stageScroll .pamLabel {
+  font-size: 14px;
+}
+
 .cut {
   stroke: var(--bad);
   stroke-width: 2;

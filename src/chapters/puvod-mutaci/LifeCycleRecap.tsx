@@ -188,7 +188,7 @@ export function LifeCycleRecap() {
                       <LightningGlyph r={9} />
                     </g>
                     <circle cx={9} cy={-9} r={7.5} className={s.badgeNum} data-on={on(b.spot) || undefined} />
-                    <text x={9} y={-5.6} textAnchor="middle" className={s.badgeNumText} data-on={on(b.spot) || undefined}>
+                    <text x={9} y={-5.1} textAnchor="middle" className={s.badgeNumText} data-on={on(b.spot) || undefined}>
                       {b.spot}
                     </text>
                   </motion.g>

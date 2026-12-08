@@ -138,7 +138,7 @@ export function Relatedness() {
       overlay: p.id === 'ty' ? undefined : (
         <text
           y={4}
-          fontSize={r >= 0.1 || r === 0 ? 10.5 : 9.5}
+          fontSize={10.5}
           textAnchor="middle"
           style={{
             fill: strongFill ? 'var(--accent-ink)' : 'var(--ink)',

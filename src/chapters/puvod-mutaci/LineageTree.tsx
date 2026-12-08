@@ -469,13 +469,13 @@ export function LineageTree() {
                 d={`M${g.lane.kuze - g.w1 / 2 + 4} ${g.t.L1 + 44}v5H${g.lane.jatra + g.w1 / 2 - 4}v-5`}
                 className={s.groupBracket}
               />
-              <text x={(g.lane.kuze + g.lane.jatra) / 2} y={g.t.L1 + 64} fontSize={small - 1} textAnchor="middle" className={s.groupLabel}>
+              <text x={(g.lane.kuze + g.lane.jatra) / 2} y={g.t.L1 + 64} fontSize={small} textAnchor="middle" className={s.groupLabel}>
                 TĚLO · SOMATICKÉ BUŇKY
               </text>
-              <text x={g.lane.zarodecna} y={g.t.G + 52} fontSize={small - 1} textAnchor="middle" className={s.groupLabelGerm}>
+              <text x={g.lane.zarodecna} y={g.t.G + 52} fontSize={small} textAnchor="middle" className={s.groupLabelGerm}>
                 ZÁRODEČNÁ
               </text>
-              <text x={g.lane.zarodecna} y={g.t.G + 64} fontSize={small - 1} textAnchor="middle" className={s.groupLabelGerm}>
+              <text x={g.lane.zarodecna} y={g.t.G + 65} fontSize={small} textAnchor="middle" className={s.groupLabelGerm}>
                 LINIE
               </text>
             </g>

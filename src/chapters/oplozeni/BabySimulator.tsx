@@ -103,6 +103,8 @@ interface Layout {
   pGap: number;
   fontLabel: number;
   fontNum: number;
+  /** čísla v řadách dítěte – na telefonu je jich 12 na řádek, takže je na ně víc místa */
+  fontKidNum: number;
   mom: StripLayout;
   dad: StripLayout;
   egg: StripLayout;
@@ -175,7 +177,9 @@ function computeLayout(W: number, kidBlocks: number): Layout {
     pBarW: narrow ? 3.4 : 5.5,
     pGap: narrow ? 1.2 : 1.6,
     fontLabel: narrow ? 12 : 13,
-    fontNum: narrow ? 8.5 : 10.5,
+    // 23 sloupců vedle sebe: písmo podle šířky sloupce, aby se dvojciferná čísla nedotýkala
+    fontNum: narrow ? Math.min(10, Math.max(8.5, (W / 23) * 0.66)) : 10.5,
+    fontKidNum: 10.5,
     mom,
     dad,
     egg,
@@ -565,7 +569,7 @@ function KidRow({
             <g key={i}>
               <ChromBar clipId="" empty cx={cx - off} top={base - h} w={L.barW} h={h} cen={info.centromere} chromatid={[]} />
               <ChromBar clipId="" empty cx={cx + off} top={base - h} w={L.barW} h={h} cen={info.centromere} chromatid={[]} />
-              <text x={cx} y={block.numYs[block.rowOf[i]]} fontSize={L.fontNum} textAnchor="middle" style={{ fill: 'var(--ink-3)' }}>
+              <text x={cx} y={block.numYs[block.rowOf[i]]} fontSize={L.fontKidNum} textAnchor="middle" style={{ fill: 'var(--ink-3)' }}>
                 {i < 22 ? i + 1 : 'X?'}
               </text>
             </g>
@@ -599,7 +603,7 @@ function KidRow({
             <motion.text
               x={cx}
               y={block.numYs[row]}
-              fontSize={L.fontNum}
+              fontSize={L.fontKidNum}
               textAnchor="middle"
               className="tabular"
               style={{ fill: 'var(--ink-3)' }}
@@ -677,7 +681,7 @@ function SharedRow({
             ) : (
               <ChromBar clipId="" empty cx={cx + off} top={base - hR} w={L.barW} h={hR} cen={0.18} chromatid={[]} />
             )}
-            <text x={cx} y={block.numYs[row]} fontSize={L.fontNum} textAnchor="middle" className="tabular" style={{ fill: 'var(--ink-3)' }}>
+            <text x={cx} y={block.numYs[row]} fontSize={L.fontKidNum} textAnchor="middle" className="tabular" style={{ fill: 'var(--ink-3)' }}>
               {label}
             </text>
           </g>

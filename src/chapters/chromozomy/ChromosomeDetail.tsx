@@ -255,7 +255,8 @@ function BigVertical({ c, homologs, genes, gene, onGene }: BigProps) {
 function BigHorizontal({ c, homologs, genes, gene, onGene }: BigProps) {
   const VB_W = 330;
   const X0 = 16;
-  const L = 298;
+  // vpravo zbývá místo na „Mb“ i u většího písma pravítka (na telefonu je obrázek zmenšený)
+  const L = 294;
   const W = 16;
   const ys = homologs.length === 2 ? [46, 68] : [46];
   const bottom = ys[ys.length - 1] + W / 2 + 2;
@@ -278,12 +279,12 @@ function BigHorizontal({ c, homologs, genes, gene, onGene }: BigProps) {
         {rulerTicks(c.lengthMb).map((v) => (
           <g key={v}>
             <line x1={xOf(v)} x2={xOf(v)} y1={16} y2={20} strokeWidth={1} style={{ stroke: 'var(--axis)' }} />
-            <text x={xOf(v)} y={11} fontSize={9.5} textAnchor="middle" className={s.rulerText}>
+            <text x={xOf(v)} y={11} fontSize={10.5} textAnchor="middle" className={s.rulerText}>
               {formatInt(v)}
             </text>
           </g>
         ))}
-        <text x={X0 + L + 6} y={19.5} fontSize={9.5} className={s.rulerText}>
+        <text x={X0 + L + 6} y={19.5} fontSize={10.5} className={s.rulerText}>
           Mb
         </text>
         <text x={X0 + (c.centromere * L) / 2} y={33} fontSize={11.5} textAnchor="middle" className={s.armText}>
