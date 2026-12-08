@@ -11,6 +11,8 @@ import s from './slovnicek.module.css';
 type PartFilter = PartId | 'all';
 
 const SUGGESTIONS = ['alela', 'meióza', 'mutace', 'chromatida', 'telomera'];
+/** ukázkové otázky – hledání rozumí i celé větě */
+const ASK_EXAMPLES = ['proč mám modré oči', 'po kom mám krevní skupinu'];
 
 function partOf(e: GlossaryEntry): PartId | undefined {
   return e.chapter ? getChapter(e.chapter).part : undefined;
@@ -253,6 +255,28 @@ export default function Chapter() {
             </>
           )}
         </p>
+
+        {!searching && (
+          <p className={s.askHint}>
+            Ptát se můžeš i celou větou, třeba{' '}
+            {ASK_EXAMPLES.map((q, i) => (
+              <span key={q}>
+                {i > 0 && ' nebo '}
+                <button
+                  type="button"
+                  className={s.askLink}
+                  onClick={() => {
+                    setQuery(q);
+                    setPart('all');
+                  }}
+                >
+                  „{q}“
+                </button>
+              </span>
+            ))}
+            .
+          </p>
+        )}
 
         {!searching && (
           <nav ref={lettersRef} className={s.lettersBar} aria-label="Skok na písmeno">

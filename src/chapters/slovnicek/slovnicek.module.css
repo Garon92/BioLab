@@ -193,6 +193,32 @@
   color: var(--ink);
 }
 
+/* ukázkové otázky pod počtem pojmů – jen bez hledání; k počtu blíž než ostatní řádky */
+.askHint {
+  margin: calc(var(--sp-2) - var(--sp-4)) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.askLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .askLink:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
 /* řádek písmen zůstává přilepený pod hledáním – skákat jde odkudkoli */
 .lettersBar {
   position: sticky;
