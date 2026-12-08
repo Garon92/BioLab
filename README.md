@@ -3,7 +3,7 @@
 Interaktivní průvodce dědičností DNA u lidí. Od zoomu z celého těla až k bázím, přes
 dvoušroubovici, chromozomy, kopírování DNA a překlad genů na bílkoviny, až k meióze
 s crossing-overem, spermiím a vajíčkům, oplození, dominanci a recesivitě, Punnettovu čtverci,
-rodokmenům a mutacím – a nakonec k tomu, jak se geny zapínají, co s nimi dělá prostředí, co přečte
+rodokmenům, mutacím a rakovině – a nakonec k tomu, jak se geny zapínají, co s nimi dělá prostředí, co přečte
 test DNA a jak se alely šíří celou populací. Každá kapitola stojí na animacích a věcech, které si můžeš sám vyzkoušet.
 
 Aplikace běží na **https://garon92.github.io/BioLab/**.

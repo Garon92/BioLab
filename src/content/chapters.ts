@@ -193,11 +193,10 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     lead: 'Rakovina je nemoc genů, a přesto se většinou nedědí. Podívej se, jak z jedné buňky po několika mutacích vyroste nádor, proč se někomu sklon k rakovině dědí a co s tím mají společného kouření a slunce.',
     summary: 'Dva zásahy do jednoho genu, plyn a brzdy buňky, dědičná predispozice a mutace z prostředí.',
     load: () => import('../chapters/rakovina'),
-    draft: true,
   },
   {
     id: 'zajimavosti',
-    number: 15,
+    number: 16,
     part: 'navic',
     title: 'Zvláštní případy dědičnosti',
     lead: 'Mitochondrie jen od mámy, chromozom Y jen z otce na syna, jednovaječná a dvojvaječná dvojčata, mozaika z inaktivace X, kolik DNA sdílíš s příbuznými – a geny, u kterých záleží na tom, od kterého rodiče pocházejí.',
@@ -206,7 +205,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
   },
   {
     id: 'zapinani-genu',
-    number: 16,
+    number: 17,
     part: 'navic',
     title: 'Zapínání genů, prostředí a testy DNA',
     lead: 'Každá tvoje buňka nese stejnou DNA, a přesto jaterní buňka dělá něco úplně jiného než neuron. Podívej se, jak buňka geny zapíná a vypíná, proč o vlastnostech rozhodují geny spolu s prostředím a co doopravdy přečte test DNA.',
@@ -215,7 +214,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
   },
   {
     id: 'populace',
-    number: 17,
+    number: 18,
     part: 'navic',
     title: 'Jak se alely šíří populací',
     lead: 'Proč se recesivní nemoc drží v populaci, i když nemocní mají méně dětí? Jak se rozšířilo trávení mléka? Podívej se, jak se četnost alel mění náhodou i výběrem, a spočítej, kolik lidí je přenašečem.',

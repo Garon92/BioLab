@@ -1248,6 +1248,36 @@ const ENTRIES: GlossaryEntry[] = [
     chapter: 'populace',
     aliases: ['heterozygotní výhoda', 'vyvážený polymorfismus'],
   },
+
+  // ── mutace a rakovina ──
+  {
+    id: 'onkogen',
+    term: 'Onkogen',
+    short: 'Gen, jehož změněná verze pohání buňku k dělení – jako zaseknutý plyn. Stačí, když je změněná jedna ze dvou kopií. Příkladem je RAS.',
+    chapter: 'rakovina',
+    aliases: ['onkogeny', 'protoonkogen'],
+  },
+  {
+    id: 'nadorovy-supresor',
+    term: 'Nádorový supresor',
+    short: 'Gen, který buňku brzdí: zastaví dělení, třeba když je DNA poškozená. K nádoru přispěje, až když vypadnou obě kopie. Příklady: TP53, RB1, BRCA1.',
+    chapter: 'rakovina',
+    aliases: ['tumor supresor', 'supresorový gen'],
+  },
+  {
+    id: 'dvouzasahova-hypoteza',
+    term: 'Dvouzásahová hypotéza',
+    short: 'Nádor z nádorového supresoru vznikne, až mutace zasáhnou obě jeho kopie v jedné buňce. Kdo jednu poškozenou kopii zdědí, potřebuje jen jeden zásah navíc (Knudson 1971).',
+    chapter: 'rakovina',
+    aliases: ['Knudson', 'retinoblastom'],
+  },
+  {
+    id: 'brca',
+    term: 'BRCA1 a BRCA2',
+    short: 'Geny pro opravu poškozené DNA. Zděděná škodlivá varianta v jednom z nich výrazně zvyšuje riziko rakoviny prsu a vaječníků – onemocnět ale nositel nemusí.',
+    chapter: 'rakovina',
+    aliases: ['BRCA1', 'BRCA2'],
+  },
 ];
 
 /** Slovníček s českou typografií (nezlomitelné mezery v číslech a za předložkami). */

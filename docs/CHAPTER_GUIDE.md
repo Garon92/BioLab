@@ -63,7 +63,8 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   kapacitace regulace-genu exprese-genu transkripcni-faktor zesilovac laktaza heritabilita fenylketonurie
   novorozenecky-screening screening dna-cip sekvenovani exom referencni-genom nipt polygenni-skore methylace-dna
   snp pokryti fetalni-frakce prediktivni-hodnota amniocenteza biopsie-klku geneticke-poradenstvi
-  alelova-frekvence geneticky-drift prirozeny-vyber hardy-weinberg heterozygotni-vyhoda`.
+  alelova-frekvence geneticky-drift prirozeny-vyber hardy-weinberg heterozygotni-vyhoda onkogen nadorovy-supresor
+  dvouzasahova-hypoteza brca`.
   Chybějící pojem napiš obyčejným textem a nahlas ho v závěrečné zprávě.
 
 ## Odborná správnost (nejvyšší priorita)

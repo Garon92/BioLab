@@ -93,3 +93,159 @@
   font-size: var(--fs-xs);
   color: var(--ink-3);
 }
+
+/* ───────── plyn a brzdy ───────── */
+
+.gbLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .gbLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.genes {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.gene {
+  display: grid;
+  gap: 6px;
+}
+
+.geneTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.geneHint {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.copies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.copyBtn {
+  display: grid;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-display);
+  text-align: left;
+  cursor: pointer;
+}
+
+.copyBtn[data-bad] {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.copyLabel {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.copyState {
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+.result {
+  display: grid;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border-left: 4px solid var(--good);
+}
+
+.result[data-tone="warn"] {
+  border-left-color: var(--warn);
+}
+
+.result[data-tone="bad"] {
+  border-left-color: var(--bad);
+}
+
+.clone {
+  display: grid;
+  grid-template-columns: repeat(9, 18px);
+  gap: 4px;
+}
+
+.cloneCell {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--good);
+}
+
+.cloneCell[data-tone="warn"] {
+  background: var(--warn);
+}
+
+.cloneCell[data-tone="bad"] {
+  background: var(--bad);
+}
+
+.resultTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.resultText {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+/* ───────── dědičná predispozice ───────── */
+
+.riskStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  margin-block: var(--sp-2);
+}
+
+@media (max-width: 520px) {
+  .riskStats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: var(--prose-w);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-family: var(--font-display);
+}
