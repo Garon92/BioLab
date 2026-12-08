@@ -267,7 +267,7 @@ export function PedigreeChart({
               <motion.g
                 key={p.id}
                 initial={{ x: start.x, y: start.y, opacity: 0 }}
-                animate={{ x: p.x, y: p.y, opacity: p.dim ? 0.32 : 1 }}
+                animate={{ x: p.x, y: p.y, opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: dur * 0.4 } }}
                 transition={{ duration: dur, ease: EASE }}
               >
@@ -294,29 +294,34 @@ export function PedigreeChart({
                   onBlur={onHover ? () => onHover(null) : undefined}
                 >
                   <rect x={-half - 9} y={-half - 9} width={size + 18} height={size + 18 + labelLines.length * 6 * textScale} fill="transparent" />
-                  {p.dashedRing && <SymbolShape sex={p.sex} size={size} inflate={3.5} strokeWidth={1.5} dash="3 2.5" style={{ fill: 'none', stroke: p.dashedRing }} />}
-                  {p.ring && <SymbolShape sex={p.sex} size={size} inflate={5.5} strokeWidth={2.8} style={{ fill: 'none', stroke: p.ring }} />}
                   <g className={s.focusRing}>
                     <SymbolShape sex={p.sex} size={size} inflate={9} strokeWidth={2} dash="4 3" style={{ fill: 'none', stroke: 'var(--focus-ring)' }} />
                   </g>
-                  <Symbol sex={p.sex} size={size} fill={p.fill} fillOpacity={p.fillOpacity} dot={p.dot} strong={p.strong} />
-                  {labelLines.map((t, i) => (
-                    <text key={i} y={labelTop + i * lineGap} fontSize={labelSize} textAnchor="middle" className={s.personLabel}>
-                      {t}
-                    </text>
-                  ))}
-                  {p.sublabel !== undefined && p.sublabel !== null && (
-                    <text
-                      y={labelTop + labelLines.length * lineGap + 1}
-                      fontSize={11 * textScale}
-                      textAnchor="middle"
-                      className={s.personSub}
-                      style={p.sublabelColor ? { fill: p.sublabelColor } : undefined}
-                    >
-                      {p.sublabel}
-                    </text>
-                  )}
-                  {p.overlay}
+                  {/* ztlumený člověk: značka ustoupí do pozadí, jméno zůstane čitelné (kontrast ≈ 5 : 1) */}
+                  <motion.g initial={false} animate={{ opacity: p.dim ? 0.32 : 1 }} transition={{ duration: dur, ease: EASE }}>
+                    {p.dashedRing && <SymbolShape sex={p.sex} size={size} inflate={3.5} strokeWidth={1.5} dash="3 2.5" style={{ fill: 'none', stroke: p.dashedRing }} />}
+                    {p.ring && <SymbolShape sex={p.sex} size={size} inflate={5.5} strokeWidth={2.8} style={{ fill: 'none', stroke: p.ring }} />}
+                    <Symbol sex={p.sex} size={size} fill={p.fill} fillOpacity={p.fillOpacity} dot={p.dot} strong={p.strong} />
+                    {p.overlay}
+                  </motion.g>
+                  <motion.g initial={false} animate={{ opacity: p.dim ? 0.78 : 1 }} transition={{ duration: dur, ease: EASE }}>
+                    {labelLines.map((t, i) => (
+                      <text key={i} y={labelTop + i * lineGap} fontSize={labelSize} textAnchor="middle" className={s.personLabel}>
+                        {t}
+                      </text>
+                    ))}
+                    {p.sublabel !== undefined && p.sublabel !== null && (
+                      <text
+                        y={labelTop + labelLines.length * lineGap + 1}
+                        fontSize={11 * textScale}
+                        textAnchor="middle"
+                        className={s.personSub}
+                        style={p.sublabelColor ? { fill: p.sublabelColor } : undefined}
+                      >
+                        {p.sublabel}
+                      </text>
+                    )}
+                  </motion.g>
                 </g>
               </motion.g>
             );

@@ -14,7 +14,8 @@
   --line-strong: #bdb7d1;
   --ink: #191629;
   --ink-2: #47425e;
-  --ink-3: #6a6585;
+  /* nejsvětlejší text: aspoň 4,5 : 1 i na tónovaných podkladech (surface-3, accent-soft) */
+  --ink-3: #655f80;
 
   /* — akcent (Giemsova fialová) — */
   --accent: #7b2a91;
