@@ -150,9 +150,13 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   diagramy dej do `<Figure scroll>` nebo je na úzké obrazovce přeskládej (`useElementSize`);
   mřížky pevných políček (`repeat(10, 28px)`) na úzkém kontejneru zúž (`minmax(0, 28px)`).
 - Tisk (Ctrl+P) řeší `base.css` (`@media print`): bez lišty a panelu, vždy světlé barvy, kostra
-  stránky jako obyčejný tok. Vlastní blok, který se nemá přelomit mezi stránky (heslo, karta),
-  dostane v modulu `@media print { … break-inside: avoid; }` – celému obrázku ho nedávej, bývá
-  vyšší než stránka.
+  stránky jako obyčejný tok, barvy se tisknou i bez „grafiky na pozadí“. Tisková podoba
+  sdílených prvků (rámeček obrázku, skrytá tlačítka a přehrávač kroků) je v `components.css` –
+  načítá se po `base.css`, takže pravidla pro třídy komponent v `base.css` by přebil. Vlastní
+  blok, který se nemá přelomit mezi stránky (heslo, karta, nadpis s grafem), dostane v modulu
+  `@media print { … break-inside: avoid; }` – celému obrázku ho nedávej, bývá vyšší než stránka.
+  Tisk nepřepočítá rozměry spočítané v JS pro šířku obrazovky: SVG s `width={W}` proto v tisku
+  potřebuje `max-width: 100%; height: auto`, jinak se na užším papíře ořízne (viz rodokmen `.scroller`).
 - Struktura: `<ChapterShell>` → 3–6× `<Section title kicker intro>` → v každém krátká
   `<Prose>` (2–4 odstavce) + `<Figure>`; klíčové myšlenky v `<Callout kind="pointa">`;
   na konci oddíl se shrnutím (3–5 bodů) a odkazy `<ChapterLink to="…">` na navazující kapitoly.
