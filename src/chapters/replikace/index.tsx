@@ -1,6 +1,7 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatBp, formatInt } from '@/lib/format';
+import { CHECK } from './check';
 import { ErrorLayers } from './ErrorLayers';
 import { ForkFigure } from './ForkFigure';
 import { Generations } from './Generations';
@@ -144,6 +145,9 @@ export default function Chapter() {
         <p className={s.nextLinks}>
           Pokračuj: <ChapterLink to="mutace" /> · <ChapterLink to="puvod-mutaci" /> · <ChapterLink to="mitoza-meioza" />
         </p>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

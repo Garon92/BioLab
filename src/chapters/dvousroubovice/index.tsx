@@ -1,4 +1,5 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { CHECK } from './check';
 import { HelixFigure } from './helix/HelixFigure';
 import { NucleotideSteps } from './NucleotideSteps';
 import { PairingTester } from './PairingTester';
@@ -143,6 +144,9 @@ export default function Chapter() {
         <p className={s.nextLinks}>
           Pokračuj: <ChapterLink to="chromozomy" /> · <ChapterLink to="replikace" /> · <ChapterLink to="bilkoviny" />
         </p>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );
