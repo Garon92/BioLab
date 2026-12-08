@@ -995,3 +995,90 @@ button.bl-seq__base:hover {
   font-size: var(--fs-sm);
   color: var(--ink-2);
 }
+
+/* ───────── Rychlé hledání pojmů v postranním panelu ───────── */
+
+.bl-gsearch {
+  display: grid;
+  gap: var(--sp-2);
+  padding-inline: var(--sp-2);
+}
+
+.bl-gsearch__field {
+  position: relative;
+  display: block;
+}
+
+.bl-gsearch__icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.bl-gsearch__input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px 6px 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+}
+
+.bl-gsearch__input::placeholder {
+  color: var(--ink-3);
+}
+
+.bl-gsearch__input:focus {
+  outline: none;
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent);
+}
+
+.bl-gsearch__list {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bl-gsearch__item {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+
+.bl-gsearch__term {
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.bl-gsearch__short {
+  line-height: 1.45;
+}
+
+.bl-gsearch__link {
+  justify-self: start;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.bl-gsearch__empty {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}

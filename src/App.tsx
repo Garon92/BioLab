@@ -19,6 +19,7 @@ import { CHAPTERS, DEFAULT_CHAPTER, PARTS, getChapter, isChapterId, neighbours, 
 import { Icon } from './components/Icon';
 import { Segmented } from './components/controls';
 import { ChapterHead } from './components/layout';
+import { GlossarySearch } from './components/GlossarySearch';
 import { ReadChaptersContext, SectionNavStore, ShellContext, prefersReducedMotion, requestTitleFocus } from './components/sectionNav';
 import { readStorage, useMediaQuery, writeStorage } from './lib/hooks';
 import { watchCzechTypography } from './lib/typography';
@@ -401,7 +402,9 @@ export default function App() {
     [route, attempt, retry, Current],
   );
 
-  const readCount = CHAPTERS.filter((c) => read.has(c.id)).length;
+  // počítají se jen číslované kapitoly (bez Velkého obrazu a slovníčku), stejně jako na úvodní stránce
+  const numbered = CHAPTERS.filter((c) => c.number !== null);
+  const readCount = numbered.filter((c) => read.has(c.id)).length;
 
   return (
     <div className="bl-app" ref={appRef}>
@@ -456,13 +459,14 @@ export default function App() {
             <Icon name="close" size={20} />
           </button>
         </div>
+        <GlossarySearch onNavigate={() => closeNav(false)} />
         {readCount > 0 && (
           <p className="bl-progress">
             <span className="bl-progress__text">
-              Přečteno {readCount} z {CHAPTERS.length}
+              Přečteno {readCount} z {numbered.length} kapitol
             </span>
             <span className="bl-progress__bar" aria-hidden="true">
-              <span style={{ width: `${(readCount / CHAPTERS.length) * 100}%` }} />
+              <span style={{ width: `${(readCount / numbered.length) * 100}%` }} />
             </span>
           </p>
         )}
