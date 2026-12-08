@@ -11,7 +11,7 @@ export const CHECK: readonly CheckQuestion[] = [
     q: 'Kdo může dát červené krvinky komukoli?',
     options: ['AB+', '0−', 'A+'],
     correct: 1,
-    explain: 'Krvinky 0− nenesou značky A, B ani D, takže na ně nemá protilátky nikdo. AB+ je naopak univerzální příjemce krvinek.',
+    explain: 'Krvinky 0− nenesou značky A, B ani D, takže na ně nikdo nemá protilátky ze systémů AB0 a Rh. AB+ je naopak univerzální příjemce krvinek.',
   },
   {
     q: 'Proč dostávají Rh− těhotné ženy injekci anti-D?',
