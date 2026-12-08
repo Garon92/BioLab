@@ -863,6 +863,20 @@
 .codeInfoBody {
   display: grid;
   gap: 4px;
+  align-content: start;
+}
+
+/* panely všech kodonů v jedné buňce: výška podle nejdelšího, volby pod panelem neuskakují */
+.codeInfoBodyBox {
+  display: grid;
+}
+
+.codeInfoBodyBox > .codeInfoBody {
+  grid-area: 1 / 1;
+}
+
+.codeInfoBody[data-ghost] {
+  visibility: hidden;
 }
 
 .codeName {

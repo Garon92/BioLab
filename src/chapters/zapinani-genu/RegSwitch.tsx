@@ -71,6 +71,15 @@ function story(i: RegInputs): { title: string; text: string } {
   }
 }
 
+/** všechny možné příběhy – neviditelné kopie drží výšku textu, aby přepínače pod ním neuskakovaly */
+const ALL_STORIES = [
+  ...new Map(
+    [false, true]
+      .flatMap((open) => [false, true].flatMap((activator) => [false, true].map((repressor) => story({ open, activator, repressor }))))
+      .map((st) => [st.title + st.text, st]),
+  ).values(),
+];
+
 // ───────────────────────── polymerázy a mRNA (smyčka animace) ─────────────────────────
 
 function Transcribers({ g, mode, run, small }: { g: RegGeom; mode: PolMode; run: boolean; small: boolean }) {
@@ -405,9 +414,17 @@ export function RegSwitch() {
               Pořadí bází v genu: pořád stejné
             </span>
           </div>
-          <div className={s.story} aria-live="polite">
-            <span className={s.storyTitle}>{tell.title}</span>
-            <p className={s.storyText}>{tell.text}</p>
+          <div className={s.storyBox}>
+            {ALL_STORIES.map((g) => (
+              <div key={g.title + g.text} className={s.story} data-ghost aria-hidden="true">
+                <span className={s.storyTitle}>{g.title}</span>
+                <p className={s.storyText}>{g.text}</p>
+              </div>
+            ))}
+            <div className={s.story} aria-live="polite">
+              <span className={s.storyTitle}>{tell.title}</span>
+              <p className={s.storyText}>{tell.text}</p>
+            </div>
           </div>
         </div>
       </div>

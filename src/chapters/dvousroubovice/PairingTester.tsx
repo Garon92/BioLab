@@ -56,6 +56,9 @@ function verdictText(l: DnaBase, r: DnaBase, ev: PairEvaluation): { tone: 'good'
   }
 }
 
+/** všechny možné verdikty – neviditelné kopie drží výšku rámečku, aby volby pod ním po klepnutí neuskakovaly */
+const ALL_VERDICTS = [...new Map(DNA_BASES.flatMap((l) => DNA_BASES.map((r) => verdictText(l, r, evaluatePair(l, r)))).map((v) => [v.label + v.text, v])).values()];
+
 function Site({ x, y, atom }: { x: number; y: number; atom: string }) {
   if (!atom) {
     return <circle cx={x} cy={y} r={2.6} style={{ fill: 'var(--ink-3)' }} />;
@@ -246,9 +249,17 @@ export function PairingTester() {
               ↓ k malému žlábku
             </text>
           </svg>
-          <div className={s.verdict} aria-live="polite">
-            <Pill tone={v.tone}>{v.label}</Pill>
-            <span>{v.text}</span>
+          <div className={s.verdictBox}>
+            {ALL_VERDICTS.map((g) => (
+              <div key={g.label + g.text} className={s.verdict} data-ghost aria-hidden="true">
+                <Pill tone={g.tone}>{g.label}</Pill>
+                <span>{g.text}</span>
+              </div>
+            ))}
+            <div className={s.verdict} aria-live="polite">
+              <Pill tone={v.tone}>{v.label}</Pill>
+              <span>{v.text}</span>
+            </div>
           </div>
         </div>
 

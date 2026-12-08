@@ -358,6 +358,19 @@
   flex: 1 1 240px;
 }
 
+/* všechny verdikty v jedné buňce: rámeček má výšku toho nejdelšího a volby pod ním neuskakují */
+.verdictBox {
+  display: grid;
+}
+
+.verdictBox > .verdict {
+  grid-area: 1 / 1;
+}
+
+.verdict[data-ghost] {
+  visibility: hidden;
+}
+
 .matrixBlock {
   display: grid;
   gap: var(--sp-2);

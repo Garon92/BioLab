@@ -73,13 +73,16 @@ export function SelectionLab() {
               { value: 'rec', label: 'jen dvě kopie' },
             ]}
           />
-          <Switch id="sel-chance" label={`Přidat náhodu (${DRIFT_RUNS} populací po ${formatInt(DRIFT_N)} lidech)`} checked={chance} onChange={setChance} />
-          {/* až za přepínačem: v liště nadpisu by se lišta na telefonu zalomila a přepínač uskočil */}
-          {chance && (
-            <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())}>
-              Jiná náhoda
-            </Button>
-          )}
+          {/* až za přepínačem: v liště nadpisu by se lišta na telefonu zalomila a přepínač uskočil;
+              řádek má výšku tlačítka i bez něj, takže přepínač neposkočí ani na počítači */}
+          <div className={s.chanceRow}>
+            <Switch id="sel-chance" label={`Přidat náhodu (${DRIFT_RUNS} populací po ${formatInt(DRIFT_N)} lidech)`} checked={chance} onChange={setChance} />
+            {chance && (
+              <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())}>
+                Jiná náhoda
+              </Button>
+            )}
+          </div>
         </>
       }
       caption={`Alela začíná u 1 % lidí. Plná čára je průměrný vývoj v obrovské populaci, kde náhoda nehraje roli. Roky jsou přepočtené zhruba po ${YEARS_PER_GENERATION} letech na generaci.`}

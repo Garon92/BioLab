@@ -189,6 +189,12 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   vyprávění na výšku nejdelšího kroku. Scéna nad ním má mít stejnou výšku ve všech krocích
   (rezervuj místo pro to, co přibude později). Ovládání, které se objeví až v jednom kroku, patří
   pod přehrávač (Figure `controls` dole), ne nad scénu.
+- Totéž platí pro přepínače, volby a posuvníky: nad nimi se po klepnutí nesmí měnit výška textu ani
+  panelu. Text, který se mění podle volby (verdikt, popis, popisek obrázku), vykresli ve všech
+  variantách do jedné buňky mřížky (`grid-area: 1 / 1`): neaktivní mají `visibility: hidden` a
+  `aria-hidden`, rámeček má výšku nejdelší varianty. Volba, na které závisí ostatní ovládání (typ
+  dědičnosti), patří nad ně. Vedlejší panel vedle scény zarovnej nahoru, ne na střed.
+  Kontrola: na šířce 390 px klepni na každou volbu – prvek pod prstem musí zůstat na místě.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.
 

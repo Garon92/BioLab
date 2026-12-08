@@ -131,3 +131,12 @@
   gap: var(--sp-2) var(--sp-5);
   font-family: var(--font-display);
 }
+
+/* přepínač náhody s tlačítkem Jiná náhoda: stálá výška řádku (malé tlačítko má 30 px) */
+.chanceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  min-height: 30px;
+}

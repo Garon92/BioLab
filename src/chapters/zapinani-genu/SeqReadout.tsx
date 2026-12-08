@@ -238,9 +238,17 @@ export function SeqReadout() {
               { value: 'genom', label: 'Celý genom' },
             ]}
           />
-          <p className={s.rdLead} aria-live="polite">
-            <strong>{TEST_LABEL[test]}.</strong> {TEST_INFO[test].lead}
-          </p>
+          {/* texty všech testů v jedné buňce: výška podle nejdelšího, volba testu vedle ní neposkočí */}
+          <div className={s.rdLeadBox}>
+            {(Object.keys(TEST_INFO) as SeqTest[]).map((t) => (
+              <p key={t} className={s.rdLead} data-ghost aria-hidden="true">
+                <strong>{TEST_LABEL[t]}.</strong> {TEST_INFO[t].lead}
+              </p>
+            ))}
+            <p className={s.rdLead} aria-live="polite">
+              <strong>{TEST_LABEL[test]}.</strong> {TEST_INFO[test].lead}
+            </p>
+          </div>
         </div>
 
         <div ref={ref} className={s.rdScene}>

@@ -298,13 +298,24 @@
   flex: none;
 }
 
-.story {
+/* všechny příběhy v jedné buňce: výška podle nejdelšího, přepínače pod obrázkem neuskakují */
+.storyBox {
   display: grid;
-  gap: 4px;
   flex: 999 1 300px;
   min-width: 0;
-  min-height: 6.2em;
   max-width: 62ch;
+}
+
+.story {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-height: 6.2em;
+}
+
+.story[data-ghost] {
+  visibility: hidden;
 }
 
 .storyTitle {

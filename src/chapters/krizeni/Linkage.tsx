@@ -198,14 +198,18 @@ export function GameteLab({ st, onChange }: { st: LinkState; onChange: (s: LinkS
       title="Gamety rodiče AaBb"
       controlsPosition="top"
       controls={<LinkControls st={st} onChange={onChange} idPrefix="gl" />}
+      // popisek pro oba režimy v jedné buňce: když se režim přepne (i v obrázku níž), nic pod ním neposkočí
       caption={
-        <>
-          {linked
-            ? 'Rodič zdědil alely A a B spolu na jednom chromozomu od své matky (růžově), alely a a b na homologním chromozomu od svého otce (modře). V meióze se homology spárují a dvě nesesterské chromatidy (tady ty vnitřní) si můžou vyměnit kus.'
-            : 'Rodič zdědil alely A a B od své matky (růžově), alely a a b od svého otce (modře) – každý gen leží na jiném páru chromozomů. Každý pár se v meióze rozchází nezávisle na tom druhém.'}{' '}
-          Víc v kapitole{' '}
-          <ChapterLink to="meioza" />.
-        </>
+        <span className={s.capStack}>
+          {[true, false].map((on) => (
+            <span key={String(on)} data-off={on !== linked || undefined} aria-hidden={on !== linked || undefined}>
+              {on
+                ? 'Rodič zdědil alely A a B spolu na jednom chromozomu od své matky (růžově), alely a a b na homologním chromozomu od svého otce (modře). V meióze se homology spárují a dvě nesesterské chromatidy (tady ty vnitřní) si můžou vyměnit kus.'
+                : 'Rodič zdědil alely A a B od své matky (růžově), alely a a b od svého otce (modře) – každý gen leží na jiném páru chromozomů. Každý pár se v meióze rozchází nezávisle na tom druhém.'}{' '}
+              Víc v kapitole <ChapterLink to="meioza" />.
+            </span>
+          ))}
+        </span>
       }
     >
       <div className={s.cq}>

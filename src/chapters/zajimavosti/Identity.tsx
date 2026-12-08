@@ -86,17 +86,17 @@ export function IdentityGrid() {
           <span className={s.bigNumber}>
             {diffs}&nbsp;z&nbsp;{formatInt(1000)}
           </span>
-          {pair === 'human' ? (
-            <p className={s.relText}>
+          {/* oba texty v jedné buňce: přepínač pod nimi neposkočí */}
+          <div className={s.relStack}>
+            <p className={s.relText} data-off={pair !== 'human' || undefined} aria-hidden={pair !== 'human' || undefined}>
               Dva nepříbuzní lidé se liší zhruba v každé tisící bázi – {FACTS.humanVariation.text}. Každý čtvereček je jedna báze. Odlišných míst
               oproti referenčnímu lidskému genomu najdeš u typického člověka {FACTS.variantsPerGenome.text.replace(/[\s ]míst$/, '')}.
             </p>
-          ) : (
-            <p className={s.relText}>
+            <p className={s.relText} data-off={pair === 'human' || undefined} aria-hidden={pair === 'human' || undefined}>
               Ve srovnatelných úsecích je shoda se šimpanzem {FACTS.chimpIdentity.text}, když počítáme jen záměny jednotlivých bází. Když se
               započítají i vložené a chybějící úseky (inzerce a delece), je shoda menší.
             </p>
-          )}
+          </div>
           <p className={s.relNote}>
             „Sdílená DNA“ u příbuzných počítá něco jiného: kolik úseků jste zdědili po stejném předkovi. Se sourozencem sdílíš takhle asi polovinu
             genomu – a přitom máš i se zcela cizím člověkem {formatPercent(1 - FACTS.humanVariation.value, 1)} bází stejných.

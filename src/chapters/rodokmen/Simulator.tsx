@@ -181,6 +181,19 @@ export function PedigreeSimulator() {
       }
       controls={
         <>
+          {/* typ dědičnosti nahoře: mění volby rodičů a přepínače pod sebou, sám ale zůstane na místě */}
+          <div className={s.modeRow}>
+            <Segmented
+              label="Typ dědičnosti"
+              value={mode}
+              onChange={(v) => {
+                setMode(v);
+                setSelected(null);
+              }}
+              options={MODE_OPTIONS}
+            />
+            <p className={s.traitNote}>{MODE_NOTE[mode]}</p>
+          </div>
           <div className={s.founderRow}>
             <Segmented label="Otec (I-1)" value={gkey(founders[mode].father)} onChange={(v) => setFounder('father', v.split(','))} options={founderOptions('father')} />
             <Segmented label="Matka (I-2)" value={gkey(founders[mode].mother)} onChange={(v) => setFounder('mother', v.split(','))} options={founderOptions('mother')} />
@@ -205,18 +218,6 @@ export function PedigreeSimulator() {
       }
     >
       <div className={s.stageStack} ref={stageRef}>
-        <div className={s.modeRow}>
-          <Segmented
-            label="Typ dědičnosti"
-            value={mode}
-            onChange={(v) => {
-              setMode(v);
-              setSelected(null);
-            }}
-            options={MODE_OPTIONS}
-          />
-          <p className={s.traitNote}>{MODE_NOTE[mode]}</p>
-        </div>
         {/* strom se vykreslí, až je známá šířka panelu (ještě před prvním vykreslením na obrazovku) –
             jinak by se při načtení na telefonu viditelně přeskládal do hustšího rozvržení */}
         {panelWidth > 0 && (

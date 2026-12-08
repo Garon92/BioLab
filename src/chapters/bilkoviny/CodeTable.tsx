@@ -58,6 +58,54 @@ function gridPos(codon: string): { row: number; col: number } {
   return { row: ORDER.indexOf(b1) * 4 + ORDER.indexOf(b3), col: ORDER.indexOf(b2) };
 }
 
+/** popis kodonu v panelu vedle tabulky */
+function describeCodon(codon: string): string {
+  const aa = codonToAa(codon)!;
+  if (codon === START_CODON)
+    return 'Start kodon: tady ribozom začíná číst. Uprostřed genu znamená AUG prostě methionin – jiný kodon pro něj není.';
+  if (aa.code1 === '*') return 'Stop kodon: žádná tRNA na něj nepasuje a překlad tady končí. Stop kodony jsou tři: UAA, UAG a UGA.';
+  const name = `${aa.nameCs[0].toUpperCase()}${aa.nameCs.slice(1)}`;
+  const inBlock = ORDER.filter((c) => GENETIC_CODE[codon.slice(0, 2) + c] === aa.code1).length;
+  const elsewhere = codonsFor(aa.code1).length > inBlock ? ' Další kodony má v jiném políčku tabulky.' : '';
+  if (inBlock === 4) return `Na třetí bázi tady nezáleží: všechny čtyři kodony v políčku znamenají ${aa.code3}. Každá záměna třetí báze je tichá mutace.${elsewhere}`;
+  if (inBlock === 3) return 'Tři ze čtyř kodonů v políčku znamenají isoleucin, jen AUG je methionin.';
+  if (inBlock === 2)
+    return `${name} má v tomto políčku dva kodony, liší se jen třetí bází. Záměna mezi nimi je tichá, jiná změna třetí báze už aminokyselinu změní.${elsewhere}`;
+  return `${name} má jediný kodon – záměna kterékoli jeho báze aminokyselinu změní.`;
+}
+
+/** obsah panelu pro jeden kodon (bez onChoose jen neviditelná kopie, která drží výšku) */
+function CodonInfo({ codon, onChoose }: { codon: string; onChoose?: (c: string) => void }) {
+  const aa = codonToAa(codon)!;
+  const isStop = aa.code1 === '*';
+  const synonyms = codonsFor(aa.code1);
+  return (
+    <>
+      <strong className={s.codeName}>{isStop ? 'STOP – konec bílkoviny' : aa.nameCs}</strong>
+      {!isStop && (
+        <span className={s.codeMeta}>
+          {aa.code3} · {aa.code1} · {AA_KIND_LABEL[aa.kind]}
+          {codon === START_CODON && ' · START'}
+        </span>
+      )}
+      <p className={s.codeDesc}>{describeCodon(codon)}</p>
+      <div className={s.codeSyn}>
+        <span className={s.codeSynLabel}>
+          {isStop ? 'Stop kodony:' : `${aa.code3} kóduje ${countLabel(synonyms.length, 'kodon', 'kodony', 'kodonů')}:`}
+        </span>
+        {synonyms.map((c) => (
+          <button key={c} type="button" className={s.synChip} data-on={c === codon || undefined} tabIndex={onChoose ? undefined : -1} onClick={onChoose && (() => onChoose(c))}>
+            {c}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** kodony s různým obsahem panelu – jejich neviditelné kopie drží výšku panelu, aby volby pod ním neuskakovaly */
+const GHOST_CODONS = [...new Map(Object.keys(GENETIC_CODE).map((c) => [`${GENETIC_CODE[c]}|${describeCodon(c)}|${c === START_CODON}`, c])).values()];
+
 export function CodeTable() {
   const [selected, setSelected] = useState('AUG');
   const [hover, setHover] = useState<string | null>(null);
@@ -120,20 +168,6 @@ export function CodeTable() {
     const bottom = window.innerHeight - 8;
     if (r.top < top) window.scrollBy({ top: r.top - top });
     else if (r.bottom > bottom) window.scrollBy({ top: r.bottom - bottom });
-  };
-
-  const describe = () => {
-    if (shown === START_CODON)
-      return 'Start kodon: tady ribozom začíná číst. Uprostřed genu znamená AUG prostě methionin – jiný kodon pro něj není.';
-    if (isStop) return 'Stop kodon: žádná tRNA na něj nepasuje a překlad tady končí. Stop kodony jsou tři: UAA, UAG a UGA.';
-    const name = `${aa.nameCs[0].toUpperCase()}${aa.nameCs.slice(1)}`;
-    const inBlock = ORDER.filter((c) => GENETIC_CODE[shown.slice(0, 2) + c] === aa.code1).length;
-    const elsewhere = synonyms.size > inBlock ? ' Další kodony má v jiném políčku tabulky.' : '';
-    if (inBlock === 4) return `Na třetí bázi tady nezáleží: všechny čtyři kodony v políčku znamenají ${aa.code3}. Každá záměna třetí báze je tichá mutace.${elsewhere}`;
-    if (inBlock === 3) return 'Tři ze čtyř kodonů v políčku znamenají isoleucin, jen AUG je methionin.';
-    if (inBlock === 2)
-      return `${name} má v tomto políčku dva kodony, liší se jen třetí bází. Záměna mezi nimi je tichá, jiná změna třetí báze už aminokyselinu změní.${elsewhere}`;
-    return `${name} má jediný kodon – záměna kterékoli jeho báze aminokyselinu změní.`;
   };
 
   return (
@@ -259,24 +293,14 @@ export function CodeTable() {
             </span>
             <AaChip aa={aa} size="lg" />
           </div>
-          <div className={s.codeInfoBody}>
-            <strong className={s.codeName}>{isStop ? 'STOP – konec bílkoviny' : aa.nameCs}</strong>
-            {!isStop && (
-              <span className={s.codeMeta}>
-                {aa.code3} · {aa.code1} · {AA_KIND_LABEL[aa.kind]}
-                {shown === START_CODON && ' · START'}
-              </span>
-            )}
-            <p className={s.codeDesc}>{describe()}</p>
-            <div className={s.codeSyn}>
-              <span className={s.codeSynLabel}>
-                {isStop ? 'Stop kodony:' : `${aa.code3} kóduje ${countLabel(synonyms.size, 'kodon', 'kodony', 'kodonů')}:`}
-              </span>
-              {[...synonyms].map((c) => (
-                <button key={c} type="button" className={s.synChip} data-on={c === shown || undefined} onClick={() => choose(c)}>
-                  {c}
-                </button>
-              ))}
+          <div className={s.codeInfoBodyBox}>
+            {GHOST_CODONS.map((c) => (
+              <div key={c} className={s.codeInfoBody} data-ghost aria-hidden="true">
+                <CodonInfo codon={c} />
+              </div>
+            ))}
+            <div className={s.codeInfoBody}>
+              <CodonInfo codon={shown} onChoose={choose} />
             </div>
           </div>
 

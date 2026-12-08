@@ -635,3 +635,27 @@
     gap: var(--sp-2);
   }
 }
+
+/* varianty textu v jedné buňce (výška podle delší), aby ovládání pod nimi neposkočilo */
+.relStack,
+.xiCellsBox {
+  display: grid;
+  min-width: 0;
+}
+
+.relStack > *,
+.xiCellsBox > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.relStack > [data-off],
+.xiCellsBox > [data-off] {
+  visibility: hidden;
+}
+
+.xiCellsBox {
+  flex: 1 1 200px;
+  min-width: 180px;
+  align-items: end;
+}

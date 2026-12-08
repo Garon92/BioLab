@@ -1266,3 +1266,16 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
+
+.rdLeadBox {
+  display: grid;
+  min-width: 0;
+}
+
+.rdLeadBox > .rdLead {
+  grid-area: 1 / 1;
+}
+
+.rdLead[data-ghost] {
+  visibility: hidden;
+}

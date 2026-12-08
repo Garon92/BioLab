@@ -285,24 +285,26 @@ export function XInactivation() {
           ) : (
             <Switch id="xi-carrier" label="Matčin X nese alelu hemofilie" checked={carrier} onChange={setCarrier} />
           )}
-          {single ? (
-            // kocour XY nemá co umlčet – místo posuvníku, který by nic neměnil, jen vysvětlení
-            <div className="bl-field" style={{ minWidth: 180, flex: '1 1 200px' }}>
+          {/* kocour XY nemá co umlčet – místo posuvníku jen vysvětlení. Obojí leží v jedné buňce, aby řádek
+              ovládání měl pořád stejnou výšku a volby v něm po přepnutí neposkočily. */}
+          <div className={s.xiCellsBox}>
+            <div className="bl-field" data-off={!single || undefined} aria-hidden={!single || undefined}>
               <span className="bl-field__label">Buněk v zárodku při umlčení</span>
               <span className="bl-field__hint">Kocour XY má jen jeden X, v zárodku se nic neumlčuje – na počtu buněk tu nezáleží.</span>
             </div>
-          ) : (
-            <Slider
-              id="xi-cells"
-              label="Buněk v zárodku při umlčení"
-              min={2}
-              max={6}
-              value={exp}
-              onChange={setExp}
-              format={(v) => `${2 ** v}\u00a0${plural(2 ** v, 'buňka', 'buňky', 'buněk')}`}
-              hint="u člověka se odhaduje jen asi 6–16 buněk"
-            />
-          )}
+            <div data-off={single || undefined} aria-hidden={single || undefined}>
+              <Slider
+                id="xi-cells"
+                label="Buněk v zárodku při umlčení"
+                min={2}
+                max={6}
+                value={exp}
+                onChange={setExp}
+                format={(v) => `${2 ** v}\u00a0${plural(2 ** v, 'buňka', 'buňky', 'buněk')}`}
+                hint="u člověka se odhaduje jen asi 6–16 buněk"
+              />
+            </div>
+          </div>
         </>
       }
     >

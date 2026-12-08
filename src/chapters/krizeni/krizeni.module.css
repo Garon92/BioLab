@@ -853,3 +853,16 @@
   color: var(--origin-dad-ink);
   border-radius: 11px 999px 999px 11px;
 }
+
+/* popisek pro oba režimy v jedné buňce (výška podle delšího) */
+.capStack {
+  display: grid;
+}
+
+.capStack > * {
+  grid-area: 1 / 1;
+}
+
+.capStack > [data-off] {
+  visibility: hidden;
+}

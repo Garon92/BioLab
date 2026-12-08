@@ -590,7 +590,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--sp-5);
-  align-items: center;
+  /* panel nahoře, ne vystředěný: přibylá položka legendy by jinak posunula přepínač nad ní */
+  align-items: start;
 }
 
 @container (max-width: 640px) {
@@ -649,9 +650,21 @@
   min-width: 150px;
 }
 
-.polyText {
+.polyTextBox {
+  display: grid;
   flex: 1 1 260px;
   max-width: 60ch;
+}
+
+.polyTextBox > .polyText {
+  grid-area: 1 / 1;
+}
+
+.polyTextBox > [data-off] {
+  visibility: hidden;
+}
+
+.polyText {
   font-size: var(--fs-base);
   line-height: 1.5;
   color: var(--ink);
