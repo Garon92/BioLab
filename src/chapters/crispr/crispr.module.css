@@ -1,7 +1,29 @@
 /* Úpravy genů a CRISPR */
 
 .stage {
+  position: relative;
   min-width: 0;
+}
+
+/* 5′ / 3′ ve vlastním sloupci vlevo od posuvné scény (telefon); top je účaří řádku v px */
+.endsOverlay {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+.endsOverlay span {
+  position: absolute;
+  left: 0;
+  transform: translateY(-0.78em);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+.endsOverlay + .stageScroll {
+  margin-left: 20px;
 }
 
 /* zeslabené okraje: DNA pokračuje dál do stran a scénou jde posunout prstem */

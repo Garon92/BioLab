@@ -99,6 +99,13 @@ export function Scissors() {
       caption="Úsek skutečné kódující sekvence genu HBB se srpkovitou mutací (c.20A>T, kodon GTG). Vodicí RNA je doplňkem horního vlákna, PAM leží na spodním. Ve skutečnosti se vlákna v místě cíle rozpletou."
     >
       <div ref={ref} className={s.stage}>
+        {/* na telefonu se scéna posouvá a konce vláken leží mimo ni – směr vláken ukážeme u levého okraje */}
+        {narrow && (
+          <div className={s.endsOverlay} aria-hidden="true">
+            <span style={{ top: ROW.top * NARROW_SCALE }}>5′</span>
+            <span style={{ top: ROW.bottom * NARROW_SCALE }}>3′</span>
+          </div>
+        )}
         <div ref={scrollRef} className={narrow ? s.stageScroll : undefined}>
           <svg
             viewBox={`-8 0 ${W + 16} ${step >= 3 ? 200 : 136}`}
