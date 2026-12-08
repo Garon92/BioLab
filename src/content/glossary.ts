@@ -591,6 +591,7 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'Inaktivace X',
     short: 'U žen se v každé buňce raného embrya náhodně umlčí jeden ze dvou chromozomů X. Tělo je pak mozaikou buněk s aktivním X od matky nebo od otce.',
     chapter: 'zajimavosti',
+    aliases: ['želvovinová kočka'],
   },
   {
     id: 'par',
@@ -1045,6 +1046,7 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'Haploskupina',
     short: 'Skupina lidí se společným předkem v čistě mateřské (mtDNA) nebo čistě otcovské (chromozom Y) linii, kterou poznáme podle sdílených mutací.',
     chapter: 'zajimavosti',
+    aliases: ['předci', 'příjmení', 'původ'],
   },
   {
     id: 'barrovo-telisko',

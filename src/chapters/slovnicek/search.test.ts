@@ -147,6 +147,8 @@ describe('pořadí výsledků hledání', () => {
     expect(rankByMatch(GLOSSARY, queryTokens('rakoviny'))[0].entry.id).toBe('rakovina');
     expect(rankByMatch(GLOSSARY, queryTokens('kouření'))[0].entry.id).toBe('mutagen');
     expect(rankByMatch(GLOSSARY, queryTokens('věk otce'))[0].entry.id).toBe('de-novo');
+    expect(rankByMatch(GLOSSARY, queryTokens('želvovinová kočka'))[0].entry.id).toBe('x-inaktivace');
+    expect(rankByMatch(GLOSSARY, queryTokens('předci'))[0].entry.id).toBe('haploskupina');
   });
   it('krátké slovo hledá jen na začátku slov („UV“ ≠ „Downův“, „lék“ ≠ „mléko“)', () => {
     const ids = (q: string) => rankByMatch(GLOSSARY, queryTokens(q)).map((x) => x.entry.id);
