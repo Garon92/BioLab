@@ -1095,6 +1095,32 @@ button.bl-seq__base:hover {
   color: var(--ink-3);
 }
 
+/* ───────── Tisk ───────── */
+
+@media print {
+  /* obrázek bývá vyšší než stránka: blokové rozvržení se láme spolehlivěji než flex
+     a „nelámat“ by jen nechalo prázdnou půlku předchozí stránky.
+     Rámeček je stín, ne okraj: s horním okrajem nechával Chrome na konci stránky prázdný
+     začátek rámečku a celý obsah obrázku přesunul až na další stránku. */
+  .bl-figure {
+    display: block;
+    border: 0;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  /* lišta s nadpisem se nezalomí mezi nadpis a přepínače pod ním */
+  .bl-figure__bar {
+    break-inside: avoid;
+  }
+
+  /* tlačítka akcí a přehrávač kroků na papíře nic neudělají; stav (přepínače, posuvníky) zůstává.
+     !important: kapitoly dávají tlačítkům vlastní třídy s display */
+  .bl-btn,
+  .bl-player__bar {
+    display: none !important;
+  }
+}
+
 /* ───────── Vysoký kontrast (vynucené barvy ve Windows) ───────── */
 
 /* Prohlížeč v tomhle režimu zahodí barvy pozadí a stíny, kterými se jinde kreslí stisknuté tlačítko,

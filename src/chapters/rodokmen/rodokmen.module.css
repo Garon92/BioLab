@@ -71,6 +71,14 @@
   overscroll-behavior-x: contain;
 }
 
+/* tisk: rodokmen spočítaný pro šířku obrazovky se zmenší na šířku papíru, místo aby se ořízl */
+@media print {
+  .scroller > svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
 /* na telefonu rodokmen využije i vnitřní okraj panelu – každý pixel šířky zvětší symboly */
 @media (max-width: 560px) {
   .scroller {

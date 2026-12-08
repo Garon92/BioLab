@@ -1021,16 +1021,27 @@ h2[tabindex="-1"]:focus-visible {
     margin-top: var(--sp-5);
   }
 
-  /* obrázek bývá vyšší než stránka: blokové rozvržení se láme spolehlivěji než flex
-     a „nelámat“ by jen nechalo prázdnou půlku předchozí stránky */
-  .bl-figure {
-    display: block;
-    box-shadow: none;
+  /* tisk obrázků, tlačítek a přehrávače je v components.css: načítá se až po tomhle souboru,
+     takže by pravidla odsud přebil */
+
+  /* barvy v obrázcích nesou význam (legendy, štítky alel, zvýraznění),
+     tisknou se proto i bez volby „grafika na pozadí“ */
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* fokus patří obrazovce (nadpis kapitoly ho dostává po přechodu) */
+  :focus,
+  :focus-visible {
+    outline: none !important;
   }
 
   .bl-callout,
   .bl-check__item,
-  .bl-stat {
+  .bl-stat,
+  .bl-section__head,
+  .bl-chart {
     break-inside: avoid;
   }
 
