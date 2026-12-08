@@ -28,6 +28,7 @@ export type ChapterId =
   | 'rodokmen'
   | 'mutace'
   | 'puvod-mutaci'
+  | 'rakovina'
   | 'zajimavosti'
   | 'zapinani-genu'
   | 'populace'
@@ -183,6 +184,16 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     lead: 'Většina mutací vznikne v buňkách těla a s námi zanikne. Na děti přejdou jen ty ve spermiích a vajíčkách – nových je u každého dítěte zhruba 60 až 70.',
     summary: 'Somatické a zárodečné mutace, věk rodičů a chyby v počtu chromozomů.',
     load: () => import('../chapters/puvod-mutaci'),
+  },
+  {
+    id: 'rakovina',
+    number: 15,
+    part: 'mutace',
+    title: 'Mutace a rakovina',
+    lead: 'Rakovina je nemoc genů, a přesto se většinou nedědí. Podívej se, jak z jedné buňky po několika mutacích vyroste nádor, proč se někomu sklon k rakovině dědí a co s tím mají společného kouření a slunce.',
+    summary: 'Dva zásahy do jednoho genu, plyn a brzdy buňky, dědičná predispozice a mutace z prostředí.',
+    load: () => import('../chapters/rakovina'),
+    draft: true,
   },
   {
     id: 'zajimavosti',
