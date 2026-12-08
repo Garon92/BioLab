@@ -221,7 +221,8 @@ export function CellCycle() {
               transition={t(0.6)}
               style={{ stroke: 'var(--ink-3)' }}
             />
-            <motion.text x={CX + 62} y={CY - 73} fontSize={14} className={s.sceneSmall} initial={false} animate={{ opacity: interphase ? 1 : 0 }} transition={t(0.4)}>
+            {/* popisek uvnitř jaderného obalu (nad chromatinem) – mezi obalem a membránou by se dal číst jako „buňka“ */}
+            <motion.text x={CX} y={CY - 47} fontSize={14} textAnchor="middle" className={s.sceneSmall} initial={false} animate={{ opacity: interphase ? 1 : 0 }} transition={t(0.4)}>
               jádro
             </motion.text>
 

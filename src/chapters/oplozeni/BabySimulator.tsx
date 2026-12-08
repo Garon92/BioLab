@@ -295,7 +295,7 @@ export function BabySimulator() {
 
   return (
     <Figure
-      title="Poskládej dítě"
+      title="Vajíčko + spermie = dítě"
       caption={
         <>
           Každý pár dítěte: vlevo chromozom z vajíčka, vpravo ze spermie. Trojúhelníček u chromozomu v gametě označuje

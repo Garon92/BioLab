@@ -170,6 +170,20 @@ export function DeNovoAge() {
           </div>
         </div>
 
+        <div className={s.dnSibs}>
+          <span className={s.dnSibsLabel}>Pět dětí rodičů v tomhle věku – počet kolísá náhodou:</span>
+          <span className={s.dnSibsList}>
+            {siblings.map((n, i) => (
+              <span key={i} className={s.sibPill}>
+                {formatInt(n)}
+              </span>
+            ))}
+          </span>
+          <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())}>
+            Zamíchat
+          </Button>
+        </div>
+
         <div className={s.dnWhy}>
           <span className={s.dnWhyTitle}>Proč víc od otce? Počet kopírování DNA to vysvětlí jen zčásti</span>
           <div ref={barsRef} className={s.dnBarsBox}>
@@ -224,26 +238,13 @@ export function DeNovoAge() {
             </span>
           </p>
           <p className={s.dnWhyText}>
-            Kdyby mutace vznikaly hlavně chybami při kopírování, rostl by poměr mutací s věkem stejně prudce jako poměr dělení. Neroste: u stejně
-            starých rodičů předá otec asi 3–{WJ}4× víc mutací než matka, ať je jim 20, nebo 40 – a asi 3× víc už v pubertě, kdy se počty dělení
-            skoro neliší. Velkou část mutací proto zřejmě způsobuje poškození DNA, které přibývá s časem – i ve vajíčku, které léta čeká a nedělí se
-            (asi 0,4{NB}mutace za každý rok věku matky).
+            Kdyby mutace vznikaly hlavně chybami při kopírování, rostl by poměr mutací s věkem stejně prudce jako poměr dělení. Nastav oběma
+            rodičům stejný věk a zkus 20 a 40 let: dělení přibude mnohonásobně, ale otec předá pořád jen asi 3–{WJ}4× víc mutací než matka (asi 3×
+            už v pubertě, kdy se počty dělení skoro neliší). Velkou část mutací proto zřejmě způsobuje poškození DNA, které přibývá s časem – i ve
+            vajíčku, které léta čeká a nedělí se.
           </p>
         </div>
 
-        <div className={s.dnSibs}>
-          <span className={s.dnSibsLabel}>Pět dětí rodičů v tomhle věku – náhoda:</span>
-          <span className={s.dnSibsList}>
-            {siblings.map((n, i) => (
-              <span key={i} className={s.sibPill}>
-                {formatInt(n)}
-              </span>
-            ))}
-          </span>
-          <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())}>
-            Zamíchat
-          </Button>
-        </div>
       </div>
     </Figure>
   );

@@ -4,6 +4,7 @@ import { DOWN_RISK_BY_MATERNAL_AGE } from '@/content/facts';
 import { useReducedMotionPref } from '@/lib/hooks';
 import { formatInt, formatNumber, formatOneIn, formatPercent, plural } from '@/lib/format';
 import { NEXT_STUDY, SCREEN_PERF, TEST_WEEK, riskAtWeek, screenOutcome, type ScreenTest } from './seqModel';
+import { Sources } from './Fold';
 import s from './seq.module.css';
 
 const AGES = DOWN_RISK_BY_MATERNAL_AGE.map((d) => d.age);
@@ -35,15 +36,18 @@ export function SeqPpv() {
       title="Co znamená pozitivní výsledek"
       caption={
         <>
-          Riziko při porodu podle věku matky: Morris a kol. 2002 (stejná data jako v kapitole o vzniku mutací), přepočet na {TEST_WEEK}. týden
-          podle Snijderse a kol. 1999. NIPT zachytí {formatPercent(SCREEN_PERF.nipt.detection, 1)} trisomií 21 a falešně pozitivní je u{' '}
-          {formatPercent(SCREEN_PERF.nipt.falsePositive, 2)} zdravých těhotenství (metaanalýza Gil a kol. 2017). Kombinovaný test 1. trimestru
-          (ultrazvuk a krev) zachytí asi {formatPercent(SCREEN_PERF.kombinovany.detection)} při{' '}
-          {formatPercent(SCREEN_PERF.kombinovany.falsePositive)} falešně pozitivních (Kagan a kol. 2009); ve skutečnosti mu falešných poplachů
-          s věkem přibývá, protože věk matky vstupuje do výpočtu rizika. Model sedí se skutečností: ve studii NEXT (Norton a kol. 2015,{' '}
-          {formatInt(NEXT_STUDY.women)} žen, průměrně {formatNumber(NEXT_STUDY.meanAge, 0)} let) bylo pravdivých{' '}
-          {formatPercent(NEXT_STUDY.ppvNipt)} pozitivních výsledků NIPT a jen {formatPercent(NEXT_STUDY.ppvStandard, 1)} pozitivních výsledků
-          běžného screeningu. Starší, opatrnější odhad (kalkulačka Perinatal Quality Foundation) dává u 25leté ženy asi 51 %.
+          Model sedí se skutečností: ve velké studii NEXT ({formatInt(NEXT_STUDY.women)} žen, průměrně {formatNumber(NEXT_STUDY.meanAge, 0)} let)
+          bylo pravdivých {formatPercent(NEXT_STUDY.ppvNipt)} pozitivních výsledků NIPT a jen {formatPercent(NEXT_STUDY.ppvStandard, 1)}{' '}
+          pozitivních výsledků běžného screeningu.
+          <Sources>
+            Riziko při porodu podle věku matky: Morris a kol. 2002 (stejná data jako v kapitole o vzniku mutací), přepočet na {TEST_WEEK}. týden
+            podle Snijderse a kol. 1999. NIPT zachytí {formatPercent(SCREEN_PERF.nipt.detection, 1)} trisomií 21 a falešně pozitivní je u{' '}
+            {formatPercent(SCREEN_PERF.nipt.falsePositive, 2)} zdravých těhotenství (metaanalýza Gil a kol. 2017). Kombinovaný test 1. trimestru
+            (ultrazvuk a krev) zachytí asi {formatPercent(SCREEN_PERF.kombinovany.detection)} při{' '}
+            {formatPercent(SCREEN_PERF.kombinovany.falsePositive)} falešně pozitivních (Kagan a kol. 2009); ve skutečnosti mu falešných
+            poplachů s věkem přibývá, protože věk matky vstupuje do výpočtu rizika. Studie NEXT: Norton a kol. 2015. Starší, opatrnější odhad
+            (kalkulačka Perinatal Quality Foundation) dává u 25leté ženy asi 51 %.
+          </Sources>
         </>
       }
     >

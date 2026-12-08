@@ -95,7 +95,7 @@ function rows(vols: readonly Volume[], cap: number): Volume[][] {
   return out;
 }
 
-function Shelf({ title, vols, cap, open }: { title: string; vols: readonly Volume[]; cap: number; open: ReadonlyMap<string, string[]> }) {
+function Shelf({ title, vols, cap, width, open }: { title: string; vols: readonly Volume[]; cap: number; width: number; open: ReadonlyMap<string, string[]> }) {
   return (
     <div className={s.shelf}>
       <span className={s.shelfTitle}>{title}</span>
@@ -110,6 +110,8 @@ function Shelf({ title, vols, cap, open }: { title: string; vols: readonly Volum
                 data-origin={v.origin}
                 data-open={genes.length > 0}
                 data-silent={v.silent ? true : undefined}
+                // úzký svazek (21, 22, Y na telefonu): číslo se píše svisle, jinak by se do hřbetu nevešlo
+                data-narrow={(v.lengthMb / cap) * width - 2 < 17 ? true : undefined}
                 style={{ width: `calc(${((v.lengthMb / cap) * 100).toFixed(3)}% - 2px)` }}
                 title={`Chromozom ${v.id} (${formatInt(v.lengthMb)} milionů párů bází)${
                   v.silent ? ' – v této buňce umlčený (inaktivace X)' : genes.length ? ` – otevřeno: ${genes.join(', ')}` : ''
@@ -193,8 +195,8 @@ export function GenomeLibrary() {
       </div>
       <div ref={ref} className={s.library} data-empty={noNucleus}>
         <div className={s.shelves} aria-hidden={noNucleus}>
-          <Shelf title="od mámy" vols={momVols} cap={cap} open={momOpen} />
-          <Shelf title="od táty" vols={dadVols} cap={cap} open={dadOpen} />
+          <Shelf title="od mámy" vols={momVols} cap={cap} width={width} open={momOpen} />
+          <Shelf title="od táty" vols={dadVols} cap={cap} width={width} open={dadOpen} />
         </div>
         {noNucleus && (
           <div className={s.empty} role="status">

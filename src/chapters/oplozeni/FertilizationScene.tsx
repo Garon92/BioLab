@@ -100,11 +100,48 @@ const TAIL_CURLED = (() => {
   return pts.join(' ');
 })();
 
+/**
+ * Bičík spermie, která leží hlavičkou bokem na membráně vajíčka (kreslí se v soustavě otočené o 90°):
+ * kousek pokračuje podél hlavičky, pak se ohne a míří zpátky ven kanálkem v obalu. Má stejný počet bodů
+ * jako `tailPath`, takže se z rovného bičíku plynule ohne – a konec bičíku přitom zůstává skoro na místě.
+ */
+const TAIL_BENT = (() => {
+  const pts: string[] = [];
+  const n = 22;
+  const a = 2; // rovný kousek za středním oddílem
+  const rb = 7; // poloměr ohybu
+  const arc = (Math.PI / 2) * rb;
+  for (let i = 0; i <= n; i++) {
+    const d = (i / n) * TAIL_LEN;
+    let x: number;
+    let y: number;
+    if (d <= a) {
+      x = MID_END - d;
+      y = 0;
+    } else if (d <= a + arc) {
+      // čtvrtkruh se středem (MID_END − a, rb): ze směru −x do směru +y
+      const phi = -Math.PI / 2 - (d - a) / rb;
+      x = MID_END - a + rb * Math.cos(phi);
+      y = rb + rb * Math.sin(phi);
+    } else {
+      x = MID_END - a - rb;
+      y = rb + (d - a - arc);
+    }
+    pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(2)}`);
+  }
+  return pts.join(' ');
+})();
+
 interface SpermLook {
   /** bičík se vlní (spermie plave) */
   wiggle: boolean;
   /** bičík je stočený uvnitř vajíčka */
   curl?: boolean;
+  /**
+   * splynutí bokem: bičík se nejdřív ohne (spermie leží bokem na membráně), pak se uvnitř stočí;
+   * [kdy je ohnutý, kdy se začne stáčet, celková délka] v sekundách
+   */
+  fuse?: readonly [number, number, number];
   /** viditelnost hlavičky 0–1 (uvnitř vajíčka se rozvolní) */
   head?: number;
   /** viditelnost středního oddílu s mitochondriemi */
@@ -116,10 +153,16 @@ interface SpermLook {
 }
 
 /** Spermie hlavičkou ve směru +x. `k` násobí délku přechodů (0 = bez animace). */
-function SpermShape({ wiggle, curl = false, head = 1, mid = 1, tail = 1, acrosome = 1, acrosomeT, k }: SpermLook & { k: number }) {
+function SpermShape({ wiggle, curl = false, fuse, head = 1, mid = 1, tail = 1, acrosome = 1, acrosomeT, k }: SpermLook & { k: number }) {
   let tailD: string | string[];
   let tailT: Transition;
-  if (curl) {
+  if (fuse) {
+    // klíčové snímky nezávisí na k: při k = 0 (mimo obrazovku, omezené animace) skočí rovnou na konec
+    // a po návratu na obrazovku se nespustí znovu
+    const [t1, t2, total] = fuse;
+    tailD = [TAIL_FRAMES[0], TAIL_BENT, TAIL_BENT, TAIL_CURLED];
+    tailT = { d: { duration: total * k, times: [0, t1 / total, t2 / total, 1], ease: 'easeInOut' }, opacity: { duration: 0.9 * k } };
+  } else if (curl) {
     tailD = TAIL_CURLED;
     tailT = { d: { duration: 1.8 * k, delay: 0.15 * k, ease }, opacity: { duration: 0.9 * k } };
   } else if (wiggle) {
@@ -593,6 +636,14 @@ function PolarBody({ at, angle, rx, ry }: { at: readonly [number, number]; angle
 /** Kdy (s) a jak dlouho (s) se prvojádra v kroku 4 přisouvají k sobě. */
 const MIGRATE: readonly [number, number] = [2.2, 2.0];
 
+/**
+ * Splynutí v kroku 2 (s): spermie se do `turn` přiloží hlavičkou bokem k membráně (u savců splývá
+ * membrána v oblasti rovníkového segmentu hlavičky, ne špička), v `hold` membrány splynou a spermie
+ * se začne vtahovat dovnitř, v `total` je celá uvnitř. Korová reakce začne po splynutí.
+ */
+const FUSE_T = { turn: 0.8, hold: 1.25, total: 2.9 } as const;
+const FUSE_TIMES = [0, FUSE_T.turn / FUSE_T.total, FUSE_T.hold / FUSE_T.total, 1];
+
 /** Kam se po prvním dělení posunou zbytky spermie – do levé buňky, pod její jádro. */
 const REMNANT: readonly [number, number] = [-58, 46];
 
@@ -628,16 +679,25 @@ function EggView({ geo, step, fs, unit, animate }: EggViewProps) {
     // po prvním dělení zůstanou zbytky spermie v jedné z buněk (mimo její jádro, ať jsou vidět)
     winner = { x: REMNANT[0], y: REMNANT[1] };
     winnerT = { duration: dur(1.2), delay: dur(0.2), ease };
+  } else if (step === 2) {
+    // přiložit bokem (hlavička leží na membráně) → splynout → vtáhnout dovnitř
+    const side = polar(R + HEAD_RY + 0.3, entry);
+    const end1 = wPath[wPath.length - 1];
+    winner = { x: [end1[0], side[0], side[0], wIn[0]], y: [end1[1], side[1], side[1], wIn[1]] };
+    winnerT = { duration: dur(FUSE_T.total), times: FUSE_TIMES, ease: 'easeInOut' };
   } else {
     winner = { x: wIn[0], y: wIn[1] };
-    winnerT = { duration: dur(step === 2 ? 1.8 : 0.6), delay: step === 2 ? dur(0.15) : 0, ease };
+    winnerT = { duration: dur(0.6), ease };
   }
+  // otočení spermie kolem hlavičky: v kroku 2 si lehne bokem na membránu a při vtažení se zase srovná
+  const spin = step === 2 ? [0, 90, 90, 0] : 0;
+  const spinT: Transition = step === 2 ? { duration: dur(FUSE_T.total), times: FUSE_TIMES, ease: 'easeInOut' } : { duration: dur(0.6), ease };
   // střed středního oddílu (mitochondrie spermie) – sem míří popisek v posledním kroku
   const remnantMito: [number, number] = [REMNANT[0] - 9 * Math.cos(rad(heading)), REMNANT[1] - 9 * Math.sin(rad(heading))];
   let winnerLook: SpermLook;
   if (step <= 0) winnerLook = { wiggle: false };
   else if (step === 1) winnerLook = { wiggle: animate, acrosome: [1, 1, 0], acrosomeT: { duration: dur(3), times: [0, 0.64, 0.76] } };
-  else if (step === 2) winnerLook = { wiggle: false, curl: true, acrosome: 0 };
+  else if (step === 2) winnerLook = { wiggle: false, fuse: [FUSE_T.turn, FUSE_T.hold, FUSE_T.total], acrosome: 0 };
   else if (step === 3) winnerLook = { wiggle: false, curl: true, acrosome: 0, head: 0, tail: 0.85 };
   else if (step === 4) winnerLook = { wiggle: false, curl: true, acrosome: 0, head: 0, mid: 0.85, tail: 0.5 };
   else if (step === 5) winnerLook = { wiggle: false, curl: true, acrosome: 0, head: 0, mid: 0.6, tail: 0.25 };
@@ -729,7 +789,7 @@ function EggView({ geo, step, fs, unit, animate }: EggViewProps) {
         strokeWidth={ZO - ZI}
         initial={false}
         animate={{ opacity: step >= 2 ? 1 : 0 }}
-        transition={{ duration: dur(1.2), delay: step === 2 ? dur(1.2) : 0 }}
+        transition={{ duration: dur(1.2), delay: step === 2 ? dur(FUSE_T.hold + 0.7) : 0 }}
         style={{ stroke: 'var(--accent)', strokeOpacity: 0.16 }}
       />
       <circle cx={0} cy={0} r={ZO} fill="none" strokeWidth={1} style={{ stroke: 'var(--accent)', strokeOpacity: 0.45 }} />
@@ -770,7 +830,7 @@ function EggView({ geo, step, fs, unit, animate }: EggViewProps) {
             r={1.9}
             initial={false}
             animate={released ? { cx: x1, cy: y1, opacity: 0 } : { cx: x0, cy: y0, opacity: 0.85 }}
-            transition={{ duration: dur(0.7), delay: released && step === 2 ? dur(0.5 + (angDist(a, entry) / 180) * 1.3) : 0 }}
+            transition={{ duration: dur(0.7), delay: released && step === 2 ? dur(FUSE_T.hold + (angDist(a, entry) / 180) * 1.3) : 0 }}
             style={{ fill: 'var(--accent)' }}
           />
         );
@@ -788,7 +848,7 @@ function EggView({ geo, step, fs, unit, animate }: EggViewProps) {
             strokeLinecap="round"
             initial={false}
             animate={step === 2 ? { pathLength: [0, 1, 1], opacity: [1, 1, 0] } : { pathLength: 0, opacity: 0 }}
-            transition={step === 2 ? { duration: dur(2.4), delay: dur(0.5), times: [0, 0.6, 1] } : { duration: 0 }}
+            transition={step === 2 ? { duration: dur(2.4), delay: dur(FUSE_T.hold), times: [0, 0.6, 1] } : { duration: 0 }}
             style={{ stroke: 'var(--accent)' }}
           />
         );
@@ -858,7 +918,12 @@ function EggView({ geo, step, fs, unit, animate }: EggViewProps) {
       {/* vítězná spermie – od kroku 2 celá uvnitř vajíčka, bičík stočený; pak se rozkládá */}
       <motion.g initial={false} animate={winner} transition={winnerT}>
         <g transform={`rotate(${heading})`}>
-          <SpermShape {...winnerLook} k={k} />
+          <motion.g initial={false} animate={{ rotate: spin }} transition={spinT}>
+            {/* neviditelný kruh se středem v hlavičce: framer-motion otáčí kolem středu ohraničení,
+                takže se spermie otočí kolem hlavičky (bičík je kratší než poloměr kruhu) */}
+            <circle r={110} fill="none" stroke="none" />
+            <SpermShape {...winnerLook} k={k} />
+          </motion.g>
         </g>
       </motion.g>
 
@@ -981,7 +1046,7 @@ function EggView({ geo, step, fs, unit, animate }: EggViewProps) {
             cy={y}
             initial={false}
             animate={step === 2 ? { r: [2, 16], opacity: [0.9, 0] } : { r: 2, opacity: 0 }}
-            transition={step === 2 ? { duration: dur(1), delay: dur(0.3) } : { duration: 0 }}
+            transition={step === 2 ? { duration: dur(1), delay: dur(FUSE_T.turn + 0.05) } : { duration: 0 }}
             fill="none"
             strokeWidth={2}
             style={{ stroke: 'var(--accent)' }}
@@ -1037,8 +1102,8 @@ function EggLabels({ geo, step, fs, unit, k, pts }: { geo: Geo; step: number; fs
         {L({ text: '1. pólové tělísko', at: [182, TOP], anchor: 'end', to: pb1p, from: 'below' }, step === 1)}
         {L({ text: 'zona pellucida', at: [182, BOTTOM], anchor: 'end', to: zona, from: 'above' }, step === 1, 0.6)}
         {L({ text: 'akrozom', at: [-182, BOTTOM], anchor: 'start', to: acro, from: 'above' }, step === 1, 2)}
-        {L({ text: 'splynutí membrán', at: [-182, BOTTOM], anchor: 'start', to: fuse, from: 'above' }, step === 2, 0.4)}
-        {L({ text: ['korová reakce:', 'obal ztvrdne'], at: [182, TOP], anchor: 'end', to: hardened, from: 'below' }, step === 2, 1.2)}
+        {L({ text: 'splyne bokem hlavičky', at: [-182, BOTTOM], anchor: 'start', to: fuse, from: 'above' }, step === 2, FUSE_T.turn + 0.05)}
+        {L({ text: ['korová reakce:', 'obal ztvrdne'], at: [182, TOP], anchor: 'end', to: hardened, from: 'below' }, step === 2, FUSE_T.hold + 0.75)}
         {L({ text: 'DNA spermie se rozbaluje', at: [-182, BOTTOM], anchor: 'start', to: head, from: 'above' }, step === 3, 1)}
         {L({ text: '2. pólové tělísko', at: [182, TOP], anchor: 'end', to: pb2, from: 'below' }, step === 3, 1.4)}
         {L({ text: 'prvojádro od mámy', at: [182, TOP], anchor: 'end', to: fPN0, to2: fPNA, move: MIGRATE, from: 'below' }, step === 4, 0.6)}
@@ -1060,9 +1125,9 @@ function EggLabels({ geo, step, fs, unit, k, pts }: { geo: Geo; step: number; fs
       {L({ text: '1. pólové tělísko', at: [192, -128], anchor: 'start', to: pb1p }, step === 1)}
       {L({ text: 'vajíčko', at: [-18, 44], anchor: 'middle' }, step === 1 || step === 2)}
       {L({ text: ['akrozom uvolní', 'enzymy'], at: [LM, 58], anchor: 'middle', to: acro }, step === 1, 2)}
-      {L({ text: ['splynutí membrán,', 'celá spermie vklouzne dovnitř'], at: [LM, 58], anchor: 'middle', to: fuse }, step === 2, 0.4)}
-      {L({ text: ['korová reakce:', 'obal ztvrdne'], at: [192, 110], anchor: 'start', to: hardened }, step === 2, 1.2)}
-      {L({ text: ['další spermie', 'už neprojdou'], at: [-196, -128], anchor: 'end', to: stuck }, step === 2, 1.8)}
+      {L({ text: ['bokem hlavičky splyne', 'a celá vklouzne dovnitř'], at: [LM, 58], anchor: 'middle', to: fuse }, step === 2, FUSE_T.turn + 0.05)}
+      {L({ text: ['korová reakce:', 'obal ztvrdne'], at: [192, 110], anchor: 'start', to: hardened }, step === 2, FUSE_T.hold + 0.75)}
+      {L({ text: ['další spermie', 'už neprojdou'], at: [-196, -128], anchor: 'end', to: stuck }, step === 2, FUSE_T.hold + 1.35)}
       {L({ text: ['hlavička nabobtná,', 'DNA spermie se rozbaluje'], at: [LM, 58], anchor: 'middle', to: head }, step === 3, 1)}
       {L({ text: '2. pólové tělísko', at: [192, -128], anchor: 'start', to: pb2 }, step === 3, 1.4)}
       {L({ text: ['vajíčku zůstane', '23 chromozomů'], at: [192, 40], anchor: 'start', to: keep }, step === 3, 1.6)}
@@ -1081,7 +1146,7 @@ function EggLabels({ geo, step, fs, unit, k, pts }: { geo: Geo; step: number; fs
 const ARIA = [
   'Schéma ženského pohlavního ústrojí: spermie míří z pochvy přes děložní hrdlo a dělohu do vejcovodů, k vajíčku dorazí jen málo z nich.',
   'Vajíčko obalené vrstvou buněk a průhledným obalem; spermie se jimi prodírají a první z nich uvolní enzymy z akrozomu.',
-  'Jedna spermie splynula s vajíčkem a celá i s bičíkem vklouzla dovnitř; vajíčko se korovou reakcí uzavře ostatním spermiím.',
+  'Jedna spermie se k vajíčku přiložila bokem hlavičky, její membrána splynula s membránou vajíčka a celá i s bičíkem vklouzla dovnitř; vajíčko se korovou reakcí uzavře ostatním spermiím.',
   'Vajíčko dokončuje druhé meiotické dělení a vypuzuje druhé pólové tělísko; hlavička spermie uvnitř bobtná.',
   'Ve vajíčku jsou dvě prvojádra – mateřské a otcovské – a po hvězdici mikrotubulů se přisouvají k sobě.',
   'Chromozomy obou rodičů na společném dělicím vřeténku, mateřské na jedné a otcovské na druhé straně.',

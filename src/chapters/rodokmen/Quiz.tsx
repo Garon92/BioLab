@@ -1,10 +1,11 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { Button, Figure, Icon, Legend, Term } from '@/components';
+import { useElementSize } from '@/lib/hooks';
 import { randomSeed } from '@/lib/random';
 import { parentToChildPath } from './layout';
 import { PedLegend, type ChartLine } from './PedigreeChart';
 import { QUIZ_START_SEED, makeQuizCase, type Evidence, type Pedigree, type PedMode } from './pedigree';
-import { PedCanvas, pedLines, pedPeople, usePedLayout } from './PedView';
+import { COMPACT_LAYOUT, NARROW_PANEL, PedCanvas, pedLines, pedPeople, usePedLayout } from './PedView';
 import s from './rodokmen.module.css';
 
 const CHOICES: { mode: PedMode; title: string; hint: string }[] = [
@@ -132,20 +133,32 @@ function evidenceText(e: Evidence, L: (id: string) => string, ped: Pedigree): Re
   }
 }
 
-/** Úzký displej (telefon): kvíz dává menší rodiny, aby byl celý rodokmen vidět bez posouvání. */
+/** Úzký displej (telefon): odhad, než se změří panel. */
 function isNarrowScreen(): boolean {
-  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 560px)').matches;
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches;
 }
+
+/**
+ * Do užšího panelu dává kvíz menší rodiny (3 generace), aby byl celý rodokmen vidět bez posouvání:
+ * velká rodina se 4 generacemi je široká až ~980 bodů a vejde se až do panelu širokého ~570 px.
+ */
+const COMPACT_QUIZ_BELOW = 600;
 
 export function InheritanceQuiz() {
   const [seed, setSeed] = useState(QUIZ_START_SEED);
   const [answer, setAnswer] = useState<PedMode | null>(null);
   const [score, setScore] = useState({ right: 0, total: 0 });
-  // rozhodne se jednou při otevření, ať se rodokmen při otáčení telefonu nemění pod rukama
-  const [compact] = useState(isNarrowScreen);
+  const [stageRef, stage] = useElementSize<HTMLDivElement>();
+  // velikost rodiny se volí podle šířky panelu, ale jen pro nový rodokmen – rozehraný se při otočení telefonu nemění pod rukama
+  const [compactSet, setCompactSet] = useState<boolean | null>(null);
+  useLayoutEffect(() => {
+    if (compactSet === null && stage.width > 0) setCompactSet(stage.width < COMPACT_QUIZ_BELOW);
+  }, [stage.width, compactSet]);
+  const compact = compactSet ?? isNarrowScreen();
   const quiz = useMemo(() => makeQuizCase(seed, undefined, { compact }), [seed, compact]);
   const { ped } = quiz;
-  const { layout, labels } = usePedLayout(ped);
+  const narrow = stage.width > 0 && stage.width < NARROW_PANEL;
+  const { layout, labels } = usePedLayout(ped, narrow ? COMPACT_LAYOUT : undefined);
   const L = (id: string) => labels[id] ?? id;
   const revealed = answer !== null;
 
@@ -198,6 +211,7 @@ export function InheritanceQuiz() {
   const next = () => {
     setSeed(randomSeed());
     setAnswer(null);
+    if (stage.width > 0) setCompactSet(stage.width < COMPACT_QUIZ_BELOW);
   };
 
   const ok = answer === quiz.mode;
@@ -243,22 +257,27 @@ export function InheritanceQuiz() {
         </>
       }
     >
-      <div className={s.stageStack}>
+      <div className={s.stageStack} ref={stageRef}>
         <p className={s.quizPrompt}>Prohlédni si, kdo je postižený, a vyber, jak se vlastnost dědí.</p>
-        <PedCanvas
-          layout={layout}
-          people={people}
-          lines={pedLines(layout)}
-          highlights={highlights}
-          ariaLabel="Kvízový rodokmen"
-          minScaleNarrow={0.62}
-          minTextPx={10}
-        />
+        {/* strom se vykreslí, až je známá šířka panelu (ještě před prvním vykreslením na obrazovku) –
+            jinak by se při načtení na telefonu viditelně přeskládal do hustšího rozvržení */}
+        {stage.width > 0 && (
+          <PedCanvas
+            layout={layout}
+            people={people}
+            lines={pedLines(layout)}
+            highlights={highlights}
+            ariaLabel="Kvízový rodokmen"
+            minScaleNarrow={0.62}
+            minTextPx={10}
+          />
+        )}
         <div className={s.quizChoices} role="group" aria-label="Typ dědičnosti">
           {CHOICES.map((c) => {
             const state = !revealed ? undefined : c.mode === quiz.mode ? 'right' : c.mode === answer ? 'wrong' : 'dim';
             return (
-              <button key={c.mode} type="button" className={s.choice} data-state={state} disabled={revealed} onClick={() => choose(c.mode)}>
+              // po odpovědi zůstanou tlačítka v pořadí Tabu (aria-disabled místo disabled), ať klávesnice neztratí místo
+              <button key={c.mode} type="button" className={s.choice} data-state={state} aria-disabled={revealed || undefined} onClick={() => choose(c.mode)}>
                 <span className={s.choiceTitle}>{c.title}</span>
                 <span className={s.choiceHint}>{c.hint}</span>
               </button>

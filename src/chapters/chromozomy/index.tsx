@@ -115,7 +115,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Všechno máš dvakrát" kicker="Shrnutí">
+      <Section title="Shrnutí" kicker="Co si odnést">
         <Callout kind="pointa" title="Každý gen máš dvakrát">
           <p>
             Jednu kopii od matky, druhou od otce. Výjimkou jsou u mužů geny na X a Y: ty mají jen jednou (kromě krátkých společných úseků na

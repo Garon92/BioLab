@@ -21,7 +21,7 @@ import {
   type NdjMode,
   type Ploidy,
 } from './ndjModel';
-import { NB, nb } from './text';
+import { NB } from './text';
 import s from './ndj.module.css';
 
 const MODES: readonly { value: NdjMode; label: string }[] = [
@@ -138,7 +138,7 @@ function narration(mode: NdjMode): StepInfo[] {
         ),
     },
   ];
-  return steps.map((st) => (typeof st.text === 'string' ? { ...st, text: nb(st.text) } : st));
+  return steps;
 }
 
 export function NondisjunctionLab() {

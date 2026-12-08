@@ -520,23 +520,7 @@ export class HelixScene {
       this.m.makeTranslation(p.x * 1.07, p.y, p.z * 1.07);
       this.phosMesh.setMatrixAt(idx, this.m);
     });
-    // šipky 5′→3′ (vlákno 0 míří dolů, vlákno 1 nahoru)
-    this.conePositions.forEach((cp, idx) => {
-      if (!hl) {
-        this.coneMesh.setMatrixAt(idx, this.m.makeScale(0, 0, 0));
-        return;
-      }
-      const ds = cp.strand === 0 ? 0.06 : -0.06;
-      const a = this.backbone(cp.s - ds, cp.strand, this.v0);
-      const b = this.backbone(cp.s + ds, cp.strand, this.v1);
-      const t = this.v2.subVectors(b, a).normalize();
-      const p = this.backbone(cp.s, cp.strand, this.v3);
-      p.set(p.x * 1.07, p.y, p.z * 1.07);
-      this.q.setFromUnitVectors(UP, t);
-      this.sc.set(1, 1, 1);
-      this.m.compose(p, this.q, this.sc);
-      this.coneMesh.setMatrixAt(idx, this.m);
-    });
+    this.updateCones();
 
     // trubky kostry
     for (const t of this.tubes) {
@@ -567,6 +551,38 @@ export class HelixScene {
       mesh.boundingSphere = null;
       mesh.boundingBox = null;
     }
+  }
+
+  /**
+   * Šipky 5′→3′ (vlákno 0 míří dolů, vlákno 1 nahoru). Kužel neleží přesně v tečně vlákna, ale
+   * v jejím průmětu do roviny obrazovky: na bocích šroubovice vlákno míří skoro ke kameře a kužel
+   * podél tečny by byl vidět jen jako kolečko. Takhle je to vždy čitelná šipka podél vlákna.
+   * Volá se při každém vykreslení, protože závisí na poloze kamery.
+   */
+  private updateCones(): void {
+    const hl = this.highlightBackbone;
+    this.conePositions.forEach((cp, idx) => {
+      if (!hl) {
+        this.coneMesh.setMatrixAt(idx, this.m.makeScale(0, 0, 0));
+        return;
+      }
+      const ds = cp.strand === 0 ? 0.06 : -0.06;
+      const a = this.backbone(cp.s - ds, cp.strand, this.v0);
+      const b = this.backbone(cp.s + ds, cp.strand, this.v1);
+      const t = this.v2.subVectors(b, a).normalize();
+      const p = this.backbone(cp.s, cp.strand, this.v3);
+      p.set(p.x * 1.07, p.y, p.z * 1.07);
+      const view = this.ax.copy(this.camera.position).sub(p).normalize();
+      t.addScaledVector(view, -t.dot(view));
+      // vlákno míří přímo ke kameře: šipka aspoň podél osy šroubovice
+      if (t.lengthSq() < 0.04) t.set(0, cp.strand === 0 ? -1 : 1, 0).addScaledVector(view, -(cp.strand === 0 ? -view.y : view.y));
+      t.normalize();
+      this.q.setFromUnitVectors(UP, t);
+      this.sc.set(1, 1, 1);
+      this.m.compose(p, this.q, this.sc);
+      this.coneMesh.setMatrixAt(idx, this.m);
+    });
+    this.coneMesh.instanceMatrix.needsUpdate = true;
   }
 
   private baseColor(letter: string): THREE.Color {
@@ -749,6 +765,7 @@ export class HelixScene {
   };
 
   private render(): void {
+    if (this.highlightBackbone) this.updateCones();
     // písmena vzadu zeslabíme, ať se čte přední strana. Hloubku měříme jen ve vodorovné rovině
     // (od osy šroubovice), jinak by kamera mírně shora zeslabila všechna písmena dole.
     if (this.showLetters) {

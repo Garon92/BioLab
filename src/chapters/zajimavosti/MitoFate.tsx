@@ -17,6 +17,11 @@ const SPERM_Y = 100;
 const SPERM_OUT_X = 172;
 const SPERM_IN_X = 468;
 
+/** Popisek pod vajíčkem v jednotlivých krocích. */
+const SCENE_LABELS = ['vajíčko', 'spermie vnikla do vajíčka', 'zygota: prvojádra matky a otce', 'zůstaly jen mitochondrie od matky'];
+/** Za kolik sekund po přechodu na krok se popisek objeví – až doběhne pohyb, který popisuje (přechody trvají 0,9 s). */
+const LABEL_DELAY = [0, 0.8, 0.8, 0.7];
+
 const STEPS = [
   {
     title: 'Vajíčko je plné mitochondrií',
@@ -158,26 +163,49 @@ export function MitoFate() {
                 ))}
                 <motion.ellipse initial={false} animate={{ opacity: step >= 2 ? 0 : 1 }} transition={t} cx={-6} cy={0} rx={11} ry={7} style={{ fill: 'var(--origin-dad)', stroke: 'var(--ink-2)' }} strokeWidth={1} />
               </motion.g>
-              {/* popisky */}
-              <text x={EGG.x - 10} y={EGG.y + EGG.r + 22 + 12 * k} fontSize={12 * k} textAnchor="middle" style={{ fill: 'var(--ink-2)', fontWeight: 600 }}>
-                {step >= 3 ? 'zůstaly jen mitochondrie od matky' : step === 2 ? 'zygota: prvojádra matky a otce' : step === 1 ? 'spermie vnikla do vajíčka' : 'vajíčko'}
-              </text>
+              {/* popisky: starý zmizí hned, nový se objeví, až pohyb kroku doběhne */}
+              {SCENE_LABELS.map((label, i) => (
+                <motion.text
+                  key={label}
+                  initial={false}
+                  animate={{ opacity: step === i ? 1 : 0 }}
+                  transition={{ duration: reduced ? 0 : 0.3, delay: reduced || step !== i ? 0 : LABEL_DELAY[i] }}
+                  x={EGG.x - 10}
+                  y={EGG.y + EGG.r + 22 + 12 * k}
+                  fontSize={12 * k}
+                  textAnchor="middle"
+                  style={{ fill: 'var(--ink-2)', fontWeight: 600 }}
+                >
+                  {label}
+                </motion.text>
+              ))}
               <motion.text initial={false} animate={{ opacity: step === 0 ? 1 : 0 }} transition={t} x={110} y={SPERM_Y + 24 + 12 * k} fontSize={12 * k} textAnchor="middle" style={{ fill: 'var(--ink-2)', fontWeight: 600 }}>
                 spermie
               </motion.text>
-              {step === 2 && (
-                <g>
-                  <path d={`M 238 91 L ${SPERM_IN_X - 62} ${SPERM_Y - 4}`} strokeWidth={1.2} style={{ stroke: 'var(--ink-3)' }} />
-                  <text x={232} y={96 - 13 * k} fontSize={11.5 * k} textAnchor="end" style={{ fill: 'var(--ink-2)' }}>
-                    otcovy mitochondrie
-                  </text>
-                  <text x={232} y={96} fontSize={11.5 * k} textAnchor="end" style={{ fill: 'var(--ink-2)' }}>
-                    označené k rozložení
-                  </text>
-                </g>
-              )}
+              <motion.g
+                initial={false}
+                animate={{ opacity: step === 2 ? 1 : 0 }}
+                transition={{ duration: reduced ? 0 : 0.3, delay: reduced || step !== 2 ? 0 : 0.5 }}
+                aria-hidden="true"
+              >
+                <path d={`M 238 91 L ${SPERM_IN_X - 62} ${SPERM_Y - 4}`} strokeWidth={1.2} style={{ stroke: 'var(--ink-3)' }} />
+                <text x={232} y={96 - 13 * k} fontSize={11.5 * k} textAnchor="end" style={{ fill: 'var(--ink-2)' }}>
+                  otcovy mitochondrie
+                </text>
+                <text x={232} y={96} fontSize={11.5 * k} textAnchor="end" style={{ fill: 'var(--ink-2)' }}>
+                  označené k rozložení
+                </text>
+              </motion.g>
             </svg>
           </div>
+          <ul className={s.miniLegend} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px' }}>
+            <li>
+              <span className={s.mitoSwatch} style={{ background: 'var(--origin-mom)' }} /> mitochondrie z vajíčka (od matky)
+            </li>
+            <li>
+              <span className={s.mitoSwatch} style={{ background: 'var(--origin-dad)' }} /> mitochondrie ze spermie (od otce)
+            </li>
+          </ul>
           <StepPlayer stepper={stepper} steps={STEPS} />
         </div>
         <div className="bl-stack">
@@ -190,14 +218,6 @@ export function MitoFate() {
             />
             <Stat value="statisíce" label="kopií mtDNA ve vajíčku" hint={nbsp('zralý oocyt zhruba 100 000–600 000')} />
           </div>
-          <ul className={s.miniLegend}>
-            <li>
-              <span className={s.mitoSwatch} style={{ background: 'var(--origin-mom)' }} /> mitochondrie z vajíčka (od matky)
-            </li>
-            <li>
-              <span className={s.mitoSwatch} style={{ background: 'var(--origin-dad)' }} /> mitochondrie ze spermie (od otce)
-            </li>
-          </ul>
         </div>
       </div>
     </Figure>

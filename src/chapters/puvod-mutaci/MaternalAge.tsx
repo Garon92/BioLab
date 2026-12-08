@@ -133,7 +133,7 @@ export function MaternalAge() {
       }
       caption={
         <>
-          Graf: riziko, že se dítě narodí s Downovým syndromem, podle věku matky ({DOWN_RISK_SOURCE}). Schéma vlevo je jen ilustrace –
+          Graf: riziko, že se dítě narodí s Downovým syndromem, podle věku matky ({DOWN_RISK_SOURCE}). Schéma chromozomů je jen ilustrace –
           kolik kohezinu ubude a kdy, se liší žena od ženy i vajíčko od vajíčka.
         </>
       }

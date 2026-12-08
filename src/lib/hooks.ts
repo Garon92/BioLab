@@ -205,6 +205,22 @@ export function useReducedMotionPref(): boolean {
   return useReducedMotion() ?? false;
 }
 
+/**
+ * Platí teď daný media query? Překreslí se při změně (otočení telefonu, změna velikosti okna).
+ * Použití: const narrow = useMediaQuery('(max-width: 600px)')
+ */
+export function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const update = () => setMatches(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, [query]);
+  return matches;
+}
+
 // ───────────────────────── Paměť v prohlížeči ─────────────────────────
 
 export function readStorage<T>(key: string, fallback: T): T {

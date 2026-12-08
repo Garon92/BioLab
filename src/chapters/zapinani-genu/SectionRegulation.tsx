@@ -1,10 +1,11 @@
 import { Callout, ChapterLink, Prose, Section, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatPercent } from '@/lib/format';
+import { Fold } from './Fold';
 import { RegLactase } from './RegLactase';
 import { CZ_GENOTYPE_SHARE } from './regModel';
 import { RegSwitch } from './RegSwitch';
-import s from './reg.module.css';
+import z from './zapinani.module.css';
 
 /** Oddíl 1: jak buňka gen zapne a vypne (promotor, transkripční faktory, zesilovač, signál). */
 export function SectionRegulation() {
@@ -34,7 +35,7 @@ export function SectionRegulation() {
 
       <RegSwitch />
 
-      <div className={s.calloutRow}>
+      <div className={z.calloutStack}>
         <Callout kind="pointa" title="Gen se nemění, mění se to, co sedí kolem něj">
           <p>
             Pořadí bází v genu je ve všech situacích stejné. Jestli se gen přepisuje a jak moc, rozhodují bílkoviny na DNA a to, jak těsně je DNA
@@ -42,13 +43,13 @@ export function SectionRegulation() {
             <Term id="exprese-genu">exprese genu</Term>.
           </p>
         </Callout>
-        <Callout kind="zjednoduseni">
+        <Fold kind="zjednoduseni" title="Skutečná regulace je složitější">
           <p>
             Lidé mají asi 1 600 různých transkripčních faktorů a na jeden zesilovač jich obvykle sedá několik naráz. Mezi aktivátorem a polymerázou
             stojí další bílkoviny (třeba komplex Mediátor) a gen se nepřepisuje plynule, ale v dávkách. Represory nemusejí jen stát v cestě: často
             přivolají enzymy, které chromatin zavřou. A některé faktory, takzvané průkopnické, umějí sednout i na zabalenou DNA a chromatin otevřít.
           </p>
-        </Callout>
+        </Fold>
       </div>
 
       <Prose>
@@ -85,25 +86,22 @@ export function SectionRegulation() {
 
       <RegLactase />
 
-      <div className={s.calloutRow}>
-        <Callout kind="zajimavost" title="Stejný vypínač, objevený několikrát">
+      <div className={z.calloutStack}>
+        <Fold kind="zajimavost" title="Stejný vypínač, objevený několikrát">
           <p>
             Ve východní Africe a na Blízkém východě trávení mléka v dospělosti také přetrvává, hlavně u pastevců – jenže díky jiným variantám, třeba
             −14010 G&gt;C nebo −13915 T&gt;G. Leží ve stejném zesilovači, nejvýš asi sto bází od −13910, a vznikly nezávisle (proč se takové
             varianty šíří, vysvětluje kapitola <ChapterLink to="mutace" />). Test, který čte jen místo −13910, proto u lidí afrického původu často
             chybuje.
           </p>
-        </Callout>
-        <Callout kind="zjednoduseni">
+        </Fold>
+        <Fold kind="zjednoduseni" title="Gen LCT nezapíná jen jeden aktivátor">
           <p>
             Kreslíme jediný aktivátor; gen LCT ve střevě zapínají i další transkripční faktory a u kojence ho drží v chodu bez ohledu na variantu.
             Proč se kopie s C s věkem vypne, se ještě zkoumá – hromadění chemických značek je zatím nejlepší stopa. Potíže po mléce závisejí i na
             dávce, na tom, s čím mléko piješ, a na střevních bakteriích. Zralé tvrdé sýry obsahují laktózy jen stopy.
           </p>
-        </Callout>
-      </div>
-
-      <div className={s.calloutRow}>
+        </Fold>
         <Callout kind="omyl" title="„Co není gen, je odpad“">
           <p>
             Bílkoviny kóduje {FACTS.codingFraction.text} a zbytku se kdysi říkalo odpadní DNA. Leží v něm ale i vypínače. Zesilovač ZRS řídí gen SHH
@@ -115,7 +113,7 @@ export function SectionRegulation() {
             nezmění.
           </p>
         </Callout>
-        <Callout kind="zajimavost" title="Lék, který povolí brzdu">
+        <Fold kind="zajimavost" title="Lék, který povolí brzdu">
           <p>
             Před narozením vyrábějí krvinky fetální hemoglobin, který má místo β‑globinu γ‑globin. Kolem narození jeho výrobu vypne hlavně
             represor BCL11A a krvinky přejdou na <Term id="hemoglobin">dospělý hemoglobin</Term> s β‑globinem – tím, který se při{' '}
@@ -126,7 +124,7 @@ export function SectionRegulation() {
             v krvetvorných buňkách, které pacientovi odeberou a po úpravě vrátí. Ten zesilovač funguje jen v předchůdcích červených krvinek, takže
             represoru ubude jen v nich. Fetální hemoglobin se znovu zapne a zastoupí ten pokažený.
           </p>
-        </Callout>
+        </Fold>
       </div>
     </Section>
   );

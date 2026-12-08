@@ -111,7 +111,7 @@ export function RandomMutations() {
       actions={
         <>
           <Button size="sm" variant="primary" icon="dice" onClick={child}>
-            Mutace jednoho dítěte (~{perChild})
+            Hoď mutace jednoho dítěte
           </Button>
           <Button size="sm" icon="plus" onClick={thousand}>
             Přidej 1 000 mutací
@@ -119,11 +119,11 @@ export function RandomMutations() {
         </>
       }
       legend={
+        // barvy velkých teček (zásahy kódující DNA) vysvětluje rozpis u čísel – legenda je neopakuje
         <Legend
           items={[
             { label: 'kódující DNA (1,5 % genomu)', color: 'var(--accent)' },
             { label: 'mutace mimo kódující DNA', color: 'var(--ink-3)', shape: 'circle' },
-            ...(['silent', 'missense', 'nonsense', 'other'] as const).map((k) => ({ label: `v kódující DNA: ${CLS_INFO[k].label}`, color: CLS_INFO[k].color, shape: 'circle' as const })),
           ]}
         />
       }

@@ -94,6 +94,27 @@ function geometry(W: number) {
 
 type Geo = ReturnType<typeof geometry>;
 
+/**
+ * Vodorovný posun výřezu („kamera“) v kroku: v krocích 3–5 drží vlákno, resp. žebřík uprostřed
+ * scény. Bez něj by samotné vlákno v kroku 3 viselo u levého okraje (místo je připravené pro
+ * partnera, který přijede až v dalším kroku) – na telefonu hodně nápadně.
+ */
+function panAt(step: number, g: Geo, W: number): number {
+  if (step < 2 || step > 4) return 0;
+  // šipka a popisky konců vlevo od vlákna (na širší scéně i nápis „5′→3′“)
+  const edge = g.narrow ? 58 : 110;
+  const left = g.XL - edge;
+  const right = step === 2 ? g.XL + tipOffset('A') : (step === 3 ? g.XR_FAR : g.XR) + edge;
+  const viewCenter = g.narrow ? VIEW_NARROW.x + VIEW_NARROW.w / 2 : W / 2;
+  return (left + right) / 2 - viewCenter;
+}
+
+function panTween(t: number, g: Geo, W: number): number {
+  const a = Math.floor(t);
+  const b = Math.min(STEPS.length - 1, a + 1);
+  return lerp(panAt(a, g, W), panAt(b, g, W), easeInOut(clamp01(t - a)));
+}
+
 /** rozmístění 8 nukleotidů (L0–L3, R0–R3) v daném kroku */
 function layoutAt(step: number, g: Geo): NT[] {
   const left: NT[] = LEFT.map((_, k) => {
@@ -239,6 +260,7 @@ export function NucleotideSteps() {
   const H = 400;
   const g = geometry(W);
   const nts = interpolate(t, g);
+  const pan = panTween(t, g, W);
   const fsLabel = g.narrow ? 16 : 14;
 
   const inView = useInView(ref);
@@ -281,7 +303,7 @@ export function NucleotideSteps() {
     <Figure title="Z čeho je vlákno DNA">
       <div ref={ref} className={s.nucleoScene}>
         <svg
-          viewBox={g.narrow ? `${VIEW_NARROW.x} ${VIEW_NARROW.y} ${VIEW_NARROW.w} ${VIEW_NARROW.h}` : `0 0 ${W} ${H}`}
+          viewBox={g.narrow ? `${VIEW_NARROW.x + pan} ${VIEW_NARROW.y} ${VIEW_NARROW.w} ${VIEW_NARROW.h}` : `${pan} 0 ${W} ${H}`}
           width="100%"
           role="img"
           aria-label={`${STEPS[stepper.index].title}. ${STEPS[stepper.index].text}`}
@@ -445,7 +467,8 @@ export function NucleotideSteps() {
           </defs>
         </svg>
       </div>
-      <StepPlayer stepper={stepper} steps={STEPS} />
+      {/* tlačítka hned pod scénou: délka vyprávění se mezi kroky mění a „Další krok“ by jinak uskakoval */}
+      <StepPlayer stepper={stepper} steps={STEPS} narrationPosition="bottom" />
     </Figure>
   );
 }

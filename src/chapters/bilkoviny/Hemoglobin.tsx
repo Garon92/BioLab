@@ -94,8 +94,8 @@ export function HemoglobinO2() {
       legend={
         <Legend
           items={[
-            { label: 'α-globin (geny HBA1/HBA2, chromozom 16)', color: 'var(--surface-3)' },
-            { label: 'β-globin (gen HBB, chromozom 11)', color: 'var(--accent-soft)' },
+            { label: 'α-globin (geny HBA1/HBA2, chromozom 16)', color: 'var(--surface-3)', outline: 'var(--ink-3)' },
+            { label: 'β-globin (gen HBB, chromozom 11)', color: 'var(--accent-soft)', outline: 'var(--accent)' },
             { label: 'hem s železem', color: 'var(--ink-2)' },
             { label: 'O₂', color: 'var(--accent)', shape: 'circle' },
           ]}
@@ -105,7 +105,7 @@ export function HemoglobinO2() {
     >
       <div className="bl-stack">
         <div ref={wrapRef}>
-          <svg viewBox={`0 0 ${W} ${H}`} width="100%" className={s.clipSvg} role="img" aria-label={`Hemoglobin při ${formatNumber(p, 1)} kPa kyslíku je nasycen z ${formatPercent(S)}.`}>
+          <svg viewBox={`0 0 ${W} ${H}`} width="100%" className={narrow ? `${s.clipSvg} ${s.hbNarrow}` : s.clipSvg} role="img" aria-label={`Hemoglobin při ${formatNumber(p, 1)} kPa kyslíku je nasycen z ${formatPercent(S)}.`}>
             {/* molekula */}
             <g transform={`translate(${mol.x} ${mol.y})`}>
               {SUBUNITS.map((u, i) => (

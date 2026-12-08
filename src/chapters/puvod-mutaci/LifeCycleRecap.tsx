@@ -4,7 +4,6 @@ import { Figure } from '@/components';
 import { FACTS } from '@/content/facts';
 import { useReducedMotionPref } from '@/lib/hooks';
 import { LightningGlyph } from './glyphs';
-import { nb } from './text';
 import s from './recap.module.css';
 
 type Spot = 1 | 2 | 3 | 4;
@@ -13,30 +12,22 @@ const SPOTS: readonly { id: Spot; title: string; text: string }[] = [
   {
     id: 1,
     title: 'Kopírování při každém dělení',
-    text: nb(
-      `Před každým dělením buňka zkopíruje ${FACTS.genomeDiploidBp.text}. Skoro všechny chyby opraví, pár jich ale proklouzne. Buňky, ze kterých vznikají spermie, se dělí celý život – i proto nese spermie staršího otce víc nových mutací.`,
-    ),
+    text: `Před každým dělením buňka zkopíruje ${FACTS.genomeDiploidBp.text}. Skoro všechny chyby opraví, pár jich ale proklouzne. Buňky, ze kterých vznikají spermie, se dělí celý život – i proto nese spermie staršího otce víc nových mutací.`,
   },
   {
     id: 2,
     title: 'Poškození DNA',
-    text: nb(
-      'UV záření, kouř i vlastní chemie buňky DNA poškozují každý den. Co se neopraví nebo se opraví špatně, zůstane jako mutace. Takové mutace přibývají s časem i v buňkách, které se nedělí – třeba ve vajíčku, které čeká desítky let.',
-    ),
+    text: 'UV záření, kouř i vlastní chemie buňky DNA poškozují každý den. Co se neopraví nebo se opraví špatně, zůstane jako mutace. Takové mutace přibývají s časem i v buňkách, které se nedělí – třeba ve vajíčku, které čeká desítky let.',
   },
   {
     id: 3,
     title: 'Chyba v počtu chromozomů',
-    text: nb(
-      'Při meióze se chromozomy nemusí správně rozejít. Gameta pak má 24 nebo 22 chromozomů a zárodek trisomii nebo monosomii. Ve vajíčkách se to s věkem matky stává častěji.',
-    ),
+    text: 'Při meióze se chromozomy nemusí správně rozejít. Gameta pak má 24 nebo 22 chromozomů a zárodek trisomii nebo monosomii. Ve vajíčkách se to s věkem matky stává častěji.',
   },
   {
     id: 4,
     title: 'Tělo, nebo zárodečná linie',
-    text: nb(
-      `Mutace v buňkách těla zůstanou v tobě: můžou vytvořit mozaiku nebo přispět k nádoru. Dítě dostane jen to, co je ve spermii nebo ve vajíčku – včetně ${FACTS.deNovoPerChild.text}.`,
-    ),
+    text: `Mutace v buňkách těla zůstanou v tobě: můžou vytvořit mozaiku nebo přispět k nádoru. Dítě dostane jen to, co je ve spermii nebo ve vajíčku – včetně ${FACTS.deNovoPerChild.text}.`,
   },
 ];
 

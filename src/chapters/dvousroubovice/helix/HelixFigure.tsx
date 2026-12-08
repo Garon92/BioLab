@@ -350,7 +350,7 @@ export function HelixFigure() {
       caption={
         webgl ? (
           <>
-            Prvních {HELIX_SEQ.length} párů bází kódující sekvence genu HBB (β-globin) ve skutečných proporcích B-DNA. Táhni myší nebo prstem
+            Prvních {HELIX_SEQ.length} párů bází kódující sekvence genu HBB (β-globin) ve skutečných proporcích běžné formy DNA (B‑DNA). Táhni myší nebo prstem
             do stran, model se otočí; klikni na příčku a uvidíš, co je zač.
           </>
         ) : (

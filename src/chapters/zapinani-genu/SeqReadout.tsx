@@ -156,6 +156,8 @@ export function SeqReadout() {
 
   const width = Math.max(300, size.width || 760);
   const narrow = width < 560;
+  // úzký panel: lupa se otevře hned pod vybranou změnou (jinak by byla až pod všemi čtyřmi kartami, mimo dohled)
+  const stacked = width < 600;
   const x = (u: number) => PAD_X + (u / SPAN) * (width - 2 * PAD_X);
 
   const readSet = useMemo(() => (test === 'cip' ? null : simulateReads(test, seed + (test === 'exom' ? 500 : 0))), [test, seed]);
@@ -393,7 +395,7 @@ export function SeqReadout() {
           ))}
         </dl>
 
-        <div className={s.rdBottom}>
+        <div className={stacked ? `${s.rdBottom} ${s.rdBottomStacked}` : s.rdBottom}>
           <ul className={s.rdList} aria-label="Čtyři změny v úseku a jestli je test najde">
             {VARIANTS.map((v) => {
               const st = detects(test, v);
@@ -416,11 +418,16 @@ export function SeqReadout() {
                       <span className={s.rdRowWhy}>{t.why[test]}</span>
                     </span>
                   </button>
+                  {stacked && picked === v.id && (
+                    <div className={s.rdInlineLupa}>
+                      <Lupa test={test} v={pickedV} reads={readSet?.reads ?? null} />
+                    </div>
+                  )}
                 </li>
               );
             })}
           </ul>
-          <Lupa test={test} v={pickedV} reads={readSet?.reads ?? null} />
+          {!stacked && <Lupa test={test} v={pickedV} reads={readSet?.reads ?? null} />}
         </div>
       </div>
     </Figure>

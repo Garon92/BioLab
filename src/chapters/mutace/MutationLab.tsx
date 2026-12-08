@@ -166,9 +166,12 @@ export function MutationLab() {
     setSel(ns.length === 0 ? null : Math.min(i, ns.length - 1));
   };
 
+  const presetsRef = useRef<HTMLDivElement>(null);
   const reset = () => {
     setState({ seq: HBB_CDS, marks: [], presetId: null, lastEdit: null });
     setSel(null);
+    // tlačítko po vrácení zešedne – fokus přejde na první skutečnou mutaci, ať se klávesnici neztratí
+    requestAnimationFrame(() => presetsRef.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true }));
   };
 
   // ── bublina u vybrané báze ──
@@ -205,12 +208,15 @@ export function MutationLab() {
     };
   }, [sel, place]);
 
-  // fokus do bubliny po otevření
+  // fokus do bubliny po otevření – na první záměnu báze (šipky a zavírání jsou v hlavičce před ní)
   const openedFor = useRef<number | null>(null);
   useEffect(() => {
     if (sel !== null && openedFor.current !== sel && pop) {
       openedFor.current = sel;
-      popRef.current?.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus({ preventScroll: true });
+      const box = popRef.current;
+      (box?.querySelector<HTMLButtonElement>('[data-pop-start] button:not([disabled])') ?? box?.querySelector<HTMLButtonElement>('button:not([disabled])'))?.focus({
+        preventScroll: true,
+      });
     }
     if (sel === null) openedFor.current = null;
   }, [sel, pop]);
@@ -259,6 +265,16 @@ export function MutationLab() {
     onKeyDown: onBaseKey(i),
   });
 
+  // posun bubliny na sousední bázi (na dotykovém displeji se malá báze snadno mine)
+  const stepSel = (d: -1 | 1) => {
+    if (sel === null) return;
+    const t = Math.max(0, Math.min(visibleBases - 1, sel + d));
+    if (t === sel) return;
+    openedFor.current = t; // fokus zůstane na šipce, nepřeskočí do bubliny
+    setSel(t);
+    setRove(t);
+  };
+
   const selCodon = sel !== null ? Math.floor(sel / 3) : null;
   const selCodonStr = selCodon !== null ? seq.slice(selCodon * 3, selCodon * 3 + 3) : '';
   const selAa = selCodonStr.length === 3 ? codonToAa(selCodonStr) : null;
@@ -293,7 +309,7 @@ export function MutationLab() {
       caption="Kódující sekvence genu HBB: exony spojené za sebou, od startovního ATG po stop kodon TAA (444 bází, 148 kodonů)."
     >
       <div className={s.lab}>
-        <div className={s.presets} role="group" aria-label="Skutečné mutace genu HBB">
+        <div className={s.presets} role="group" aria-label="Skutečné mutace genu HBB" ref={presetsRef}>
           {PRESETS.map((p) => (
             <button
               key={p.id}
@@ -324,8 +340,11 @@ export function MutationLab() {
 
         <div className={s.seqHead}>
           <span className={s.seqHint}>
-            <Icon name="info" size={16} /> Klikni na libovolnou bázi a změň ji, vlož novou nebo ji smaž. Z klávesnice: šipkami po bázích, Enter otevře
-            úpravy.
+            <Icon name="info" size={16} />
+            <span>
+              Klikni na libovolnou bázi a změň ji, vlož novou nebo ji smaž.
+              <span className={s.kbdHint}> Z klávesnice: šipkami po bázích, Enter otevře úpravy.</span>
+            </span>
           </span>
           <Switch id="lab-all" label={`Celý gen (${full.codons.length} kodonů)`} checked={showAll} onChange={setShowAll} />
         </div>
@@ -434,10 +453,14 @@ export function MutationLab() {
                   <span className="mono">{dnaToRna(selCodonStr)}</span>
                   {selAa ? ` = ${aaLabel(selAa)}` : ''}
                 </span>
-                <Button size="sm" variant="ghost" iconOnly icon="close" aria-label="Zavřít" onClick={closePop} />
+                <span className={s.popNav}>
+                  <Button size="sm" variant="ghost" iconOnly icon="arrowLeft" aria-label="Předchozí báze" disabled={sel <= 0} onClick={() => stepSel(-1)} />
+                  <Button size="sm" variant="ghost" iconOnly icon="arrowRight" aria-label="Další báze" disabled={sel >= visibleBases - 1} onClick={() => stepSel(1)} />
+                  <Button size="sm" variant="ghost" iconOnly icon="close" aria-label="Zavřít" onClick={closePop} />
+                </span>
               </div>
               <span className={s.popLabel}>Zaměň za</span>
-              <div className={s.popSubs}>
+              <div className={s.popSubs} data-pop-start>
                 {BASES4.map((b) => {
                   const same = seq[sel] === b;
                   const ns = same ? seq : substitute(seq, sel, b);

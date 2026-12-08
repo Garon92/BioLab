@@ -4,7 +4,7 @@ import { Button, Figure } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatNumber, formatPercent, nbsp, plural } from '@/lib/format';
 import { createRng, randomSeed } from '@/lib/random';
-import { useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
 import { layoutPedigree, parentToChildPath } from '../rodokmen/layout';
 import { PedLegend, type ChartLine, type ChartPerson } from '../rodokmen/PedigreeChart';
 import { PedCanvas } from '../rodokmen/PedView';
@@ -66,6 +66,8 @@ export function Relatedness() {
   const [selected, setSelected] = useState('br');
   const [seed, setSeed] = useState(44);
   const [sims, setSims] = useState<Record<string, number>[]>([]);
+  // pás rozptylu kreslíme v pixelech podle skutečné šířky, ať mají popisky osy všude stejnou velikost
+  const [stripRef, strip] = useElementSize<HTMLDivElement>();
 
   // simulace po dávkách, ať se stránka nezasekne
   useEffect(() => {
@@ -194,9 +196,13 @@ export function Relatedness() {
     );
   }
 
+  const pctText =
+    rel.expected === 0 ? '0 %' : `${exact ? '' : '≈\u00a0'}${formatPercent(rel.expected, rel.expected < 0.1 ? 1 : rel.expected === 0.125 ? 1 : 0)}`;
+
   const done = sims.length >= N_FAMILIES;
+  const SW = Math.max(220, Math.round(strip.width) || 300);
   const X0 = 16;
-  const X1 = 284;
+  const X1 = SW - 18;
   // osa se přizpůsobí, aby byl rozptyl vidět i u vzdálených příbuzných
   const axisMax = rel.expected >= 0.25 ? 0.6 : rel.expected >= 0.125 ? 0.3 : 0.15;
   const ticks = axisMax === 0.6 ? [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6] : axisMax === 0.3 ? [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3] : [0, 0.05, 0.1, 0.15];
@@ -221,6 +227,7 @@ export function Relatedness() {
         />
       }
     >
+      <div className={s.relWrap}>
       <div className={s.relGrid}>
         <div className={s.relTree}>
           <PedCanvas
@@ -231,40 +238,42 @@ export function Relatedness() {
             ariaLabel="Rodina: klikni na příbuzného a uvidíš, kolik DNA s tebou sdílí"
             onSelect={(id) => id !== 'ty' && setSelected(id)}
             maxScale={1.05}
-            minScaleNarrow={0.8}
+            minScaleNarrow={0.86}
             showGenLabels={false}
             focusIds={['ty', selected]}
           />
           <p className={s.hint}>Klikni na kohokoli z rodiny. Zobrazujeme jen tátovu stranu – máminu by to zrcadlilo.</p>
+          {/* jen v úzkém panelu (karta je až pod stromem): okamžitá odezva hned u stromu; čtečce stačí karta */}
+          <p className={s.relLive} aria-hidden="true">
+            <strong>{person.title}</strong>: {pctText} <span className={s.relLiveArrow}>↓</span>
+          </p>
         </div>
         <div className={s.relSide}>
           <div className={s.relCard} aria-live="polite">
             <span className={s.relTitle}>{person.title}</span>
             <div className={s.relBig}>
-              <span className={s.relPct}>
-                {rel.expected === 0
-                  ? '0 %'
-                  : `${exact ? '' : '≈ '}${formatPercent(rel.expected, rel.expected < 0.1 ? 1 : rel.expected === 0.125 ? 1 : 0)}`}
-              </span>
+              <span className={s.relPct}>{pctText}</span>
               {rel.expected > 0 && <span className={s.relFrac}>{exact ? `přesně ${fraction(rel.expected)}` : `${fraction(rel.expected)} v průměru`}</span>}
             </div>
             <p className={s.relText}>{pathText}</p>
             {/* pás rozptylu i u přiženěných (0 %), ať karta při přepínání neposkakuje */}
-            <svg viewBox="0 0 300 62" width="100%" role="img" aria-label={`Rozptyl v simulaci: ${formatPercent(lo)} až ${formatPercent(hi)}`}>
-              <rect x={X0} y={14} width={X1 - X0} height={18} rx={9} style={{ fill: 'var(--surface-3)' }} />
-              {values.length > 5 && hi - lo > 0.001 && (
-                <motion.rect initial={false} animate={{ x: scaleX(lo), width: Math.max(2, scaleX(hi) - scaleX(lo)) }} transition={{ duration: reduced ? 0 : 0.35 }} y={14} height={18} rx={9} style={{ fill: 'var(--accent-soft)', stroke: 'var(--accent)' }} strokeWidth={1} />
-              )}
-              {values.map((v, i) => (
-                <circle key={i} cx={scaleX(v)} cy={16.5 + ((i * 7919) % 15)} r={1.8} style={{ fill: 'var(--accent)', opacity: 0.5 }} />
-              ))}
-              <line x1={scaleX(rel.expected)} x2={scaleX(rel.expected)} y1={9} y2={37} strokeWidth={2} style={{ stroke: 'var(--ink)' }} />
-              {ticks.map((v) => (
-                <text key={v} x={scaleX(v)} y={52} fontSize={10} textAnchor="middle" style={{ fill: 'var(--ink-3)' }}>
-                  {formatPercent(v)}
-                </text>
-              ))}
-            </svg>
+            <div ref={stripRef}>
+              <svg viewBox={`0 0 ${SW} 58`} width="100%" role="img" aria-label={`Rozptyl v simulaci: ${formatPercent(lo)} až ${formatPercent(hi)}`}>
+                <rect x={X0} y={10} width={X1 - X0} height={22} rx={11} style={{ fill: 'var(--surface-3)' }} />
+                {values.length > 5 && hi - lo > 0.001 && (
+                  <motion.rect initial={false} animate={{ x: scaleX(lo), width: Math.max(2, scaleX(hi) - scaleX(lo)) }} transition={{ duration: reduced ? 0 : 0.35 }} y={10} height={22} rx={11} style={{ fill: 'var(--accent-soft)', stroke: 'var(--accent)' }} strokeWidth={1} />
+                )}
+                {values.map((v, i) => (
+                  <circle key={i} cx={scaleX(v)} cy={13 + ((i * 7919) % 16)} r={2.2} style={{ fill: 'var(--accent)', opacity: 0.5 }} />
+                ))}
+                <line x1={scaleX(rel.expected)} x2={scaleX(rel.expected)} y1={4} y2={38} strokeWidth={2} style={{ stroke: 'var(--ink)' }} />
+                {ticks.map((v) => (
+                  <text key={v} x={scaleX(v)} y={53} fontSize={11} textAnchor="middle" style={{ fill: 'var(--ink-3)', fontFamily: 'var(--font-display)' }}>
+                    {formatPercent(v)}
+                  </text>
+                ))}
+              </svg>
+            </div>
             <p className={s.relNote}>
               {!done
                 ? `Simuluji rodiny… ${sims.length} z ${N_FAMILIES}`
@@ -295,7 +304,7 @@ export function Relatedness() {
           </div>
         </div>
       </div>
+      </div>
     </Figure>
   );
 }
-

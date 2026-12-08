@@ -1,0 +1,25 @@
+/* Vyprávění se stálou výškou: všechny kroky v jedné buňce mřížky, viditelný je jen aktuální. */
+.stack {
+  display: grid;
+  min-width: 0;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+  /* kratší text zůstane nahoře, řádky vyprávění se nerozestoupí do výšky nejdelšího kroku */
+  align-content: start;
+}
+
+/* neviditelné texty ostatních kroků jen drží výšku – nejdou zaměřit ani přečíst */
+.ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* vyprávění a pod ním lišta přehrávače (stejná mezera jako ve sdíleném StepPlayeru) */
+.player {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}

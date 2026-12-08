@@ -13,7 +13,7 @@ import {
   strandsFor,
   suggestChiasmaPos,
 } from './labModel';
-import { GEOM_MID, GEOM_TALL, GEOM_WIDE, layoutLab, posOnBivalent, bivalentPoint, type LabMode } from './labLayout';
+import { GEOM_MID, GEOM_TALL, GEOM_WIDE, flipRoles, layoutLab, posOnBivalent, bivalentPoint, type LabMode } from './labLayout';
 import { produceGametes, ALL_COMBOS } from './factoryModel';
 
 describe('model laboratoře', () => {
@@ -126,6 +126,33 @@ describe('rozvržení laboratoře', () => {
       });
     }
   }
+
+  it('otočení páru (metafáze I) a chromozomu (metafáze II) označí jen jeho uzly, a to existující', () => {
+    const st = INITIAL_LAB_STATE;
+    const flippedI = { ...st, orientI: st.orientI.map((o, i) => (i === 1 ? !o : o)) };
+    const rolesI = flipRoles(4, st, flippedI, labTrace(flippedI));
+    const sceneI = layoutLab(4, 'sperm', GEOM_WIDE, flippedI, labTrace(flippedI));
+    const idsI = new Set([...sceneI.chromatids, ...sceneI.knobs, ...sceneI.markers].map((n) => n.id));
+    expect(Object.keys(rolesI).length).toBe(6 + st.chiasmata[1].length);
+    for (const id of Object.keys(rolesI)) expect(idsI.has(id)).toBe(true);
+    expect(rolesI['c1-0']).toBe('back');
+    expect(rolesI['c1-3']).toBe('front');
+    // jinde než v metafázích se nic neotáčí
+    expect(flipRoles(5, st, flippedI, labTrace(flippedI))).toEqual({});
+
+    const next: [boolean[], boolean[]] = [[...st.orientII[0]], [...st.orientII[1]]];
+    next[0][2] = !next[0][2];
+    const flippedII = { ...st, orientII: next };
+    const trace = labTrace(flippedII);
+    const rolesII = flipRoles(7, st, flippedII, trace);
+    const sceneII = layoutLab(7, 'sperm', GEOM_WIDE, flippedII, trace);
+    expect(Object.values(rolesII).sort()).toEqual(['back', 'front']);
+    // „vzadu“ je ta chromatida, kterou rozvržení dodá dřív (kreslí se pod druhou)
+    const order = sceneII.chromatids.map((c) => c.id);
+    const [back] = Object.keys(rolesII).filter((id) => rolesII[id] === 'back');
+    const [front] = Object.keys(rolesII).filter((id) => rolesII[id] === 'front');
+    expect(order.indexOf(back)).toBeLessThan(order.indexOf(front));
+  });
 
   it('klik na bivalent se přepočte zpět na stejné místo chromozomu', () => {
     for (const g of [GEOM_WIDE, GEOM_MID, GEOM_TALL]) {

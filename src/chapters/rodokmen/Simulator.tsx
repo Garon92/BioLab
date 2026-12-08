@@ -1,15 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button, Figure, GenotypeLabel, Segmented, Switch } from '@/components';
 import { alleleSymbol, genotypeParts, possibleGenotypes, sortGenotype, type Genotype } from '@/lib/genetics/inheritance';
 import { randomSeed } from '@/lib/random';
-import { useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
 import { formatInt } from '@/lib/format';
 import { parentToChildPath } from './layout';
 import { PedLegend, type ChartLine } from './PedigreeChart';
-import { DEFAULT_FOUNDERS, MODE_TRAIT, affectedCount, simulatePedigree, type PedMode } from './pedigree';
+import { DEFAULT_FOUNDERS, GENERATION_CAPS, MODE_TRAIT, affectedCount, simulatePedigree, type PedMode } from './pedigree';
 import { PersonCard } from './PersonCard';
-import { PedCanvas, RespLabel, pedLines, pedPeople, usePedLayout } from './PedView';
+import { COMPACT_LAYOUT, NARROW_PANEL, PedCanvas, RespLabel, pedLines, pedPeople, usePedLayout, useSettledWidth } from './PedView';
 import s from './rodokmen.module.css';
 
 const MODE_OPTIONS = [
@@ -26,6 +26,19 @@ const MODE_NOTE: Record<PedMode, string> = {
 
 const INITIAL_SEED = 295;
 
+/**
+ * Kolik dětí smí mít celá generace podle šířky panelu (index = generace od I.), ať se i čtvrtá
+ * generace vejde bez posouvání do stran a symboly zůstanou aspoň ~0,7× velké. Úzký panel
+ * (telefon) dostane menší rodinu a hustší rozvržení.
+ */
+const CAP_TIERS: readonly { minWidth: number; caps: readonly number[] }[] = [
+  { minWidth: 708, caps: GENERATION_CAPS },
+  { minWidth: 634, caps: [0, 4, 7, 10] },
+  { minWidth: NARROW_PANEL, caps: [0, 4, 6, 8] },
+  { minWidth: 0, caps: [0, 3, 4, 5] },
+];
+const capsFor = (width: number) => (CAP_TIERS.find((t) => width >= t.minWidth) ?? CAP_TIERS[CAP_TIERS.length - 1]).caps;
+
 const gkey = (g: Genotype) => g.join(',');
 
 export function PedigreeSimulator() {
@@ -37,14 +50,20 @@ export function PedigreeSimulator() {
   const [showCarriers, setShowCarriers] = useState(true);
   const [showGenotypes, setShowGenotypes] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
+  const genButtonsRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<string | null>(null);
+
+  const [stageRef, stage] = useElementSize<HTMLDivElement>();
+  const panelWidth = useSettledWidth(stage.width);
+  const caps = capsFor(panelWidth);
+  const narrow = panelWidth > 0 && panelWidth < NARROW_PANEL;
 
   const trait = MODE_TRAIT[mode];
   const ped = useMemo(
-    () => simulatePedigree({ mode, father: founders[mode].father, mother: founders[mode].mother, seed, generations }),
-    [mode, founders, seed, generations],
+    () => simulatePedigree({ mode, father: founders[mode].father, mother: founders[mode].mother, seed, generations, caps }),
+    [mode, founders, seed, generations, caps],
   );
-  const { layout, labels } = usePedLayout(ped);
+  const { layout, labels } = usePedLayout(ped, narrow ? COMPACT_LAYOUT : undefined);
 
   const activeId = hover && ped.inds[hover] ? hover : selected && ped.inds[selected] ? selected : null;
   const active = activeId ? ped.inds[activeId] : null;
@@ -126,8 +145,18 @@ export function PedigreeSimulator() {
     <Figure
       title="Simulátor rodokmenu"
       actions={
-        <div className={s.genButtons}>
-          <Button variant="primary" size="sm" icon="plus" onClick={() => setGenerations((g) => Math.min(4, g + 1))} disabled={generations >= 4}>
+        <div className={s.genButtons} ref={genButtonsRef}>
+          <Button
+            variant="primary"
+            size="sm"
+            icon="plus"
+            onClick={() => {
+              setGenerations((g) => Math.min(4, g + 1));
+              // u poslední generace tlačítko zešedne – fokus přejde na „Zamíchat“, ať se klávesnici neztratí
+              if (generations + 1 >= 4) requestAnimationFrame(() => genButtonsRef.current?.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus());
+            }}
+            disabled={generations >= 4}
+          >
             Další generace
           </Button>
           <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())} disabled={generations < 2}>
@@ -174,7 +203,7 @@ export function PedigreeSimulator() {
         />
       }
     >
-      <div className={s.stageStack}>
+      <div className={s.stageStack} ref={stageRef}>
         <div className={s.modeRow}>
           <Segmented
             label="Typ dědičnosti"
@@ -187,19 +216,23 @@ export function PedigreeSimulator() {
           />
           <p className={s.traitNote}>{MODE_NOTE[mode]}</p>
         </div>
-        <PedCanvas
-          layout={layout}
-          people={people}
-          lines={lines}
-          highlights={highlights}
-          ariaLabel={`Rodokmen, ${generations} ${generations === 1 ? 'generace' : generations < 5 ? 'generace' : 'generací'}. Klikni na člověka pro podrobnosti.`}
-          onHover={setHover}
-          onSelect={onSelect}
-          minScaleNarrow={0.72}
-          minTextPx={10}
-        >
-          {chips}
-        </PedCanvas>
+        {/* strom se vykreslí, až je známá šířka panelu (ještě před prvním vykreslením na obrazovku) –
+            jinak by se při načtení na telefonu viditelně přeskládal do hustšího rozvržení */}
+        {panelWidth > 0 && (
+          <PedCanvas
+            layout={layout}
+            people={people}
+            lines={lines}
+            highlights={highlights}
+            ariaLabel={`Rodokmen, ${generations} ${generations === 1 ? 'generace' : generations < 5 ? 'generace' : 'generací'}. Klikni na člověka pro podrobnosti.`}
+            onHover={setHover}
+            onSelect={onSelect}
+            minScaleNarrow={0.62}
+            minTextPx={10}
+          >
+            {chips}
+          </PedCanvas>
+        )}
         <div className={s.stats} aria-live="polite">
           <span>
             Lidí v rodokmenu: <b>{formatInt(total)}</b>

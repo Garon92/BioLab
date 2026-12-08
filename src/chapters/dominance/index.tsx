@@ -23,21 +23,23 @@ export default function Chapter() {
           </p>
         </Prose>
         <Factory />
-        <Callout kind="pointa" title="O dominanci rozhodují bílkoviny, ne písmenka">
-          <p>
-            Nefunkční alela bývá recesivní: jedna funkční kopie obvykle vyrobí bílkoviny dost (cystická fibróza, skupina 0).
-            Dominantní bývá alela, jejíž bílkovina škodí sama o sobě (Huntingtonova choroba). Když jedna funkční kopie nestačí
-            (haploinsuficience), vznikne mezistupeň – <Term id="neuplna-dominance">neúplná dominance</Term> (FH). A když obě bílkoviny fungují, každá po svém,
-            projeví se obě: <Term id="kodominance">kodominance</Term> (skupina AB).
-          </p>
-        </Callout>
-        <Callout kind="zajimavost" title="Srpkovitá anémie: dominantní, nebo recesivní?">
-          <p>
-            Záleží na tom, kam se díváš. V krvince nosiče jsou oba <Term id="hemoglobin">hemoglobiny</Term> vedle sebe – na úrovni bílkovin je to kodominance.
-            Nemoc se ale projeví jen se dvěma kopiemi HbS – na úrovni nemoci je to recesivita. Dominance tedy není vlastnost
-            alely samotné, ale vztah dvou alel u konkrétního znaku.
-          </p>
-        </Callout>
+        <div className={s.calloutRow}>
+          <Callout kind="pointa" title="O dominanci rozhodují bílkoviny, ne písmenka">
+            <p>
+              Nefunkční alela bývá recesivní: jedna funkční kopie obvykle vyrobí bílkoviny dost (cystická fibróza, skupina 0).
+              Dominantní bývá alela, jejíž bílkovina škodí sama o sobě (Huntingtonova choroba). Když jedna funkční kopie nestačí
+              (haploinsuficience), vznikne mezistupeň – <Term id="neuplna-dominance">neúplná dominance</Term> (FH). A když obě bílkoviny fungují, každá po svém,
+              projeví se obě: <Term id="kodominance">kodominance</Term> (skupina AB).
+            </p>
+          </Callout>
+          <Callout kind="zajimavost" title="Srpkovitá anémie: dominantní, nebo recesivní?">
+            <p>
+              Záleží na tom, kam se díváš. V krvince nosiče jsou oba <Term id="hemoglobin">hemoglobiny</Term> vedle sebe – na úrovni bílkovin je to kodominance.
+              Nemoc se ale projeví jen se dvěma kopiemi HbS – na úrovni nemoci je to recesivita. Dominance tedy není vlastnost
+              alely samotné, ale vztah dvou alel u konkrétního znaku.
+            </p>
+          </Callout>
+        </div>
         <Callout kind="zjednoduseni">
           <p>
             Bílkoviny kreslíme jako jednoduché symboly a jejich počty jsou jen ilustrační. Zralé červené krvinky jádro nemají:
@@ -84,19 +86,21 @@ export default function Chapter() {
           </p>
         </Callout>
         <Population />
-        <Callout kind="omyl" title="Dominantní neznamená lepší ani silnější">
-          <p>
-            Dominantní může být zdravá alela (funkční CFTR) i škodlivá (Huntingtonova choroba). Dominance neříká nic o tom, jestli
-            alela člověku prospívá, ani jestli se v populaci šíří.
-          </p>
-        </Callout>
-        <Callout kind="omyl" title="Recesivní alely nemizí">
-          <p>
-            Schovávají se v <Term id="prenasec">přenašečích</Term> a předávají se dál, i když se celé generace neprojeví. Proto se
-            recesivní nemoc může nečekaně objevit u dítěte dvou zdravých rodičů. Jak to vypadá v rodině, ukazuje kapitola{' '}
-            <ChapterLink to="rodokmen" />.
-          </p>
-        </Callout>
+        <div className={s.calloutRow}>
+          <Callout kind="omyl" title="Dominantní neznamená lepší ani silnější">
+            <p>
+              Dominantní může být zdravá alela (funkční CFTR) i škodlivá (Huntingtonova choroba). Dominance neříká nic o tom, jestli
+              alela člověku prospívá, ani jestli se v populaci šíří.
+            </p>
+          </Callout>
+          <Callout kind="omyl" title="Recesivní alely nemizí">
+            <p>
+              Schovávají se v <Term id="prenasec">přenašečích</Term> a předávají se dál, i když se celé generace neprojeví. Proto se
+              recesivní nemoc může nečekaně objevit u dítěte dvou zdravých rodičů. Jak to vypadá v rodině, ukazuje kapitola{' '}
+              <ChapterLink to="rodokmen" />.
+            </p>
+          </Callout>
+        </div>
       </Section>
 
       <Section title="Většina vlastností je polygenní" kicker="Výška, oči, jazyk">
@@ -108,18 +112,20 @@ export default function Chapter() {
           <p>Posuň jezdec a sleduj, jak se s přibývajícími geny mění tvar rozdělení výšky v populaci.</p>
         </Prose>
         <Polygenic />
-        <Callout kind="omyl" title="„Hnědé oči dominují nad modrými“ je zjednodušení">
-          <p>
-            Barvu očí nejvíc ovlivňuje oblast genů OCA2 a HERC2 na chromozomu 15, přispívá k ní ale řada dalších genů. Odstínů je
-            proto spousta a dva modroocí rodiče můžou výjimečně mít hnědooké dítě.
-          </p>
-        </Callout>
-        <Callout kind="omyl" title="Stáčení jazyka není mendelovský znak">
-          <p>
-            Ve škole se často uvádí jako příklad dominance, ale neplatí to: jednovaječná dvojčata se v něm někdy liší a řada
-            dětí se to naučí až s věkem.
-          </p>
-        </Callout>
+        <div className={s.calloutRow}>
+          <Callout kind="omyl" title="„Hnědé oči dominují nad modrými“ je zjednodušení">
+            <p>
+              Barvu očí nejvíc ovlivňuje oblast genů OCA2 a HERC2 na chromozomu 15, přispívá k ní ale řada dalších genů. Odstínů je
+              proto spousta a dva modroocí rodiče můžou výjimečně mít hnědooké dítě.
+            </p>
+          </Callout>
+          <Callout kind="omyl" title="Stáčení jazyka není mendelovský znak">
+            <p>
+              Ve škole se často uvádí jako příklad dominance, ale neplatí to: jednovaječná dvojčata se v něm někdy liší a řada
+              dětí se to naučí až s věkem.
+            </p>
+          </Callout>
+        </div>
       </Section>
 
       <Section title="Mendel a hrách" kicker="Česká stopa">
@@ -138,7 +144,7 @@ export default function Chapter() {
         <Callout kind="zajimavost" title="Dobrá volba znaků">
           <p>
             Mendel sledoval znaky, které u hrachu určuje jediný gen, a počítal tisíce semen. Kdyby zkoumal třeba výšku člověka,
-            žádný čistý poměr 3 : 1 by nenašel.
+            žádný čistý poměr 3 : 1 by nenašel.
           </p>
         </Callout>
       </Section>

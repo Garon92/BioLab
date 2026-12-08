@@ -384,6 +384,13 @@
   max-width: 62ch;
 }
 
+.panelHint {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-style: italic;
+  color: var(--ink-3);
+}
+
 .panelLinks {
   display: flex;
   flex-wrap: wrap;
@@ -461,6 +468,10 @@
 
 /* legenda */
 
+.legendWrap {
+  container-type: inline-size;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -479,6 +490,17 @@
   align-items: center;
   gap: 8px;
   margin: 0;
+}
+
+/* širší panel: tři sloupce po dvou (koleje · prarodiče · štítky) místo řádku s osiřelou položkou */
+@container (min-width: 640px) {
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    justify-content: start;
+  }
 }
 
 .legend svg {
@@ -520,4 +542,10 @@
 
 .panel[data-notes='false'] .panelMain {
   grid-column: 1 / -1;
+}
+
+/* obal panelu, jehož výška se plynule mění (viz AutoHeight) */
+.autoHeight {
+  min-width: 0;
+  overflow: hidden;
 }

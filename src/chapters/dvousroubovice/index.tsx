@@ -102,7 +102,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Informace uložená dvakrát" kicker="Pointa">
+      <Section title="Informace uložená dvakrát" kicker="Oprava a kopírování">
         <Prose>
           <p>
             Každé vlákno nese celou informaci, druhé je jen jeho „negativ“. Poškozené vlákno se proto dá <Term id="oprava-dna">opravit</Term> podle

@@ -1,32 +1,81 @@
-import type { ReactNode } from 'react';
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { getChapter, getPart, type ChapterId } from '@/content/chapters';
+import { ChapterIdContext, ShellContext, consumeTitleFocus, slugify } from './sectionNav';
 
-/** Obal kapitoly: nadpis, štítek a úvodní odstavec z registru kapitol. */
-export function ChapterShell({ id, children }: { id: ChapterId; children: ReactNode }) {
+/** Štítek, nadpis a úvodní odstavec kapitoly (ChapterShell; App ho kreslí i při načítání). */
+export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HTMLHeadingElement> }) {
   const meta = getChapter(id);
   const part = getPart(meta.part);
   return (
-    <article className="bl-chapter" aria-labelledby={`${id}-title`}>
-      <header className="bl-chapter__head">
-        <p className="bl-eyebrow">
-          {meta.number !== null ? `Kapitola ${meta.number}` : part.title} · {meta.number !== null ? part.title : 'BioLab'}
-        </p>
-        <h1 id={`${id}-title`} tabIndex={-1} data-chapter-title>
-          {meta.title}
-        </h1>
-        <p className="bl-lead">{meta.lead}</p>
-      </header>
-      <div className="bl-chapter__body">{children}</div>
-    </article>
+    <header className="bl-chapter__head">
+      <p className="bl-eyebrow">
+        {meta.number !== null ? `Kapitola ${meta.number}` : part.title} · {meta.number !== null ? part.title : 'BioLab'}
+      </p>
+      <h1 id={`${id}-title`} ref={titleRef} tabIndex={-1} data-chapter-title>
+        {meta.title}
+      </h1>
+      <p className="bl-lead">{meta.lead}</p>
+    </header>
   );
 }
 
-/** Oddíl kapitoly s nadpisem h2. */
+/** Obal kapitoly: nadpis, štítek a úvodní odstavec z registru kapitol. */
+export function ChapterShell({ id, children }: { id: ChapterId; children: ReactNode }) {
+  const shell = useContext(ShellContext);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+
+  // po přechodu z jiné kapitoly skočí fokus na nadpis (klávesnice a čtečky začnou číst odtud)
+  useEffect(() => {
+    if (consumeTitleFocus()) titleRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  // konec článku na obrazovce = kapitola dočtená (značka v postranním panelu)
+  const onEnd = shell?.onChapterEnd;
+  useEffect(() => {
+    if (!onEnd) return;
+    let frame = 0;
+    let done = false;
+    const check = () => {
+      frame = 0;
+      const el = articleRef.current;
+      if (done || !el || window.scrollY <= 0) return;
+      if (el.getBoundingClientRect().bottom <= window.innerHeight + 40) {
+        done = true;
+        onEnd(id);
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [id, onEnd]);
+
+  return (
+    <ChapterIdContext.Provider value={id}>
+      <article className="bl-chapter" aria-labelledby={`${id}-title`} ref={articleRef}>
+        <ChapterHead id={id} titleRef={titleRef} />
+        <div className="bl-chapter__body">{children}</div>
+      </article>
+    </ChapterIdContext.Provider>
+  );
+}
+
+/**
+ * Oddíl kapitoly s nadpisem h2. Sám se zapíše do obsahu „Na této stránce“ v postranním panelu;
+ * id dostane z názvu (`meioza--meioticka-laborator`), pokud ho nezadáš.
+ */
 export function Section({
   title,
   kicker,
   intro,
   id,
+  navTitle,
   children,
 }: {
   title: string;
@@ -35,13 +84,42 @@ export function Section({
   /** úvodní odstavec pod nadpisem */
   intro?: ReactNode;
   id?: string;
+  /** kratší název do obsahu v postranním panelu (výchozí = title) */
+  navTitle?: string;
   children?: ReactNode;
 }) {
+  const chapterId = useContext(ChapterIdContext);
+  const shell = useContext(ShellContext);
+  const key = useId();
+  const ref = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const baseId = id ?? (chapterId ? `${chapterId}--${slugify(title)}` : slugify(title));
+  // dva oddíly se stejným názvem: druhý dostane -2, třetí -3…
+  const [dup, setDup] = useState(0);
+  const domId = dup > 0 ? `${baseId}-${dup + 1}` : baseId;
+  const label = navTitle ?? title;
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const same = Array.from(document.querySelectorAll(`section[data-section="${baseId.replace(/["\\]/g, '\\$&')}"]`));
+    setDup(Math.max(0, same.indexOf(el)));
+  }, [baseId]);
+
+  const store = shell?.sections;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!store || !el) return;
+    return store.register({ key, id: domId, title: label, el, heading: headingRef.current });
+  }, [store, key, domId, label]);
+
   return (
-    <section className="bl-section" id={id}>
+    <section className="bl-section" id={domId} data-section={baseId} ref={ref}>
       <div className="bl-section__head">
         {kicker && <p className="bl-section__kicker">{kicker}</p>}
-        <h2>{title}</h2>
+        <h2 ref={headingRef} tabIndex={-1}>
+          {title}
+        </h2>
         {intro && <p className="bl-lead">{intro}</p>}
       </div>
       {children}

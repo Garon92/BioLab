@@ -255,18 +255,18 @@
   color: var(--ink);
 }
 
-/* příbuznost */
-.relGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: var(--sp-5);
-  align-items: start;
+/* příbuznost – rozvržení podle šířky panelu, ne okna (panel je užší o boční menu):
+   široký panel = strom | karta nad žebříčkem; střední = strom nahoře, pod ním karta | žebříček;
+   úzký = vše pod sebou. Strom (615 px) tak nikde nezmenšíme pod ~0,9 a popisky zůstanou čitelné. */
+.relWrap {
+  container-type: inline-size;
 }
 
-@media (max-width: 1100px) {
-  .relGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.relGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
 }
 
 .relTree,
@@ -274,6 +274,58 @@
   display: grid;
   gap: var(--sp-3);
   min-width: 0;
+}
+
+/* odezva po klepnutí ve stromu – vidět jen na telefonu, kde je karta až hluboko pod stromem */
+.relLive {
+  display: none;
+  justify-self: center;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.relLive strong {
+  color: var(--ink);
+}
+
+.relLiveArrow {
+  margin-left: 2px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@container (max-width: 939px) {
+  .relGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .relSide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .relTree .hint {
+    justify-self: center;
+    text-align: center;
+  }
+}
+
+
+@container (max-width: 619px) {
+  .relSide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* telefon: karta je daleko pod stromem (a strom se posouvá do stran) */
+  .relLive {
+    display: block;
+  }
 }
 
 .relCard {
@@ -352,6 +404,13 @@
 
 .ladderRow:hover {
   background: var(--surface-2);
+}
+
+/* na dotykové obrazovce řádky žebříčku aspoň 40 px vysoké, ať se do nich dá trefit prstem */
+@media (pointer: coarse) {
+  .ladderRow {
+    min-height: 40px;
+  }
 }
 
 .ladderRow[aria-pressed="true"] {

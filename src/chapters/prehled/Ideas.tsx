@@ -188,22 +188,24 @@ const IDEAS: readonly Idea[] = [
 
 export function Ideas() {
   return (
-    <ol className={s.grid}>
-      {IDEAS.map((idea, i) => (
-        <li key={i} className={s.card}>
-          <span className={s.num} aria-hidden="true">
-            {i + 1}
-          </span>
-          <div className={s.art}>{idea.art}</div>
-          <h3 className={s.title}>{idea.title}</h3>
-          <p className={s.text}>{idea.text}</p>
-          <p className={s.links}>
-            {idea.links.map((id) => (
-              <ChapterLink key={id} to={id} />
-            ))}
-          </p>
-        </li>
-      ))}
-    </ol>
+    <div className={s.wrap}>
+      <ol className={s.grid}>
+        {IDEAS.map((idea, i) => (
+          <li key={i} className={s.card}>
+            <span className={s.num} aria-hidden="true">
+              {i + 1}
+            </span>
+            <div className={s.art}>{idea.art}</div>
+            <h3 className={s.title}>{idea.title}</h3>
+            <p className={s.text}>{idea.text}</p>
+            <p className={s.links}>
+              {idea.links.map((id) => (
+                <ChapterLink key={id} to={id} />
+              ))}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

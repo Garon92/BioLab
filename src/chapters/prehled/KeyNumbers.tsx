@@ -12,7 +12,8 @@ interface KeyNumber {
   link: ChapterId;
 }
 
-const deNovoRange = FACTS.deNovoPerChild.text.match(/\d+–\d+/)?.[0] ?? formatInt(FACTS.deNovoPerChild.value);
+// nbsp() ve FACTS vkládá za pomlčku rozsahu neviditelný spojovač (U+2060), proto „–⁠?“
+const deNovoRange = FACTS.deNovoPerChild.text.match(/\d+–⁠?\d+/)?.[0] ?? formatInt(FACTS.deNovoPerChild.value);
 
 const NUMBERS: readonly KeyNumber[] = [
   {
@@ -50,20 +51,22 @@ const NUMBERS: readonly KeyNumber[] = [
 
 export function KeyNumbers() {
   return (
-    <ul className={s.numbers}>
-      {NUMBERS.map((n) => (
-        <li key={n.label} className={s.numberItem}>
-          <a className={s.number} href={`#${n.link}`}>
-            <span className={s.numberValue}>
-              {n.value}
-              {n.unit && <span className={s.numberUnit}> {n.unit}</span>}
-            </span>
-            <span className={s.numberLabel}>{n.label}</span>
-            <span className={s.numberHint}>{n.hint}</span>
-            <span className={s.numberLink}>{getChapter(n.link).title} →</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div className={s.numbersWrap}>
+      <ul className={s.numbers}>
+        {NUMBERS.map((n) => (
+          <li key={n.label} className={s.numberItem}>
+            <a className={s.number} href={`#${n.link}`}>
+              <span className={s.numberValue}>
+                {n.value}
+                {n.unit && <span className={s.numberUnit}> {n.unit}</span>}
+              </span>
+              <span className={s.numberLabel}>{n.label}</span>
+              <span className={s.numberHint}>{n.hint}</span>
+              <span className={s.numberLink}>{getChapter(n.link).title} →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

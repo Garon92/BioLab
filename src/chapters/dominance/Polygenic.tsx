@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import { Figure, Slider, Stat, Switch } from '@/components';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
-import { countLabel, formatInt, formatPercent } from '@/lib/format';
+import { countLabel, formatInt, formatPercent, plural } from '@/lib/format';
 import { HI, LO, heightDistribution } from './polygenicModel';
 import s from './dominance.module.css';
 
@@ -33,7 +33,7 @@ export function Polygenic() {
     >
       <div className={s.poly}>
         <div className={s.polyStats}>
-          <Stat value={env ? 'plynulá' : formatInt(combos)} label={env ? 'škála výšek' : 'možných výšek'} hint={env ? 'prostředí rozmaže jednotlivé stupně' : `${countLabel(genes, 'gen', 'geny', 'genů')} × 2 alely`} />
+          <Stat value={env ? 'plynulá' : formatInt(combos)} label={env ? 'škála výšek' : plural(combos, 'možná výška', 'možné výšky', 'možných výšek')} hint={env ? 'prostředí rozmaže jednotlivé stupně' : `${countLabel(genes, 'gen', 'geny', 'genů')} × 2 alely`} />
           <p className={s.polyText}>
             {genes === 1 && !env
               ? 'Kdyby výšku určoval jediný gen, byli by lidé jen ve třech výškách: malí, střední a vysocí. Tak to ale nevypadá.'

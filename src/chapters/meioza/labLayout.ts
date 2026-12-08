@@ -695,6 +695,48 @@ export function layoutLab(step: number, mode: LabMode, g: LabGeom, state: LabSta
   return { chromatids, knobs, cells, nuclei: [nucleus], poles, spindles: SPINDLES, fibers, equators, markers, labels, hits, gameteLabels, bivalents };
 }
 
+// ───────────────────────── otočení párů a chromozomů ─────────────────────────
+
+export type FlipRole = 'back' | 'front' | 'fade';
+
+/**
+ * Odbočky v polovině přechodu při otočení: chromozom, který jde „dozadu“, se zmenší a ztmavne, ten „vpředu“
+ * se zvětší a chiasmata na chvíli zmizí. Prohození pak vypadá jako otočka do hloubky, ne jako průchod skrz.
+ */
+export const FLIP_BUMP: Record<FlipRole, { ch: Record<string, number>; duration?: number }> = {
+  back: { ch: { scale: -0.16, opacity: -0.5 } },
+  front: { ch: { scale: 0.1 } },
+  // chiasma zmizí na stejně dlouho, jako trvá otočka chromozomů (jinak by se vrátilo dřív, než se minou)
+  fade: { ch: { opacity: -0.95 }, duration: 0.9 },
+};
+
+/**
+ * Které uzly se při změně orientace (metafáze I = krok 4, metafáze II = krok 7) otáčejí a jak.
+ * Vrstvy kreslí chromatidy v pořadí, v jakém je dodá rozvržení – „vpředu“ je proto vždy ta pozdější.
+ */
+export function flipRoles(step: number, before: LabState, after: LabState, trace: MeiosisTrace): Record<string, FlipRole> {
+  const out: Record<string, FlipRole> = {};
+  if (step === 4) {
+    after.orientI.forEach((o, i) => {
+      if (o === before.orientI[i]) return;
+      out[`c${i}-0`] = out[`c${i}-1`] = out[`k${i}-A`] = 'back';
+      out[`c${i}-2`] = out[`c${i}-3`] = out[`k${i}-B`] = 'front';
+      for (const ch of after.chiasmata[i] ?? []) out[`m${i}-${ch.pos.toFixed(4)}-${ch.a}${ch.b}`] = 'fade';
+    });
+  } else if (step === 7) {
+    ([0, 1] as const).forEach((cell) =>
+      after.orientII[cell].forEach((o, i) => {
+        if (o === before.orientII[cell][i]) return;
+        const [x, y] = trace.afterMeiosisI[cell][i];
+        // nová dvojice [nižší u, vyšší u]; první z nich se kreslí dřív, tedy „vzadu“
+        out[`c${i}-${o ? x : y}`] = 'back';
+        out[`c${i}-${o ? y : x}`] = 'front';
+      }),
+    );
+  }
+  return out;
+}
+
 /** Přepočet bodu ve viewBoxu na místo na chromozomu (0…1) pro bivalent v kroku crossing-overu. */
 export function posOnBivalent(g: LabGeom, b: BivalentFrame, x: number, y: number): number {
   const [, v] = g.axis === 'x' ? [x, y] : [y, x];

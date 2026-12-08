@@ -1,5 +1,5 @@
 import { motion, type TargetAndTransition, type Transition } from 'framer-motion';
-import { useMemo, type KeyboardEvent, type ReactNode } from 'react';
+import { useMemo, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { Button, ChapterLink, Figure, StepPlayer } from '@/components';
 import { useElementSize, useReducedMotionPref, useStepper } from '@/lib/hooks';
 import { baseColor, complement, translate } from '@/lib/genetics/dna';
@@ -206,6 +206,9 @@ export function DogmaOverview() {
   const reduce = useReducedMotionPref();
   const [wrapRef, size] = useElementSize<HTMLDivElement>();
   const L = size.width > 0 && size.width < 600 ? NARROW : WIDE;
+  // skutečné zmenšení scény (výšku omezuje CSS na 640 px); popisky ho na tabletu a telefonu vyrovnají
+  const scale = size.width > 0 ? Math.min(size.width / L.w, 640 / L.h) : 1;
+  const labelK = Math.min(1.3, Math.max(1, 0.95 / scale));
 
   const stepper = useStepper({ count: STAGE_ORDER.length + 1, intervalMs: 4200 });
   const active: StageId | null = stepper.index === 0 ? null : STAGE_ORDER[stepper.index - 1];
@@ -383,6 +386,7 @@ export function DogmaOverview() {
             role="img"
             aria-label="Buňka: DNA v jádře se přepíše do mRNA, ta projde jaderným pórem k ribozomu, vznikne bílkovina, z ní hemoglobin a krev roznáší kyslík."
             className={s.dogmaSvg}
+            style={{ '--label-k': labelK } as CSSProperties}
           >
             {/* buňka */}
             <rect x={L.cell.x} y={L.cell.y} width={L.cell.w} height={L.cell.h} rx={L.cell.rx} className={s.cellBody} />

@@ -7,7 +7,6 @@
  * trisomie X, 47,XYY – četnosti zaokrouhleny).
  */
 import { CHROMOSOMES } from '@/lib/genetics/chromosomes';
-import { nb } from './text';
 
 export type AneuMode = 'tri' | 'mono';
 
@@ -60,9 +59,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
           title: 'Trisomie 21 – Downův syndrom',
           karyotype: '47,XX,+21 · 47,XY,+21',
           viability: 'born',
-          text: nb(
-            'Nejčastější trisomie autozomu u narozených dětí. Lidé s Downovým syndromem mají různě velké mentální postižení, typické rysy obličeje a častěji vrozenou vadu srdce. Dnes se běžně dožívají kolem 60 let.',
-          ),
+          text: 'Nejčastější trisomie autozomu u narozených dětí. Lidé s Downovým syndromem mají různě velké mentální postižení, typické rysy obličeje a častěji vrozenou vadu srdce. Dnes se běžně dožívají kolem 60 let.',
           copies: ['21', '21', '21'],
           copiesLabel: 'tři kopie chromozomu 21',
         };
@@ -71,9 +68,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
           title: 'Trisomie 18 – Edwardsův syndrom',
           karyotype: '47,XX,+18 · 47,XY,+18',
           viability: 'rare',
-          text: nb(
-            'Většina takových těhotenství skončí potratem. Narozené děti mají těžké vady srdce a dalších orgánů a většina z nich se nedožije prvního roku.',
-          ),
+          text: 'Většina takových těhotenství skončí potratem. Narozené děti mají těžké vady srdce a dalších orgánů a většina z nich se nedožije prvního roku.',
           copies: ['18', '18', '18'],
           copiesLabel: 'tři kopie chromozomu 18',
         };
@@ -82,9 +77,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
           title: 'Trisomie 13 – Patauův syndrom',
           karyotype: '47,XX,+13 · 47,XY,+13',
           viability: 'rare',
-          text: nb(
-            'Vzácnější než trisomie 18 a podobně závažná: vady mozku a srdce, často rozštěp rtu a patra. Většina narozených dětí zemře během prvních týdnů nebo měsíců, roku se dožije jen málokteré.',
-          ),
+          text: 'Vzácnější než trisomie 18 a podobně závažná: vady mozku a srdce, často rozštěp rtu a patra. Většina narozených dětí zemře během prvních týdnů nebo měsíců, roku se dožije jen málokteré.',
           copies: ['13', '13', '13'],
           copiesLabel: 'tři kopie chromozomu 13',
         };
@@ -93,9 +86,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
           title: 'Trisomie 16',
           karyotype: '47,XX,+16 · 47,XY,+16',
           viability: 'lost',
-          text: nb(
-            'Nejčastější trisomie u potracených zárodků – má ji víc než 1 % rozpoznaných těhotenství. Plod se ale nikdy nedonosí, těhotenství skončí potratem většinou v prvním trimestru.',
-          ),
+          text: 'Nejčastější trisomie u potracených zárodků – má ji víc než 1 % rozpoznaných těhotenství. Plod se ale nikdy nedonosí, těhotenství skončí potratem většinou v prvním trimestru.',
           copies: ['16', '16', '16'],
           copiesLabel: 'tři kopie chromozomu 16',
         };
@@ -104,9 +95,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
           title: 'Chromozom X navíc',
           karyotype: '47,XXX · 47,XXY',
           viability: 'born',
-          text: nb(
-            'Dívka XXX (asi 1 z 1 000 dívek) bývá vyšší, někdy má potíže s učením nebo s řečí; většinou se na to nikdy nepřijde. Chlapec XXY má Klinefelterův syndrom (asi 1 z 500–1 000 chlapců): malá varlata a obvykle neplodnost. Přebytečné X buňka z velké části umlčí (inaktivace X), proto bývají následky mírné.',
-          ),
+          text: 'Dívka XXX (asi 1 z 1 000 dívek) bývá vyšší, někdy má potíže s učením nebo s řečí; většinou se na to nikdy nepřijde. Chlapec XXY má Klinefelterův syndrom (asi 1 z 500–1 000 chlapců): malá varlata a obvykle neplodnost. Přebytečné X buňka z velké části umlčí (inaktivace X), proto bývají následky mírné.',
           copies: ['X', 'X', 'X'],
           copiesLabel: 'XXX (dívka) nebo XXY (chlapec)',
         };
@@ -115,9 +104,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
           title: 'Chromozom Y navíc',
           karyotype: '47,XYY',
           viability: 'born',
-          text: nb(
-            'Chlapci XYY (asi 1 z 1 000) bývají vyšší a častěji mívají potíže s učením. Většina ale žije bez větších obtíží a o chromozomu navíc neví. Y nese jen několik desítek genů.',
-          ),
+          text: 'Chlapci XYY (asi 1 z 1 000) bývají vyšší a častěji mívají potíže s učením. Většina ale žije bez větších obtíží a o chromozomu navíc neví. Y nese jen několik desítek genů.',
           copies: ['X', 'Y', 'Y'],
           copiesLabel: 'XYY',
         };
@@ -126,10 +113,8 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
           title: `Trisomie ${id}`,
           karyotype: `47,XX,+${id} · 47,XY,+${id}`,
           viability: 'lost',
-          text: nb(
-            RARE_LIVEBORN[id] ??
+          text: RARE_LIVEBORN[id] ??
               `Zárodek s chromozomem ${id} navíc se nevyvine a těhotenství skončí potratem, často tak brzy, že o něm žena ani neví.`,
-          ),
           copies: [id, id, id],
           copiesLabel: `tři kopie chromozomu ${id}`,
         };
@@ -142,9 +127,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
         title: 'Chybí X – Turnerův syndrom',
         karyotype: '45,X',
         viability: 'born',
-        text: nb(
-          'Jediná monosomie, se kterou se dá narodit: dívka s jediným X (asi 1 z 2 500 dívek). Bývá malá a vaječníky jí obvykle nefungují. Přesto zhruba 99 % zárodků 45,X zanikne už v těhotenství. Kdyby jediné X chybělo chlapci, zbyl by jen Y – a bez X zárodek nepřežije.',
-        ),
+        text: 'Jediná monosomie, se kterou se dá narodit: dívka s jediným X (asi 1 z 2 500 dívek). Bývá malá a vaječníky jí obvykle nefungují. Přesto zhruba 99 % zárodků 45,X zanikne už v těhotenství. Kdyby jediné X chybělo chlapci, zbyl by jen Y – a bez X zárodek nepřežije.',
         copies: ['X', null],
         copiesLabel: '45,X – jen jeden chromozom X',
       };
@@ -153,9 +136,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
         title: 'Chybí Y – taky 45,X',
         karyotype: '45,X',
         viability: 'born',
-        text: nb(
-          'Zbude jediné X, takže je to stejný Turnerův syndrom jako u chybějícího X – a vyvine se dívka. U většiny dívek s Turnerovým syndromem chybí právě pohlavní chromozom od otce.',
-        ),
+        text: 'Zbude jediné X, takže je to stejný Turnerův syndrom jako u chybějícího X – a vyvine se dívka. U většiny dívek s Turnerovým syndromem chybí právě pohlavní chromozom od otce.',
         copies: ['X', null],
         copiesLabel: '45,X – Y chybí',
       };
@@ -164,9 +145,7 @@ export function outcome(mode: AneuMode, id: string): AneuOutcome {
         title: `Monosomie ${id}`,
         karyotype: `45,XX,−${id} · 45,XY,−${id}`,
         viability: 'lost',
-        text: nb(
-          `Bez celého chromozomu ${id} zárodek zanikne velmi brzy, většinou dřív, než se těhotenství vůbec pozná. Úplná monosomie žádného autozomu se životem neslučuje.`,
-        ),
+        text: `Bez celého chromozomu ${id} zárodek zanikne velmi brzy, většinou dřív, než se těhotenství vůbec pozná. Úplná monosomie žádného autozomu se životem neslučuje.`,
         copies: [id, null],
         copiesLabel: `jen jeden chromozom ${id}`,
       };

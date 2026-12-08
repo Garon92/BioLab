@@ -184,8 +184,8 @@ export function LocusExplorer() {
                   <motion.strong key={phen.id} className={s.phen} {...pop}>
                     {phen.labelCs}
                   </motion.strong>
-                  {/* stavový štítek, jen když neopakuje text fenotypu („zdravý“) */}
-                  {tone && STATUS_LABEL[phen.status] !== phen.labelCs && <Pill tone={tone}>{STATUS_LABEL[phen.status]}</Pill>}
+                  {/* stavový štítek, jen když neopakuje text fenotypu („zdravý“, „zdravý přenašeč“) */}
+                  {tone && !phen.labelCs.includes(STATUS_LABEL[phen.status]) && <Pill tone={tone}>{STATUS_LABEL[phen.status]}</Pill>}
                 </span>
               </div>
               <p className={s.explain}>{g.explain(mom, dad)}</p>

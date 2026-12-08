@@ -64,8 +64,10 @@
   color: var(--ink);
 }
 
+/* místo na dva řádky výsledku je vyhrazené od začátku, ať panel (a přehrávač pod ním) neposkočí */
 .footer {
   min-height: 2.8em;
+  line-height: 1.4;
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   font-weight: 600;
@@ -79,6 +81,19 @@
   flex: none;
   margin-top: 2px;
   color: var(--good);
+}
+
+/* oznámení po „Jiná meióza“: obyčejné písmo, ikona v barvě akcentu (ne zelená „hotovo“) */
+.note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.footer .note svg {
+  color: var(--accent);
 }
 
 .player {

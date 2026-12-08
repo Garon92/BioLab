@@ -718,6 +718,7 @@
 .links {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: var(--sp-2) var(--sp-5);
   font-family: var(--font-display);
 }
@@ -726,4 +727,26 @@
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   color: var(--ink-2);
+}
+
+/* na telefonu popisek na vlastním řádku – odkazy pak začínají pod sebou, ne jeden za popiskem */
+@media (max-width: 560px) {
+  .linksLabel {
+    flex-basis: 100%;
+  }
+}
+
+/* ───────── dvojice bloků vedle sebe (na úzké obrazovce pod sebou) ───────── */
+
+.calloutRow {
+  display: grid;
+  /* dva sloupce až od ~820 px – užší sloupce by z odstavců udělaly vysoké úzké věže */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: var(--sp-4);
+  align-items: start;
+  min-width: 0;
+}
+
+.calloutRow > * {
+  max-width: none;
 }

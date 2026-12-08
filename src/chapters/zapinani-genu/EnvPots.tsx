@@ -129,11 +129,8 @@ function Pot({
         );
       })}
 
-      {/* průměr */}
+      {/* průměr (čárkovaně; číslo je v popisku pod květináčem – v grafu by zakrylo první rostliny) */}
       <motion.line x1={x0} x2={x0 + w} initial={false} animate={{ y1: meanY, y2: meanY }} transition={t} className={s.meanLine} />
-      <motion.text x={x0 + 2} initial={false} animate={{ y: meanY - 6 }} transition={t} fontSize={small ? 10.5 : 11.5} className={s.meanText}>
-        průměr {formatNumber(pot.mean, 0)} cm
-      </motion.text>
 
       {/* popisek */}
       <text x={x0 + w / 2} y={bottom + 18} fontSize={small ? 12 : 13} textAnchor="middle" className={s.potLabel}>
@@ -141,7 +138,18 @@ function Pot({
       </text>
       <text x={x0 + w / 2} y={bottom + 33} fontSize={small ? 10.5 : 11.5} textAnchor="middle" className={s.potSub}>
         {sub}
+        {!small && (
+          <>
+            {' · '}
+            <tspan className={s.meanText}>průměr {formatNumber(pot.mean, 0)} cm</tspan>
+          </>
+        )}
       </text>
+      {small && (
+        <text x={x0 + w / 2} y={bottom + 48} fontSize={10.5} textAnchor="middle" className={s.meanText}>
+          průměr {formatNumber(pot.mean, 0)} cm
+        </text>
+      )}
     </g>
   );
 }
@@ -177,7 +185,7 @@ export function EnvPots() {
   const plantArea = small ? 150 : 196;
   const k = plantArea / MAX_CM;
   const soilTop = 24 + plantArea;
-  const H = soilTop + 11 + (small ? 26 : 32) + 40;
+  const H = soilTop + 11 + (small ? 26 : 32) + 40 + (small ? 15 : 0);
   const geoA = { x0: 0, w: potW };
   const geoB = { x0: potW + gapX, w: potW };
   const meanA = soilTop - r.a.mean * k;
@@ -209,7 +217,7 @@ export function EnvPots() {
           <Legend
             items={[
               ...(showGenes ? [{ label: 'kam by rostlinu dovedly geny při průměrné půdě v jejím květináči', color: 'var(--accent)', shape: 'line' as const }] : []),
-              { label: 'průměrná výška v květináči', color: 'var(--ink-2)', shape: 'line' },
+              { label: 'průměrná výška v květináči', color: 'var(--ink-2)', shape: 'dashed' },
               { label: 'sytější políčko půdy = úrodnější místo', color: 'var(--env-soil)' },
             ]}
           />

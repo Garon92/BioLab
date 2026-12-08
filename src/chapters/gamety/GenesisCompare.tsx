@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { ChromosomeGlyph, Figure, Legend, StepPlayer, Term, type StepInfo } from '@/components';
+import { ChromosomeGlyph, Figure, Legend, Term, type StepInfo } from '@/components';
+import { StableStepPlayer } from '../meioza/scene/StableNarration';
 import { FACTS } from '@/content/facts';
 import { solid } from '@/lib/genetics/meiosis';
 import { clamp } from '@/lib/format';
@@ -258,7 +259,8 @@ const SP_LABELS_WIDE: readonly (readonly string[])[] = [
 const EG_LABELS_WIDE: readonly (readonly string[])[] = [
   ['primární oocyt', '2n, čeká v profázi I'],
   ['sekundární oocyt', '+ 1. pólové tělísko'],
-  ['vajíčko po vniknutí spermie', '+ 2. pólové tělísko'],
+  // krátce, ať popisek na užší šířce nenaráží do zvýrazněného sloupce se zygotou
+  ['oplozené vajíčko', '+ 2. pólové tělísko'],
   ['zygota', 'pólová tělíska zanikají'],
 ];
 const SP_LABELS_NARROW: readonly (readonly string[])[] = [['primární', 'spermatocyt'], ['2 sekundární', 'spermatocyty'], ['4 spermatidy'], ['4 spermie']];
@@ -315,12 +317,12 @@ function geometry(W: number): Geo {
     ) as Geo['bands'];
     const labels: Geo['labels'] = [];
     const steps: Geo['steps'] = [];
-    // názvy kroků ve vaječníku patří doprostřed volné mezery mezi buňkami (včetně pólových tělísek),
-    // jinak je na užší obrazovce překryje sousední buňka
+    // názvy kroků ve vaječníku leží pod spojnicí doprostřed mezery mezi buňkami: pólová tělíska jsou všechna
+    // nad spojnicí, takže do nich popisek nenarazí ani na užší obrazovce (dřív „prvojádra“ zakrývala 2. tělísko)
     const egGaps: readonly [readonly string[], string][] = [
       [['O0'], 'O1'],
-      [['O1', 'P1'], 'O2'],
-      [['O2', 'P1b', 'P2'], 'Z3'],
+      [['O1'], 'O2'],
+      [['O2'], 'Z3'],
     ];
     const egStepX = (g: number) => {
       const [left, right] = egGaps[g - 1];
@@ -333,7 +335,7 @@ function geometry(W: number): Geo {
       if (g > 0) {
         const mx = (colX[g - 1] + colX[g]) / 2 + (g === 1 ? 6 * u : 0);
         steps.push({ lane: 'sp', gen: g, x: mx, y: ySp + 4, lines: [STEP_NAMES.sp[g - 1]], anchor: 'middle' });
-        steps.push({ lane: 'eg', gen: g, x: egStepX(g), y: yEg - 9, lines: [STEP_NAMES.eg[g - 1]], anchor: 'middle' });
+        steps.push({ lane: 'eg', gen: g, x: egStepX(g), y: yEg + 17, lines: [STEP_NAMES.eg[g - 1]], anchor: 'middle' });
       }
     });
     const spIn = polarAt(cells.O2, -142, R - 9 * u);
@@ -779,7 +781,7 @@ export function GenesisCompare() {
             <span className={s.statLabel}>{egLabel}</span>
           </div>
         </div>
-        <StepPlayer stepper={stepper} steps={STEPS} />
+        <StableStepPlayer stepper={stepper} steps={STEPS} />
       </div>
     </Figure>
   );

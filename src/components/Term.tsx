@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { createPortal } from 'react-dom';
 import { glossaryEntry } from '@/content/glossary';
 import { getChapter, type ChapterId } from '@/content/chapters';
+import { nbsp } from '@/lib/format';
 
 /**
  * Odborný pojem s nápovědou ze slovníčku. Najetím nebo fokusem ukáže definici, klepnutím ji připne.
@@ -122,11 +123,12 @@ export function Term({ id, children }: { id: string; children?: ReactNode }) {
             onMouseEnter={show}
             onMouseLeave={hide}
           >
+            {/* bublina je v portálu mimo aplikaci, kam automatická typografie nedosáhne */}
             <span className="bl-tip__term">{entry.term}</span>
-            <span>{entry.short}</span>
+            <span>{nbsp(entry.short)}</span>
             {chapter && (
               <a href={`#${chapter.id}`} onClick={() => setOpen(false)}>
-                Víc v kapitole {chapter.title} →
+                {nbsp(`Víc v kapitole ${chapter.title}`)}{'\u00a0'}→
               </a>
             )}
           </div>,

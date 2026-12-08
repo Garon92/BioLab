@@ -292,16 +292,16 @@
   transition: border-color var(--dur-1), background var(--dur-1), transform var(--dur-1);
 }
 
-.choice:hover:not([disabled]) {
+.choice:hover:not([aria-disabled='true']) {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
 
-.choice:active:not([disabled]) {
+.choice:active:not([aria-disabled='true']) {
   transform: translateY(1px);
 }
 
-.choice[disabled] {
+.choice[aria-disabled='true'] {
   cursor: default;
 }
 

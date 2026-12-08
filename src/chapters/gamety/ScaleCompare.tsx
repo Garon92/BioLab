@@ -808,8 +808,8 @@ export function ScaleCompare() {
                 </span>
                 <h3 className={s.infoTitle}>Vajíčko proti spermii</h3>
                 <p className={s.infoText}>
-                  Vajíčko měří na průměr zhruba dvakrát víc, než je dlouhá celá spermie i s bičíkem. Do jeho průměru by se za sebou vešlo 22 hlaviček
-                  spermií. Vyber část buňky a scéna se k ní přiblíží.
+                  Průměr vajíčka je zhruba dvakrát větší než délka celé spermie i s bičíkem – za sebou by se do něj vešlo 22 hlaviček spermií.
+                  Vyber část buňky a scéna se k ní přiblíží.
                 </p>
               </>
             )}

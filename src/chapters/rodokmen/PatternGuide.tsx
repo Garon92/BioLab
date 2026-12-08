@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { useElementSize } from '@/lib/hooks';
 import { Button, Figure, Legend, Segmented, Switch } from '@/components';
 import { formatPercent } from '@/lib/format';
 import { parentToChildPath } from './layout';
@@ -18,7 +19,7 @@ import {
   type Pedigree,
   type PedMode,
 } from './pedigree';
-import { PedCanvas, RespLabel, pedLines, pedPeople, usePedLayout } from './PedView';
+import { COMPACT_LAYOUT, NARROW_PANEL, PedCanvas, RespLabel, pedLines, pedPeople, usePedLayout } from './PedView';
 import s from './rodokmen.module.css';
 
 interface ClueResult {
@@ -43,7 +44,7 @@ const CLUES: Record<PedMode, Clue[]> = {
   ar: [
     {
       id: 'aff-unaff',
-      label: 'Postižené dítě zdravých rodičů',
+      label: 'Nemocné dítě zdravých rodičů',
       title: 'Nemoc se objeví u dítěte zdravých rodičů',
       compute: (ped, L) => {
         const t = affectedOfUnaffected(ped);
@@ -116,7 +117,7 @@ const CLUES: Record<PedMode, Clue[]> = {
   ad: [
     {
       id: 'parent',
-      label: 'Každý postižený má postiženého rodiče',
+      label: 'Každý nemocný má nemocného rodiče',
       title: 'Každý nemocný má nemocného rodiče',
       compute: (ped, L) => {
         const kids = Object.values(ped.inds).filter((p) => isAffected(p) && p.motherId && p.fatherId);
@@ -301,8 +302,11 @@ export function PatternGuide() {
   const [mode, setMode] = useState<PedMode>('ar');
   const [clueIdx, setClueIdx] = useState<Record<PedMode, number>>({ ar: 0, ad: 0, xr: 0 });
   const [showCarriers, setShowCarriers] = useState(true);
+  const [stageRef, stage] = useElementSize<HTMLDivElement>();
   const ped = useMemo(() => GUIDE_PEDIGREES[mode](), [mode]);
-  const { layout, labels } = usePedLayout(ped);
+  // na telefonu hustší rozvržení: celý ukázkový rodokmen se vejde bez posouvání do stran
+  const narrow = stage.width > 0 && stage.width < NARROW_PANEL;
+  const { layout, labels } = usePedLayout(ped, narrow ? COMPACT_LAYOUT : undefined);
   const clues = CLUES[mode];
   const clue = clues[clueIdx[mode]] ?? clues[0];
   const result = useMemo(() => clue.compute(ped, (id) => labels[id] ?? id), [clue, ped, labels]);
@@ -329,6 +333,8 @@ export function PatternGuide() {
   });
   // šedé cesty pod fialové
   highlights.sort((a, b) => (a.color === b.color ? 0 : a.color === 'var(--ink-3)' ? -1 : 1));
+  const hasDisease = highlights.some((h) => h.color === 'var(--accent)');
+  const hasHealthy = highlights.some((h) => h.color === 'var(--ink-3)');
 
   return (
     <Figure
@@ -345,16 +351,20 @@ export function PatternGuide() {
               { sex: 'M', ring: 'var(--accent)', label: 'týká se vybraného vodítka' },
             ]}
           />
-          <Legend
-            items={[
-              { label: 'rodič předal alelu nemoci', color: 'var(--accent)', shape: 'line' },
-              { label: 'předal zdravou alelu (synovi u vazby na X: Y)', color: 'var(--ink-3)', shape: 'line' },
-            ]}
-          />
+          {(hasDisease || hasHealthy) && (
+            <Legend
+              items={[
+                ...(hasDisease ? [{ label: 'rodič předal alelu nemoci', color: 'var(--accent)', shape: 'line' as const }] : []),
+                ...(hasHealthy
+                  ? [{ label: mode === 'xr' ? 'předal zdravou alelu (otec synovi chromozom Y)' : 'rodič předal zdravou alelu', color: 'var(--ink-3)', shape: 'line' as const }]
+                  : []),
+              ]}
+            />
+          )}
         </div>
       }
     >
-      <div className={s.stageStack}>
+      <div className={s.stageStack} ref={stageRef}>
         <Segmented label="Ukázková rodina" value={mode} onChange={setMode} options={MODE_OPTIONS} />
         <div className={s.clues} role="group" aria-label="Vodítka">
           {clues.map((c, i) => (
@@ -363,17 +373,21 @@ export function PatternGuide() {
             </Button>
           ))}
         </div>
-        <PedCanvas
-          layout={layout}
-          people={people}
-          lines={lines}
-          highlights={highlights}
-          ariaLabel={`Ukázkový rodokmen: ${clue.title}`}
-          maxScale={1.25}
-          minScaleNarrow={0.64}
-          focusIds={result.ids}
-          minTextPx={10}
-        />
+        {/* strom se vykreslí, až je známá šířka panelu (ještě před prvním vykreslením na obrazovku) –
+            jinak by se při načtení na telefonu viditelně přeskládal do hustšího rozvržení */}
+        {stage.width > 0 && (
+          <PedCanvas
+            layout={layout}
+            people={people}
+            lines={lines}
+            highlights={highlights}
+            ariaLabel={`Ukázkový rodokmen: ${clue.title}`}
+            maxScale={1.25}
+            minScaleNarrow={0.58}
+            focusIds={result.ids}
+            minTextPx={10}
+          />
+        )}
         <div className={s.narration} aria-live="polite">
           <span className={s.narrationTitle}>{clue.title}</span>
           <p>{result.text}</p>

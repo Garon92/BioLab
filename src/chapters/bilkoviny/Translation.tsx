@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useRef, type ReactNode } from 'react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { ChapterLink, Figure, Legend } from '@/components';
 import { useElementSize, useReducedMotionPref, useStepper } from '@/lib/hooks';
 import { baseColor, baseInk, translate, type AminoAcid } from '@/lib/genetics/dna';
@@ -101,6 +101,10 @@ export function Translation() {
   const P = RX - 38;
   const A = RX + 38;
   const E = RX - 114;
+  // Na telefonu a tabletu se scéna zmenší asi na 0,8 – popisky mimo tvary (čísla kodonů, E/P/A,
+  // tRNA, mRNA…) proto zvětšíme, aby na obrazovce měly aspoň ≈ 9,5 px. Písmena v čipech zůstávají.
+  const scale = size.width > 0 ? size.width / W : 1;
+  const labelK = Math.min(1.3, Math.max(1, 0.95 / scale));
 
   const stepper = useStepper({ count: LAST + 1, intervalMs: 1200, initial: 4 });
   const st = stepper.index;
@@ -267,6 +271,7 @@ export function Translation() {
             viewBox={`0 0 ${W} ${H}`}
             width="100%"
             className={s.clipSvg}
+            style={{ '--label-k': labelK } as CSSProperties}
             role="img"
             aria-label={`Ribozom na mRNA, ${stepLabel}. Řetězec má ${countLabel(chainLen, 'aminokyselinu', 'aminokyseliny', 'aminokyselin')}.`}
           >

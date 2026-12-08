@@ -93,14 +93,11 @@ export function HumanGametes() {
     <Figure
       title={kind === 'sperm' ? 'Jedna lidská spermie' : 'Jedno lidské vajíčko'}
       actions={
-        <Button size="sm" variant="primary" icon="shuffle" onClick={again}>
-          {kind === 'sperm' ? 'Vyrob další spermii' : 'Vyrob další vajíčko'}
-        </Button>
-      }
-      controls={
         <>
+          {/* přepínače nahoře u scény, ať je na telefonu vidět, co změní */}
           <Segmented
             label="Gameta"
+            hideLabel
             value={kind}
             onChange={(v) => {
               setKind(v);
@@ -113,6 +110,7 @@ export function HumanGametes() {
           />
           <Segmented
             label="Crossing-over"
+            hideLabel
             value={co}
             onChange={setCo}
             options={[
@@ -120,6 +118,9 @@ export function HumanGametes() {
               { value: 'off', label: 'bez crossing-overu' },
             ]}
           />
+          <Button size="sm" variant="primary" icon="shuffle" onClick={again}>
+            {kind === 'sperm' ? 'Vyrob další spermii' : 'Vyrob další vajíčko'}
+          </Button>
         </>
       }
       legend={
@@ -157,7 +158,7 @@ export function HumanGametes() {
             })}
           </svg>
         </div>
-        <div className={s.stats}>
+        <div className={`${s.stats} ${s.stats4}`}>
           <Stat
             value={formatInt(g.crossovers)}
             label={plural(g.crossovers, 'crossing-over', 'crossing-overy', 'crossing-overů')}
@@ -178,7 +179,7 @@ export function HumanGametes() {
           <Stat value={g.sexKind} label="pohlavní chromozom" hint={kind === 'sperm' ? (g.sexKind === 'Y' ? 'oplodí-li vajíčko, bude to chlapec' : 'oplodí-li vajíčko, bude to dívka') : 'vajíčko nese vždy X, pohlaví dítěte určí spermie'} />
         </div>
         <p className={s.hint} style={{ display: 'block' }}>
-          {plural(made, 'Vyrobena', 'Vyrobeny', 'Vyrobeno')} {formatInt(made)} {plural(made, 'gameta', 'gamety', 'gamet')} – dvě stejné prakticky nevyjdou: už jen kombinací celých chromozomů je 2²³ a crossing-over přidává další.
+          {plural(made, 'Vyrobena', 'Vyrobeny', 'Vyrobeno')} {formatInt(made)} {plural(made, 'gameta', 'gamety', 'gamet')} – dvě stejné prakticky nevzniknou: už jen kombinací celých chromozomů je 2²³ a crossing-over přidává další.
         </p>
       </div>
     </Figure>

@@ -1,8 +1,13 @@
 /* ───────── Klíčová čísla ───────── */
 
+/* počet sloupců podle šířky obsahu (ne okna): postranní panel jde skrýt a „8 388 608“ se musí vejít */
+.numbersWrap {
+  container-type: inline-size;
+}
+
 .numbers {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -18,18 +23,83 @@
 
 .numberItem + .numberItem {
   margin-top: 0;
+}
+
+/* 2 sloupce (telefon) */
+.numberItem:nth-child(even) {
   border-left: 1px solid var(--line);
+}
+
+.numberItem:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+
+.numberItem:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .number {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: 6px;
-  padding: var(--sp-4) var(--sp-4) var(--sp-4);
+  padding: var(--sp-3) var(--sp-3) var(--sp-4);
   color: var(--ink);
   text-decoration: none;
   transition: background var(--dur-1);
   min-width: 0;
+}
+
+/* 3 sloupce */
+@container (min-width: 520px) {
+  .numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .numberItem:nth-child(n) {
+    border-left: 1px solid var(--line);
+    border-top: 0;
+  }
+
+  .numberItem:nth-child(3n + 1) {
+    border-left: 0;
+  }
+
+  .numberItem:nth-child(n + 4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .numberItem:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* pět čísel ve třech sloupcích: poslední vyplní zbytek druhé řady, ať nezůstane prázdná buňka */
+  .numberItem:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+  }
+
+  .number {
+    padding: var(--sp-4);
+  }
+}
+
+/* 5 sloupců */
+@container (min-width: 900px) {
+  .numbers {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .numberItem:nth-child(n) {
+    border-left: 1px solid var(--line);
+    border-top: 0;
+  }
+
+  .numberItem:first-child {
+    border-left: 0;
+  }
+
+  .numberItem:last-child:nth-child(3n + 2) {
+    grid-column: auto;
+  }
 }
 
 .number:hover {
@@ -78,46 +148,6 @@
   font-weight: 600;
   color: var(--ink-2);
   text-underline-offset: 0.18em;
-}
-
-@media (max-width: 1180px) {
-  .numbers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .numberItem:nth-child(4) {
-    border-left: 0;
-  }
-
-  .numberItem:nth-child(n + 4) {
-    border-top: 1px solid var(--line);
-  }
-}
-
-@media (max-width: 640px) {
-  .numbers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .numberItem:nth-child(4) {
-    border-left: 1px solid var(--line);
-  }
-
-  .numberItem:nth-child(odd) {
-    border-left: 0;
-  }
-
-  .numberItem:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-
-  .numberItem:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .number {
-    padding: var(--sp-3) var(--sp-3) var(--sp-4);
-  }
 }
 
 /* ───────── Rychlá cesta ───────── */

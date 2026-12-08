@@ -227,29 +227,6 @@ export function ChromosomeSort() {
           ]}
         />
       }
-      controls={
-        <div className={s.sortControls}>
-          <Button variant="primary" icon="shuffle" onClick={make}>
-            {kind === 'sperm' ? 'Vytvoř novou spermii' : 'Vytvoř nové vajíčko'}
-          </Button>
-          <p className={s.sortStatus} aria-live="polite">
-            {phase === 'gamete' ? (
-              <>
-                {kind === 'sperm' ? 'Tahle spermie dostala' : 'Tohle vajíčko dostalo'}{' '}
-                <strong>
-                  {formatInt(fromA)}
-                  {'\u00a0'}
-                  {plural(fromA, 'chromozom', 'chromozomy', 'chromozomů')}
-                </strong>
-                , které {who.parent.toLowerCase()} zdědil{kind === 'egg' ? 'a' : ''} {who.a}, a{' '}
-                <strong>{formatInt(23 - fromA)}</strong> {who.b}. Pohlavní chromozom: <strong>{sexText}</strong>.
-              </>
-            ) : (
-              <>Meióza vybírá z každého páru…</>
-            )}
-          </p>
-        </div>
-      }
       legend={
         <Legend
           items={
@@ -352,6 +329,28 @@ export function ChromosomeSort() {
             }),
           )}
         </svg>
+      </div>
+      {/* tlačítko hned pod scénou: na telefonu je vidět, jak se chromozomy přesouvají */}
+      <div className={s.sortControls}>
+        <Button variant="primary" icon="shuffle" onClick={make}>
+          {kind === 'sperm' ? 'Vytvoř novou spermii' : 'Vytvoř nové vajíčko'}
+        </Button>
+        <p className={s.sortStatus} aria-live="polite">
+          {phase === 'gamete' ? (
+            <>
+              {kind === 'sperm' ? 'Tahle spermie dostala' : 'Tohle vajíčko dostalo'}{' '}
+              <strong>
+                {formatInt(fromA)}
+                {'\u00a0'}
+                {plural(fromA, 'chromozom', 'chromozomy', 'chromozomů')}
+              </strong>
+              , které {who.parent.toLowerCase()} zdědil{kind === 'egg' ? 'a' : ''} {who.a}, a{' '}
+              <strong>{formatInt(23 - fromA)}</strong> {who.b}. Pohlavní chromozom: <strong>{sexText}</strong>.
+            </>
+          ) : (
+            <>Meióza vybírá z každého páru…</>
+          )}
+        </p>
       </div>
       <div className={s.sortStats}>
         <div>

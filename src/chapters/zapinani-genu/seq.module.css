@@ -326,10 +326,13 @@
   min-width: 0;
 }
 
-@media (max-width: 860px) {
-  .rdBottom {
-    grid-template-columns: minmax(0, 1fr);
-  }
+/* úzký panel (rozhoduje šířka panelu, ne okna): karty pod sebou a lupa hned pod vybranou kartou */
+.rdBottomStacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rdInlineLupa {
+  margin-top: var(--sp-2);
 }
 
 .rdList {

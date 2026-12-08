@@ -276,25 +276,6 @@ export function XInactivation() {
           />
         </>
       }
-      legend={
-        <ul className={s.miniLegend} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px' }}>
-          {!single || maleOrange ? (
-            <li>
-              <span className={s.cellSwatch} style={{ background: xA }} /> {labelA}
-            </li>
-          ) : null}
-          {!single || !maleOrange ? (
-            <li>
-              <span className={s.cellSwatch} style={{ background: xB }} /> {labelB}
-            </li>
-          ) : null}
-          {!single && (
-            <li>
-              <span className={s.barr} /> umlčený X (Barrovo tělísko)
-            </li>
-          )}
-        </ul>
-      }
     >
       <div className="bl-stack">
         <div className={s.xiGrid}>
@@ -367,6 +348,24 @@ export function XInactivation() {
             <span style={{ background: xB, flex: 1 }} />
           </div>
         )}
+        {/* legenda hned pod tkání (na mobilu by jinak byla až pod ovládáním) */}
+        <ul className={s.miniLegend} style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px' }}>
+          {!single || maleOrange ? (
+            <li>
+              <span className={s.cellSwatch} style={{ background: xA }} /> {labelA}
+            </li>
+          ) : null}
+          {!single || !maleOrange ? (
+            <li>
+              <span className={s.cellSwatch} style={{ background: xB }} /> {labelB}
+            </li>
+          ) : null}
+          {!single && (
+            <li>
+              <span className={s.barr} /> umlčený X (Barrovo tělísko)
+            </li>
+          )}
+        </ul>
         <p className={s.statLine} aria-live="polite">
           {statText}
         </p>

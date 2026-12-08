@@ -46,10 +46,9 @@ export default function Chapter() {
         <Callout kind="zjednoduseni">
           <p>
             Kresby jsou schematické, ale velikosti sedí: každý záběr je ve skutečném měřítku a další úroveň leží v rámečku té
-            předchozí. Výjimkou je skok z člověka na buňky (asi {formatZoom(LEVELS[0].frameM / LEVELS[1].frameM)}), který
-            obrázek zkracuje. Mezi jádrem a chromozomem přeskakujeme i v čase: tvar X má chromozom jen při dělení, kdy se
-            jaderný obal rozpadne. Žebřík párů bází kreslíme narovnaný, ve skutečnosti je stočený. Růžová barva DNA jen
-            připomíná, že sledujeme chromozom od mámy.
+            předchozí. Výjimkou je skok z člověka na buňky (asi {formatZoom(LEVELS[0].frameM / LEVELS[1].frameM)}). Mezi
+            jádrem a chromozomem navíc přeskakujeme v čase – do chvíle, kdy se buňka dělí. Žebřík párů bází kreslíme
+            narovnaný, ve skutečnosti je stočený. Růžová barva DNA jen připomíná, že sledujeme chromozom od mámy.
           </p>
         </Callout>
       </Section>

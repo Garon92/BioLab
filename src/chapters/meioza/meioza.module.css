@@ -14,6 +14,12 @@
   -webkit-user-select: none;
 }
 
+/* scéna na výšku: na širším telefonu / úzkém tabletu by byla vyšší než okno a přehrávač pod ní by
+   nebyl vidět spolu s ní – výšku omezíme, kresba se zmenší a zůstane uprostřed */
+.sceneTall {
+  max-height: min(600px, 64vh);
+}
+
 .fadeIn {
   animation: fadeIn 520ms ease 650ms both;
 }
@@ -38,9 +44,12 @@
   outline: none;
 }
 
+/* fokus z klávesnice: plný a silnější rámeček (čárkovaný je jen náznak při najetí myší) */
 .hit:focus-visible .hitRing {
   stroke: var(--focus-ring);
   stroke-opacity: 1;
+  stroke-width: 2.5;
+  stroke-dasharray: none;
 }
 
 .hitRing {
@@ -69,6 +78,18 @@
   font-family: var(--font-display);
   font-size: var(--fs-xs);
   color: var(--ink-2);
+}
+
+/* střední šířka (tablet): údaje se v některých krocích zalomí do dvou řádků – výška pro dva řádky je
+   pořád stejná, ať vyprávění a tlačítka pod nimi mezi kroky neposkakují */
+.readoutTwoLines {
+  min-height: calc(3.78em + 3 * var(--sp-2));
+  align-content: center;
+}
+
+/* na úzké obrazovce leží údaje pod přehrávačem uvnitř mřížky – okraje dělá mezera mřížky */
+.readoutNarrow {
+  margin: 0;
 }
 
 .readoutItem {
@@ -106,8 +127,9 @@
   font-weight: 600;
 }
 
-/* úzká obrazovka: tlačítka přehrávače a ovládání kroku hned pod scénou, vyprávění pod nimi */
-.narrowPlayer {
+/* úzká obrazovka: pod tlačítky přehrávače (slot „between“ sdíleného StepPlayeru) údaje a ovládání kroku */
+.narrowBetween {
+  flex: 1 1 100%;
   display: grid;
   gap: var(--sp-3);
   min-width: 0;
@@ -136,26 +158,53 @@
   width: 100%;
 }
 
+/* ikona zarovnaná k prvnímu řádku, i když se text zalomí */
 .hint {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   font-family: var(--font-display);
   font-size: var(--fs-sm);
+  line-height: 1.45;
   color: var(--ink-2);
   min-width: 0;
 }
 
 .hint svg {
   flex: none;
+  margin-top: 1px;
   color: var(--accent);
 }
 
+/* nápověda, co si v kroku vyzkoušet: výraznější než „sleduj…“, ať si ji čtenář všimne */
+.tryHint {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .notice {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 1.45;
+  gap: 8px;
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   color: var(--warn);
   font-weight: 600;
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* neutrální oznámení (ne varování) */
+.notice[data-tone="info"] {
+  color: var(--ink);
+}
+
+.notice[data-tone="info"] svg {
+  color: var(--accent);
 }
 
 .mathLine {
@@ -216,6 +265,22 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: var(--sp-4);
+}
+
+/* telefon: čísla vedle sebe (3, resp. 2 + 2) a menší, ať pod sebou nezaberou celou obrazovku */
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr));
+    gap: var(--sp-3) var(--sp-4);
+  }
+
+  .stats4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats :global(.bl-stat__value) {
+    font-size: var(--fs-xl);
+  }
 }
 
 .gameteGrid {

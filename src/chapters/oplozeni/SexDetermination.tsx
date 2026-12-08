@@ -162,7 +162,7 @@ export function SexDetermination() {
 
   return (
     <Figure
-      title="Kluk, nebo holka?"
+      title="Spermie s X, nebo s Y?"
       actions={
         <Button size="sm" variant="ghost" icon="restart" onClick={reset} disabled={total === 0}>
           Vynulovat
@@ -266,11 +266,6 @@ export function SexDetermination() {
             <span>
               {total === 0 ? 'Zatím žádné oplození' : `Celkem ${formatInt(total)} ${plural(total, 'oplození', 'oplození', 'oplození')}`}
             </span>
-            {total > 0 && (
-              <span className="tabular">
-                dcery {formatPercent(girls)} · synové {formatPercent(1 - girls)}
-              </span>
-            )}
           </div>
           <div
             className={s.tallyBar}
@@ -280,6 +275,18 @@ export function SexDetermination() {
             {/* bez jediného oplození pruh nic neukazuje (dřív stál na 50 % jako „výsledek“) */}
             <span style={{ width: `${total > 0 ? girls * 100 : 0}%` }} />
             <span className={s.halfMark} aria-hidden="true" />
+          </div>
+          {/* který konec pruhu je co: výplň zleva = dcery, zbytek = synové, ryska = 50 % */}
+          <div className={s.tallyLabels} aria-hidden="true">
+            <span>
+              <span className={s.tallySwatch} data-kind="girls" />
+              dcery{total > 0 && <strong className="tabular"> {formatPercent(girls)}</strong>}
+            </span>
+            <span className={s.tallyMid}>50 %</span>
+            <span>
+              synové{total > 0 && <strong className="tabular"> {formatPercent(1 - girls)}</strong>}
+              <span className={s.tallySwatch} data-kind="boys" />
+            </span>
           </div>
           <p className={s.cardNote}>
             Čím víc oplození, tím blíž je poměr k 50 : 50. U několika dětí v jedné rodině ale klidně vyjdou samé dcery nebo samí synové.

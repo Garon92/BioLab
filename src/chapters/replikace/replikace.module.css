@@ -8,6 +8,15 @@
 }
 
 /* enzym ve vidličce se objeví krátkým prolnutím v reálném čase (nikdy nezůstane napůl průhledný) */
+/* zvýraznění enzymu, o kterém krok mluví: světlá skvrna a jemný prstenec
+   (v tmavém motivu by samotná --accent-soft na tmavém pozadí skoro zanikla) */
+.halo {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-opacity: 0.5;
+}
+
 .enzymeIn {
   animation: enzymeIn 180ms var(--ease-out) both;
 }
@@ -120,6 +129,12 @@
   color: var(--ink-3);
 }
 
+/* rozvržení se řídí šířkou panelu (container query), ne oknem – panel je v různých šířkách různě široký */
+.genWrap {
+  container-type: inline-size;
+  min-width: 0;
+}
+
 .genLayout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(200px, 250px);
@@ -128,6 +143,7 @@
 }
 
 .genMain {
+  container-type: inline-size;
   display: grid;
   gap: var(--sp-4);
   min-width: 0;
@@ -155,10 +171,13 @@
   color: var(--ink-2);
 }
 
+/* Sloupce mají jen horní mez šířky (--mol-w): když se nevejdou, molekuly se zúží, místo aby
+   mřížka přetekla do zkumavky nebo za okraj stránky. Počet sloupců určuje generace. */
 .molGrid {
   --cols: 4;
+  --mol-w: 118px;
   display: grid;
-  grid-template-columns: repeat(var(--cols), auto);
+  grid-template-columns: repeat(var(--cols), minmax(0, var(--mol-w)));
   justify-content: center;
   align-content: center;
   gap: var(--sp-3) var(--sp-4);
@@ -168,24 +187,33 @@
   background: var(--surface-2);
 }
 
+.molGrid[data-gen="0"] {
+  --cols: 1;
+  --mol-w: 170px;
+}
+
+.molGrid[data-gen="1"] {
+  --cols: 2;
+  --mol-w: 170px;
+}
+
+.molGrid[data-gen="3"] {
+  --mol-w: 76px;
+}
+
+.molGrid[data-gen="4"] {
+  --cols: 8;
+  --mol-w: 76px;
+}
+
 .mol {
   display: grid;
   grid-template-rows: 8px 14px 8px;
-  width: 118px;
+  min-width: 0;
   padding: 6px 8px;
   border-radius: 10px;
   background: var(--surface);
   box-shadow: var(--shadow-1);
-}
-
-.molGrid[data-gen="0"] .mol,
-.molGrid[data-gen="1"] .mol {
-  width: 170px;
-}
-
-.molGrid[data-gen="3"] .mol,
-.molGrid[data-gen="4"] .mol {
-  width: 76px;
 }
 
 .molStrand {
@@ -228,7 +256,7 @@
   max-width: 250px;
 }
 
-@media (max-width: 760px) {
+@container (max-width: 600px) {
   .genLayout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -240,40 +268,29 @@
   }
 }
 
-@media (max-width: 720px) {
+@container (max-width: 560px) {
   .molGrid[data-gen="4"] {
-    --cols: 4 !important;
+    --cols: 4;
   }
 }
 
-@media (max-width: 480px) {
-  .molGrid[data-gen="3"],
-  .molGrid[data-gen="4"] {
-    --cols: 4 !important;
-  }
-
-  .molGrid[data-gen="0"] .mol,
-  .molGrid[data-gen="1"] .mol {
-    width: 128px;
-  }
-
-  .genStats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .mol {
-    width: 96px;
-  }
-
-  .molGrid[data-gen="3"] .mol,
-  .molGrid[data-gen="4"] .mol {
-    width: 62px;
-    padding: 5px 6px;
+@container (max-width: 420px) {
+  .molGrid[data-gen="2"] {
+    --cols: 2;
   }
 
   .molGrid {
     gap: var(--sp-2);
     padding: var(--sp-3) var(--sp-2);
+  }
+
+  .molGrid[data-gen="3"] .mol,
+  .molGrid[data-gen="4"] .mol {
+    padding: 5px 6px;
+  }
+
+  .genStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

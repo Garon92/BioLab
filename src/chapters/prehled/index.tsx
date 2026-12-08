@@ -22,11 +22,10 @@ export default function Chapter() {
         </Callout>
         <Callout kind="zjednoduseni" title="Co mapa nekreslí">
           <p>
-            Sledujeme jen jeden z&nbsp;23&nbsp;párů a chromozomy kreslíme jako jednoduché tyčinky – vynecháváme, že se před meiózou
-            i před každou mitózou nejdřív zkopírují na dvě <Term id="chromatida">sesterské chromatidy</Term>. Crossing-over kreslíme jako jedinou
-            výměnu; ve skutečnosti má každá spermie za sebou kolem {formatInt(FACTS.crossoversMale.value)} takových výměn
-            a každé vajíčko kolem {formatInt(FACTS.crossoversFemale.value)}. U ženy se meióza navíc dokončí až při
-            oplození.
+            Sledujeme jen jeden z&nbsp;23&nbsp;párů a chromozomy kreslíme jako tyčinky. Vynecháváme, že se před každým
+            dělením nejdřív zkopírují na dvě <Term id="chromatida">sesterské chromatidy</Term>. Crossing-over kreslíme jako
+            jednu výměnu; ve skutečnosti nese každá spermie kolem {formatInt(FACTS.crossoversMale.value)} takových výměn
+            a každé vajíčko kolem {formatInt(FACTS.crossoversFemale.value)}. A meióza vajíčka se dokončí až při oplození.
           </p>
         </Callout>
       </div>

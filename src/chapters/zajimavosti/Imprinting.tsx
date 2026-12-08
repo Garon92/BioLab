@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button, Figure, Icon, Term } from '@/components';
-import { useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
 import s from './zajimavosti.module.css';
 
 type Scenario = 'normal' | 'patDel' | 'matDel' | 'matUpd' | 'patUpd';
@@ -135,8 +135,12 @@ export function Imprinting() {
   const ube3aOn = sc.copies.filter((c) => geneState(c, 'ube3a') === 'on').length;
   const result = snordOn === 0 ? RESULT.pws : ube3aOn === 0 ? RESULT.as : RESULT.ok;
 
+  // scénu kreslíme v pixelech podle skutečné šířky (nejvýš 540 px): na telefonu tak popisky
+  // nezmenší pod 11 px a na tabletu nenarostou na dvojnásobek
+  const [boxRef, box] = useElementSize<HTMLDivElement>();
+  const W = Math.round(Math.min(540, Math.max(290, box.width || 430)));
   const chromY = [58, 186];
-  const L = 400;
+  const L = W - 30;
   const X = 14;
   const regionA = 0.24;
   const regionB = 0.36;
@@ -176,7 +180,8 @@ export function Imprinting() {
           ))}
         </div>
         <div className={s.twoCol}>
-        <svg viewBox="0 0 430 280" width="100%" role="img" aria-label={`Dva chromozomy 15 a oblast 15q11–q13. Výsledek: ${result.title}`}>
+        <div ref={boxRef} style={{ minWidth: 0 }}>
+        <svg viewBox={`0 0 ${W} 280`} width={W} height={280} style={{ display: 'block', maxWidth: '100%', height: 'auto', marginInline: 'auto' }} role="img" aria-label={`Dva chromozomy 15 a oblast 15q11–q13. Výsledek: ${result.title}`}>
           {sc.copies.map((copy, i) => {
             const y = chromY[i];
             const color = copy.from === 'mom' ? 'var(--origin-mom)' : 'var(--origin-dad)';
@@ -184,7 +189,7 @@ export function Imprinting() {
             const rb = X + L * regionB;
             return (
               <g key={i}>
-                <text x={X + L} y={y - 22} fontSize={14} textAnchor="end" style={{ fill: 'var(--ink-2)', fontWeight: 650 }}>
+                <text x={X + L} y={y - 22} fontSize={W < 360 ? 13 : 14} textAnchor="end" style={{ fill: 'var(--ink-2)', fontWeight: 650 }}>
                   chromozom 15{' '}
                   <tspan style={{ fill: color, fontWeight: 750 }}>{copy.from === 'mom' ? 'od matky' : 'od otce'}</tspan>
                 </text>
@@ -232,6 +237,7 @@ export function Imprinting() {
             );
           })}
         </svg>
+        </div>
         <div className="bl-stack" style={{ gap: 10 }}>
           <div className={s.geneTally}>
             <span>

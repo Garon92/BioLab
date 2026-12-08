@@ -6,7 +6,7 @@ import { NondisjunctionLab } from './NondisjunctionLab';
 import { AneuploidyExplorer } from './AneuploidyExplorer';
 import { MaternalAge } from './MaternalAge';
 import { LifeCycleRecap } from './LifeCycleRecap';
-import { NB, WJ, nb } from './text';
+import { NB, WJ } from './text';
 import s from './puvod.module.css';
 import r from './recap.module.css';
 
@@ -46,7 +46,7 @@ export default function Chapter() {
       <Section title="Nové mutace a věk rodičů" kicker="De novo">
         <Prose>
           <p>
-            Každé dítě má v DNA {nb(FACTS.deNovoPerChild.text)}, které nemá ani jeden z rodičů. Říká se jim <Term id="de-novo">de novo mutace</Term>.
+            Každé dítě má v DNA {FACTS.deNovoPerChild.text}, které nemá ani jeden z rodičů. Říká se jim <Term id="de-novo">de novo mutace</Term>.
             Většina vznikla v zárodečné linii rodičů – asi 4 z{NB}5 v buňkách, ze kterých vznikají spermie.
           </p>
           <p>

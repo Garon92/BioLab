@@ -25,7 +25,8 @@ interface SizePreset {
 
 const PRESETS: Record<Count, SizePreset> = {
   '1': { L: [132, 106, 74], w: 16, gap: 40, cellW: 200, cellH: 200, font: 13 },
-  '10': { L: [62, 50, 35], w: 9, gap: 15, cellW: 78, cellH: 102, font: 11 },
+  // šířka 74 px: na telefonu se vejdou 4 gamety vedle sebe
+  '10': { L: [62, 50, 35], w: 9, gap: 15, cellW: 74, cellH: 102, font: 11 },
   '100': { L: [40, 32, 22], w: 7, gap: 11, cellW: 50, cellH: 70, font: 9.5 },
 };
 
@@ -139,19 +140,17 @@ export function GameteFactory() {
     <Figure
       title="Továrna na gamety"
       actions={
-        <Button size="sm" variant="primary" icon="shuffle" onClick={regenerate}>
-          Vyrob nové
-        </Button>
-      }
-      controls={
         <>
+          {/* nastavení nahoře u tlačítka: na telefonu by pod dlouhým seznamem kombinací zapadlo */}
           <Segmented
             label="Kolik gamet vyrobit"
+            hideLabel
             value={count}
             onChange={(v) => {
               runs.current += 1;
               setCount(v);
               setPinned(null);
+              setFocus(null);
             }}
             options={[
               { value: '1', label: '1 gameta' },
@@ -161,17 +160,22 @@ export function GameteFactory() {
           />
           <Segmented
             label="Crossing-over"
+            hideLabel
             value={co}
             onChange={(v) => {
               runs.current += 1;
               setCo(v);
               setPinned(null);
+              setFocus(null);
             }}
             options={[
               { value: 'on', label: 's crossing-overem' },
               { value: 'off', label: 'bez crossing-overu' },
             ]}
           />
+          <Button size="sm" variant="primary" icon="shuffle" onClick={regenerate}>
+            Vyrob nové
+          </Button>
         </>
       }
       caption={
@@ -242,7 +246,13 @@ export function GameteFactory() {
                       onMouseLeave={() => setFocus(null)}
                       onFocus={() => setFocus(c.key)}
                       onBlur={() => setFocus(null)}
-                      onClick={() => setPinned((p) => (p === c.key ? null : c.key))}
+                      onClick={() => {
+                        // druhé klepnutí zvýraznění zruší úplně – na dotykové obrazovce by jinak zůstalo viset přes „najetí“
+                        if (pinned === c.key) {
+                          setPinned(null);
+                          setFocus(null);
+                        } else setPinned(c.key);
+                      }}
                     >
                       <AlleleChips info={comboChips(c.alleles)} label={`Kombinace ${c.key}`} />
                       <span className={s.tallyBarTrack} aria-hidden="true">

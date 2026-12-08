@@ -36,9 +36,9 @@ const STEPS: readonly StepInfo[] = [
     title: 'Splynutí a uzavření',
     text: (
       <>
-        Membrána první spermie, která obalem projde, splyne s membránou vajíčka a celá spermie – hlavička i bičík – vklouzne dovnitř.
-        Vajíčko hned spustí <Term id="korova-reakce">korovou reakci</Term>: vylije obsah korových granul pod obal, ten ztvrdne a další
-        spermie už neprojdou. Tomu se říká blok polyspermie.
+        První spermie, která obalem projde, se k vajíčku přiloží bokem hlavičky. Tam jejich membrány splynou a celá spermie – hlavička
+        i bičík – vklouzne dovnitř. Vajíčko hned spustí <Term id="korova-reakce">korovou reakci</Term>: vylije obsah korových granul
+        pod obal, ten ztvrdne a další spermie už neprojdou (blok polyspermie).
       </>
     ),
   },

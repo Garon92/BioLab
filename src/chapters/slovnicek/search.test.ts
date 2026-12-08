@@ -83,6 +83,23 @@ describe('české tvary slov', () => {
     const [r] = highlightRanges('Probíhá v meióze.', queryTokens('meioza'));
     expect('Probíhá v meióze.'.slice(r[0], r[1])).toBe('meióze');
   });
+  it('zvládne vložné a pohyblivé e i k → c', () => {
+    const hit = (text: string, q: string) => findToken(fold(text), queryTokens(q)[0]).length > 0;
+    expect(hit('pět vajíček', 'vajíčko')).toBe(true);
+    expect(hit('miliony buněk', 'buňka')).toBe(true);
+    expect(hit('v každé buňce', 'buňka')).toBe(true);
+    expect(hit('tři vlákna a dvě stě vláken', 'vlákno')).toBe(true);
+    expect(hit('jaderný obal', 'jádro')).toBe(true);
+    expect(hit('vajíčko', 'vajíček')).toBe(true);
+    expect(hit('ve zárodku', 'zárodek')).toBe(true);
+    expect(hit('od otce', 'otec')).toBe(true);
+    expect(hit('bratranci', 'bratranec')).toBe(true);
+    // kmen se dál hledá jen na začátku slova
+    expect(hit('antiparalelní', 'alela')).toBe(false);
+    const text = 'Pět vajíček.';
+    const [r] = highlightRanges(text, queryTokens('vajicko'));
+    expect(text.slice(r[0], r[1])).toBe('vajíček');
+  });
 });
 
 describe('související slova pod pojmem', () => {

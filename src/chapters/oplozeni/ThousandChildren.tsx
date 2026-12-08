@@ -74,6 +74,7 @@ export function ThousandChildren() {
   return (
     <Figure
       title="Tisíc dětí stejných rodičů"
+      controlsPosition="top"
       controls={
         <div className={s.statControls}>
           <Segmented<'0' | '1' | '10'>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
 import s from './chromozomy.module.css';
@@ -12,9 +12,9 @@ export interface ChromBar {
   note?: string;
 }
 
-/** Pěkný krok osy (1, 2, 2,5 nebo 5 × 10ⁿ), aby vyšlo zhruba 4–6 čar mřížky. */
 const TIP_W = 210;
 
+/** Pěkný krok osy (1, 2, 2,5 nebo 5 × 10ⁿ), aby vyšlo zhruba 4–6 čar mřížky. */
 function niceStep(max: number): number {
   if (max <= 0) return 1;
   const raw = max / 5;
@@ -50,6 +50,9 @@ export function ChromBars({
 }) {
   const [ref, size] = useElementSize<HTMLDivElement>();
   const [hover, setHover] = useState<string | null>(null);
+  // klávesnice: celý graf je jedna zastávka Tabu, mezi sloupci se chodí šipkami (jinak 24 zastávek)
+  const [tabKey, setTabKey] = useState<string | null>(null);
+  const barRefs = useRef(new Map<string, SVGGElement | null>());
   const reduced = useReducedMotionPref();
   const width = Math.max(260, size.width || 600);
   const n = bars.length;
@@ -76,6 +79,25 @@ export function ChromBars({
     return [...bars].sort((a, b) => b.value - a.value).map((b) => b.key);
   }, [bars, sorted]);
   const slot = (key: string) => order.indexOf(key);
+  const tabStop = tabKey !== null && order.includes(tabKey) ? tabKey : (bars.find((b) => b.highlight)?.key ?? order[0]);
+
+  const onBarKey = (e: KeyboardEvent<SVGGElement>, key: string) => {
+    const i = order.indexOf(key);
+    const j =
+      e.key === 'ArrowRight' || e.key === 'ArrowDown'
+        ? Math.min(order.length - 1, i + 1)
+        : e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+          ? Math.max(0, i - 1)
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? order.length - 1
+              : null;
+    if (j === null) return;
+    e.preventDefault();
+    setTabKey(order[j]);
+    barRefs.current.get(order[j])?.focus();
+  };
 
   // hodnota nad sloupcem nesmí vylézt přes osu y ani přes pravý okraj
   const labelShift = (i: number, text: string) => {
@@ -86,13 +108,37 @@ export function ChromBars({
     return Math.min(Math.max(c, lo), hi) - c;
   };
 
+  /**
+   * Výška hodnot nad zvýrazněnými sloupci. Na úzkém grafu se popisky sousedních sloupců podobné výšky
+   * (21 a 22) překryjí – popisek vyššího sloupce pak posuneme o řádek výš, nad ten nižší.
+   */
+  const labelY = new Map<string, number>();
+  const placed: { x0: number; x1: number; y: number }[] = [];
+  bars
+    .filter((b) => b.highlight)
+    .map((b) => {
+      const i = slot(b.key);
+      const text = format(b.value);
+      const half = (text.length * 6.4) / 2;
+      const cx = left + band * i + band / 2 + labelShift(i, text);
+      return { key: b.key, x0: cx - half, x1: cx + half, y: y(b.value) - 6 };
+    })
+    .sort((a, b) => b.y - a.y)
+    .forEach((it) => {
+      for (const p of placed) {
+        if (it.x0 < p.x1 + 3 && p.x0 < it.x1 + 3 && Math.abs(it.y - p.y) < 13) it.y = Math.min(it.y, p.y - 13);
+      }
+      placed.push(it);
+      labelY.set(it.key, it.y);
+    });
+
   const hovered = hover ? bars.find((b) => b.key === hover) : undefined;
   const tipX = hovered ? left + band * slot(hovered.key) + band / 2 : 0;
   const tipY = hovered ? y(hovered.value) : 0;
 
   return (
     <div className="bl-chart" ref={ref}>
-      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ariaLabel}>
+      <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${ariaLabel}. Mezi sloupci se pohybuj šipkami.`}>
         <text x={4} y={13} fontSize={11} style={{ fill: 'var(--ink-3)' }}>
           {yLabel}
         </text>
@@ -113,14 +159,22 @@ export function ChromBars({
           return (
             <motion.g
               key={b.key}
+              ref={(el: SVGGElement | null) => {
+                barRefs.current.set(b.key, el);
+              }}
               initial={false}
               animate={{ x: left + band * i }}
               transition={t}
               onMouseEnter={() => setHover(b.key)}
               onMouseLeave={() => setHover(null)}
-              onFocus={() => setHover(b.key)}
+              onFocus={() => {
+                setHover(b.key);
+                setTabKey(b.key);
+              }}
               onBlur={() => setHover(null)}
-              tabIndex={0}
+              onKeyDown={(e: KeyboardEvent<SVGGElement>) => onBarKey(e, b.key)}
+              tabIndex={b.key === tabStop ? 0 : -1}
+              role="img"
               aria-label={`chromozom ${b.label}: ${format(b.value)}`}
               className={s.barGroup}
             >
@@ -146,7 +200,7 @@ export function ChromBars({
                 <motion.text
                   x={band / 2 + labelShift(i, format(b.value))}
                   initial={false}
-                  animate={{ y: yy - 6 }}
+                  animate={{ y: labelY.get(b.key) ?? yy - 6 }}
                   transition={t}
                   fontSize={11}
                   textAnchor="middle"

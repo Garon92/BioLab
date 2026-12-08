@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { nbsp } from '@/lib/format';
 import { AUTOSOMES, CHROMOSOMES, chromosome } from '@/lib/genetics/chromosomes';
 import { CHROMOSOME_IDS, bornCount, copiesZoom, outcome } from './aneuploidy';
 
@@ -45,9 +46,11 @@ describe('aneuploidie – výsledky', () => {
     expect(outcome('tri', '1').text).not.toContain('mozaik');
   });
 
-  it('texty mají nezlomitelné mezery v číslech', () => {
-    expect(outcome('tri', 'X').text).toContain('1 000');
-    expect(outcome('tri', '21').text).not.toMatch(/\d [a-zá-ž]/);
+  it('texty projdou typografií aplikace: tisíce ani číslo se slovem se nezalomí', () => {
+    // pevné mezery doplňuje aplikace (src/lib/typography.ts), texty jsou obyčejné řetězce
+    expect(outcome('tri', 'X').text).toContain('1 000');
+    expect(nbsp(outcome('tri', 'X').text)).toContain('1\u00a0000');
+    expect(nbsp(outcome('tri', '21').text)).not.toMatch(/\d [a-zá-ž]/);
   });
 
   it('karta: malé chromozomy se zvětší celým násobkem, velké ne; X : Y zůstane v poměru', () => {

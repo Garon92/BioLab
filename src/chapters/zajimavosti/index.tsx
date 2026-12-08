@@ -2,6 +2,8 @@ import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/comp
 import { FACTS } from '@/content/facts';
 import { MITOCHONDRIAL_DNA } from '@/lib/genetics/chromosomes';
 import { formatInt } from '@/lib/format';
+// sbalitelný blok sdílíme se sesterskou kapitolou (stejný vzhled jako Callout)
+import { Fold } from '../zapinani-genu/Fold';
 import { Epigenetics } from './Epigenetics';
 import { IdentityGrid } from './Identity';
 import { Imprinting } from './Imprinting';
@@ -17,6 +19,7 @@ export default function Chapter() {
     <ChapterShell id="zajimavosti">
       <Section
         title="Mitochondrie od mámy, chromozom Y od táty"
+        navTitle="Mitochondrie a chromozom Y"
         kicker="Dvě zvláštní linie"
         intro="Většina DNA se při každém předání promíchá. Dvě části genomu ale putují rodem skoro beze změny: mitochondriální DNA po matkách a chromozom Y po otcích."
       >
@@ -38,7 +41,7 @@ export default function Chapter() {
         <LineageFamily />
         <Prose>
           <p>
-            Proč mitochondrie nedostáváme i od otce? Spermie jich do vajíčka vnese jen několik desítek (vajíčko jich má statisíce), a ještě skoro bez DNA – a zárodek se jich brzy
+            Proč mitochondrie nedostáváme i od otce? Spermie jich do vajíčka vnese jen několik desítek (vajíčko jich má statisíce), navíc skoro bez DNA, a zárodek se jich brzy
             zbaví. Projdi si, co se při <Term id="oplozeni">oplození</Term> s mitochondriemi děje.
           </p>
         </Prose>
@@ -49,16 +52,17 @@ export default function Chapter() {
             takzvaných <Term id="haploskupina">haploskupin</Term> a sledují, kudy se naši předkové před tisíci i desetitisíci lety stěhovali.
           </p>
         </Callout>
-        <Callout kind="zjednoduseni">
+        <Fold kind="zjednoduseni" title="Výjimky a měřítko animace">
           <p>
             Že otcova mtDNA zmizí, platí téměř vždy – popsáno je jen pár vzácných a sporných výjimek. Velikosti v animaci nejsou v měřítku: vajíčko
             má asi 0,1 mm, hlavička spermie asi 5 µm. Mitochondrií kreslíme jen hrstku.
           </p>
-        </Callout>
+        </Fold>
       </Section>
 
       <Section
         title="Inaktivace X: každá žena je mozaika"
+        navTitle="Inaktivace X"
         kicker="Umlčený chromozom"
         intro="Ženy mají dva chromozomy X, muži jeden. Aby geny na X nepracovaly u žen dvojnásob, každá buňka ženského zárodku jeden X umlčí."
       >
@@ -77,7 +81,7 @@ export default function Chapter() {
           <p>
             Gen pro oranžovou barvu srsti leží u koček na chromozomu X. Kočka, která má na jednom X alelu pro oranžovou a na druhém pro černou, je
             mozaika oranžových a černých skvrn. Kocour má X jen jeden, takže bývá celý oranžový, nebo celý černý. Želvovinový kocour je vzácnost –
-            obvykle má jeden X navíc (XXY), nebo je směsí buněk XX a XY. U trikolorních koček přidává bílé skvrny jiný gen, který na X neleží.
+            obvykle má jeden X navíc (XXY), nebo je směsí buněk XX a XY. U tříbarevných koček přidává bílé skvrny jiný gen, který na X neleží.
           </p>
         </Callout>
         <Callout kind="pointa" title="Proč mají přenašečky někdy příznaky">
@@ -86,13 +90,13 @@ export default function Chapter() {
             nepříznivě, může mít například přenašečka hemofilie mírné příznaky – snáz se jí tvoří modřiny nebo déle krvácí.
           </p>
         </Callout>
-        <Callout kind="zjednoduseni">
+        <Fold kind="zjednoduseni" title="Skutečné skvrny jsou spíš proužky">
           <p>
             Model nechá každou buňku zárodku vyrůst v jednu souvislou skvrnu. Ve skutečnosti se potomci buněk při růstu promíchávají – v kůži
             tvoří proužky (Blaschkovy linie). A umlčení není úplné: {FACTS.xInactivationEscape.text} mu unikne a pracuje i z umlčeného
             chromozomu, mimo jiné většina genů v oblastech <Term id="par">PAR</Term>.
           </p>
-        </Callout>
+        </Fold>
       </Section>
 
       <Section
@@ -119,6 +123,7 @@ export default function Chapter() {
 
       <Section
         title="Kolik DNA sdílíš s příbuznými"
+        navTitle="Příbuznost a sdílená DNA"
         kicker="Příbuznost"
         intro="S každým krokem rodokmenem se sdílená DNA v průměru půlí. Skutečná čísla ale kolísají – podle toho, jak se při vzniku vajíček a spermií zrovna promíchaly chromozomy."
       >
@@ -137,8 +142,9 @@ export default function Chapter() {
         <Relatedness />
         <Callout kind="pointa" title="Každá meióza půlí">
           <p>
-            Cesta od tebe k bratranci přes společného prarodiče má 4&nbsp;kroky (meiózy). Takové cesty jsou dvě – přes dědečka a přes babičku.
-            Každou z nich se předá v průměru (½)⁴&nbsp;=&nbsp;1/16, dohromady tedy 1/8&nbsp;=&nbsp;12,5&nbsp;%.
+            Očekávaný podíl sdílené DNA spočítáš z rodokmenu: najdi společné předky, spočítej kroky (meiózy) na cestě přes každého z nich a za každý krok
+            vynásob ½. Cesty přes různé předky se sečtou. Polorodý sourozenec má s tebou jednu cestu o 2&nbsp;krocích, tedy ¼. Vlastní
+            sourozenec dvě – přes mámu i přes tátu –, tedy ¼&nbsp;+&nbsp;¼&nbsp;=&nbsp;½.
           </p>
         </Callout>
         <Callout kind="zajimavost" title="Příbuzní bez společné DNA">

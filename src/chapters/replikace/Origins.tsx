@@ -84,7 +84,7 @@ export function Origins() {
             }
           }}
           format={(v) => formatInt(COUNTS[v])}
-          hint={`Úměrný podíl z ~${formatInt(FACTS.replicationOrigins.value)} počátků celého genomu: asi ${formatInt(REAL_COUNT)}.`}
+          hint={`Podle délky připadá na chromozom 1 asi ${formatInt(REAL_COUNT)} ze zhruba ${formatInt(FACTS.replicationOrigins.value)} počátků celého genomu.`}
         />
       }
       caption={`Model: počátky rozmístěné rovnoměrně, z každého vyjedou dvě vidličky rychlostí ${FORK_SPEED} nukleotidů za sekundu a všechny začnou naráz.`}

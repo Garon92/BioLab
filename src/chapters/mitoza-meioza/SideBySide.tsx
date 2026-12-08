@@ -1,10 +1,11 @@
 import { useMemo, useRef, useEffect, useState } from 'react';
-import { Button, Figure, Icon, Legend, StepPlayer, type StepInfo } from '@/components';
+import { Button, Figure, Icon, Legend, type StepInfo } from '@/components';
 import { useElementSize, useReducedMotionPref, useStepper } from '@/lib/hooks';
 import { randomSeed } from '@/lib/random';
 import { nbsp } from '@/lib/format';
 import { useAnimateNodes, useNodeStore } from '../meioza/scene/anim';
 import { SceneLayers, sceneTargets, type ChromatidNode } from '../meioza/scene/SceneLayers';
+import { StableStepPlayer } from '../meioza/scene/StableNarration';
 import {
   INITIAL_SIDE_STATE,
   PANEL_COMPACT,
@@ -57,7 +58,8 @@ function readout(kind: PanelKind, step: number): Readout {
   const diploid = `4${NB}(2n)`;
   const haploid = `2${NB}(n)`;
   if (step === 0) return { cells: '1', chrom: diploid, chromatids: '1' };
-  if (step <= 2) return { cells: '1', chrom: kind === 'meiosis' && step === 2 ? `${diploid} – 2${NB}páry` : diploid, chromatids: '2' };
+  // spárování homologů v meióze je vidět ve scéně (bivalenty); údaj zůstává stejně dlouhý, ať se panel nepřeskupí
+  if (step <= 2) return { cells: '1', chrom: diploid, chromatids: '2' };
   if (kind === 'mitosis') return { cells: '2', chrom: diploid, chromatids: '1' };
   if (step === 3) return { cells: '2', chrom: haploid, chromatids: '2' };
   return { cells: '4', chrom: haploid, chromatids: '1' };
@@ -73,6 +75,7 @@ function Panel({
   bivalents,
   reduced,
   speed,
+  note,
 }: {
   kind: PanelKind;
   title: string;
@@ -83,6 +86,8 @@ function Panel({
   bivalents: Bivalent[];
   reduced: boolean;
   speed: number;
+  /** krátké oznámení místo výsledku (např. po „Jiná meióza“ v krocích, kde změna ještě není vidět) */
+  note?: string | null;
 }) {
   const store = useNodeStore();
   const lastGeom = useRef(g.key);
@@ -121,17 +126,22 @@ function Panel({
       </svg>
       <div className={s.readout}>
         <span>
-          buňky <strong>{r.cells}</strong>
+          Buňky <strong>{r.cells}</strong>
         </span>
         <span>
-          chromozomy v buňce <strong>{r.chrom}</strong>
+          Chromozomy v buňce <strong>{r.chrom}</strong>
         </span>
         <span>
-          chromatidy v chromozomu <strong>{r.chromatids}</strong>
+          Chromatidy v chromozomu <strong>{r.chromatids}</strong>
         </span>
       </div>
       <div className={s.footer} aria-live="polite">
-        {scene.footer && (
+        {note ? (
+          <span className={s.note}>
+            <Icon name="info" size={16} />
+            {note}
+          </span>
+        ) : scene.footer && (
           <>
             <Icon name="check" size={16} />
             {scene.footer}
@@ -149,8 +159,11 @@ export function SideBySide() {
   const panelW = stacked ? size.width : (size.width - 16) / 2;
   const g = panelW > 0 && panelW < 400 ? PANEL_COMPACT : PANEL_WIDE;
   const [state, setState] = useState<SideState>(INITIAL_SIDE_STATE);
+  const [rolledAt, setRolledAt] = useState<number | null>(null);
   const stepper = useStepper({ count: STEPS.length, intervalMs: (i) => [4800, 4800, 6400, 6400, 7400][i] ?? 5000 });
   const step = stepper.index;
+  // oznámení po „Jiná meióza“ platí jen pro krok, ve kterém se klepnulo
+  useEffect(() => setRolledAt(null), [step]);
   const trace = useMemo(() => sideTrace(state), [state]);
   const bivalents = useMemo(() => sideBivalents(state), [state]);
   const mito = useMemo(() => layoutSide('mitosis', step, g, state, trace), [step, g, state, trace]);
@@ -163,7 +176,10 @@ export function SideBySide() {
         <Button
           size="sm"
           icon="shuffle"
-          onClick={() => setState(randomSideState(randomSeed()))}
+          onClick={() => {
+            setState(randomSideState(randomSeed()));
+            setRolledAt(step);
+          }}
           title="Jiné místo crossing-overu a jiné natočení párů"
         >
           Jiná meióza
@@ -183,10 +199,21 @@ export function SideBySide() {
     >
       <div ref={ref} className={s.panels} data-stacked={stacked ? 'true' : undefined}>
         <Panel kind="mitosis" title="Mitóza" sub="tělní buňky: růst a obnova" scene={mito} g={g} step={step} bivalents={bivalents} reduced={reduced} speed={stepper.speed} />
-        <Panel kind="meiosis" title="Meióza" sub="varlata a vaječníky: spermie a vajíčka" scene={meio} g={g} step={step} bivalents={bivalents} reduced={reduced} speed={stepper.speed} />
+        <Panel
+          kind="meiosis"
+          title="Meióza"
+          sub="varlata a vaječníky: spermie a vajíčka"
+          scene={meio}
+          g={g}
+          step={step}
+          bivalents={bivalents}
+          reduced={reduced}
+          speed={stepper.speed}
+          note={rolledAt === step && step < 2 ? nbsp(`Jiná meióza je připravená – nové místo crossing-overu uvidíš od 3.${NB}kroku.`) : null}
+        />
       </div>
       <div className={s.player}>
-        <StepPlayer stepper={stepper} steps={STEPS} />
+        <StableStepPlayer stepper={stepper} steps={STEPS} />
       </div>
     </Figure>
   );

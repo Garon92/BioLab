@@ -173,6 +173,12 @@ function ForkScene({ st, focus, narrow, vx }: { st: ForkState; focus?: Focus; na
   const fs = narrow ? NARROW_FS : WIDE_FS;
   const stepMode = focus !== undefined;
   const dimOf = (f: Exclude<Focus, null>) => stepMode && focus !== null && focus !== f;
+  // Popisky enzymů drží uvnitř výřezu: vidlička odjíždí za pravý okraj a poslední fragment začíná
+  // až za ním, takže popisek vystředěný na enzymu by byl useknutý. Enzym mimo výřez popisek nemá.
+  const viewR = vx + Wv;
+  const labelHalf = (text: string) => (text.length * fs * 0.56) / 2;
+  const fitX = (x: number, text: string) => Math.min(Math.max(x, vx + labelHalf(text) + 4), viewR - labelHalf(text) - 4);
+  const inView = (x: number) => x > vx - 4 && x < viewR + 4;
 
   const yT = (x: number) => yTemplate('top', x, xf, apart);
   const yB = (x: number) => yTemplate('bottom', x, xf, apart);
@@ -226,11 +232,15 @@ function ForkScene({ st, focus, narrow, vx }: { st: ForkState; focus?: Focus; na
           return `${(h.x + r * Math.cos(a)).toFixed(1)},${(h.y + r * Math.sin(a)).toFixed(1)}`;
         })
         .join(' L');
-    if (f) halos.push(<circle key="hel" cx={h.x} cy={h.y} r={31} style={{ fill: 'var(--accent-soft)' }} />);
+    if (f) halos.push(<circle key="hel" cx={h.x} cy={h.y} r={31} className={s.halo} />);
     enzymes.push(
       <g key="hel">
         <path d={`M${hex(r1)} Z M${hex(r2)} Z`} fillRule="evenodd" strokeWidth={f ? 2.6 : 1.6} style={enzymeStyle(f, dimOf('helicase'))} />
-        <EnzymeLabel x={h.x + 26} y={h.y - 24} text="helikáza" anchor="start" focus={f} fs={fs} />
+        {/* Helikáza odjíždí z obrazu: popisek těsně před okrajem zprůhlední (posunutý doleva by vjel do polymerázy).
+            Šířka stejná jako u kamery (HEL_LABEL_W), která na úzké obrazovce nechává popisku rezervu 8 jednotek. */}
+        <g opacity={clamp01((viewR - 2 - (h.x + HEL_LABEL_DX + HEL_LABEL_W * fs)) / (narrow ? 6 : 30))}>
+          <EnzymeLabel x={h.x + HEL_LABEL_DX} y={h.y - 24} text="helikáza" anchor="start" focus={f} fs={fs} />
+        </g>
       </g>,
     );
   }
@@ -242,12 +252,17 @@ function ForkScene({ st, focus, narrow, vx }: { st: ForkState; focus?: Focus; na
     const top = p.y < c.yc;
     const py = p.y + (top ? 17 : -17);
     const key = `pri${Math.round(p.x)}`;
-    if (f) halos.push(<circle key={key} cx={p.x} cy={py} r={23} className={s.enzymeIn} style={{ fill: 'var(--accent-soft)' }} />);
+    if (f) halos.push(<circle key={key} cx={p.x} cy={py} r={23} className={`${s.halo} ${s.enzymeIn}`} />);
+    const lx = fitX(p.x + 4, 'primáza');
     enzymes.push(
       <g key={key} className={s.enzymeIn}>
         <rect x={p.x - 15} y={py - 10} width={30} height={20} rx={8} strokeWidth={f ? 2.6 : 1.6} style={enzymeStyle(f, dimOf('primase'))} />
-        <EnzymeLabel x={p.x + 4} y={top ? labelTop : labelBottom} text="primáza" focus={f} fs={fs} />
-        <line x1={p.x + 4} x2={p.x + 4} y1={top ? labelTop + 5 : labelBottom - 15} y2={top ? yT(p.x) - 5 : yB(p.x) + 5} strokeWidth={1} strokeDasharray="2 2" style={{ stroke: 'var(--ink-3)' }} />
+        {inView(p.x) && (
+          <>
+            <EnzymeLabel x={lx} y={top ? labelTop : labelBottom} text="primáza" focus={f} fs={fs} />
+            <line x1={lx} x2={p.x + 4} y1={top ? labelTop + 5 : labelBottom - 15} y2={top ? yT(p.x) - 5 : yB(p.x) + 5} strokeWidth={1} strokeDasharray="2 2" style={{ stroke: 'var(--ink-3)' }} />
+          </>
+        )}
       </g>,
     );
   });
@@ -256,7 +271,8 @@ function ForkScene({ st, focus, narrow, vx }: { st: ForkState; focus?: Focus; na
     const f = focus === key || (key === 'lagPol' && focus === 'primer');
     const top = key === 'leadPol';
     const ox = top ? -8 : 8;
-    if (f) halos.push(<ellipse key={key} cx={e.x + ox} cy={e.y} rx={32} ry={24} className={s.enzymeIn} style={{ fill: 'var(--accent-soft)' }} />);
+    if (f) halos.push(<ellipse key={key} cx={e.x + ox} cy={e.y} rx={32} ry={24} className={`${s.halo} ${s.enzymeIn}`} />);
+    const lx = fitX(e.x + ox, 'DNA polymeráza');
     enzymes.push(
       <g key={key} className={s.enzymeIn}>
         <path
@@ -266,8 +282,12 @@ function ForkScene({ st, focus, narrow, vx }: { st: ForkState; focus?: Focus; na
           strokeWidth={f ? 2.6 : 1.6}
           style={enzymeStyle(f, dimOf(key === 'lagPol' && focus === 'primer' ? 'primer' : key))}
         />
-        <EnzymeLabel x={e.x + ox} y={top ? labelTop : labelBottom} text="DNA polymeráza" focus={f} fs={fs} />
-        <line x1={e.x + ox} x2={e.x + ox} y1={top ? labelTop + 5 : labelBottom - 15} y2={top ? Math.min(yT(e.x) - 5, e.y - 20) : Math.max(yB(e.x) + 5, e.y + 20)} strokeWidth={1} strokeDasharray="2 2" style={{ stroke: 'var(--ink-3)' }} />
+        {inView(e.x) && (
+          <>
+            <EnzymeLabel x={lx} y={top ? labelTop : labelBottom} text="DNA polymeráza" focus={f} fs={fs} />
+            <line x1={lx} x2={e.x + ox} y1={top ? labelTop + 5 : labelBottom - 15} y2={top ? Math.min(yT(e.x) - 5, e.y - 20) : Math.max(yB(e.x) + 5, e.y + 20)} strokeWidth={1} strokeDasharray="2 2" style={{ stroke: 'var(--ink-3)' }} />
+          </>
+        )}
       </g>,
     );
   };
@@ -276,12 +296,17 @@ function ForkScene({ st, focus, narrow, vx }: { st: ForkState; focus?: Focus; na
   if (st.ligase && st.ligase.o >= 0.5) {
     const l = st.ligase;
     const f = focus === 'ligase';
-    if (f) halos.push(<circle key="lig" cx={l.x} cy={l.y} r={24} className={s.enzymeIn} style={{ fill: 'var(--accent-soft)' }} />);
+    if (f) halos.push(<circle key="lig" cx={l.x} cy={l.y} r={24} className={`${s.halo} ${s.enzymeIn}`} />);
+    const lx = fitX(l.x, 'ligáza');
     enzymes.push(
       <g key="lig" className={s.enzymeIn}>
         <circle cx={l.x} cy={l.y} r={12} strokeWidth={f ? 2.6 : 1.6} style={enzymeStyle(f, dimOf('ligase'))} />
-        <EnzymeLabel x={l.x} y={labelBottom} text="ligáza" focus={f} fs={fs} />
-        <line x1={l.x} x2={l.x} y1={labelBottom - 15} y2={yB(l.x) + 5} strokeWidth={1} strokeDasharray="2 2" style={{ stroke: 'var(--ink-3)' }} />
+        {inView(l.x) && (
+          <>
+            <EnzymeLabel x={lx} y={labelBottom} text="ligáza" focus={f} fs={fs} />
+            <line x1={lx} x2={l.x} y1={labelBottom - 15} y2={yB(l.x) + 5} strokeWidth={1} strokeDasharray="2 2" style={{ stroke: 'var(--ink-3)' }} />
+          </>
+        )}
       </g>,
     );
   }

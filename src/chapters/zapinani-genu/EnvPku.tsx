@@ -174,8 +174,9 @@ export function EnvPku() {
   // ── geometrie grafu ──
   const W = Math.max(280, Math.round(size.width || 640));
   const narrow = W < 460;
-  const H = narrow ? 230 : 268;
-  const m = { l: 42, r: 12, t: 22, b: 30 };
+  // nahoře dva řádky popisků (screening, začátek diety) – mimo plochu grafu, kudy jezdí kurzor
+  const H = narrow ? 244 : 282;
+  const m = { l: 42, r: 12, t: 36, b: 30 };
   const pw = W - m.l - m.r;
   const ph = H - m.t - m.b;
   const xOf = (d: number) => m.l + ageToU(d) * pw;
@@ -203,9 +204,10 @@ export function EnvPku() {
   return (
     <Figure
       title={
-        <>
+        // jeden obal: štítek se zalomí za text nadpisu, ne vedle něj do úzkého sloupce (na mobilu)
+        <span>
           Fenylketonurie: stejný gen, jiný osud <span className={s.modelBadge}>kvalitativní model</span>
-        </>
+        </span>
       }
       actions={
         !reduced && (
@@ -281,7 +283,7 @@ export function EnvPku() {
                   </text>
                 </g>
               ))}
-              <text x={m.l - 38} y={11} fontSize={10.5} className={s.tick}>
+              <text x={m.l - 38} y={m.t - 8} fontSize={10.5} className={s.tick}>
                 µmol/l
               </text>
 
@@ -313,21 +315,21 @@ export function EnvPku() {
               {screened ? (
                 <>
                   <rect x={xOf(2)} y={m.t} width={Math.max(2, xOf(3) - xOf(2))} height={ph} className={s.screenBand} />
-                  <text x={xOf(2) + 5} y={m.t - 7} fontSize={10.5} className={s.markerText}>
+                  <text x={xOf(2) + 5} y={m.t - 21} fontSize={10.5} className={s.markerText}>
                     screening (48–72 h)
                   </text>
                 </>
               ) : (
-                <text x={xOf(2) + 5} y={m.t - 7} fontSize={10.5} className={s.tick}>
+                <text x={xOf(2) + 5} y={m.t - 21} fontSize={10.5} className={s.tick}>
                   bez screeningu
                 </text>
               )}
 
-              {/* začátek diety */}
+              {/* začátek diety: popisek nad grafem jako vlaječka na čáře, ať nezakrývá kurzor ani křivku */}
               {start !== null && (
                 <g>
-                  <line x1={xOf(start)} x2={xOf(start)} y1={m.t} y2={H - m.b} className={s.markerLine} />
-                  <text x={xOf(start) + 5} y={yOf(40)} fontSize={10.5} className={s.markerText}>
+                  <line x1={xOf(start)} x2={xOf(start)} y1={m.t - 15} y2={H - m.b} className={s.markerLine} />
+                  <text x={xOf(start) + 4} y={m.t - 5} fontSize={10.5} className={s.markerText}>
                     dieta
                   </text>
                 </g>

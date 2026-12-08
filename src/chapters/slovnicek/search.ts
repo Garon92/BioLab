@@ -45,6 +45,28 @@ export function stem(token: string): string {
   return token.length >= 5 && /[aeiouy]$/.test(token) ? token.slice(0, -1) : token;
 }
 
+const CONS = 'bcdfghjklmnpqrstvwxz';
+const isCons = (ch: string | undefined) => ch !== undefined && CONS.includes(ch);
+
+/**
+ * Další podoby kmene, které vzniknou střídáním hlásek při skloňování (vše už bez diakritiky):
+ * - vložné „e“ ve 2. pádě množného čísla: vajíčko → vajíček, buňka → buněk, jádro → jader, vlákno → vláken;
+ * - „k“ → „c“ ve 3. a 6. pádě: buňka → v buňce, matka → matce;
+ * - a naopak pohyblivé „e“, když se hledá tvar s ním: vajíček → vajíčko, zárodek → zárodku, otec → otce.
+ */
+export function stemVariants(token: string): string[] {
+  const out: string[] = [];
+  const k = stem(token);
+  if (k !== token) {
+    const last = k[k.length - 1];
+    if (isCons(last) && isCons(k[k.length - 2])) out.push(`${k.slice(0, -1)}e${last}`);
+    if (last === 'k') out.push(`${k.slice(0, -1)}c`);
+  } else if (token.length >= 4 && token[token.length - 2] === 'e' && isCons(token[token.length - 1]) && isCons(token[token.length - 3])) {
+    out.push(token.slice(0, -2) + token[token.length - 1]);
+  }
+  return out.filter((v) => v.length >= 3 && v !== token && v !== k);
+}
+
 /** Je na pozici `at` začátek slova? */
 function wordStartAt(folded: string, at: number): boolean {
   return at === 0 || !/[\p{L}\p{N}]/u.test(folded[at - 1]);
@@ -58,10 +80,11 @@ export function findToken(folded: string, token: string): [number, number][] {
   const out: [number, number][] = [];
   for (let at = folded.indexOf(token); at >= 0; at = folded.indexOf(token, at + 1)) out.push([at, at + token.length]);
   const k = stem(token);
-  if (k !== token) {
-    for (let at = folded.indexOf(k); at >= 0; at = folded.indexOf(k, at + 1)) {
+  const stems = k !== token ? [k, ...stemVariants(token)] : stemVariants(token);
+  for (const v of stems) {
+    for (let at = folded.indexOf(v); at >= 0; at = folded.indexOf(v, at + 1)) {
       if (!wordStartAt(folded, at)) continue;
-      let end = at + k.length;
+      let end = at + v.length;
       for (let n = 0; n < 3 && end < folded.length && /\p{L}/u.test(folded[end]); n++) end++;
       out.push([at, end]);
     }

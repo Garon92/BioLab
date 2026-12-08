@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { Figure, Legend, StepPlayer } from '@/components';
 import { useElementSize, useReducedMotionPref, useStepper } from '@/lib/hooks';
 import { HBB_EXONS, HBB_INTRON_LENGTHS } from '@/lib/genetics/genes';
@@ -91,6 +92,8 @@ export function Splicing() {
   const H = 250;
   const x0 = narrow ? 14 : 24;
   const k = (W - 2 * x0) / GENE_LEN;
+  // popisky mimo tvary (čepička, ocas, pór) se na telefonu zvětší jako v Translation
+  const labelK = size.width > 0 ? Math.min(1.3, Math.max(1, (0.95 * W) / size.width)) : 1;
   const stepper = useStepper({ count: STEPS.length, intervalMs: 4200, initial: 2 });
   const step = stepper.index;
   const tr = (d = 0.7, delay = 0) => (reduce ? { duration: 0 } : { duration: d, delay, ease: [0.3, 0.7, 0.3, 1] as const });
@@ -236,8 +239,9 @@ export function Splicing() {
               <path d={`M ${x0 - 4} ${RNA_Y + 9} L ${x0 - 4} ${RNA_Y - 6} Q ${x0 - 12} ${RNA_Y - 18} ${x0 - 20} ${RNA_Y - 6} L ${x0 - 20} ${RNA_Y + 9} Z`} className={s.cap} />
             </motion.g>
             <motion.g initial={false} animate={{ opacity: step >= 3 ? 1 : 0 }} transition={tr(0.5, 0.35)}>
+              {/* na úzké scéně kratší, jinak by do ocasu vjela šipka k póru */}
               <text x={x0 + MRNA_LEN * k + 6} y={RNA_Y + 5} className={s.polyA}>
-                AAAAAAAA…
+                {narrow ? 'AAAAA…' : 'AAAAAAAA…'}
               </text>
             </motion.g>
           </motion.g>
@@ -373,7 +377,7 @@ export function Splicing() {
           items={[
             { label: 'exon – zůstane v mRNA', color: 'var(--ink-2)' },
             { label: 'okraj exonu, který se nepřekládá (UTR)', color: 'var(--ink-3)' },
-            { label: 'intron – vystřihne se', color: 'var(--line-strong)' },
+            { label: 'intron – vystřihne se', color: 'var(--surface-3)', outline: 'var(--line-strong)' },
           ]}
         />
       }
@@ -381,7 +385,14 @@ export function Splicing() {
     >
       <div className="bl-stack">
         <div ref={wrapRef} className={s.wideScene}>
-          <svg viewBox={`0 0 ${W} ${H}`} width="100%" className={s.clipSvg} role="img" aria-label={`${STEPS[step].title}. ${STEPS[step].text}`}>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            width="100%"
+            className={s.clipSvg}
+            style={{ '--label-k': labelK } as CSSProperties}
+            role="img"
+            aria-label={`${STEPS[step].title}. ${STEPS[step].text}`}
+          >
             <defs>
               <marker id="splice-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                 <path d="M 0 0 L 10 5 L 0 10 z" className={s.arrowHeadAccent} />

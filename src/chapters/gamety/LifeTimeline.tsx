@@ -102,10 +102,9 @@ function femaleStory(age: number): { title: string; text: ReactNode } {
       title: age <= PUBERTY_F + 1 ? 'Začínají ovulace' : 'Každý měsíc jedno vajíčko',
       text: (
         <>
-          Každý cyklus začne růst skupina folikulů, ovuluje ale obvykle jen jeden. Těsně před ovulací jeho oocyt dokončí první dělení meiózy
-          (odškrtí 1.&nbsp;pólové tělísko) a znovu se zastaví, tentokrát v metafázi&nbsp;II. Druhé dělení dokončí, jen když do něj pronikne spermie –
-          pak odejde 2.&nbsp;pólové tělísko. Oocyt, který by ovuloval teď, čekal v profázi&nbsp;I asi{' '}
-          {`${formatInt(age)} ${plural(age, 'rok', 'roky', 'let')}`}.
+          Každý cyklus začne růst skupina folikulů, ovuluje ale obvykle jen jeden. Jeho oocyt těsně před ovulací dokončí první dělení
+          meiózy. Oocyt, který by ovuloval teď, čekal v profázi&nbsp;I asi{' '}
+          <strong>{`${formatInt(age)} ${plural(age, 'rok', 'roky', 'let')}`}</strong>.
         </>
       ),
     };
@@ -147,9 +146,8 @@ function maleStory(age: number): { title: string; text: ReactNode } {
     title: age <= PUBERTY_M + 1 ? 'Začíná tvorba spermií' : 'Tvorba spermií běží nepřetržitě',
     text: (
       <>
-        Spermatogonie se dělí pořád dokola: jedna dceřiná buňka zůstane kmenová, druhá se vydá na cestu ke spermiím. Jedno kolo trvá{' '}
-        {nb(FACTS.spermatogenesisDays.text)}, ale kola běží souběžně, takže každý den dozrají desítky až stovky milionů spermií. S věkem
-        tvorba slábne, ale nezastaví se.
+        Při každém dělení spermatogonie zůstane jedna dceřiná buňka kmenová a druhá se vydá na cestu ke spermiím. Takových cest běží
+        najednou obrovské množství – každý den dozrají desítky až stovky milionů spermií. S věkem tvorba slábne, ale nezastaví se.
       </>
     ),
   };
@@ -160,6 +158,8 @@ export function LifeTimeline() {
   const [ref, size] = useElementSize<HTMLDivElement>();
   const [stop, setStop] = useState(31); // 30 let
   const [playing, setPlaying] = useState(false);
+  /** přehrávání bylo pozastavené uprostřed – tlačítko pak pokračuje, jinak hraje celý život od plodu */
+  const [paused, setPaused] = useState(false);
   const age = ageAtStop(stop);
   const g = geometry(Math.max(300, size.width || 760));
 
@@ -176,9 +176,11 @@ export function LifeTimeline() {
   const togglePlay = () => {
     if (playing) {
       setPlaying(false);
+      setPaused(true);
       return;
     }
-    if (stop >= AGE_STOP_COUNT - 1) setStop(0);
+    if (!paused || stop >= AGE_STOP_COUNT - 1) setStop(0);
+    setPaused(false);
     setPlaying(true);
   };
 
@@ -203,7 +205,7 @@ export function LifeTimeline() {
       title="Celý život vaječníků a varlat"
       actions={
         <Button size="sm" variant="primary" icon={playing ? 'pause' : 'play'} onClick={togglePlay}>
-          {playing ? 'Pauza' : stop >= AGE_STOP_COUNT - 1 ? 'Přehrát znovu' : 'Přehrát život'}
+          {playing ? 'Pauza' : paused ? 'Pokračovat' : 'Přehrát život'}
         </Button>
       }
       legend={
@@ -305,6 +307,7 @@ export function LifeTimeline() {
           value={stop}
           onChange={(v) => {
             setPlaying(false);
+            setPaused(false);
             setStop(v);
           }}
           format={(v) => ageLabel(ageAtStop(v))}
@@ -312,7 +315,7 @@ export function LifeTimeline() {
         />
       </div>
 
-      <div className={s.lifeCards} aria-live="polite">
+      <div className={s.lifeCards} aria-live={playing ? 'off' : 'polite'}>
         <section className={s.lifeCard} data-owner="egg">
           <span className={s.lifeCardKicker}>Vaječníky · {ageLabel(age)}</span>
           <h3 className={s.lifeCardTitle}>{fem.title}</h3>
@@ -358,11 +361,10 @@ export function LifeTimeline() {
         <p className={s.bridgeText}>
           {div.maleActive ? (
             <>
-              Za spermií {formatInt(age)}letého {age < 18 ? 'chlapce' : 'muže'} je asi <strong>{formatInt(maleShown)}</strong>&nbsp;dělení buněk, za
-              vajíčkem ženy jakéhokoli věku asi{' '}
-              <strong>{formatInt(div.female)}</strong>
-              {ratio > 1 ? <> – zhruba {formatInt(ratio)}× méně</> : null}. Před každým dělením se kopíruje celá DNA a při kopírování občas
-              proklouzne chyba. I proto je většina nových mutací (asi {pct(FACTS.deNovoPaternalShare.value)}) od otce a s jeho věkem jich přibývá.
+              Spermie {formatInt(age)}letého {age < 18 ? 'chlapce' : 'muže'} má za sebou asi <strong>{formatInt(maleShown)}</strong>&nbsp;dělení buněk,
+              vajíčko ženy v jakémkoli věku jen asi <strong>{formatInt(div.female)}</strong>
+              {ratio > 1 ? <> – zhruba {formatInt(ratio)}× méně</> : null}. Při každém dělení se kopíruje celá DNA a občas proklouzne chyba. I proto
+              je většina nových mutací (asi {pct(FACTS.deNovoPaternalShare.value)}) od otce a s jeho věkem jich přibývá.
               {ratio >= 5 ? (
                 <>
                   {' '}

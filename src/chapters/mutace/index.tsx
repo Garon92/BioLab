@@ -5,7 +5,6 @@ import { DamageRepair } from './DamageRepair';
 import { MutationLab } from './MutationLab';
 import { RandomMutations } from './RandomMutations';
 import { SickleCell } from './SickleCell';
-import { nb } from '../bilkoviny/aa';
 import s from './mutace.module.css';
 
 export default function Chapter() {
@@ -114,7 +113,7 @@ export default function Chapter() {
       <Section kicker="Pointa" title="Většina mutací nic nedělá">
         <Prose>
           <p>
-            Každé dítě má {nb(FACTS.deNovoPerChild.text)} (<Term id="de-novo">de novo</Term>), které nemá ani jeden z rodičů. Kam padnou? Úseky, které kódují bílkoviny, tvoří {nb(FACTS.codingFraction.text)}.
+            Každé dítě má {FACTS.deNovoPerChild.text} (<Term id="de-novo">de novo</Term>), které nemá ani jeden z rodičů. Kam padnou? Úseky, které kódují bílkoviny, tvoří {FACTS.codingFraction.text}.
             Zbytek – přes 98 % – jsou introny, řídicí oblasti a DNA bez známé funkce.
           </p>
           <p>Hoď si mutace jednoho dítěte, nebo jich přidej tisíc a sleduj, kolik jich vůbec zasáhne úsek, podle kterého vzniká bílkovina.</p>

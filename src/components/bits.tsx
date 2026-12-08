@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { GenotypePart } from '@/lib/genetics/inheritance';
 
 export interface LegendItem {
@@ -6,6 +6,16 @@ export interface LegendItem {
   /** CSS barva, typicky var(--…) */
   color: string;
   shape?: 'square' | 'circle' | 'line' | 'dashed';
+  /** obrys vzorku (CSS barva, např. var(--line-strong)) – světlá výplň pak nezmizí na světlém
+   *  ani tmavém pozadí; u tvaru 'dashed' se nepoužije */
+  outline?: string;
+}
+
+function swatchStyle(it: LegendItem): CSSProperties {
+  if (it.shape === 'dashed') return { borderTopColor: it.color };
+  if (!it.outline) return { background: it.color };
+  // čára je jen 3 px vysoká – obrys kolem, ostatní tvary obrys uvnitř (rozměr se nemění)
+  return { background: it.color, boxShadow: `${it.shape === 'line' ? '' : 'inset '}0 0 0 1px ${it.outline}` };
 }
 
 export function Legend({ items, label }: { items: readonly LegendItem[]; label?: string }) {
@@ -15,7 +25,7 @@ export function Legend({ items, label }: { items: readonly LegendItem[]; label?:
         <li key={i}>
           <span
             className={`bl-legend__swatch${it.shape && it.shape !== 'square' ? ` bl-legend__swatch--${it.shape}` : ''}`}
-            style={it.shape === 'dashed' ? { borderTopColor: it.color } : { background: it.color }}
+            style={swatchStyle(it)}
           />
           <span>{it.label}</span>
         </li>

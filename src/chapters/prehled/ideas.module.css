@@ -1,11 +1,28 @@
+/* čtyři karty: 4 vedle sebe, nebo 2 × 2 – nikdy 3 + 1 osiřelá */
+.wrap {
+  container-type: inline-size;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-4);
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: none;
+}
+
+@container (min-width: 470px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .card {

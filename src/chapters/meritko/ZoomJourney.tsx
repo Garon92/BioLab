@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { animate } from 'framer-motion';
 import { Button, Figure } from '@/components';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
-import { FRAME_H, FRAME_W, isCompact } from './zoomArt';
+import { FRAME_H, FRAME_W, TISSUE_WALL_MATCH, isCompact } from './zoomArt';
 import { LAST_LEVEL, LEVELS } from './zoomLevels';
 import { formatLength, formatZoom, scaleBar } from './scale';
 import s from './meritko.module.css';
@@ -61,6 +61,72 @@ function camera(z: number): Camera {
 }
 
 const labelVar = (v: number) => ({ ['--zoom-labels' as string]: v.toFixed(3) }) as CSSProperties;
+
+/**
+ * Rozostřený okraj vnořeného záběru (v jednotkách jeho kresby). Během přibližování se tak nový
+ * záběr rozplyne do předchozího místo ostrého obdélníku; ke konci přechodu okraj zmizí.
+ */
+const FEATHER = FRAME_H * 0.16;
+const featherAt = (t: number) => FEATHER * (1 - smoothstep(0.55, 0.97, t));
+const RAMP: readonly (readonly [number, number])[] = [
+  [0, 0],
+  [0.35, 0.25],
+  [0.65, 0.75],
+  [1, 1],
+];
+
+/** stálé přechody pro okraje a rohy masky (v souřadnicích obdélníku, který vyplňují) */
+function FeatherGradients() {
+  const ramp = (reverse: boolean) =>
+    RAMP.map(([o, a]) => <stop key={o} offset={o} stopColor="white" stopOpacity={reverse ? 1 - a : a} />);
+  const edges: [string, number, number, number, number][] = [
+    ['t', 0, 0, 0, 1],
+    ['b', 0, 1, 0, 0],
+    ['l', 0, 0, 1, 0],
+    ['r', 1, 0, 0, 0],
+  ];
+  const corners: [string, number, number][] = [
+    ['tl', 1, 1],
+    ['tr', 0, 1],
+    ['bl', 1, 0],
+    ['br', 0, 0],
+  ];
+  return (
+    <>
+      {edges.map(([id, x1, y1, x2, y2]) => (
+        <linearGradient key={id} id={`meritko-feather-${id}`} x1={x1} y1={y1} x2={x2} y2={y2}>
+          {ramp(false)}
+        </linearGradient>
+      ))}
+      {corners.map(([id, cx, cy]) => (
+        <radialGradient key={id} id={`meritko-feather-${id}`} cx={cx} cy={cy} r={1} fx={cx} fy={cy}>
+          {ramp(true)}
+        </radialGradient>
+      ))}
+    </>
+  );
+}
+
+/** maska vnořeného záběru: uprostřed plná, k okrajům plynule průhledná (šířka okraje e) */
+function FeatherMask({ e }: { e: number }) {
+  const W = FRAME_W;
+  const H = FRAME_H;
+  const u = (id: string) => `url(#meritko-feather-${id})`;
+  // bílá tu není barva kresby, jen „plně viditelné“ v masce
+  return (
+    <mask id="meritko-feather" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+      <rect x={e} y={e} width={W - 2 * e} height={H - 2 * e} fill="white" />
+      <rect x={e} y={0} width={W - 2 * e} height={e} fill={u('t')} />
+      <rect x={e} y={H - e} width={W - 2 * e} height={e} fill={u('b')} />
+      <rect x={0} y={e} width={e} height={H - 2 * e} fill={u('l')} />
+      <rect x={W - e} y={e} width={e} height={H - 2 * e} fill={u('r')} />
+      <rect x={0} y={0} width={e} height={e} fill={u('tl')} />
+      <rect x={W - e} y={0} width={e} height={e} fill={u('tr')} />
+      <rect x={0} y={H - e} width={e} height={e} fill={u('bl')} />
+      <rect x={W - e} y={H - e} width={e} height={e} fill={u('br')} />
+    </mask>
+  );
+}
 
 export function ZoomJourney() {
   const reduced = useReducedMotionPref();
@@ -172,6 +238,13 @@ export function ZoomJourney() {
 
   const cam = camera(z);
   const atRest = cam.t < 1e-4 || cam.t > 1 - 1e-4;
+  // symbolický skok (člověk → buňky) zůstává jako ostře ohraničený výřez; jinak měkký okraj
+  const feather = cam.symbolic ? 0 : featherAt(cam.t);
+  // tkáň → jádro: stěny buněk se ztenčí na tloušťku, jakou mají v kresbě jádra
+  const outerStyle =
+    cam.i === 1
+      ? ({ ...labelVar(cam.outerLabels), ['--tissue-wall' as string]: `${(2.2 + (TISSUE_WALL_MATCH - 2.2) * cam.innerOpacity).toFixed(3)}px` } as CSSProperties)
+      : labelVar(cam.outerLabels);
   const restLevel = cam.t > 1 - 1e-4 ? cam.i + 1 : cam.i;
   const bar = scaleBar(cam.frameM, FRAME_H, 110);
   const during = atRest ? 0 : smoothstep(0.0, 0.1, cam.t) * (1 - smoothstep(0.9, 0.995, cam.t));
@@ -224,6 +297,8 @@ export function ZoomJourney() {
                 <clipPath id="meritko-frame" clipPathUnits="userSpaceOnUse">
                   <rect x={0} y={0} width={FRAME_W} height={FRAME_H} />
                 </clipPath>
+                <FeatherGradients />
+                {!atRest && feather > 0.5 && <FeatherMask e={feather} />}
               </defs>
               <g clipPath="url(#meritko-frame)">
                 {atRest ? (
@@ -241,15 +316,16 @@ export function ZoomJourney() {
                   </g>
                 ) : (
                   <g transform={cam.outer}>
-                    <g style={labelVar(cam.outerLabels)}>
+                    <g style={outerStyle}>
                       <Outer k={k} />
                     </g>
-                    <FocusBox f={LEVELS[cam.i].focus!} k={k} opacity={cam.boxOpacity} symbolic={!!LEVELS[cam.i].focusSymbolic} />
                     <g transform={cam.inner} opacity={cam.innerOpacity} style={labelVar(cam.innerLabels)}>
-                      <g clipPath="url(#meritko-frame)">
+                      <g clipPath="url(#meritko-frame)" mask={feather > 0.5 ? 'url(#meritko-feather)' : undefined}>
                         <Inner k={k} />
                       </g>
                     </g>
+                    {/* rámeček až nad vnořeným záběrem, ať ho nezakrývá */}
+                    <FocusBox f={LEVELS[cam.i].focus!} k={k} opacity={cam.boxOpacity} symbolic={!!LEVELS[cam.i].focusSymbolic} />
                   </g>
                 )}
               </g>
@@ -388,6 +464,8 @@ function FocusBox({ f, k, opacity, symbolic, onClick }: { f: { x: number; y: num
   const r = 9 * k;
   return (
     <g opacity={opacity} className={onClick ? s.focusClickable : undefined} onClick={onClick}>
+      {/* neviditelný okraj kolem rámečku: na telefonu je rámeček u ruky jen asi 28 × 19 px, prst ho takhle trefí snáz */}
+      {onClick && <rect x={x - 14 * k} y={y - 14 * k} width={w + 28 * k} height={f.h + 28 * k} fill="none" pointerEvents="all" />}
       {/* pointer-events: all – klikat jde i dovnitř rámečku, ne jen na jeho tenký okraj */}
       <rect
         x={x}

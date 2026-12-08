@@ -39,14 +39,14 @@
 
 .sceneLabel {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: calc(12px * var(--label-k, 1));
   font-weight: 600;
   fill: var(--ink-3);
 }
 
 .sceneLabelStrong {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: calc(13px * var(--label-k, 1));
   font-weight: 650;
   fill: var(--ink);
   paint-order: stroke;
@@ -55,9 +55,10 @@
   stroke-linejoin: round;
 }
 
+/* --label-k: scéna, která se na úzké obrazovce zmenší, si popisky mimo tvary zvětší (nastavuje ji komponenta) */
 .tinyLabel {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: calc(11px * var(--label-k, 1));
   font-weight: 600;
   fill: var(--ink-3);
 }
@@ -229,6 +230,12 @@
   overflow: hidden;
 }
 
+/* svislé rozvržení hemoglobinu: na širším telefonu či malém tabletu by molekula zbytečně narostla */
+.hbNarrow {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
 .chipText {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -250,7 +257,7 @@
 
 .endLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--label-k, 1));
   font-weight: 600;
   fill: var(--ink-3);
 }
@@ -277,7 +284,7 @@
 
 .tinyLabelStrong {
   font-family: var(--font-display);
-  font-size: 11.5px;
+  font-size: calc(11.5px * var(--label-k, 1));
   font-weight: 700;
   fill: var(--ink-2);
   paint-order: stroke;
@@ -455,20 +462,20 @@
 
 .codonNum {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: calc(10px * var(--label-k, 1));
   fill: var(--ink-3);
 }
 
 .codonNumStrong {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: calc(10px * var(--label-k, 1));
   font-weight: 700;
   fill: var(--ink);
 }
 
 .siteLabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: calc(12px * var(--label-k, 1));
   font-weight: 700;
   fill: var(--ink-2);
 }
@@ -1275,4 +1282,16 @@ li.level + li.level {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* dvě krátká upozornění vedle sebe místo dvou pod sebou (na úzké obrazovce pod sebou) */
+.calloutPair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.calloutPair > * {
+  max-width: none;
 }

@@ -183,6 +183,7 @@ export function GameteLab({ st, onChange }: { st: LinkState; onChange: (s: LinkS
   return (
     <Figure
       title="Gamety rodiče AaBb"
+      controlsPosition="top"
       controls={<LinkControls st={st} onChange={onChange} idPrefix="gl" />}
       caption={
         <>
@@ -389,8 +390,9 @@ export function DihybridSquare({ st, onChange }: { st: LinkState; onChange: (s: 
   return (
     <Figure
       title="Děti dvou rodičů AaBb"
+      controlsPosition="top"
       controls={<LinkControls st={st} onChange={onChange} idPrefix="ds" />}
-      caption="Oba rodiče jsou AaBb jako v panelu výše: A a B zdědili spolu od jednoho svého rodiče. Řádky jsou vajíčka matky, sloupce spermie otce. Každý řádek a sloupec je tak široký, jak častá je daná gameta – plocha políčka je pravděpodobnost dítěte. Šrafování = projeví se B, barevná výplň = projeví se A."
+      caption="Oba rodiče jsou AaBb jako v panelu výše: A a B zdědili spolu od jednoho svého rodiče. Řádky jsou vajíčka matky, sloupce spermie otce. Každý řádek a sloupec je tak široký, jak častá je daná gameta – plocha políčka je pravděpodobnost dítěte. Šrafování = projeví se B, barevná výplň = projeví se A. Nastavení nahoře je společné s panelem výše."
     >
       <div className={s.cq}>
       <div className={s.dihybrid}>

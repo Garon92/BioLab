@@ -38,6 +38,50 @@ export const TRAIT_LABEL: Readonly<Record<TraitId, string>> = {
 
 const gKey = (trait: TraitDef, g: Genotype) => sortGenotype(trait, g).join('');
 
+/**
+ * Klíč k písmenům alel. Velké písmeno značí dominantní alelu – u Huntingtonovy choroby je to ta, která
+ * nemoc způsobuje, u hemofilie naopak ta funkční. Proto klíč ukazujeme u každé vlastnosti.
+ */
+const ALLELE_KEY: Readonly<Record<TraitId, { alleles: Readonly<Record<string, string>>; note?: string }>> = {
+  cf: { alleles: { N: 'funkční CFTR (dominantní)', c: 'mutovaný CFTR (recesivní)' } },
+  abo: { alleles: { A: 'enzym A', B: 'enzym B', O: 'nefunkční enzym (recesivní)' }, note: 'A a B jsou kodominantní: AB má obě značky.' },
+  rh: { alleles: { D: 'gen RHD je přítomen (dominantní)', d: 'gen RHD chybí (recesivní)' } },
+  hd: {
+    alleles: { H: 'prodloužený úsek CAG – nemoc (dominantní)', h: 'běžná délka úseku CAG (recesivní)' },
+    note: 'Velké písmeno značí dominantní alelu. Tady je to ta, která nemoc způsobuje.',
+  },
+  earwax: { alleles: { W: 'vlhký maz (dominantní)', w: 'suchý maz (recesivní)' } },
+  sickle: { alleles: { A: 'HbA – běžný hemoglobin', S: 'HbS – srpkovitý hemoglobin' }, note: 'Nemoc má jen ten, kdo má obě kopie S.' },
+  colorblind: { alleles: { N: 'normální barvocit (dominantní)', d: 'porucha barvocitu (recesivní)' } },
+  hemophilia: {
+    alleles: { H: 'funkční faktor VIII (dominantní)', h: 'nefunkční faktor VIII – hemofilie (recesivní)' },
+    note: 'Velké písmeno značí dominantní alelu. Tady je to ta zdravá – opačně než u Huntingtonovy choroby.',
+  },
+};
+
+function AlleleKey({ trait, traitId }: { trait: TraitDef; traitId: TraitId }) {
+  const key = ALLELE_KEY[traitId];
+  return (
+    <div className={s.alleleKey}>
+      <ul aria-label="Co znamenají písmena alel">
+        {trait.alleles.map((a) => {
+          const l = alleleLabel(trait, a.id);
+          return (
+            <li key={a.id}>
+              <span className={s.alleleSym}>
+                {l.base}
+                {l.sup && <sup>{l.sup}</sup>}
+              </span>
+              <span>{key.alleles[a.id] ?? a.nameCs}</span>
+            </li>
+          );
+        })}
+      </ul>
+      {key.note && <p className={s.alleleNote}>{key.note}</p>}
+    </div>
+  );
+}
+
 /** Obvyklé pořadí fenotypů tam, kde pořadí genotypů nedává přirozený sled (krevní skupiny A, B, AB, 0). */
 const PHENO_ORDER: Partial<Record<string, readonly string[]>> = { abo: ['A', 'B', 'AB', 'O'] };
 
@@ -196,6 +240,22 @@ function Square({ trait, traitId, cells, eggs, sperms, width, play, reduced, sel
                 transition={{ duration: 0.3, delay: base + 0.4 }}
                 style={{ fill: STATUS_SOFT[c.phenotype.status] }}
               />
+              {/* fokus z klávesnice: přerušovaný rámeček uvnitř políčka – výběr má naopak plný silný obrys
+                  a značku vlevo dole, takže se dají rozlišit i na jednom políčku */}
+              <rect className={s.cellFocus} x={x + 8} y={y + 8} width={C - 16} height={C - 16} rx={7} />
+              {selected && (
+                <g aria-hidden="true">
+                  <circle cx={x + 23} cy={y + C - 23} r={7.5} style={{ fill: 'var(--accent)' }} />
+                  <path
+                    d={`M ${x + 19.6} ${y + C - 22.8} l 2.3 2.3 l 4.5 -4.8`}
+                    fill="none"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ stroke: 'var(--accent-ink)' }}
+                  />
+                </g>
+              )}
               <motion.g key={`m${play}`} initial={animate ? { x: e.x - mPos.x, y: e.y - mPos.y, opacity: 0 } : false} animate={{ x: 0, y: 0, opacity: 1 }} transition={{ duration: 0.5, delay: base, ease: [0.2, 0.7, 0.2, 1] }}>
                 <AlleleChip x={mPos.x} y={mPos.y} who="mom" label={alleleLabel(trait, c.egg)} size={chip} />
               </motion.g>
@@ -211,7 +271,7 @@ function Square({ trait, traitId, cells, eggs, sperms, width, play, reduced, sel
                     {c.sex === 'M' ? 'syn' : 'dcera'}
                   </text>
                 )}
-                <text x={x + C - 11} y={y + C - 10} fontSize={10} textAnchor="end" style={{ fill: 'var(--ink-3)' }} className="tabular">
+                <text x={x + C - 13} y={y + C - 12} fontSize={10} textAnchor="end" style={{ fill: 'var(--ink-3)' }} className="tabular">
                   25 %
                 </text>
               </motion.g>
@@ -290,6 +350,7 @@ export function PunnettBuilder({ state, onChange }: { state: CrossState; onChang
             <Pill tone="accent">{trait.patternCs}</Pill> <span>gen {trait.gene} · chromozom {trait.chromosome}</span>
           </p>
         </div>
+        <AlleleKey trait={trait} traitId={state.traitId} />
         <div className={s.parents}>
           <ParentPicker trait={trait} sex="F" value={state.mother} onChange={(g) => onChange({ ...state, mother: g })} />
           <ParentPicker trait={trait} sex="M" value={state.father} onChange={(g) => onChange({ ...state, father: g })} />

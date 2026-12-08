@@ -21,7 +21,9 @@
   --accent-strong: #64207a;
   --accent-ink: #ffffff;
   --accent-soft: #f1e4f6;
-  --focus-ring: #7b2a91;
+  /* fokus z klávesnice: jiný odstín než akcent (výběr), aby se „vybrané“ a „s fokusem“ nepletly –
+     i při barvosleposti; kontrast ≥ 5 : 1 vůči všem plochám (--bg … --surface-3) */
+  --focus-ring: #1d4ed8;
 
   --overlay: rgba(25, 22, 41, 0.42);
   --shadow-1: 0 1px 2px rgba(25, 22, 41, 0.07);
@@ -143,7 +145,7 @@
     --accent-strong: #e0a8f7;
     --accent-ink: #1a0f22;
     --accent-soft: #2c1f3d;
-    --focus-ring: #d08af0;
+    --focus-ring: #67e8f9;
 
     --overlay: rgba(4, 5, 12, 0.62);
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -210,7 +212,7 @@
   --accent-strong: #e0a8f7;
   --accent-ink: #1a0f22;
   --accent-soft: #2c1f3d;
-  --focus-ring: #d08af0;
+  --focus-ring: #67e8f9;
 
   --overlay: rgba(4, 5, 12, 0.62);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);

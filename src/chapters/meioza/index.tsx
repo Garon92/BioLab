@@ -45,21 +45,6 @@ export default function Chapter() {
               hrozí chybné rozdělení chromozomů, takzvaná <Term id="nondisjunkce">nondisjunkce</Term>.
             </p>
           </Callout>
-          <Callout kind="omyl" title="Crossing-over nové alely skoro nevytváří">
-            <p>
-              Jen přeskládá, které alely leží spolu na jednom chromozomu. Nové alely vznikají hlavně mutacemi. Výjimečně vznikne nová alela
-              i při crossing-overu: když výměna proběhne přímo uvnitř genu mezi dvěma odlišnými alelami, nebo když se chromozomy spárují
-              nepřesně (nerovný crossing-over).
-            </p>
-          </Callout>
-        </div>
-        <div className="bl-grid">
-          <Callout kind="zajimavost" title="U ženy trvá meióza desítky let">
-            <p>
-              Meióza I začíná už v plodu před narozením a zastaví se v profázi I. Pokračuje až těsně před ovulací – tedy po 12 až
-              zhruba 50{NB}letech. Meióza II se dokončí, až když do vajíčka pronikne spermie. Víc v kapitole <ChapterLink to="gamety" />.
-            </p>
-          </Callout>
           <Callout kind="zjednoduseni">
             <p>
               Ukazujeme 3 páry chromozomů místo 23 a 4 geny místo asi {formatInt(FACTS.proteinCodingGenes.value)}. Chromozomy kreslíme stažené už od 1. kroku; ve skutečnosti jsou při kopírování DNA rozvolněné a zhušťují se až v profázi I. Chromatidy kreslíme rovně a chiasmata jen jako značky – ve skutečnosti jsou chromozomy v profázi I propletené a stočené.
@@ -86,12 +71,21 @@ export default function Chapter() {
           </p>
         </Prose>
         <GameteFactory />
-        <Callout kind="pointa" title="Geny na stejném chromozomu se dědí spolu">
-          <p>
-            Tomu se říká <Term id="vazba-genu">vazba genů</Term>. Rozdělit je může jen crossing-over, který proběhne mezi nimi – a čím jsou
-            od sebe dál, tím častěji se to stane. Jak toho využít k předpovědi, ukazuje kapitola <ChapterLink to="krizeni" />.
-          </p>
-        </Callout>
+        <div className="bl-grid">
+          <Callout kind="pointa" title="Geny na stejném chromozomu se dědí spolu">
+            <p>
+              Tomu se říká <Term id="vazba-genu">vazba genů</Term>. Rozdělit je může jen crossing-over, který proběhne mezi nimi – a čím jsou
+              od sebe dál, tím častěji se to stane. Jak toho využít k předpovědi, ukazuje kapitola <ChapterLink to="krizeni" />.
+            </p>
+          </Callout>
+          <Callout kind="omyl" title="Crossing-over nové alely skoro nevytváří">
+            <p>
+              Jen přeskládá, které alely leží spolu na jednom chromozomu – jako B s c v továrně nahoře. Nové alely vznikají hlavně mutacemi.
+              Výjimečně vznikne nová alela i při crossing-overu: když výměna proběhne přímo uvnitř genu mezi dvěma odlišnými alelami, nebo
+              když se chromozomy spárují nepřesně (nerovný crossing-over).
+            </p>
+          </Callout>
+        </div>
       </Section>
 
       <Section

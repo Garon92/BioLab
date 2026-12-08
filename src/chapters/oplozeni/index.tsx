@@ -87,8 +87,8 @@ export default function Chapter() {
           <p>
             Když vzniká vajíčko, každý mámin pár si při <Term id="crossing-over">crossing-overu</Term> vymění kusy a do vajíčka jde z každého
             páru jeden chromozom – většinou poskládaný z kusů od babičky i od dědy, občas celý od jednoho z nich. U spermie je to stejné,
-            jen crossing-overů bývá méně. Pak <Term id="gameta">gamety</Term> oploď a sleduj, jak se z 23 + 23
-            chromozomů složí 23 párů dítěte.
+            jen crossing-overů bývá méně. Až budou obě <Term id="gameta">gamety</Term> hotové, klikni na „Oplodit“
+            a sleduj, jak se z 23 + 23 chromozomů složí 23 párů dítěte.
           </p>
         </Prose>
         <BabySimulator />
@@ -107,21 +107,22 @@ export default function Chapter() {
             </p>
           </Callout>
         </div>
-        <Callout kind="pointa" title="O kombinaci rozhoduje hlavně náhoda">
-          <p>
-            Které vajíčko a která spermie se potkají, je v podstatě náhoda. Rozhoduje hlavně to, která spermie dorazí a pronikne první –
-            a to záleží víc na pohyblivosti a štěstí než na genech, které nese. Spermie dozrávají propojené tenkými můstky a velkou část
-            bílkovin si sdílejí, takže se podle svých genů liší jen málo. Proto skončí každá <Term id="alela">alela</Term> rodiče v dítěti zhruba s pravděpodobností
-            50 %.
-          </p>
-        </Callout>
-        <Callout kind="zjednoduseni">
-          <p>
-            Crossing-overy v modelu padají na chromozom náhodně a rovnoměrně (skutečné mají horká místa a navzájem se odpuzují; tady jen dodržují
-            malý odstup). Délky genetických map jsou přibližné, oblasti PAR na X a Y i nové mutace zanedbáváme. Prarodiče kreslíme jednou barvou,
-            i když jsou sami mozaikou svých předků.
-          </p>
-        </Callout>
+        <div className={s.calloutRow}>
+          <Callout kind="pointa" title="O kombinaci rozhoduje hlavně náhoda">
+            <p>
+              Které vajíčko a která spermie se potkají, je v podstatě náhoda. Spermie dozrávají propojené tenkými můstky a sdílejí si
+              bílkoviny, takže o tom, která dorazí první, rozhoduje spíš pohyblivost a štěstí než geny, které nese. Proto skončí každá{' '}
+              <Term id="alela">alela</Term> rodiče v dítěti zhruba s pravděpodobností 50 %.
+            </p>
+          </Callout>
+          <Callout kind="zjednoduseni">
+            <p>
+              Crossing-overy v modelu padají na chromozom náhodně a rovnoměrně (skutečné mají horká místa a navzájem se odpuzují; tady
+              jen dodržují malý odstup). Délky genetických map jsou přibližné, oblasti PAR na X a Y i nové mutace zanedbáváme. Prarodiče
+              kreslíme jednou barvou, i když jsou sami mozaikou svých předků.
+            </p>
+          </Callout>
+        </div>
       </Section>
 
       <Section title="Tisíc dětí" kicker="Statistika">

@@ -83,6 +83,12 @@
   pointer-events: none;
 }
 
+.book[data-narrow='true'] .bookNum {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: -0.12em;
+}
+
 .mark {
   position: absolute;
   left: 50%;

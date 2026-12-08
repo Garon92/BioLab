@@ -258,8 +258,9 @@ export const TissueArt = memo(function TissueArt({ k }: ArtProps) {
   return (
     <g>
       <Frame fill="var(--surface-2)" />
+      {/* tloušťku stěn při přibližování k jádru ztenčuje ZoomJourney (--tissue-wall), aby navázala na kresbu jádra */}
       {TISSUE.map((c) => (
-        <path key={c.id} d={polygon(c.poly)} strokeWidth={2.2} strokeLinejoin="round" className={s.cell} />
+        <path key={c.id} d={polygon(c.poly)} strokeLinejoin="round" className={s.cell} style={{ strokeWidth: 'var(--tissue-wall, 2.2px)' }} />
       ))}
       {TISSUE.map((c) => (
         <g key={c.id} transform={`rotate(${c.nucleus.rot} ${c.nucleus.x} ${c.nucleus.y})`}>
@@ -345,6 +346,10 @@ function buildTerritories(): Territory[] {
 
 const TERRITORIES = buildTerritories();
 const L2_CELLS = TISSUE.map((c) => ({ id: c.id, d: polygon(c.poly.map(toL2)) }));
+/** stěny buněk v kresbě jádra (jednotky jádra) */
+const L2_WALL = 6;
+/** tloušťka stěn tkáně, která při přiblížení přesně navazuje na stěny v kresbě jádra */
+export const TISSUE_WALL_MATCH = L2_WALL / L2_SCALE;
 export const NUCLEUS_FOCUS: Focus = { x: CX, y: CY, h: 107 };
 
 export const NucleusArt = memo(function NucleusArt({ k }: ArtProps) {
@@ -353,7 +358,7 @@ export const NucleusArt = memo(function NucleusArt({ k }: ArtProps) {
     <g>
       <Frame fill="var(--surface-2)" />
       {L2_CELLS.map((c) => (
-        <path key={c.id} d={c.d} strokeWidth={6} strokeLinejoin="round" className={s.cell} />
+        <path key={c.id} d={c.d} strokeWidth={L2_WALL} strokeLinejoin="round" className={s.cell} />
       ))}
       <circle cx={CX} cy={CY} r={NUC_R} className={s.nucleusBig} />
       <ellipse cx={CX + 16} cy={CY - 10} rx={14} ry={11} className={s.nucleolusBig} />

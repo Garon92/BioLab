@@ -21,6 +21,12 @@ export interface NodeTarget {
   delay?: number;
   /** délka přechodu v sekundách */
   duration?: number;
+  /**
+   * Odchylka v polovině přechodu (např. scale −0,14 = uprostřed cesty se prvek zmenší). Hodí se, aby
+   * se při prohození dvou chromozomů nezdálo, že projdou jeden druhým: zadní se zmenší a ztmavne, přední zvětší.
+   * `id` odliší jednotlivé zásahy – stejná odbočka se přehraje jen jednou.
+   */
+  bump?: { id: number; ch: Channels };
 }
 
 export const EASE_IN_OUT: [number, number, number, number] = [0.45, 0, 0.2, 1];
@@ -44,6 +50,7 @@ export function ensureNode(store: NodeStore, id: string, init: Channels): NodeVa
 }
 
 const lastTarget = new WeakMap<MotionValue<number>, number>();
+const lastBump = new WeakMap<MotionValue<number>, number>();
 
 /**
  * Zajistí uzly pro všechny cíle (už při vykreslení, aby je mohly komponenty číst)
@@ -56,7 +63,7 @@ export function useAnimateNodes(
 ): void {
   for (const t of targets) ensureNode(store, t.id, t.from ? { ...t.to, ...t.from } : t.to);
   const sig = useMemo(
-    () => JSON.stringify(targets.map((t) => [t.id, t.to, t.delay ?? 0, t.duration ?? 0])),
+    () => JSON.stringify(targets.map((t) => [t.id, t.to, t.delay ?? 0, t.duration ?? 0, t.bump?.id ?? 0])),
     [targets],
   );
   const targetsRef = useRef(targets);
@@ -78,17 +85,22 @@ export function useAnimateNodes(
         }
         const prev = lastTarget.get(mv);
         lastTarget.set(mv, to);
+        const bump = t.bump && lastBump.get(mv) !== t.bump.id ? t.bump.ch[k] : undefined;
+        const timing = { duration: (t.duration ?? baseDuration) / speed, delay: (t.delay ?? 0) / speed };
+        if (bump && t.bump) {
+          lastBump.set(mv, t.bump.id);
+          // přechod s odbočkou: tam a zpátky přes bod uprostřed (i když se cíl nemění)
+          const from = mv.get();
+          animate(mv, [from, (from + to) / 2 + bump, to], { ...timing, times: [0, 0.5, 1], ease: [EASE_IN_OUT, EASE_IN_OUT] });
+          continue;
+        }
         if (prev === to && mv.isAnimating()) continue;
         if (Math.abs(mv.get() - to) < 1e-4) {
           if (mv.isAnimating()) mv.stop();
           mv.jump(to);
           continue;
         }
-        animate(mv, to, {
-          duration: (t.duration ?? baseDuration) / speed,
-          delay: (t.delay ?? 0) / speed,
-          ease: EASE_IN_OUT,
-        });
+        animate(mv, to, { ...timing, ease: EASE_IN_OUT });
       }
     }
   }, [sig, instant, speed, store, baseDuration]);

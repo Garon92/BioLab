@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState } from 'react';
 import { LayoutGroup, motion } from 'framer-motion';
 import { Button, Figure, Segmented, Stat } from '@/components';
 import { formatInt, formatNumber, nbsp, plural } from '@/lib/format';
@@ -130,44 +130,46 @@ export function Generations() {
           : 'Tak by to vypadalo, kdyby buňka zkopírovala celou molekulu a starou nechala vcelku. Meselson a Stahl ukázali, že to tak není: po prvním dělení nenašli žádnou těžkou DNA.',
       )}
     >
-      <div className={s.genLayout}>
-        <div className={s.genMain}>
-          <div className={s.genHead}>
-            <span className={s.genKicker}>{gen === 0 ? 'Výchozí molekula' : `Po ${gen}. dělení`}</span>
-            <span className={s.genCount}>
-              {count} {plural(count, 'molekula', 'molekuly', 'molekul')}
-            </span>
-          </div>
-          <LayoutGroup id={`gen-${model}`}>
-            <div className={s.molGrid} data-gen={gen} style={{ ['--cols' as string]: gen <= 1 ? 2 ** gen : gen === 4 ? 8 : 4 } as CSSProperties}>
-              {mols.map((m) => (
-                <MoleculeCard key={m.id} m={m} gen={gen} reduced={reduced} />
-              ))}
+      <div className={s.genWrap}>
+        <div className={s.genLayout}>
+          <div className={s.genMain}>
+            <div className={s.genHead}>
+              <span className={s.genKicker}>{gen === 0 ? 'Výchozí molekula' : `Po ${gen}. dělení`}</span>
+              <span className={s.genCount}>
+                {count} {plural(count, 'molekula', 'molekuly', 'molekul')}
+              </span>
             </div>
-          </LayoutGroup>
-          {/* tlačítka hned pod molekulami, ať je na mobilu vidět, co dělení udělá */}
-          <div className={s.genControls}>
-            <Button variant="primary" icon="plus" disabled={gen >= MAX_GEN} onClick={() => setGen((g) => Math.min(MAX_GEN, g + 1))}>
-              Další dělení
-            </Button>
-            <Button icon="restart" variant="ghost" disabled={gen === 0} onClick={() => setGen(0)}>
-              Znovu
-            </Button>
-            <span className={s.genHint}>{gen >= MAX_GEN ? 'Víc se sem nevejde – zbytek dopočítáme níž.' : 'Každé dělení zdvojí počet molekul.'}</span>
+            <LayoutGroup id={`gen-${model}`}>
+              <div className={s.molGrid} data-gen={gen}>
+                {mols.map((m) => (
+                  <MoleculeCard key={m.id} m={m} gen={gen} reduced={reduced} />
+                ))}
+              </div>
+            </LayoutGroup>
+            {/* tlačítka hned pod molekulami, ať je na mobilu vidět, co dělení udělá */}
+            <div className={s.genControls}>
+              <Button variant="primary" icon="plus" disabled={gen >= MAX_GEN} onClick={() => setGen((g) => Math.min(MAX_GEN, g + 1))}>
+                Další dělení
+              </Button>
+              <Button icon="restart" variant="ghost" disabled={gen === 0} onClick={() => setGen(0)}>
+                Znovu
+              </Button>
+              <span className={s.genHint}>{gen >= MAX_GEN ? 'Víc se sem nevejde – zbytek dopočítáme níž.' : 'Každé dělení zdvojí počet molekul.'}</span>
+            </div>
+            <div className={s.genStats}>
+              <Stat value={formatInt(count)} label={plural(count, 'molekula DNA', 'molekuly DNA', 'molekul DNA')} />
+              <Stat
+                value="2"
+                label="původní vlákna"
+                hint={nbsp(gen === 0 ? 'zatím spolu v jedné molekule' : model === 'semi' ? 'pořád celá, jen každé v jiné molekule' : 'pořád spolu v jedné molekule')}
+              />
+              <Stat value={percentText(share)} label="podíl původní DNA" />
+            </div>
           </div>
-          <div className={s.genStats}>
-            <Stat value={formatInt(count)} label={plural(count, 'molekula DNA', 'molekuly DNA', 'molekul DNA')} />
-            <Stat
-              value="2"
-              label="původní vlákna"
-              hint={nbsp(gen === 0 ? 'zatím spolu v jedné molekule' : model === 'semi' ? 'pořád celá, jen každé v jiné molekule' : 'pořád spolu v jedné molekule')}
-            />
-            <Stat value={percentText(share)} label="podíl původní DNA" />
+          <div className={s.genTube}>
+            <span className={s.genKicker}>Pokus Meselsona a Stahla</span>
+            <Tube bands={bands} reduced={reduced} />
           </div>
-        </div>
-        <div className={s.genTube}>
-          <span className={s.genKicker}>Pokus Meselsona a Stahla</span>
-          <Tube bands={bands} reduced={reduced} />
         </div>
       </div>
     </Figure>

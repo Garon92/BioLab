@@ -105,8 +105,11 @@
   transition: opacity var(--dur-1);
 }
 
-.pair:hover .hoverBg {
-  opacity: 1;
+/* jen u myši – na dotykové obrazovce by podbarvení po klepnutí „přilepilo“ k jinému páru */
+@media (hover: hover) {
+  .pair:hover .hoverBg {
+    opacity: 1;
+  }
 }
 
 .focusRing {
@@ -319,8 +322,10 @@
   border-radius: var(--radius-sm);
 }
 
-.geneBtn:hover .geneSym {
-  color: var(--accent);
+@media (hover: hover) {
+  .geneBtn:hover .geneSym {
+    color: var(--accent);
+  }
 }
 
 .geneSym {
@@ -823,8 +828,10 @@
   transition: border-color var(--dur-1), background var(--dur-1);
 }
 
-.factCard:hover {
-  border-color: var(--ink-3);
+@media (hover: hover) {
+  .factCard:hover {
+    border-color: var(--ink-3);
+  }
 }
 
 .factCard[aria-pressed="true"] {

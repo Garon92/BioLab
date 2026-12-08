@@ -388,7 +388,9 @@ export function CycleMap() {
   const reduced = useReducedMotionPref();
   // šířku měříme na celém panelu (ne na mapě), jinak by se rozvržení mohlo přepínat sem a tam
   const [rootRef, root] = useElementSize<HTMLDivElement>();
-  const layout = root.width > 0 && root.width < 700 ? TALL_LAYOUT : WIDE_LAYOUT;
+  // široká mapa má viewBox 960 jednotek: pod ~860 px by písmo na kartách kleslo pod 10 px,
+  // proto tam radši úzká mapa a vyprávění vedle ní
+  const layout = root.width > 0 && root.width < 860 ? TALL_LAYOUT : WIDE_LAYOUT;
   const side = layout.kind === 'tall' && root.width >= 600;
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
@@ -407,6 +409,8 @@ export function CycleMap() {
   const [panelHover, setPanelHover] = useState(false);
   const [panelFocus, setPanelFocus] = useState(false);
   const [focusNote, setFocusNote] = useState<'variace' | 'mutace' | null>(null);
+  // nápověda pod vyprávěním, dokud čtenář sám nevybere zastávku
+  const [hint, setHint] = useState(true);
   const [seed, setSeed] = useState<Seed>(() => makeSeed(20240611));
   const seedRef = useRef(seed);
   seedRef.current = seed;
@@ -556,10 +560,13 @@ export function CycleMap() {
     autoRef.current = !reduced;
   }, [reduced]);
 
+  // samo přehrává, jen když je vidět aspoň půlka mapy: kdo odroloval číst vyprávění nebo text pod
+  // obrázkem, tomu se text nemění pod rukama a obsah pod panelem neposkakuje
+  const mapBoxRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = rootRef.current;
+    const el = mapBoxRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => setVisible(e.intersectionRatio >= 0.5), { threshold: [0, 0.5, 1] });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -604,6 +611,7 @@ export function CycleMap() {
 
   const selectStop = (n: number, tapped = false) => {
     setPlaying(false);
+    setHint(false);
     setFocusNote(null);
     go(n, 'auto');
     if (tapped) revealNarration(false);
@@ -611,6 +619,7 @@ export function CycleMap() {
 
   const selectMarker = (m: MarkerSpec, tapped = false) => {
     setPlaying(false);
+    setHint(false);
     setFocusNote(m.kind);
     if (m.stop !== stop) go(m.stop, 'auto');
     if (tapped) revealNarration(true);
@@ -618,6 +627,7 @@ export function CycleMap() {
 
   const step = (d: 1 | -1, tapped = false) => {
     setPlaying(false);
+    setHint(false);
     setFocusNote(null);
     go(stop + d, d > 0 ? 'fwd' : 'back');
     if (tapped) revealNarration(false);
@@ -668,158 +678,193 @@ export function CycleMap() {
       legend={<MapLegend />}
       flush
     >
-      <div ref={rootRef} className={s.mapRoot} data-side={side} onKeyDown={onKeyDown}>
-        <div className={s.mapBox} data-kind={L.kind}>
-          <svg
-            viewBox={`0 0 ${L.w} ${L.h}`}
-            width="100%"
-            className={s.mapSvg}
-            role="group"
-            aria-label="Mapa koloběhu dědičnosti: rodiče, meióza, vajíčko a spermie, oplození, zygota, mitóza, dítě a další generace"
-          >
-            <defs>
-              <filter id="bl-prehled-chip-shadow" x="-40%" y="-40%" width="180%" height="180%">
-                <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" floodOpacity="0.28" />
-              </filter>
-            </defs>
+      <AutoHeight instant={reduced}>
+        <div ref={rootRef} className={s.mapRoot} data-side={side} onKeyDown={onKeyDown}>
+          <div ref={mapBoxRef} className={s.mapBox} data-kind={L.kind}>
+            <svg
+              viewBox={`0 0 ${L.w} ${L.h}`}
+              width="100%"
+              className={s.mapSvg}
+              role="group"
+              aria-label="Mapa koloběhu dědičnosti: rodiče, meióza, vajíčko a spermie, oplození, zygota, mitóza, dítě a další generace"
+            >
+              <defs>
+                <filter id="bl-prehled-chip-shadow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="1.5" stdDeviation="1.6" floodOpacity="0.28" />
+                </filter>
+              </defs>
 
-            {/* trať */}
-            <g aria-hidden="true">
-              <Rail hop={L.forkMom} dashed />
-              <Rail hop={L.forkDad} dashed />
-              <Rail hop={L.ret} />
-              {L.child.map((h, i) => (
-                <Rail key={`c${i}`} hop={h} />
-              ))}
-              {L.mom.map((h, i) => (
-                <Rail key={`m${i}`} hop={h} />
-              ))}
-              {L.dad.map((h, i) => (
-                <Rail key={`d${i}`} hop={h} />
-              ))}
-              {[...L.mom, ...L.dad, ...L.child, L.ret].map((h, i) => (
-                <Chevron key={i} hop={h} />
-              ))}
-              {L.forkLabel && (
-                <text x={L.forkLabel.x} y={L.forkLabel.y} fontSize={11} textAnchor={L.forkLabel.anchor} className={s.forkLabel}>
-                  dítě bude mámou, nebo tátou
-                </text>
-              )}
-            </g>
-
-            {/* stanice */}
-            <g aria-hidden="true">
-              <rect x={L.pill.x} y={L.pill.y} width={L.pill.w} height={L.pill.h} rx={Math.min(L.pill.w, L.pill.h) / 2} className={s.pill} data-active={stop === 1} />
-              {L.dots.map((d) => (
-                <circle key={d.station} cx={d.x} cy={d.y} r={L.kind === 'wide' ? 7 : 6} className={s.dot} data-active={activeStations.has(d.station)} />
-              ))}
-            </g>
-
-            {/* pulz při oplození */}
-            {pulse > 0 && !reduced && (
-              <motion.circle
-                key={pulse}
-                cx={oplDot.x}
-                cy={oplDot.y}
-                initial={{ r: 8, opacity: 0.7 }}
-                animate={{ r: 34, opacity: 0 }}
-                transition={{ duration: 1.1, ease: 'easeOut' }}
-                className={s.pulse}
-                aria-hidden="true"
-              />
-            )}
-
-            {/* spojnice karet a štítků se stanicemi (mimo klikací plochy) */}
-            <g aria-hidden="true">
-              {L.cards.map(
-                (c) =>
-                  c.tick && (
-                    <line
-                      key={c.station}
-                      x1={c.tick[0][0]}
-                      y1={c.tick[0][1]}
-                      x2={c.tick[1][0]}
-                      y2={c.tick[1][1]}
-                      className={s.cardTick}
-                      data-active={activeStations.has(c.station)}
-                    />
-                  ),
-              )}
-              {L.markers.map((m) => m.lead && <line key={m.id} x1={m.lead[0][0]} y1={m.lead[0][1]} x2={m.lead[1][0]} y2={m.lead[1][1]} className={s.markerLead} />)}
-            </g>
-
-            {/* karty stanic */}
-            {L.cards.map((c) => (
-              <StationCard key={c.station} card={c} layout={L} active={activeStations.has(c.station)} onSelect={selectStop} />
-            ))}
-            {L.markers.map((m) => (
-              <Marker key={m.id} m={m} font={L.font.marker} active={stop === m.stop && (focusNote === null || focusNote === m.kind)} onSelect={selectMarker} />
-            ))}
-
-            {/* velké počitadlo uprostřed smyčky */}
-            {L.count && (
+              {/* trať */}
               <g aria-hidden="true">
-                <text x={L.count.x} y={L.count.y - 48} fontSize={11} textAnchor="middle" className={s.countLabel}>
-                  CHROMOZOMŮ V JEDNÉ BUŇCE
-                </text>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.g
-                    key={stop}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: reduced ? 0 : 0.28 }}
-                  >
-                    <text x={L.count.x} y={L.count.y + 14} fontSize={66} textAnchor="middle" fontWeight={760} className={s.countBig}>
-                      <CountParts parts={cur.count} />
-                    </text>
-                    <text x={L.count.x} y={L.count.y + 42} fontSize={13} textAnchor="middle" className={s.countNote}>
-                      {cur.countNote}
-                    </text>
-                  </motion.g>
-                </AnimatePresence>
+                <Rail hop={L.forkMom} dashed />
+                <Rail hop={L.forkDad} dashed />
+                <Rail hop={L.ret} />
+                {L.child.map((h, i) => (
+                  <Rail key={`c${i}`} hop={h} />
+                ))}
+                {L.mom.map((h, i) => (
+                  <Rail key={`m${i}`} hop={h} />
+                ))}
+                {L.dad.map((h, i) => (
+                  <Rail key={`d${i}`} hop={h} />
+                ))}
+                {[...L.mom, ...L.dad, ...L.child, L.ret].map((h, i) => (
+                  <Chevron key={i} hop={h} />
+                ))}
+                {L.forkLabel && (
+                  <text x={L.forkLabel.x} y={L.forkLabel.y} fontSize={11} textAnchor={L.forkLabel.anchor} className={s.forkLabel}>
+                    dítě bude mámou, nebo tátou
+                  </text>
+                )}
               </g>
-            )}
 
-            {/* žetony: pár chromozomů máminy a tátovy strany, pak dítěte */}
-            <g aria-hidden="true" filter="url(#bl-prehled-chip-shadow)">
-              <g ref={childRef}>
-                <ChildChip mom={momPaints[seed.momPick]} dad={dadPaints[seed.dadPick]} copies={copies} w={L.chip.w} h={L.chip.h} instant={instant} />
+              {/* stanice */}
+              <g aria-hidden="true">
+                <rect x={L.pill.x} y={L.pill.y} width={L.pill.w} height={L.pill.h} rx={Math.min(L.pill.w, L.pill.h) / 2} className={s.pill} data-active={stop === 1} />
+                {L.dots.map((d) => (
+                  <circle key={d.station} cx={d.x} cy={d.y} r={L.kind === 'wide' ? 7 : 6} className={s.dot} data-active={activeStations.has(d.station)} />
+                ))}
               </g>
-              <g ref={momRef}>
-                <ParentChip paints={momPaints} phase={momPhase} pick={seed.momPick} w={L.chip.w} h={L.chip.h} instant={instant} />
+
+              {/* pulz při oplození */}
+              {pulse > 0 && !reduced && (
+                <motion.circle
+                  key={pulse}
+                  cx={oplDot.x}
+                  cy={oplDot.y}
+                  initial={{ r: 8, opacity: 0.7 }}
+                  animate={{ r: 34, opacity: 0 }}
+                  transition={{ duration: 1.1, ease: 'easeOut' }}
+                  className={s.pulse}
+                  aria-hidden="true"
+                />
+              )}
+
+              {/* spojnice karet a štítků se stanicemi (mimo klikací plochy) */}
+              <g aria-hidden="true">
+                {L.cards.map(
+                  (c) =>
+                    c.tick && (
+                      <line
+                        key={c.station}
+                        x1={c.tick[0][0]}
+                        y1={c.tick[0][1]}
+                        x2={c.tick[1][0]}
+                        y2={c.tick[1][1]}
+                        className={s.cardTick}
+                        data-active={activeStations.has(c.station)}
+                      />
+                    ),
+                )}
+                {L.markers.map((m) => m.lead && <line key={m.id} x1={m.lead[0][0]} y1={m.lead[0][1]} x2={m.lead[1][0]} y2={m.lead[1][1]} className={s.markerLead} />)}
               </g>
-              <g ref={dadRef}>
-                <ParentChip paints={dadPaints} phase={momPhase} pick={seed.dadPick} w={L.chip.w} h={L.chip.h} instant={instant} />
+
+              {/* karty stanic */}
+              {L.cards.map((c) => (
+                <StationCard key={c.station} card={c} layout={L} active={activeStations.has(c.station)} onSelect={selectStop} />
+              ))}
+              {L.markers.map((m) => (
+                <Marker key={m.id} m={m} font={L.font.marker} active={stop === m.stop && (focusNote === null || focusNote === m.kind)} onSelect={selectMarker} />
+              ))}
+
+              {/* velké počitadlo uprostřed smyčky */}
+              {L.count && (
+                <g aria-hidden="true">
+                  <text x={L.count.x} y={L.count.y - 48} fontSize={11} textAnchor="middle" className={s.countLabel}>
+                    CHROMOZOMŮ V JEDNÉ BUŇCE
+                  </text>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.g
+                      key={stop}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: reduced ? 0 : 0.28 }}
+                    >
+                      <text x={L.count.x} y={L.count.y + 14} fontSize={66} textAnchor="middle" fontWeight={760} className={s.countBig}>
+                        <CountParts parts={cur.count} />
+                      </text>
+                      <text x={L.count.x} y={L.count.y + 42} fontSize={13} textAnchor="middle" className={s.countNote}>
+                        {cur.countNote}
+                      </text>
+                    </motion.g>
+                  </AnimatePresence>
+                </g>
+              )}
+
+              {/* žetony: pár chromozomů máminy a tátovy strany, pak dítěte */}
+              <g aria-hidden="true" filter="url(#bl-prehled-chip-shadow)">
+                <g ref={childRef}>
+                  <ChildChip mom={momPaints[seed.momPick]} dad={dadPaints[seed.dadPick]} copies={copies} w={L.chip.w} h={L.chip.h} instant={instant} />
+                </g>
+                <g ref={momRef}>
+                  <ParentChip paints={momPaints} phase={momPhase} pick={seed.momPick} w={L.chip.w} h={L.chip.h} instant={instant} />
+                </g>
+                <g ref={dadRef}>
+                  <ParentChip paints={dadPaints} phase={momPhase} pick={seed.dadPick} w={L.chip.w} h={L.chip.h} instant={instant} />
+                </g>
               </g>
-            </g>
-          </svg>
+            </svg>
+          </div>
+
+          <StopPanel
+            panelRef={panelRef}
+            stop={stop}
+            playing={playing}
+            showCount={!L.count}
+            focusNote={focusNote}
+            hint={hint}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setPanelHover(true);
+            }}
+            onPointerLeave={() => setPanelHover(false)}
+            onPointerDown={() => {
+              // čtenář sahá na text (dotykem posouvá, klepe na pojem…): samovolné přehrávání skončí
+              if (autoRef.current) {
+                autoRef.current = false;
+                setPlaying(false);
+              }
+            }}
+            onFocus={() => setPanelFocus(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPanelFocus(false);
+            }}
+          />
         </div>
-
-        <StopPanel
-          panelRef={panelRef}
-          stop={stop}
-          playing={playing}
-          showCount={!L.count}
-          focusNote={focusNote}
-          onPointerEnter={(e) => {
-            if (e.pointerType === 'mouse') setPanelHover(true);
-          }}
-          onPointerLeave={() => setPanelHover(false)}
-          onPointerDown={() => {
-            // čtenář sahá na text (dotykem posouvá, klepe na pojem…): samovolné přehrávání skončí
-            if (autoRef.current) {
-              autoRef.current = false;
-              setPlaying(false);
-            }
-          }}
-          onFocus={() => setPanelFocus(true)}
-          onBlur={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPanelFocus(false);
-          }}
-        />
-      </div>
+      </AutoHeight>
     </Figure>
+  );
+}
+
+/**
+ * Panel s vyprávěním mění výšku podle zastávky (některé mají poznámky navíc). Výšku celé mapy
+ * s panelem proto animujeme: obsah pod obrázkem se posune plynule, ne skokem. Při změně šířky
+ * (otočení telefonu, změna okna) se výška přizpůsobí hned.
+ */
+function AutoHeight({ instant, children }: { instant: boolean; children: ReactNode }) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<{ h: number | 'auto'; jump: boolean }>({ h: 'auto', jump: true });
+  useLayoutEffect(() => {
+    const el = innerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let width = -1;
+    const ro = new ResizeObserver(() => {
+      const w = el.offsetWidth;
+      setBox({ h: el.offsetHeight, jump: w !== width });
+      width = w;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <motion.div
+      className={s.autoHeight}
+      initial={false}
+      animate={{ height: box.h }}
+      transition={instant || box.jump ? { duration: 0 } : { duration: 0.4, ease: [0.3, 0, 0.2, 1] }}
+    >
+      <div ref={innerRef}>{children}</div>
+    </motion.div>
   );
 }
 
@@ -847,6 +892,7 @@ interface StopPanelProps {
   playing: boolean;
   showCount: boolean;
   focusNote: 'variace' | 'mutace' | null;
+  hint: boolean;
   onPointerEnter: (e: PointerEvent<HTMLDivElement>) => void;
   onPointerLeave: () => void;
   onPointerDown: () => void;
@@ -854,7 +900,7 @@ interface StopPanelProps {
   onBlur: (e: FocusEvent<HTMLDivElement>) => void;
 }
 
-function StopPanel({ panelRef, stop, playing, showCount, focusNote, onPointerEnter, onPointerLeave, onPointerDown, onFocus, onBlur }: StopPanelProps) {
+function StopPanel({ panelRef, stop, playing, showCount, focusNote, hint, onPointerEnter, onPointerLeave, onPointerDown, onFocus, onBlur }: StopPanelProps) {
   const st = STOPS[stop];
   return (
     <div
@@ -895,6 +941,7 @@ function StopPanel({ panelRef, stop, playing, showCount, focusNote, onPointerEnt
             <ChapterLink key={id} to={id} />
           ))}
         </p>
+        {hint && <p className={s.panelHint}>Klikni na kteroukoli zastávku nebo štítek na mapě.</p>}
       </div>
       {st.notes.length > 0 && (
         <div className={s.panelNotes}>
@@ -919,50 +966,52 @@ function StopPanel({ panelRef, stop, playing, showCount, focusNote, onPointerEnt
 
 function MapLegend() {
   return (
-    <ul className={s.legend} aria-label="Legenda mapy">
-      <li>
-        <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
-          <path d="M 1 6 H 25" className={s.railOuter} />
-          <path d="M 1 6 H 25" className={s.railInner} />
-        </svg>
-        dvě sady chromozomů (46)
-      </li>
-      <li>
-        <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
-          <path d="M 1 6 H 25" className={s.railSingle} />
-        </svg>
-        jedna sada (23)
-      </li>
-      <li>
-        <span className={s.sw2} aria-hidden="true">
-          <i style={{ background: C.mgm }} />
-          <i style={{ background: C.mgf }} />
-        </span>
-        babička a děda z máminy strany
-      </li>
-      <li>
-        <span className={s.sw2} aria-hidden="true">
-          <i style={{ background: C.pgm }} />
-          <i style={{ background: C.pgf }} />
-        </span>
-        babička a děda z tátovy strany
-      </li>
-      <li>
-        <span className={s.legendMarker} data-kind="variace" aria-hidden="true">
-          <svg width="12" height="12" viewBox="-7 -7 14 14">
-            <MarkerGlyph kind="variace" />
+    <div className={s.legendWrap}>
+      <ul className={s.legend} aria-label="Legenda mapy">
+        <li>
+          <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
+            <path d="M 1 6 H 25" className={s.railOuter} />
+            <path d="M 1 6 H 25" className={s.railInner} />
           </svg>
-        </span>
-        vzniká rozmanitost
-      </li>
-      <li>
-        <span className={s.legendMarker} data-kind="mutace" aria-hidden="true">
-          <svg width="12" height="12" viewBox="-7 -7 14 14">
-            <MarkerGlyph kind="mutace" />
+          dvě sady chromozomů (46)
+        </li>
+        <li>
+          <svg width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
+            <path d="M 1 6 H 25" className={s.railSingle} />
           </svg>
-        </span>
-        můžou vzniknout mutace
-      </li>
-    </ul>
+          jedna sada (23)
+        </li>
+        <li>
+          <span className={s.sw2} aria-hidden="true">
+            <i style={{ background: C.mgm }} />
+            <i style={{ background: C.mgf }} />
+          </span>
+          babička a děda z máminy strany
+        </li>
+        <li>
+          <span className={s.sw2} aria-hidden="true">
+            <i style={{ background: C.pgm }} />
+            <i style={{ background: C.pgf }} />
+          </span>
+          babička a děda z tátovy strany
+        </li>
+        <li>
+          <span className={s.legendMarker} data-kind="variace" aria-hidden="true">
+            <svg width="12" height="12" viewBox="-7 -7 14 14">
+              <MarkerGlyph kind="variace" />
+            </svg>
+          </span>
+          vzniká rozmanitost
+        </li>
+        <li>
+          <span className={s.legendMarker} data-kind="mutace" aria-hidden="true">
+            <svg width="12" height="12" viewBox="-7 -7 14 14">
+              <MarkerGlyph kind="mutace" />
+            </svg>
+          </span>
+          můžou vzniknout mutace
+        </li>
+      </ul>
+    </div>
   );
 }

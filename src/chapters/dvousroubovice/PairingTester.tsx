@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Figure, Pill, Segmented } from '@/components';
 import { BASES, DNA_BASES, type DnaBase } from '@/lib/genetics/dna';
-import { useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
 import { WC_EDGE, evaluatePair, type PairEvaluation } from './logic';
 import { baseShape, pointsAttr, sugarPentagon } from './shapes';
 import s from './dvousroubovice.module.css';
@@ -15,6 +15,11 @@ const XS_L = 70; // střed levého cukru
 const XS_R = 310; // střed pravého cukru
 const X0 = 40; // od středu cukru k začátku báze
 const SITE_DY = [-21, 0, 21];
+/**
+ * Na telefonu výřez ořízneme na kostru a báze (bez prázdných okrajů): atomy H, N, O jsou pak asi
+ * o čtvrtinu větší a dají se přečíst.
+ */
+const VIEW_NARROW = '40 6 300 244';
 
 function verdictText(l: DnaBase, r: DnaBase, ev: PairEvaluation): { tone: 'good' | 'bad'; label: string; text: string } {
   switch (ev.verdict) {
@@ -141,6 +146,8 @@ function BaseOnSugar({ base, side, reduced, showSites }: { base: DnaBase; side: 
 
 export function PairingTester() {
   const reduced = useReducedMotionPref();
+  const [sceneRef, scene] = useElementSize<HTMLDivElement>();
+  const narrow = scene.width > 0 && scene.width < 420;
   const [left, setLeft] = useState<DnaBase>('A');
   const [right, setRight] = useState<DnaBase>('T');
   const ev = evaluatePair(left, right);
@@ -156,8 +163,8 @@ export function PairingTester() {
       caption="Pohled shora na jednu příčku žebříku. Horní strana míří do velkého žlábku DNA, dolní do malého. Kostra drží oba cukry ve stálé vzdálenosti."
     >
       <div className={s.pairTester}>
-        <div className={s.pairTesterScene}>
-          <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Pár ${left}–${right}: ${v.label}. ${v.text}`} style={{ overflow: 'hidden' }}>
+        <div ref={sceneRef} className={s.pairTesterScene}>
+          <svg viewBox={narrow ? VIEW_NARROW : `0 0 ${W} ${H}`} width="100%" role="img" aria-label={`Pár ${left}–${right}: ${v.label}. ${v.text}`} style={{ overflow: 'hidden' }}>
             {/* kostra – dva cukry ve stálé vzdálenosti */}
             {[XS_L, XS_R].map((x) => (
               <g key={x}>

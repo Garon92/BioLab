@@ -213,6 +213,7 @@ export function InheritancePaths() {
   return (
     <Figure
       title="Kudy která DNA teče"
+      controlsPosition="top"
       controls={
         <div className={s.pathControls}>
           <Segmented<Track>

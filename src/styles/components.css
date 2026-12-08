@@ -72,6 +72,13 @@
   border-top: 1px solid var(--line);
 }
 
+/* ovládání nad scénou (Figure controlsPosition="top") */
+.bl-figure__controls--top {
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
 .bl-figure__legend {
   padding: 0 var(--sp-4) var(--sp-3);
 }
@@ -301,6 +308,30 @@
   color: var(--ink);
 }
 
+/* dotyková obrazovka: tlačítko i volba přepínače vypadají stejně, ale prst trefí i proužek kolem
+   (cíl ~40–44 px na výšku); do stran jen o kousek, ať se sousední tlačítka nepřekrývají */
+@media (pointer: coarse) {
+  .bl-btn,
+  .bl-seg__opt {
+    position: relative;
+  }
+
+  .bl-btn::after,
+  .bl-seg__opt::after {
+    content: "";
+    position: absolute;
+    inset: -4px -2px;
+  }
+
+  .bl-btn--sm::after {
+    inset: -5px -2px;
+  }
+
+  .bl-seg__opt::after {
+    inset: -3px 0;
+  }
+}
+
 /* ───────── Přepínač (segmenty) ───────── */
 
 .bl-seg {
@@ -506,7 +537,17 @@
   min-width: 0;
 }
 
+/* vlastní ovládání mezi vyprávěním a tlačítky (StepPlayer between) */
+.bl-player__between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--sp-3) var(--sp-5);
+  min-width: 0;
+}
+
 .bl-player__dot {
+  position: relative;
   min-width: 26px;
   height: 26px;
   padding: 0 6px;
@@ -518,6 +559,13 @@
   font-size: var(--fs-2xs);
   font-variant-numeric: tabular-nums;
   transition: background var(--dur-1), color var(--dur-1), border-color var(--dur-1);
+}
+
+/* tečka je malá, ale prst trefí pruh vysoký 40 px (šířka zůstává, sousedé se nepřekrývají) */
+.bl-player__dot::after {
+  content: "";
+  position: absolute;
+  inset: -7px -2px;
 }
 
 .bl-player__dot[data-state="done"] {

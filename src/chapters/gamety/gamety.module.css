@@ -511,14 +511,14 @@
   fill: var(--ink);
 }
 
+/* tlačítko a stav hned pod scénou (uvnitř plochy obrázku, ne až pod čísly) */
 .sortControls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2) var(--sp-4);
   min-width: 0;
-  /* vždy přes celou šířku, ať se krátký stav („Meióza vybírá…“) nezalomí pod tlačítko a legenda neposkočí */
-  flex: 1 1 100%;
+  margin-top: var(--sp-3);
 }
 
 .sortStatus {
@@ -574,17 +574,37 @@
   min-width: 0;
 }
 
-@media (max-width: 860px) {
-  .ledger {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .ledgerArt {
   width: 100%;
   max-width: 430px;
   justify-self: center;
   min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .ledger {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  /* jeden sloupec: zygota zůstane při procházení řádků nahoře (menší), ať je vidět, co se v ní zvýraznilo */
+  .ledgerArt {
+    position: sticky;
+    top: calc(var(--topbar-h, 0px) + env(safe-area-inset-top, 0px));
+    z-index: 2;
+    max-width: none;
+    justify-self: stretch;
+    display: flex;
+    justify-content: center;
+    padding-block: var(--sp-1) var(--sp-2);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* velikost podle výšky okna: na telefonu zbude dost místa pro řádky, na tabletu je zygota větší */
+  .ledgerArt > svg {
+    width: clamp(210px, 31vh, 100%);
+  }
 }
 
 .ledgerSvg {

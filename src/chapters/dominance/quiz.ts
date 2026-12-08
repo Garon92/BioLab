@@ -18,7 +18,7 @@ export const QUIZ_TRAIT_LABEL: Readonly<Record<QuizTraitId, string>> = {
 /** Krátký popis alel pro kvíz. */
 export const QUIZ_ALLELE_NAME: Readonly<Record<QuizTraitId, Readonly<Record<string, string>>>> = {
   abo: { A: 'enzym A', B: 'enzym B', O: 'nefunkční enzym' },
-  rh: { D: 'gen RHD je', d: 'gen RHD chybí' },
+  rh: { D: 'gen RHD je přítomen', d: 'gen RHD chybí' },
   cf: { N: 'funkční CFTR', c: 'mutovaná CFTR' },
   hd: { H: 'prodloužený úsek CAG', h: 'běžná délka CAG' },
   colorblind: { N: 'funkční opsin', d: 'vadný opsin' },

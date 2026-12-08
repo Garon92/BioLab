@@ -97,9 +97,13 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   - **Aminokyseliny**: `--aa-nonpolar`, `--aa-polar`, `--aa-acidic`, `--aa-basic`, `--aa-stop`.
   - **Stav**: `--good` zdravý, `--warn` přenašeč, `--bad` projev nemoci (+ `-soft` pozadí) –
     vždy s textem nebo ikonou, nikdy jen barvou.
-  - **UI akcent**: `--accent` (tlačítka, výběr, fokus). Plochy `--bg`, `--surface`,
+  - **UI akcent**: `--accent` (tlačítka, výběr, stisknutý stav). Plochy `--bg`, `--surface`,
     `--surface-2`, `--surface-3`; linky `--line`, `--line-strong`; písmo `--ink`, `--ink-2`,
     `--ink-3`; zvýraznění `--highlight`.
+  - **Fokus z klávesnice**: `--focus-ring` (modrá / ve tmavém motivu azurová) – schválně jiný
+    odstín než akcent, aby „vybrané“ (akcent) a „s fokusem“ (`--focus-ring`) nevypadaly stejně.
+    HTML prvky ho dostanou samy (`:focus-visible`); u vlastních SVG prvků kresli fokus přes
+    `.x:focus-visible .ring { stroke: var(--focus-ring) }` a výběr přes `--accent`, nikdy obráceně.
 - Písmo: `--font-display` (nadpisy, UI, popisky v SVG), `--font-body` (výklad),
   `--font-mono` (sekvence, čísla, genotypy).
 - Vlastní styly piš jako CSS moduly ve své složce (`import s from './meioza.module.css'`).
@@ -142,6 +146,14 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
 - Tlačítka mají text nebo `aria-label`; SVG scény `role="img"` + `aria-label`; ovládání jde
   klávesnicí; měnící se vyprávění má `aria-live` (StepPlayer ho má).
 - Odkazy jen na kapitoly (`#meioza`) – routing je přes hash, kotvy uvnitř stránky nepoužívej.
+- Obsah kapitoly („Na této stránce“) dělá aplikace sama: každý `<Section>` se zapíše do seznamu
+  oddílů pod odkazem kapitoly v postranním panelu (na mobilu ve vysouvacím seznamu; horní lišta
+  ukazuje oddíl, který právě čteš). Klik posune stránku skriptem, hash zůstává `#<kapitola>`.
+  Proto dávej oddílům krátké, výstižné názvy; příliš dlouhý název zkrať pro panel přes `navTitle`.
+- Velikost cílů pro prst: tlačítka a přepínače aspoň ~40 px na výšku, nebo aspoň neviditelně
+  zvětšená plocha pro klepnutí (jako tečky kroků v StepPlayeru). Sdílené `Button` a `Segmented`
+  ji na dotykových displejích mají samy (`@media (pointer: coarse)`, vzhled se nemění); vlastní
+  klikací prvky ve scéně (SVG) řeš větším průhledným „hit“ tvarem.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.
 
@@ -149,15 +161,23 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
 
 Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#komponenty`).
 
-- `ChapterShell({ id })`, `Section({ title, kicker?, intro? })`, `Prose`, `Split({ variant: 'default'|'even'|'reverse' })`
-- `Figure({ title, actions?, controls?, legend?, caption?, flush?, scroll? })` – rámeček panelu
+- `ChapterShell({ id })`, `Section({ title, kicker?, intro?, id?, navTitle? })`, `Prose`, `Split({ variant: 'default'|'even'|'reverse' })`
+  – `Section` dostane id sám z názvu (`meioza--meioticka-laborator`, stabilní a jedinečné);
+  vlastní `id` zadávej jen tehdy, když na oddíl skáčeš z kódu. `navTitle` = kratší název do obsahu.
+- `Figure({ title, actions?, controls?, controlsPosition?: 'top'|'bottom', legend?, caption?, flush?, scroll? })` – rámeček panelu;
+  `controlsPosition="top"` dá ovládání hned pod hlavičku nad scénu (když nastavení určuje, co scéna ukáže)
 - `Callout({ kind: 'pointa'|'omyl'|'zajimavost'|'zjednoduseni'|'priklad', title? })`
 - `Term({ id })` – řádkový `<span role="button">`, zalamuje se jako běžný text; `ChapterLink({ to })`
 - `Button({ variant: 'primary'|'secondary'|'ghost', size: 'sm'|'md', icon?, iconOnly?, pressed? })`,
   `Segmented({ label, options, value, onChange, hideLabel? })`, `Slider({ id, label, min, max, step, value, onChange, format?, hint? })`,
   `Switch({ id, label, checked, onChange })`, `Select({ id, label, options, value, onChange })`
-- `StepPlayer({ stepper, steps: { title, text }[] })` + `useStepper({ count, intervalMs, loop? })`
-- `Legend({ items: { label, color, shape? }[] })`, `Stat({ value, label, hint? })`, `Pill({ tone })`,
+- `StepPlayer({ stepper, steps: { title, text }[], label?, showSpeed?, showNarration?, between?, narrationPosition?: 'top'|'bottom' })`
+  + `useStepper({ count, intervalMs, loop? })`. `between` = tvé ovládání mezi vyprávěním a řadou
+  tlačítek (volby, které patří k aktuálnímu kroku); `narrationPosition="bottom"` dá tlačítka nahoru
+  (těsně pod scénu) a vyprávění pod ně – hodí se na úzkém displeji, kde je text dlouhý. Tečky kroků
+  jsou jedna zastávka klávesy Tab, krok mění šipky vlevo/vpravo, Home a End.
+- `Legend({ items: { label, color, shape?, outline? }[] })` – `outline` = barva obrysu vzorku
+  (např. `var(--line-strong)`), aby světlá výplň nezmizela v tmavém motivu; `Stat({ value, label, hint? })`, `Pill({ tone })`,
   `GenotypeLabel({ parts })` (+ `genotypeParts(trait, genotype, sex)`)
 - `SequenceView({ seq, variant: 'chips'|'text', group?, marks?, onBaseClick?, startLabel?, endLabel? })`
 - `BarChart({ data: { key, label, value, color?, expected?, note? }[], ariaLabel, format?, max?, height? })` –
@@ -168,7 +188,8 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
   `loci` = `{ pos, alleles: [alela na chromatidě 1, alela na chromatidě 2] }`.
 - `CellShape({ cx, cy, rx, ry, nucleus?, spindle?: 'vertical'|'horizontal', label?, dashed? })`
 - `Icon({ name })` – play, pause, next, prev, restart, shuffle, dice, plus, minus, check, close,
-  info, warning, bulb, spark, flask, eye, eyeOff, arrowRight, arrowLeft…
+  menu, info, warning, bulb, spark, approx, flask, sun, moon, monitor, eye, eyeOff, search,
+  arrowRight, arrowLeft, arrowUp, arrowDown, chevronRight, chevronDown
 
 ## Sdílené knihovny
 
@@ -189,7 +210,8 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
   hemophilia), `cross` (Punnettův čtverec), `randomChild`, `gametesOf`, `possibleGenotypes`,
   `genotypeParts`, `genotypeText`, `haplotypeGametes` (vazba genů), `cmToRecombination`.
 - `@/lib/hooks` – `useStepper`, `useElementSize`, `useInterval`, `useRafLoop`, `useTheme`,
-  `useCssVars`, `useReducedMotionPref`, `usePersistentState`.
+  `useCssVars`, `useReducedMotionPref`, `useMediaQuery(query)` (např. `'(max-width: 600px)'`,
+  překreslí se při změně), `usePersistentState`.
 - `@/lib/random` – `createRng(seed)` (`next`, `int`, `chance`, `pick`, `shuffle`, `poisson`,
   `normal`, `weighted`), `randomSeed()`.
 

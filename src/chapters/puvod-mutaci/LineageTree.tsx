@@ -453,13 +453,30 @@ export function LineageTree() {
           </g>
 
           {/* popisky tělo / zárodečná linie – nad hranami, ať je zvýrazněná větev nepřeškrtne */}
-          {g.orient === 'h' && (
+          {g.orient === 'h' ? (
             <g className={s.treeText} aria-hidden="true">
               <text x={g.t.L0 - 60} y={g.divider - 7} fontSize={small - 1} className={s.groupLabel}>
                 ↑ TĚLO · SOMATICKÉ BUŇKY
               </text>
               <text x={g.t.L0 - 60} y={g.divider + 15} fontSize={small - 1} className={s.groupLabelGerm}>
                 ↓ ZÁRODEČNÁ LINIE
+              </text>
+            </g>
+          ) : (
+            // na výšku: závorka pod čtyřmi tkáněmi těla a popisek pod zárodečnou linií
+            <g className={s.treeText} aria-hidden="true">
+              <path
+                d={`M${g.lane.kuze - g.w1 / 2 + 4} ${g.t.L1 + 44}v5H${g.lane.jatra + g.w1 / 2 - 4}v-5`}
+                className={s.groupBracket}
+              />
+              <text x={(g.lane.kuze + g.lane.jatra) / 2} y={g.t.L1 + 64} fontSize={small - 1} textAnchor="middle" className={s.groupLabel}>
+                TĚLO · SOMATICKÉ BUŇKY
+              </text>
+              <text x={g.lane.zarodecna} y={g.t.G + 52} fontSize={small - 1} textAnchor="middle" className={s.groupLabelGerm}>
+                ZÁRODEČNÁ
+              </text>
+              <text x={g.lane.zarodecna} y={g.t.G + 64} fontSize={small - 1} textAnchor="middle" className={s.groupLabelGerm}>
+                LINIE
               </text>
             </g>
           )}

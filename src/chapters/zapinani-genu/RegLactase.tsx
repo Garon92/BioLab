@@ -23,6 +23,7 @@ import {
   type MilkDose,
 } from './regModel';
 import { ActivatorGlyph, MethylMark, hexPath, wiggle } from './RegShapes';
+import { Sources } from './Fold';
 import s from './reg.module.css';
 
 const GENOTYPE_LABEL: Readonly<Record<LctGenotype, string>> = { CC: 'C/C', CT: 'C/T', TT: 'T/T' };
@@ -664,11 +665,14 @@ export function RegLactase() {
       title="Trávení mléka: genotyp, věk a zesilovač"
       caption={
         <>
-          Graf: průměrná aktivita laktázy ve sliznici střeva finských dospělých (C/C 6,9, C/T 37,8 a T/T 57,6 U/g bílkoviny; Enattah a kol.
-          2007) a kdy klesá u dětí (Rasinperä a kol. 2004, hlavně finské děti); hladinu u malých dětí kreslíme stejnou jako u dospělých T/T.
-          U jednotlivců se čísla liší a jinde na světě může pokles přijít dřív. Podíly genotypů v Česku: Hubáček a kol. 2017 (288 dospělých).
-          Geny kreslíme zkrácené (LCT má 17 exonů). Kolik laktózy dojde do tlustého střeva, kreslíme jen orientačně – jedna dvojice
-          šestiúhelníků je asi 2 g laktózy.
+          Graf ukazuje průměry z finských studií – u jednotlivců se čísla liší a jinde na světě může pokles přijít dřív. Geny i trávení
+          kreslíme zjednodušeně.
+          <Sources>
+            Průměrná aktivita laktázy ve sliznici střeva finských dospělých: C/C 6,9, C/T 37,8 a T/T 57,6 U/g bílkoviny (Enattah a kol. 2007).
+            Kdy klesá u dětí: Rasinperä a kol. 2004 (hlavně finské děti); hladinu u malých dětí kreslíme stejnou jako u dospělých T/T. Podíly
+            genotypů v Česku: Hubáček a kol. 2017 (288 dospělých). Geny kreslíme zkrácené (LCT má 17 exonů). Kolik laktózy dojde do tlustého
+            střeva, kreslíme jen orientačně – jedna dvojice šestiúhelníků je asi 2 g laktózy.
+          </Sources>
         </>
       }
     >

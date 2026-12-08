@@ -74,6 +74,12 @@ export default function Chapter() {
           </p>
         </Prose>
         <Translation />
+        <Callout kind="zjednoduseni">
+          <p>
+            Každou tRNA kreslíme s antikodonem přesně párujícím s kodonem. Ve skutečnosti si jedna tRNA často poradí s několika kodony, protože třetí
+            báze se páruje volněji. Na jedné mRNA navíc obvykle jede za sebou víc ribozomů najednou.
+          </p>
+        </Callout>
         <Prose>
           <p>
             Ribozom nevidí žádné mezery mezi kodony. Rozdělení na trojice určuje jen to, kde začal – u startovního AUG. Tomu se říká{' '}
@@ -85,12 +91,6 @@ export default function Chapter() {
           <p>
             Když v genu jedna báze přibude nebo ubude, všechny další trojice se čtou posunutě – stejně jako věta výše. Vznikne nesmysl a brzy STOP.
             Proto je <Term id="posun-ramce">posun čtecího rámce</Term> jedna z nejničivějších mutací. <ChapterLink to="mutace">Typy mutací</ChapterLink>
-          </p>
-        </Callout>
-        <Callout kind="zjednoduseni">
-          <p>
-            Každou tRNA kreslíme s antikodonem přesně párujícím s kodonem. Ve skutečnosti si jedna tRNA často poradí s několika kodony, protože třetí
-            báze se páruje volněji. Na jedné mRNA navíc obvykle jede za sebou víc ribozomů najednou.
           </p>
         </Callout>
       </Section>
@@ -126,12 +126,6 @@ export default function Chapter() {
             a na ten se naváže jedna molekula kyslíku. Posuň jezdec a sleduj, kdy hemoglobin kyslík bere a kdy ho pouští.
           </p>
         </Prose>
-        <div className={s.stats}>
-          <Stat value={`≈\u00a0${formatInt(FACTS.proteinCodingGenes.value)}`} label="genů pro bílkoviny" hint="v lidském genomu" />
-          <Stat value="1–2 %" label="genomu kóduje bílkoviny" hint="zbytek tvoří introny, řídicí úseky a další DNA" />
-          <Stat value="≈ 5" label="aminokyselin za sekundu" hint="přidá lidský ribozom (přibližně)" />
-          <Stat value="≈ 270 mil." label="molekul hemoglobinu" hint="v jedné červené krvince (přibližně)" />
-        </div>
         <HemoglobinO2 />
         <Prose>
           <p>
@@ -140,21 +134,29 @@ export default function Chapter() {
           </p>
         </Prose>
         <GeneToTrait />
-        <Callout kind="pointa" title="Vlastnost je to, co dělají bílkoviny">
-          <p>
-            Změna v DNA se projeví, jen když změní bílkovinu, nebo to, kolik jí kde vzniká. Proto může být záměna jediné báze neškodná i vážná –
-            podle toho, co udělá s hotovou bílkovinou.
-          </p>
-        </Callout>
-        <Callout kind="omyl" title="Jeden gen = jedna vlastnost?">
-          <p>
-            U hemoglobinu je cesta od genu k vlastnosti krátká a přímá. Většina vlastností – výška, barva očí, sklon k nemocem – ale vzniká souhrou
-            mnoha genů a prostředí. <ChapterLink to="dominance">Dominance a recesivita</ChapterLink>
-          </p>
-        </Callout>
+        <div className={s.calloutPair}>
+          <Callout kind="pointa" title="Vlastnost je to, co dělají bílkoviny">
+            <p>
+              Změna v DNA se projeví, jen když změní bílkovinu, nebo to, kolik jí kde vzniká. Proto může být záměna jediné báze neškodná i vážná –
+              podle toho, co udělá s hotovou bílkovinou.
+            </p>
+          </Callout>
+          <Callout kind="omyl" title="Jeden gen = jedna vlastnost?">
+            <p>
+              U hemoglobinu je cesta od genu k vlastnosti krátká a přímá. Většina vlastností – výška, barva očí, sklon k nemocem – ale vzniká souhrou
+              mnoha genů a prostředí. <ChapterLink to="dominance">Dominance a recesivita</ChapterLink>
+            </p>
+          </Callout>
+        </div>
       </Section>
 
-      <Section kicker="Shrnutí" title="Co si odnést">
+      <Section title="Shrnutí" kicker="Co si odnést">
+        <div className={s.stats}>
+          <Stat value={`≈\u00a0${formatInt(FACTS.proteinCodingGenes.value)}`} label="genů pro bílkoviny" hint="v lidském genomu" />
+          <Stat value="1–2 %" label="genomu kóduje bílkoviny" hint="zbytek tvoří introny, řídicí úseky a další DNA" />
+          <Stat value="≈ 5" label="aminokyselin za sekundu" hint="přidá lidský ribozom (přibližně)" />
+          <Stat value="≈ 270 mil." label="molekul hemoglobinu" hint="v jedné červené krvince (přibližně)" />
+        </div>
         <ul className={s.summary}>
           <li>
             Gen je návod. Buňka ho v jádře přepíše do mRNA (transkripce), vystřihne introny a mRNA pošle do cytoplazmy.

@@ -6,14 +6,18 @@ import { FACTS } from '@/content/facts';
 import { formatInt, nbsp, plural } from '@/lib/format';
 import { useAnimateNodes, useNodeStore } from './scene/anim';
 import { SceneLayers, sceneTargets, type ChromatidNode } from './scene/SceneLayers';
+import { StableStepPlayer } from './scene/StableNarration';
 import { clientToSvg } from './scene/geometry';
 import {
+  FLIP_BUMP,
   GEOM_MID,
   GEOM_TALL,
   GEOM_WIDE,
   bivalentPoint,
+  flipRoles,
   layoutLab,
   posOnBivalent,
+  type FlipRole,
   type GameteLabelOut,
   type HitOut,
   type LabGeom,
@@ -38,6 +42,7 @@ import {
   type StrandChoice,
 } from './labModel';
 import { AlleleChips } from './AlleleChips';
+import { TapIcon } from './TapIcon';
 import s from './meioza.module.css';
 
 const STEP_MS = [4600, 4400, 5000, 6800, 6200, 5000, 5800, 5800, 5000, 7200];
@@ -74,6 +79,9 @@ export function MeiosisLab() {
   const [toggled, setToggled] = useState<{ pair: number; pos: number } | null>(null);
   const [hover, setHover] = useState<{ pair: number; pos: number } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  /** právě otočené páry/chromozomy: přechod do nové orientace vede „do hloubky“ (viz FLIP_BUMP) */
+  const [flipFx, setFlipFx] = useState<{ step: number; id: number; roles: Record<string, FlipRole> } | null>(null);
+  const flipSeq = useRef(0);
   const stepper = useStepper({ count: 10, intervalMs: (i) => STEP_MS[i] ?? 5000 });
   const step = stepper.index;
   const svgRef = useRef<SVGSVGElement>(null);
@@ -92,7 +100,16 @@ export function MeiosisLab() {
   // změna rozvržení (šířka) = skok bez animace
   const lastGeom = useRef(g.id);
   const geomChanged = lastGeom.current !== g.id;
-  const targets = useMemo(() => sceneTargets(scene), [scene]);
+  const targets = useMemo(() => {
+    const base = sceneTargets(scene);
+    if (!flipFx || flipFx.step !== step) return base;
+    return base.map((t) => {
+      const role = flipFx.roles[t.id];
+      if (!role) return t;
+      const fx = FLIP_BUMP[role];
+      return { ...t, bump: { id: flipFx.id, ch: fx.ch }, duration: fx.duration ?? t.duration };
+    });
+  }, [scene, flipFx, step]);
   useAnimateNodes(store, targets, { instant: reduced || geomChanged, speed: stepper.speed });
   useEffect(() => {
     lastGeom.current = g.id;
@@ -103,6 +120,7 @@ export function MeiosisLab() {
     setToggled(null);
     setHover(null);
     setNotice(null);
+    setFlipFx(null);
   }, [step]);
 
   useEffect(() => {
@@ -140,17 +158,18 @@ export function MeiosisLab() {
   /** volné místo pro chiasma (ovládání klávesnicí) */
   const suggestPos = (pair: number): number | null => suggestChiasmaPos(pair, state.chiasmata[pair]);
 
-  const flipI = (pair: number) => {
+  /** nová orientace párů/chromozomů – s otočkou „do hloubky“ místo průchodu chromozomů skrz sebe */
+  const reorient = (next: LabState) => {
     stepper.pause();
-    setState((st) => ({ ...st, orientI: st.orientI.map((o, i) => (i === pair ? !o : o)) }));
+    flipSeq.current += 1;
+    setFlipFx({ step, id: flipSeq.current, roles: flipRoles(step, state, next, trace) });
+    setState(next);
   };
+  const flipI = (pair: number) => reorient({ ...state, orientI: state.orientI.map((o, i) => (i === pair ? !o : o)) });
   const flipII = (cell: 0 | 1, pair: number) => {
-    stepper.pause();
-    setState((st) => {
-      const next: [boolean[], boolean[]] = [[...st.orientII[0]], [...st.orientII[1]]];
-      next[cell][pair] = !next[cell][pair];
-      return { ...st, orientII: next };
-    });
+    const next: [boolean[], boolean[]] = [[...state.orientII[0]], [...state.orientII[1]]];
+    next[cell][pair] = !next[cell][pair];
+    reorient({ ...state, orientII: next });
   };
   const shuffleChiasmata = () => {
     stepper.pause();
@@ -164,14 +183,25 @@ export function MeiosisLab() {
     setNotice('Bez chiasmat se homology drží u sebe hůř – v lidské meióze má skoro každý pár aspoň jedno.');
   };
   const shuffleOrientation = (which: 'I' | 'II') => {
-    stepper.pause();
     const r = randomOrientations(createRng(randomSeed()));
-    setState((st) => (which === 'I' ? { ...st, orientI: r.orientI } : { ...st, orientII: r.orientII }));
+    reorient(which === 'I' ? { ...state, orientI: r.orientI } : { ...state, orientII: r.orientII });
   };
   const newMeiosis = () => {
     setToggled(null);
     setState(randomLabState(randomSeed()));
+    // v prvních krocích ještě chiasmata ani natočení párů vidět nejsou – ať klik nevypadá, že nic neudělal
+    if (step < 3) setNotice(nbsp(`Nová meióza je připravená: jiná chiasmata a natočení párů uvidíš od 4.${NB}kroku.`));
   };
+  /** v krocích bez ovládání: krátké oznámení místo nápovědy „sleduj…“ */
+  const fresh = (hint: ReactNode) =>
+    notice ? (
+      <span className={s.notice} role="status" data-tone="info">
+        <Icon name="info" size={16} />
+        {notice}
+      </span>
+    ) : (
+      hint
+    );
 
   // ── vyprávění kroků ──
   const egg = mode === 'egg';
@@ -190,7 +220,7 @@ export function MeiosisLab() {
             {egg
               ? 'Buňka ve vaječníku plodu – u žen meióza začíná ještě před narozením.'
               : 'Buňka ve varleti – u mužů meióza probíhá od puberty po celý život.'}{' '}
-            Od každého páru má jeden chromozom od mámy (růžový) a jeden od táty (modrý) – se stejnými geny, ale klidně jinými alelami.
+            Každý pár tvoří chromozom od mámy (růžový) a chromozom od táty (modrý) – se stejnými geny, ale klidně jinými alelami.
             Ukazujeme 3 páry, člověk jich má 23.
           </>
         ),
@@ -217,17 +247,15 @@ export function MeiosisLab() {
         title: 'Profáze I: crossing-over',
         text: (
           <>
-            Nesesterské chromatidy se v chiasmatech (×) překříží a vymění si úseky – barvy i alely se promíchají.{' '}
+            Nesesterské chromatidy se v chiasmatech (×) překříží a vymění si úseky – barvy i alely se promíchají. Kde přesně k výměně dojde,
+            je z velké části náhoda.
             {egg && (
               <>
+                {' '}
                 Pak se <Term id="oocyt">oocyt</Term> zastaví – ještě před narozením – a v profázi I čeká 12 až zhruba 50{NB}let, až do
-                ovulace.{' '}
+                ovulace.
               </>
             )}
-            Klikni na bivalent a přidej chiasma, klikem na{NB}× ho zrušíš.{' '}
-            {chiasmaCount === 0
-              ? 'Teď tu není žádné chiasma.'
-              : `Teď ${chiasmaCount >= 2 && chiasmaCount <= 4 ? 'jsou' : 'je'} tu ${chiasmaCount} ${plural(chiasmaCount, 'chiasma', 'chiasmata', 'chiasmat')}.`}
           </>
         ),
       },
@@ -246,7 +274,7 @@ export function MeiosisLab() {
               </>
             )}{' '}
             Ke kterému pólu míří chromozom od mámy a ke kterému od táty, je u každého páru náhoda – tomu se říká{' '}
-            <Term id="nezavisla-segregace">nezávislá segregace</Term>. Klikni na pár a otoč ho.
+            <Term id="nezavisla-segregace">nezávislá segregace</Term>.
           </>
         ),
       },
@@ -277,8 +305,8 @@ export function MeiosisLab() {
         title: 'Metafáze II: chromozomy jednotlivě',
         text: nbsp(
           egg
-            ? 'Chromozomy se seřadí jednotlivě, jako v mitóze. Tady se buňka zastaví podruhé: v tomhle stavu se uvolní při ovulaci a čeká na spermii. Klikni na chromozom a otoč ho.'
-            : 'Chromozomy se v obou buňkách seřadí jednotlivě, jako v mitóze. Která chromatida půjde do které buňky, je zase náhoda – klikni na chromozom a otoč ho.',
+            ? 'Chromozomy se seřadí jednotlivě, jako v mitóze. Tady se buňka zastaví podruhé: v tomhle stavu se uvolní při ovulaci a čeká na spermii. Která chromatida zůstane ve vajíčku, je zase náhoda.'
+            : 'Chromozomy se v obou buňkách seřadí jednotlivě, jako v mitóze. Která chromatida půjde do které buňky, je zase náhoda.',
         ),
       },
       egg
@@ -315,7 +343,7 @@ export function MeiosisLab() {
             ),
           },
     ];
-  }, [egg, chiasmaCount, missingPairs, sistersDiffer, allDistinct, gametes]);
+  }, [egg, missingPairs, sistersDiffer, allDistinct, gametes]);
 
   // ── klikací oblasti ──
   const hitLabel = (h: HitOut) => {
@@ -430,16 +458,23 @@ export function MeiosisLab() {
       {nbsp(text)}
     </span>
   );
+  /** nápověda, co si v kroku vyzkoušet (klikání do scény) */
+  const tryIt = (text: string) => (
+    <span className={`${s.hint} ${s.tryHint}`}>
+      <TapIcon />
+      {nbsp(text)}
+    </span>
+  );
   let controls: ReactNode;
   switch (step) {
     case 0:
-      controls = watch('Sleduj barvy: růžová = DNA od mámy, modrá = od táty. Písmena v kolečkách jsou alely.');
+      controls = fresh(watch('Najdi dvojice: ke každému růžovému chromozomu patří stejně dlouhý modrý se stejným genem (A k a, B k b…).'));
       break;
     case 1:
-      controls = watch('Sleduj, jak se z jedné chromatidy stanou dvě stejné.');
+      controls = fresh(watch('Sleduj, jak se z jedné chromatidy stanou dvě stejné.'));
       break;
     case 2:
-      controls = watch('Sleduj, jak se k sobě najdou chromozomy téhož páru – poznají se podle téměř shodné sekvence DNA.');
+      controls = fresh(watch('Sleduj, jak se k sobě najdou chromozomy téhož páru – poznají se podle téměř shodné sekvence DNA.'));
       break;
     case 3:
       controls = (
@@ -451,7 +486,14 @@ export function MeiosisLab() {
             Bez crossing-overu
           </Button>
           <Segmented label="Kříží se chromatidy" value={strand} onChange={setStrand} options={STRAND_OPTIONS} />
-          {notice ? <span className={s.notice} role="status">{notice}</span> : <span className={s.hint}>Klikni na bivalent: přidáš chiasma. Klik na{NB}× ho zruší.</span>}
+          {notice ? (
+            <span className={s.notice} role="status">
+              <Icon name="warning" size={16} />
+              {notice}
+            </span>
+          ) : (
+            tryIt('Klikni na bivalent a přidej chiasma, klikem na × ho zrušíš.')
+          )}
         </>
       );
       break;
@@ -461,6 +503,7 @@ export function MeiosisLab() {
           <Button size="sm" icon="shuffle" onClick={() => shuffleOrientation('I')}>
             Náhodně rozestavit
           </Button>
+          {tryIt('Klikni na pár a otoč ho.')}
           <span className={s.mathLine}>
             Kombinací chromozomů v gametě: <strong>2³{NB}={NB}8</strong> · u{NB}člověka <strong>2²³{NB}={NB}{formatInt(FACTS.assortmentCombinations.value)}</strong>
           </span>
@@ -468,7 +511,7 @@ export function MeiosisLab() {
       );
       break;
     case 5:
-      controls = watch('Vlákna táhnou celé chromozomy (obě sestry naráz), ne jednotlivé chromatidy.');
+      controls = watch('Vlákna táhnou celé chromozomy – obě sesterské chromatidy naráz, ne každou zvlášť.');
       break;
     case 6:
       controls = watch(
@@ -483,12 +526,12 @@ export function MeiosisLab() {
           <Button size="sm" icon="shuffle" onClick={() => shuffleOrientation('II')}>
             Náhodně rozestavit
           </Button>
-          <span className={s.hint}>Klikni na chromozom a otoč ho – rozhodne, která sestra půjde kam.</span>
+          {tryIt('Klikni na chromozom a otoč ho.')}
         </>
       );
       break;
     case 8:
-      controls = watch('Teď už vlákna táhnou jednotlivé chromatidy k opačným pólům.');
+      controls = watch('Porovnej s 6. krokem: tehdy vlákna táhla celé chromozomy, teď jednotlivé chromatidy.');
       break;
     default:
       controls = (
@@ -506,7 +549,9 @@ export function MeiosisLab() {
           )}
           {!egg && (
             <span className={s.hint}>
-              Různých kombinací alel: <strong className="mono">{alleleDistinct}</strong> ze 4
+              <span>
+                Různých kombinací alel: <strong className="mono">{alleleDistinct}</strong> ze 4
+              </span>
             </span>
           )}
           <Button size="sm" variant="primary" icon="shuffle" onClick={newMeiosis}>
@@ -534,6 +579,47 @@ export function MeiosisLab() {
     return r(egg ? `1 vajíčko + 2${NB}pólová tělíska` : '4', `3${NB}(n)`, '1');
   }, [step, egg]);
 
+  const readoutEl = (
+    <div className={`${s.readout} ${narrow ? s.readoutNarrow : g.id === 'mid' ? s.readoutTwoLines : ''}`} aria-live="off">
+      <span className={s.readoutItem}>
+        <span className={s.readoutLabel}>Buňky</span>{' '}
+        <span className={s.readoutValue}>
+          {readout.cells}
+          {readout.cellsNote && (
+            <>
+              {' '}
+              <span className={s.readoutNote}>({readout.cellsNote})</span>
+            </>
+          )}
+        </span>
+      </span>
+      <span className={s.readoutItem}>
+        <span className={s.readoutLabel}>Chromozomy v buňce</span> <span className={s.readoutValue}>{readout.chrom}</span>
+      </span>
+      {readout.bivalents && (
+        <span className={s.readoutItem}>
+          <span className={s.readoutLabel}>Bivalenty</span> <span className={s.readoutValue}>{readout.bivalents}</span>
+        </span>
+      )}
+      {step >= 3 && step <= 4 && (
+        <span className={s.readoutItem}>
+          <span className={s.readoutLabel}>Chiasmata</span> <span className={s.readoutValue}>{chiasmaCount}</span>
+        </span>
+      )}
+      <span className={s.readoutItem}>
+        <span className={s.readoutLabel}>Chromatidy v chromozomu</span> <span className={s.readoutValue}>{readout.chromatids}</span>
+      </span>
+      {missingPairs > 0 && step >= 3 && step <= 4 && (
+        <span className={`${s.readoutItem} ${s.readoutWarn}`}>
+          <Icon name="warning" size={14} />
+          {missingPairs}
+          {NB}
+          {plural(missingPairs, 'pár', 'páry', 'párů')} bez chiasmatu
+        </span>
+      )}
+    </div>
+  );
+
   const legend = (
     <ul className="bl-legend" aria-label="Legenda">
       <li>
@@ -546,7 +632,7 @@ export function MeiosisLab() {
       </li>
       <li>
         <span className={s.legendTag}>A</span>
-        <span>alela genu (A / a…)</span>
+        <span>alela (A, a…)</span>
       </li>
       <li>
         <span className={s.legendX}>×</span>
@@ -558,7 +644,7 @@ export function MeiosisLab() {
             B
           </span>
         </span>
-        <span>rekombinantní chromozom (po crossing-overu mozaika od mámy i od táty)</span>
+        <span>rekombinantní chromozom (mozaika DNA od mámy i od táty)</span>
       </li>
     </ul>
   );
@@ -585,12 +671,12 @@ export function MeiosisLab() {
       }
       controls={narrow ? undefined : <div className={s.controls}>{controls}</div>}
       legend={narrow ? <div className={s.narrowLegend}>{legend}</div> : legend}
-      caption="Velká a malá písmena jsou dvě alely téhož genu – jedna přišla od mámy, druhá od táty. S dominancí tu nepracujeme."
+      caption="Velké a malé písmeno jsou dvě alely téhož genu: velké přišlo od mámy, malé od táty. S dominancí tu nepracujeme."
     >
       <div ref={wrapRef} className={s.sceneWrap}>
         <svg
           ref={svgRef}
-          className={s.scene}
+          className={`${s.scene} ${narrow ? s.sceneTall : ''}`}
           viewBox={`0 0 ${g.W} ${g.H}`}
           role="group"
           aria-label={`Meióza, krok ${step + 1} z 10: ${steps[step]?.title ?? ''}`}
@@ -628,54 +714,30 @@ export function MeiosisLab() {
           {guide}
         </svg>
       </div>
-      <div className={s.readout} aria-live="off">
-        <span className={s.readoutItem}>
-          <span className={s.readoutLabel}>Buňky</span>{' '}
-          <span className={s.readoutValue}>
-            {readout.cells}
-            {readout.cellsNote && (
-              <>
-                {' '}
-                <span className={s.readoutNote}>({readout.cellsNote})</span>
-              </>
-            )}
-          </span>
-        </span>
-        <span className={s.readoutItem}>
-          <span className={s.readoutLabel}>Chromozomy v buňce</span> <span className={s.readoutValue}>{readout.chrom}</span>
-        </span>
-        {readout.bivalents && (
-          <span className={s.readoutItem}>
-            <span className={s.readoutLabel}>Bivalenty</span> <span className={s.readoutValue}>{readout.bivalents}</span>
-          </span>
-        )}
-        <span className={s.readoutItem}>
-          <span className={s.readoutLabel}>Chromatidy v chromozomu</span> <span className={s.readoutValue}>{readout.chromatids}</span>
-        </span>
-        {missingPairs > 0 && step >= 3 && step <= 4 && (
-          <span className={`${s.readoutItem} ${s.readoutWarn}`}>
-            <Icon name="warning" size={14} />
-            {missingPairs}
-            {NB}
-            {plural(missingPairs, 'pár', 'páry', 'párů')} bez chiasmatu
-          </span>
-        )}
-      </div>
       {narrow ? (
-        <div className={s.narrowPlayer}>
-          <StepPlayer stepper={stepper} steps={steps} showNarration={false} />
-          <div className={`${s.controls} ${s.narrowControls}`}>{controls}</div>
-          <div className="bl-player__narration" aria-live="polite">
-            <span className="bl-player__step-label">
-              Krok {step + 1} / {stepper.count}
-            </span>
-            <span className="bl-player__title">{steps[step]?.title}</span>
-            <div className="bl-player__text">{steps[step]?.text}</div>
-          </div>
-        </div>
+        // přehrávač hned pod scénou: jeho tlačítka se mezi kroky neposouvají, ať jde rychle klepat dál;
+        // pod ním údaje a ovládání kroku, vyprávění až na konci
+        <StepPlayer
+          stepper={stepper}
+          steps={steps}
+          narrationPosition="bottom"
+          between={
+            <div className={s.narrowBetween}>
+              {readoutEl}
+              <div className={`${s.controls} ${s.narrowControls}`}>{controls}</div>
+            </div>
+          }
+        />
       ) : (
-        <StepPlayer stepper={stepper} steps={steps} />
+        <>
+          {readoutEl}
+          <StableStepPlayer stepper={stepper} steps={steps} />
+        </>
       )}
+      {/* odezva na přidání a zrušení chiasmatu pro čtečky obrazovky */}
+      <span className="visually-hidden" aria-live="polite">
+        {step === 3 ? `${chiasmaCount} ${plural(chiasmaCount, 'chiasma', 'chiasmata', 'chiasmat')}` : ''}
+      </span>
     </Figure>
   );
 }

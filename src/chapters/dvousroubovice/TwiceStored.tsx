@@ -261,10 +261,17 @@ export function TwiceStored() {
       }
       legend={
         <Legend
-          items={[
-            { label: 'původní vlákno', color: 'var(--backbone)', shape: 'line' },
-            { label: 'nově postavené vlákno', color: 'var(--accent)', shape: 'line' },
-          ]}
+          items={
+            mode === 'copy'
+              ? [
+                  { label: 'původní vlákno', color: 'var(--backbone)', shape: 'line' },
+                  { label: 'nově postavené vlákno', color: 'var(--accent)', shape: 'line' },
+                ]
+              : [
+                  { label: 'vlákno DNA', color: 'var(--backbone)', shape: 'line' },
+                  { label: 'báze doplněná podle partnera', color: 'transparent', outline: 'var(--accent)' },
+                ]
+          }
         />
       }
     >

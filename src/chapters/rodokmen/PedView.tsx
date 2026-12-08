@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { genotypeParts } from '@/lib/genetics/inheritance';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
 import { generationLabels, layoutPedigree, ROMAN, type LayoutOptions, type PedLayout } from './layout';
@@ -7,6 +7,16 @@ import { isAffected, type Pedigree } from './pedigree';
 import { statusText } from './PersonCard';
 import s from './rodokmen.module.css';
 
+/**
+ * Hustší rozvržení pro úzký panel (telefon): menší rozestupy mezi symboly, takže se celý rodokmen
+ * vejde bez posouvání do stran a symboly zůstanou dost velké na klepnutí.
+ */
+export const COMPACT_LAYOUT: LayoutOptions = { slot: 40, sibGap: 5, famGap: 10, left: 40, right: 10 };
+
+/** Panel užší než tolik pixelů (telefon) kreslí rodokmen hustěji (`COMPACT_LAYOUT`). */
+export const NARROW_PANEL = 520;
+
+/** `options` musí být stálá konstanta (třeba `COMPACT_LAYOUT`), jinak se rozvržení počítá pořád znovu. */
 export function usePedLayout(ped: Pedigree, options?: LayoutOptions): { layout: PedLayout; labels: Record<string, string> } {
   return useMemo(() => {
     const layout = layoutPedigree(
@@ -16,9 +26,19 @@ export function usePedLayout(ped: Pedigree, options?: LayoutOptions): { layout: 
       options,
     );
     return { layout, labels: generationLabels(layout) };
-    // options jsou v kapitole konstantní
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ped]);
+  }, [ped, options]);
+}
+
+/**
+ * Šířka panelu pro volbu velikosti rodiny: drží se, dokud se šířka nezmění výrazně (otočení
+ * telefonu, jiné okno) – rodina se tak nepřekresluje kvůli pár pixelům.
+ */
+export function useSettledWidth(width: number, threshold = 100): number {
+  const [settled, setSettled] = useState(width);
+  useLayoutEffect(() => {
+    if (width > 0 && (settled === 0 || Math.abs(width - settled) > threshold)) setSettled(width);
+  }, [width, settled, threshold]);
+  return settled;
 }
 
 export interface PeopleOptions {

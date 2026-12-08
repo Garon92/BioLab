@@ -6,7 +6,7 @@ import { INHERITANCE_LABEL, type InheritancePattern, type NotableGene } from '@/
 import { solid } from '@/lib/genetics/meiosis';
 import { formatInt, formatMb, formatNumber, formatPercent } from '@/lib/format';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
-import { GENOME_MB, parseBand, shapeText, sortedGenes, stretchedCm } from './data';
+import { GENOME_MB, geneDensity, parseBand, shapeText, sortedGenes, stretchedCm } from './data';
 import { rulerStep, spreadLabels, spreadSpans } from './karyoLayout';
 import s from './chromozomy.module.css';
 
@@ -106,11 +106,10 @@ export function ChromosomeDetail({
           <dt>kopií v buňce</dt>
           <dd>{homologs.length}</dd>
         </div>
+        {/* hustota místo „akrocentrický ano/ne“: to říká řádek Tvar hned pod tabulkou */}
         <div className={s.stat}>
-          <dt>
-            <Term id="akrocentricky">akrocentrický</Term>
-          </dt>
-          <dd>{c.acrocentric ? 'ano' : 'ne'}</dd>
+          <dt>geny na 1 Mb</dt>
+          <dd>≈&nbsp;{formatNumber(geneDensity(c), 1)}</dd>
         </div>
       </dl>
       {/* základ procent musí být vidět i na dotykové obrazovce (title by tam nikdo neviděl) */}
@@ -119,7 +118,7 @@ export function ChromosomeDetail({
       </p>
       <p className={s.shape}>
         <strong>
-          Tvar: {shape.title}
+          Tvar: {c.acrocentric ? <Term id="akrocentricky">{shape.title}</Term> : shape.title}
           {shape.term && (
             <>
               {' '}

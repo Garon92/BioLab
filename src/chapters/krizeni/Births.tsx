@@ -13,8 +13,8 @@ import s from './krizeni.module.css';
 const PRESETS: readonly { id: string; label: string; state: CrossState }[] = [
   { id: 'cf', label: 'Dva přenašeči CF', state: { traitId: 'cf', mother: ['N', 'c'], father: ['N', 'c'] } },
   { id: 'abo', label: 'Skupiny A0 × B0', state: { traitId: 'abo', mother: ['A', 'O'], father: ['B', 'O'] } },
-  { id: 'hd', label: 'Huntingtonova ch. hh × Hh', state: { traitId: 'hd', mother: ['h', 'h'], father: ['H', 'h'] } },
-  { id: 'cb', label: 'Barvoslepost', state: { traitId: 'colorblind', mother: ['N', 'd'], father: ['N'] } },
+  { id: 'hd', label: 'Huntingtonova choroba u otce', state: { traitId: 'hd', mother: ['h', 'h'], father: ['H', 'h'] } },
+  { id: 'cb', label: 'Matka přenašečka barvosleposti', state: { traitId: 'colorblind', mother: ['N', 'd'], father: ['N'] } },
 ];
 
 const TOTAL = 100;
@@ -257,7 +257,7 @@ export function Births({ state, onPreset }: { state: CrossState; onPreset: (s: C
         </div>
 
         {mode === 'hundred' ? (
-          <div className={s.birthsGrid}>
+          <div className={`${s.birthsGrid} ${s.birthsGridHundred}`}>
             <div className={s.nursery}>
               <div className={s.babyGrid} role="img" aria-label={`${countLabel(n, 'narozené dítě', 'narozené děti', 'narozených dětí')}, z toho ${formatInt(keyCount)} ${keyLabel}`}>
                 {Array.from({ length: TOTAL }, (_, i) => {

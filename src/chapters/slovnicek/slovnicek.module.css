@@ -231,6 +231,19 @@
   cursor: default;
 }
 
+/* dotyková obrazovka: písmena a filtry aspoň 40 px, ať se do nich dá trefit prstem
+   (řádek písmen se na mobilu posouvá do stran, širší tlačítka se do něj vejdou) */
+@media (pointer: coarse) {
+  .letter {
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .chip {
+    min-height: 40px;
+  }
+}
+
 /* na úzké obrazovce: filtry i písmena v jednom vodorovně posuvném řádku až k okrajům */
 @media (max-width: 560px) {
   .filters,
