@@ -93,6 +93,13 @@ function useThemePref(): [ThemePref, (p: ThemePref) => void] {
       root.setAttribute('data-theme', pref);
       root.dataset.blTheme = 'set';
     }
+    // barva lišty prohlížeče na telefonu (navazuje na horní lištu aplikace): podle systému ji řeší
+    // media v index.html, zvolený motiv ji přebije
+    const bg = getComputedStyle(root).getPropertyValue('--surface').trim();
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+      meta.dataset.default ??= meta.content;
+      meta.content = pref === 'system' ? (meta.dataset.default ?? meta.content) : bg;
+    }
   }, [pref]);
   return [
     pref,

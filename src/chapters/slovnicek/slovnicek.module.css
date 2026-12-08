@@ -280,6 +280,37 @@
   }
 }
 
+/* nízké okno (telefon na šířku): hledání, písmena a horní lišta by spolu zakryly přes polovinu
+   výšky – písmena proto zůstanou na svém místě nad seznamem (přilepené zůstane jen hledání)
+   a vejdou se do jednoho posuvného řádku */
+@media (max-height: 520px) and (pointer: coarse) {
+  .page {
+    --gl-letters-h: 0px;
+  }
+
+  .lettersBar {
+    position: static;
+  }
+
+  .letters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-block: 2px;
+    -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, var(--ink) calc(100% - 28px), transparent 100%);
+  }
+
+  .letters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .letter {
+    flex: none;
+  }
+}
+
 /* ───────── Seznam ───────── */
 
 .list {

@@ -620,6 +620,25 @@
   }
 }
 
+/* telefon na šířku: zygota nad řádky by zakryla dvě třetiny nízkého okna – stojí proto vedle nich
+   (v levém sloupci zůstává přilepená) a velikost bere z výšky okna */
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 560px) {
+  .ledger {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .ledgerArt {
+    padding-block: var(--sp-2) 0;
+    background: none;
+    border-bottom: 0;
+  }
+
+  .ledgerArt > svg {
+    width: min(100%, calc(100vh - var(--topbar-h, 0px) - 32px));
+    width: min(100%, calc(100dvh - var(--topbar-h, 0px) - 32px));
+  }
+}
+
 .ledgerSvg {
   display: block;
 }

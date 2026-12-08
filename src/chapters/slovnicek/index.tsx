@@ -97,14 +97,18 @@ export default function Chapter() {
     inputRef.current?.focus();
   };
 
-  /** Spodní okraj lepivého prvku (hledání nebo řádku písmen), když je přilepený nahoře. */
-  const stuckBottom = (el: HTMLElement | null) => (el ? (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight : 0);
+  /** Spodní okraj lepivého prvku (hledání nebo řádku písmen), když je přilepený nahoře; 0, když se nelepí (nízké okno). */
+  const stuckBottom = (el: HTMLElement | null) => {
+    if (!el) return 0;
+    const cs = getComputedStyle(el);
+    return cs.position === 'sticky' ? (parseFloat(cs.top) || 0) + el.offsetHeight : 0;
+  };
 
   // skok na písmeno: nadpis skupiny skončí těsně pod lepivým hledáním a řádkem písmen
   const jump = (letter: string) => {
     const group = groupRefs.current.get(letter);
     if (!group) return;
-    const y = group.getBoundingClientRect().top + window.scrollY - stuckBottom(lettersRef.current) - 8;
+    const y = group.getBoundingClientRect().top + window.scrollY - Math.max(stuckBottom(lettersRef.current), stuckBottom(toolbarRef.current)) - 8;
     window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
     group.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
   };
@@ -120,7 +124,8 @@ export default function Chapter() {
       raf = 0;
       const bar = lettersRef.current;
       if (!bar) return;
-      const limit = bar.getBoundingClientRect().bottom + 12;
+      // na nízkém okně se písmena nelepí – hranicí je pak spodek lepivého hledání
+      const limit = Math.max(bar.getBoundingClientRect().bottom, toolbarRef.current?.getBoundingClientRect().bottom ?? 0) + 12;
       let cur: string | null = null;
       for (const g of groups) {
         const el = groupRefs.current.get(g.letter);
