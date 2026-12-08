@@ -1,12 +1,16 @@
 import { Callout, ChapterShell, Prose, Section, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
+import { handGlossaryQuery } from '@/lib/glossaryHandoff';
 import { StartOrContinue, WelcomeBack } from './Continue';
 import { CycleMap } from './CycleMap';
 import { Ideas } from './Ideas';
 import { KeyNumbers } from './KeyNumbers';
 import { QuickPath, ReadingMap } from './ReadingMap';
 import s from './sections.module.css';
+
+/** ukázkové otázky – odkaz otevře slovníček s otázkou rovnou vyhledanou */
+const ASK = ['proč mám modré oči', 'dědí se plešatost po dědovi', 'kolik chromozomů má pes'];
 
 export default function Chapter() {
   return (
@@ -51,6 +55,20 @@ export default function Chapter() {
         </Prose>
         <QuickPath />
         <ReadingMap />
+        <Prose>
+          <p>
+            Hledáš odpověď na konkrétní otázku? Zeptej se slovníčku celou větou, třeba{' '}
+            {ASK.map((q, i) => (
+              <span key={q}>
+                {i > 0 && (i === ASK.length - 1 ? ' nebo ' : ', ')}
+                <a href="#slovnicek" onClick={() => handGlossaryQuery(q)}>
+                  „{q}“
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+        </Prose>
         <StartOrContinue />
       </Section>
     </ChapterShell>
