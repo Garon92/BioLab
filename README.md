@@ -30,6 +30,8 @@ Další příkazy:
 | `npm run build:single` | celá aplikace v jednom HTML souboru (`dist-single/BioLab.html`), který jde otevřít i bez serveru |
 | `npm test` | testy genetického jádra (meióza, crossing-over, genetický kód, Punnettův čtverec) a výpočtů v kapitolách |
 | `npm run typecheck` | jen kontrola typů |
+| `npm run sweep` | projde všechny kapitoly na počítači, tabletu, mobilu a v tmavém režimu a nahlásí chyby v konzoli a přetečení (běžící `npm run dev`) |
+| `npm run fuzz` | v každé kapitole proklikne tlačítka a posuvníky a hlídá chyby (běžící `npm run dev`; `-- --mobile` pro telefon) |
 
 ## Nasazení
 
