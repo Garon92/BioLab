@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>BioLab</title>
     <meta name="claude:viewport-fit-sides" content="cover" />
+    <script>
+      // ručně zvolený motiv platí už od prvního vykreslení: jinak stránka při načtení blikne
+      // motivem systému, než aplikace naběhne (stejný klíč a značka jako useThemePref v App.tsx)
+      try {
+        var blTheme = JSON.parse(localStorage.getItem('biolab.theme'));
+        if (blTheme === 'light' || blTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', blTheme);
+          document.documentElement.dataset.blTheme = 'set';
+        }
+      } catch (e) {}
+    </script>
     <meta
       name="description"
       content="Interaktivní průvodce dědičností DNA u lidí: od dvoušroubovice a chromozomů přes meiózu, oplození, dominanci a rodokmeny až po mutace, rakovinu, CRISPR a krevní skupiny."
@@ -32,9 +43,36 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap"
     />
+    <style>
+      /* než se aplikace stáhne (pomalé připojení), nebo když nemůže běžet: místo prázdné stránky
+         krátká zpráva. „Načítám“ se ukáže až po chvíli, ať na rychlém připojení neblikne. */
+      .bl-boot {
+        max-width: 34ch;
+        margin: 32vh auto 0;
+        padding: 0 24px;
+        text-align: center;
+        font: 1rem/1.5 var(--font-display, system-ui, sans-serif);
+        color: var(--ink-2, #47425e);
+      }
+      .bl-boot--loading {
+        animation: bl-boot-in 0.3s ease 0.8s both;
+      }
+      @keyframes bl-boot-in {
+        from {
+          opacity: 0;
+        }
+      }
+    </style>
+    <noscript><style>.bl-boot--loading { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p class="bl-boot bl-boot--loading">Načítám BioLab…</p></div>
+    <noscript>
+      <p class="bl-boot">
+        BioLab je interaktivní výklad a&nbsp;bez JavaScriptu nefunguje. Zapni ho v&nbsp;nastavení
+        prohlížeče a&nbsp;načti stránku znovu.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
