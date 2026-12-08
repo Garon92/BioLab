@@ -10,6 +10,9 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 72px;
+  /* klepnutí na telefonu: bez šedého/modrého obdélníku prohlížeče (u prvků v SVG obepínal celou
+     skupinu); odezvu dává vlastní stisknutý a vybraný stav, klávesnici obrys fokusu */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
