@@ -12,7 +12,7 @@ export const CHECK: readonly CheckQuestion[] = [
     options: ['Nic, slepí se přesně jako předtím', 'Gen se opraví na zdravou verzi', 'Vznikne malá chyba, většinou posune čtecí rámec a gen se vyřadí'],
     correct: 2,
     explain:
-      'Při slepení konců (NHEJ) často přibude nebo zmizí pár písmen. Když to není násobek tří, posune se čtecí rámec a gen přestane fungovat – a právě toho využívá i léčba Casgevy.',
+      'Při slepení konců (NHEJ) často přibude nebo zmizí pár písmen. Když to není násobek tří, posune se čtecí rámec a gen přestane fungovat. Stejnou drobnou chybu využívá i léčba Casgevy – jen ji udělá v zesilovači genu BCL11A, takže se gen v krvetvorných buňkách přestane zapínat.',
   },
   {
     q: 'Čím se liší úprava tělních buněk od úpravy embrya?',

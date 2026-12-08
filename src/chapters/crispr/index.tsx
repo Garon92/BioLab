@@ -27,7 +27,7 @@ export default function Chapter() {
         <Callout kind="zjednoduseni" title="Oprava podle předlohy je vzácná">
           <p>
             Přesná <Term id="nhej-hdr">oprava podle předlohy</Term> funguje hlavně v buňkách, které se zrovna dělí, a i tam jen u části
-            z nich. Většina střihů skončí slepením konců. Proto se dnes CRISPR častěji používá k vyřazení genu nebo jeho vypínače než
+            z nich. Většina střihů skončí slepením konců. Proto se dnes CRISPR častěji používá k vyřazení genu nebo úseku, který ho zapíná, než
             k přesné opravě písmene.
           </p>
         </Callout>
@@ -47,7 +47,7 @@ export default function Chapter() {
             <li>Nové krvinky vyrábějí fetální hemoglobin a ten zastoupí ten pokažený.</li>
           </ol>
           <p>
-            Stříhá se tedy vypínač, ne samotný gen – o zesilovačích víc v kapitole <ChapterLink to="zapinani-genu" />. Léčba je náročná
+            Stříhá se tedy jen zesilovač, který gen BCL11A zapíná v krvetvorných buňkách, ne samotný gen – o zesilovačích víc v kapitole <ChapterLink to="zapinani-genu" />. Léčba je náročná
             a velmi drahá, pro mnoho nemocných je to ale první šance na život bez krizí.
           </p>
         </Prose>
@@ -89,7 +89,7 @@ export default function Chapter() {
         <ul className={s.summaryList}>
           <li>CRISPR–Cas9 přestřihne DNA tam, kde vodicí RNA najde svých 20 písmen vedle signálu PAM.</li>
           <li>Buňka střih většinou jen slepí s malou chybou a gen tím vyřadí. Přesná oprava podle předlohy je vzácnější.</li>
-          <li>První léčba (Casgevy) vyřadí vypínač genu BCL11A a znovu zapne fetální hemoglobin.</li>
+          <li>První léčba (Casgevy) přestřihne zesilovač genu BCL11A, a tím znovu zapne fetální hemoglobin.</li>
           <li>Úpravy tělních buněk nese jen léčený člověk; úpravy embryí by zdědili potomci a v Evropě jsou zakázané.</li>
         </ul>
         <div className={s.links}>
