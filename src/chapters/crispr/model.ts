@@ -30,11 +30,15 @@ export function pamOnBottom(seq: string): string {
   return [...top].reverse().map((b) => complement(b)).join('');
 }
 
+/** co se v místě střihu změnilo (pozice v původní sekvenci) */
+export type Edit = { kind: 'ins'; at: number; base: string } | { kind: 'del'; from: number; len: number } | { kind: 'sub'; at: number; base: string };
+
 export interface RepairResult {
   seq: string;
   analysis: MutationAnalysis;
   /** krátký popis změny v místě střihu */
   change: string;
+  edit: Edit;
 }
 
 /**
@@ -45,21 +49,29 @@ export function repairNhej(rng: Rng, seq: string = SICKLE_CDS): RepairResult {
   const r = rng.next();
   let out: string;
   let change: string;
+  let edit: Edit;
   if (r < 0.45) {
     const ins = 'ACGT'[rng.int(0, 3)];
     out = seq.slice(0, CUT) + ins + seq.slice(CUT);
     change = `vložená 1 báze (${ins})`;
+    edit = { kind: 'ins', at: CUT, base: ins };
   } else {
     const len = r < 0.8 ? rng.int(1, 4) : rng.int(5, 9);
     const from = Math.max(TARGET[0], CUT - rng.int(0, Math.min(len, 3)));
     out = seq.slice(0, from) + seq.slice(from + len);
     change = len === 1 ? 'chybí 1 báze' : len < 5 ? `chybí ${len} báze` : `chybí ${len} bází`;
+    edit = { kind: 'del', from, len };
   }
-  return { seq: out, analysis: analyzeMutation(HBB_CDS, out), change };
+  return { seq: out, analysis: analyzeMutation(HBB_CDS, out), change, edit };
 }
 
 /** Oprava podle předlohy (HDR): buňka použije dodanou DNA se správnou bází a mutaci přepíše. */
 export function repairHdr(seq: string = SICKLE_CDS): RepairResult {
   const out = seq.slice(0, SICKLE_INDEX) + HBB_CDS[SICKLE_INDEX] + seq.slice(SICKLE_INDEX + 1);
-  return { seq: out, analysis: analyzeMutation(HBB_CDS, out), change: 'T na pozici c.20 přepsané zpět na A' };
+  return {
+    seq: out,
+    analysis: analyzeMutation(HBB_CDS, out),
+    change: 'T na pozici c.20 přepsané zpět na A',
+    edit: { kind: 'sub', at: SICKLE_INDEX, base: HBB_CDS[SICKLE_INDEX] },
+  };
 }

@@ -32,6 +32,7 @@ export type ChapterId =
   | 'zajimavosti'
   | 'zapinani-genu'
   | 'populace'
+  | 'crispr'
   | 'slovnicek';
 
 export interface ChapterMeta {
@@ -220,6 +221,16 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     lead: 'Proč se recesivní nemoc drží v populaci, i když nemocní mají méně dětí? Jak se rozšířilo trávení mléka? Podívej se, jak se četnost alel mění náhodou i výběrem, a spočítej, kolik lidí je přenašečem.',
     summary: 'Genetický drift, přirozený výběr a kolik je v populaci přenašečů.',
     load: () => import('../chapters/populace'),
+  },
+  {
+    id: 'crispr',
+    number: 19,
+    part: 'navic',
+    title: 'Úpravy genů a CRISPR',
+    lead: 'Genové nůžky umějí přestřihnout DNA na jediném zvoleném místě z miliard. Vyzkoušej je na genu pro hemoglobin a podívej se, kde dnes léčí a kde končí to, co je dovolené.',
+    summary: 'Jak CRISPR najde a přestřihne gen, dva způsoby opravy, léčba a etika.',
+    load: () => import('../chapters/crispr'),
+    draft: true,
   },
   {
     id: 'slovnicek',

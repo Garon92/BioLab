@@ -1,0 +1,135 @@
+/* Úpravy genů a CRISPR */
+
+.stage {
+  min-width: 0;
+}
+
+.stageScroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-bottom: 4px;
+}
+
+/* globální svg { max-width: 100% } by scénu zase zmenšilo – tady se má posouvat */
+.stageScroll svg {
+  max-width: none;
+}
+
+.stage svg {
+  display: block;
+  overflow: visible;
+}
+
+.base {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--ink-2);
+}
+
+.base[data-sickle] {
+  fill: var(--bad);
+  font-weight: 800;
+}
+
+.base[data-mark="new"] {
+  fill: var(--warn);
+  font-weight: 800;
+}
+
+.base[data-mark="gone"] {
+  fill: var(--bad);
+}
+
+.base[data-mark="fixed"] {
+  fill: var(--good);
+  font-weight: 800;
+}
+
+.end {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  fill: var(--ink-3);
+}
+
+.guideBox {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.guideBase {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  fill: var(--accent-strong);
+}
+
+.guideBase[data-miss] {
+  fill: var(--bad);
+  text-decoration: line-through;
+}
+
+.pam {
+  fill: transparent;
+  stroke: transparent;
+}
+
+.pam[data-on] {
+  fill: color-mix(in srgb, var(--warn) 22%, transparent);
+  stroke: var(--warn);
+  stroke-width: 1.2;
+}
+
+.pamLabel {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 650;
+  fill: transparent;
+}
+
+.pamLabel[data-on] {
+  fill: var(--ink-2);
+}
+
+.cut {
+  stroke: var(--bad);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.resultLabel {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 650;
+  fill: var(--ink-2);
+}
+
+.verdict {
+  margin: var(--sp-3) 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--bad);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-2);
+  max-width: var(--prose-w);
+  font-size: var(--fs-sm);
+}
+
+.verdict[data-ok] {
+  border-left-color: var(--good);
+}
+
+.summaryList {
+  display: grid;
+  gap: var(--sp-2);
+  max-width: var(--prose-w);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  font-family: var(--font-display);
+}
