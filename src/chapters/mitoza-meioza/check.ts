@@ -3,7 +3,7 @@ import type { CheckQuestion } from '@/components';
 export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'K čemu slouží mitóza?',
-    options: ['K výrobě spermií a vajíček', 'K růstu a obnově těla – vzniknou dvě buňky se stejnými chromozomy', 'K oplození'],
+    options: ['K výrobě spermií a vajíček – vzniknou čtyři buňky s poloviční sadou', 'K růstu a obnově těla – vzniknou dvě buňky se stejnými chromozomy', 'Ke spojení spermie s vajíčkem – vznikne buňka se dvěma sadami'],
     correct: 1,
     explain: 'Mitóza udělá z jedné buňky dvě se stejnou sadou 46 chromozomů. Spermie a vajíčka vznikají meiózou.',
   },

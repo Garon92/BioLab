@@ -3,7 +3,7 @@ import type { CheckQuestion } from '@/components';
 export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Proč se v malé populaci může alela ztratit, i když nemá žádnou nevýhodu?',
-    options: ['Nemůže – bez nevýhody se alela neztratí', 'Kvůli genetickému driftu: každá generace je jen náhodný vzorek té předchozí', 'Protože malé populace mají víc mutací'],
+    options: ['Nemůže – bez nevýhody ji přírodní výběr vždycky udrží', 'Genetický drift – každá generace je jen náhodný vzorek té předchozí', 'Malé populace mají víc mutací a ty alelu časem přepíšou'],
     correct: 1,
     explain:
       'Kterou ze dvou alel dítě od rodiče dostane, je náhoda. V malé populaci se tyhle náhody nevyruší a četnost alely může za pár desítek generací klesnout až na nulu.',
@@ -17,7 +17,7 @@ export const CHECK: readonly CheckQuestion[] = [
   },
   {
     q: 'Proč je srpkovitá anémie častá právě tam, kde je malárie?',
-    options: ['Přenašeči alely HbS jsou chránění před těžkou malárií, a tak se alela v populaci drží', 'Malárie způsobuje mutace v genu pro hemoglobin', 'Je to náhoda'],
+    options: ['Alela HbS chrání přenašeče před těžkou malárií, a tak se v populaci drží', 'Parazit malárie mění gen pro hemoglobin a vyvolá v něm mutaci HbS', 'Je to náhoda – alela se tam rozšířila driftem, s malárií nesouvisí'],
     correct: 0,
     explain:
       'Lidé se dvěma kopiemi HbS onemocní, ale přenašeči s jednou kopií přežijí malárii častěji než lidé bez ní. Tahle výhoda heterozygota alelu v populaci udržuje.',

@@ -10,14 +10,14 @@ export const CHECK: readonly CheckQuestion[] = [
   },
   {
     q: 'Kolik kopií musí mutace poškodit u onkogenu (plynu) a kolik u nádorového supresoru (brzdy)?',
-    options: ['U plynu stačí jedna, u brzdy musí vypadnout obě', 'U obou stačí jedna', 'U plynu obě, u brzdy jedna'],
+    options: ['U plynu stačí jedna, u brzdy musí vypadnout obě', 'U obou stačí jedna – každá poškozená kopie hned škodí', 'U plynu musí poškodit obě, u brzdy stačí jedna'],
     correct: 0,
     explain:
       'Změněný onkogen pošle signál „děl se“, i když druhá kopie je v pořádku. Brzdu udrží i jedna funkční kopie – proto musí vypadnout obě.',
   },
   {
     q: 'Žena zdědila škodlivou variantu genu BRCA1. Co z toho plyne?',
-    options: ['Rakovinu prsu určitě dostane', 'Nic, BRCA1 se rakoviny netýká', 'Má mnohem vyšší riziko rakoviny prsu a vaječníků, ale onemocnět nemusí'],
+    options: ['Rakovinu prsu určitě dostane – varianta BRCA1 ji způsobí sama', 'Riziko jí stoupne, jen kdyby variantu zdědila od obou rodičů', 'Má mnohem vyšší riziko rakoviny prsu a vaječníků, ale onemocnět nemusí'],
     correct: 2,
     explain:
       'Ve všech jejích buňkách už je jedna kopie brzdy vyřazená a stačí jeden zásah navíc. Riziko rakoviny prsu do 80 let je asi 70 % proti zhruba 13 % u ostatních žen.',

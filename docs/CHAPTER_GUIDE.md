@@ -211,8 +211,11 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
 - `SelfCheck({ questions: { q, options, correct, explain }[] })` – „Ověř si“ na konci kapitoly: tři otázky
   v `src/chapters/<id>/check.ts`, v oddílu `<Section title="Ověř si" kicker="Tři otázky na závěr">` za Shrnutím.
   Možnosti se na obrazovce stále stejně zamíchají (`checkOrder.ts`), takže je piš v libovolném pořadí;
-  `correct` je index v zápisu. Test hlídá, aby správná odpověď nestála nápadně často na jednom místě.
-  Špatné možnosti mají být běžné omyly, vysvětlení platí pro správnou i špatnou odpověď.
+  `correct` je index v zápisu. Pořadí plyne z textu otázky; test hlídá, aby správná odpověď nestála
+  nápadně často na jednom místě (když po nové otázce neprojde, vyber v `checkOrder.ts` jinou sůl).
+  Špatné možnosti mají být běžné omyly, stejně konkrétní a podobně dlouhé jako správná odpověď –
+  jinak se dá trefit „nejdelší, nejpodrobnější možnost“ (i to hlídá test). Vysvětlení platí pro
+  správnou i špatnou odpověď.
 - `Icon({ name })` – play, pause, next, prev, restart, shuffle, dice, plus, minus, check, close,
   menu, info, warning, bulb, spark, approx, flask, sun, moon, monitor, eye, eyeOff, search,
   arrowRight, arrowLeft, arrowUp, arrowDown, chevronRight, chevronDown

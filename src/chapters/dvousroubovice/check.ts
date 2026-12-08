@@ -10,8 +10,8 @@ export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Proč je informace v DNA uložená dvakrát?',
     options: [
-      'Druhé vlákno nese jiné geny',
-      'Druhé vlákno je doplňkem prvního – slouží jako záloha při opravách a jako předloha při kopírování',
+      'Druhé vlákno nese jiné geny, takže se do DNA vejde dvakrát víc',
+      'Vlákna se doplňují – každé je zálohou i předlohou pro to druhé',
       'Aby byla DNA pevnější, informaci to nijak nepomáhá',
     ],
     correct: 1,
@@ -20,7 +20,7 @@ export const CHECK: readonly CheckQuestion[] = [
   },
   {
     q: 'Co znamená, že jsou vlákna DNA protiběžná?',
-    options: ['Točí se opačným směrem', 'Pohybují se v buňce proti sobě', 'Leží vedle sebe obráceně – jedno běží 5′→3′, druhé 3′→5′'],
+    options: ['Každé se točí opačným směrem – jedno doleva, druhé doprava', 'Při kopírování se pohybují proti sobě, a tak se rozplétají', 'Leží vedle sebe obráceně – jedno běží 5′→3′, druhé 3′→5′'],
     correct: 2,
     explain:
       'Konec 5′ jednoho vlákna leží vedle konce 3′ druhého. Proto se při kopírování jedno nové vlákno skládá plynule a druhé po kouscích.',

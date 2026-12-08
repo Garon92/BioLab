@@ -3,7 +3,7 @@ import type { CheckQuestion } from '@/components';
 export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Proč nesmí člověk se skupinou 0 dostat krvinky skupiny A?',
-    options: ['Krvinky A jsou menší', 'Má v plazmě protilátky anti-A, které by krvinky A shlukly', 'Skupina 0 nemá žádné protilátky'],
+    options: ['Krvinky A jsou o něco menší a v jeho krvi by se rychle rozpadly', 'Má v plazmě protilátky anti-A, které by krvinky A shlukly', 'Jeho krvinky 0 by se s krvinkami A slepily do shluků'],
     correct: 1,
     explain: 'Člověk má protilátky proti značkám AB0, které sám nemá. Skupina 0 nemá značku A ani B, a tak má v plazmě anti-A i anti-B.',
   },
@@ -16,9 +16,9 @@ export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Proč dostávají Rh− těhotné ženy injekci anti-D?',
     options: [
-      'Aby si nevytvořily vlastní protilátky proti Rh+ krvinkám dítěte, které by ohrozily další těhotenství',
-      'Aby dítě bylo Rh−',
-      'Aby se zlepšila krevní skupina matky',
+      'Aby si nevytvořily protilátky, které by napadly Rh+ krvinky příštího dítěte',
+      'Aby se dítě narodilo Rh−, stejně jako jeho matka',
+      'Aby matce nechyběly krvinky, které v těhotenství předává dítěti',
     ],
     correct: 0,
     explain:

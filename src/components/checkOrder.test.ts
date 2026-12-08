@@ -25,3 +25,21 @@ describe('zamíchání možností v Ověř si', () => {
     }
   });
 });
+
+describe('možnosti v Ověř si', () => {
+  // kdo neví, sáhne po nejdelší a nejpodrobnější možnosti – správná odpověď proto nesmí být nejdelší
+  // nápadně často a nikdy o hodně delší než všechny ostatní
+  const measured = all.filter((item) => item.options.every((o) => typeof o === 'string'));
+  const ratio = (item: CheckQuestion) => {
+    const len = item.options.map((o) => String(o).length);
+    return len[item.correct] / Math.max(...len.filter((_, k) => k !== item.correct));
+  };
+  it('správná odpověď není nápadně často nejdelší', () => {
+    expect(measured.length).toBeGreaterThan(40);
+    expect(measured.filter((item) => ratio(item) > 1).length / measured.length).toBeLessThan(0.45);
+  });
+  it('správná odpověď není o polovinu delší než ostatní', () => {
+    const wide = measured.filter((item) => ratio(item) >= 1.5).map((item) => String(item.q));
+    expect(wide.length, wide.join('\n')).toBeLessThanOrEqual(2);
+  });
+});

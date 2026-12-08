@@ -10,9 +10,9 @@ export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Proč je želvovinová kočka skoro vždy samice?',
     options: [
-      'Alely pro oranžovou a černou barvu leží na X a mozaiku vytvoří umlčení jednoho ze dvou X',
-      'Kocouři nemají geny pro barvu srsti',
-      'Je to náhoda',
+      'Alely oranžové a černé leží na X a samice v každé buňce umlčí jeden X',
+      'Kocouři mají gen pro barvu srsti na Y, a proto jen jednu barvu',
+      'Samice mají v srsti dvakrát víc pigmentových buněk, a proto i dvě barvy',
     ],
     correct: 0,
     explain:
@@ -20,7 +20,7 @@ export const CHECK: readonly CheckQuestion[] = [
   },
   {
     q: 'Kolik DNA mají v průměru společné bratranci a sestřenice (děti sourozenců)?',
-    options: ['Asi polovinu', 'Asi čtvrtinu', 'Asi osminu (12,5 %)'],
+    options: ['Asi polovinu (50 %)', 'Asi čtvrtinu (25 %)', 'Asi osminu (12,5 %)'],
     correct: 2,
     explain:
       'S každým krokem v rodokmenu se sdílená DNA v průměru půlí: sourozenci asi 50 %, tety a strýcové 25 %, bratranci a sestřenice 12,5 %. Skutečné číslo kolísá.',

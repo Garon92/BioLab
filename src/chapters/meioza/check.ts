@@ -17,7 +17,7 @@ export const CHECK: readonly CheckQuestion[] = [
   },
   {
     q: 'Kolik vajíček vznikne z jednoho oocytu?',
-    options: ['Čtyři, stejně jako spermií', 'Dvě', 'Jedno, a k tomu dvě, někdy tři pólová tělíska'],
+    options: ['Čtyři, stejně jako spermií z jednoho spermatocytu', 'Dvě – každé dělení meiózy dá jedno vajíčko', 'Jedno, a k tomu dvě, někdy tři pólová tělíska'],
     correct: 2,
     explain:
       'Dělení oocytu jsou nerovnoměrná: skoro všechnu cytoplazmu dostane vajíčko a pólová tělíska zaniknou. Ze spermatocytu naopak vzniknou čtyři spermie.',

@@ -10,7 +10,7 @@ export const CHECK: readonly CheckQuestion[] = [
   },
   {
     q: 'Jak se 2 metry DNA vejdou do jádra?',
-    options: ['DNA se v jádře rozstříhá na krátké kousky', 'DNA se navine na histony (nukleozomy) a vlákno se dál skládá do smyček', 'Jádro je skoro stejně velké jako buňka'],
+    options: ['DNA se rozstříhá na krátké kousky a ty se do jádra vejdou', 'Navine se na histony (nukleozomy) a vlákno se dál skládá do smyček', 'Nevejdou – většina DNA proto leží mimo jádro, volně v cytoplazmě buňky'],
     correct: 1,
     explain: 'DNA se navíjí na histony jako nit na cívky a vlákno se dál skládá do smyček. Při dělení se chromozomy zhustí ještě mnohem víc.',
   },

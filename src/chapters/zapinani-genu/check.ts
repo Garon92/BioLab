@@ -3,7 +3,7 @@ import type { CheckQuestion } from '@/components';
 export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Jak to, že jaterní buňka a neuron dělají něco jiného, když mají stejnou DNA?',
-    options: ['Liší se pořadím bází v genech', 'Neurony nemají geny pro práci jater', 'Transkripční faktory a zabalení DNA rozhodují, které geny se přepisují'],
+    options: ['Během vývoje se jim přepíše pořadí bází v některých genech', 'Neurony si při vývoji vystřihnou geny, které nepotřebují', 'Transkripční faktory a zabalení DNA rozhodují, které geny se přepisují'],
     correct: 2,
     explain:
       'Gen se sám nezapne. Rozhodují o tom bílkoviny na promotoru a zesilovačích a to, jestli je chromatin otevřený. Pořadí bází se přitom nemění.',
@@ -18,9 +18,9 @@ export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Dědivost výšky je asi 80 %. Co to znamená?',
     options: [
-      '80 % tvé výšky máš z genů',
+      '80 % tvé výšky máš z genů a zbylých 20 % z jídla a pohybu',
       'V dané skupině a prostředí jde asi 80 % rozdílů ve výšce na vrub rozdílům v genech',
-      'Výška už se nemůže měnit',
+      'Výška je z 80 % daná, takže strava ani nemoci na ni nemají vliv',
     ],
     correct: 1,
     explain:

@@ -18,8 +18,8 @@ export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Proč se geny, které leží na chromozomu blízko sebe, často dědí spolu?',
     options: [
-      'Crossing-over mezi nimi proběhne jen zřídka, takže zůstávají na stejném kousku chromozomu',
-      'Protože spolu souvisí jejich funkce',
+      'Crossing-over mezi ně padne jen zřídka, takže zůstanou na stejném kousku',
+      'Souvisí spolu jejich funkce, a buňka je proto předává společně',
       'Dědí se spolu vždycky – crossing-over je nikdy nerozdělí',
     ],
     correct: 0,

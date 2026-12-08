@@ -3,7 +3,7 @@ import type { CheckQuestion } from '@/components';
 export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Vznikne ti mutace v buňce kůže na předloktí. Zdědí ji tvoje děti?',
-    options: ['Ano, mutace se dědí vždycky', 'Jen když je dominantní', 'Ne – dědí se jen mutace v buňkách, ze kterých vznikají spermie nebo vajíčka'],
+    options: ['Ano – mutace se z kůže dostane i do spermií nebo vajíček', 'Jen když je dominantní, recesivní mutace se nepředávají', 'Ne – dědí se jen mutace v buňkách, ze kterých vznikají spermie nebo vajíčka'],
     correct: 2,
     explain: 'Mutace v buňce těla (somatická) zůstane v tobě a může třeba přispět ke vzniku nádoru. Na děti přejde jen mutace v zárodečné linii.',
   },
@@ -16,7 +16,7 @@ export const CHECK: readonly CheckQuestion[] = [
   },
   {
     q: 'Proč s věkem matky stoupá riziko trisomie 21?',
-    options: ['Starší ženy mají víc chromozomů 21', 'Oocyty čekají v meióze I desítky let a bílkovina, která drží chromozomy pohromadě (kohezin), slábne', 'Vajíčka starších žen se rychleji dělí'],
+    options: ['Starším ženám přibývá chromozomů 21 ve všech buňkách těla', 'Oocyty čekají v meióze I desítky let a kohezin držící chromozomy slábne', 'Vajíčka starších žen se dělí rychleji, a proto víc chybují'],
     correct: 1,
     explain: 'Asi 9 z 10 případů trisomie 21 vzniká chybou při dělení vajíčka, nejčastěji v meióze I. Čím déle oocyt čeká, tím snáz se chromozomy nerozejdou správně.',
   },
