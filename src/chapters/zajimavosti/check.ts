@@ -10,7 +10,7 @@ export const CHECK: readonly CheckQuestion[] = [
   {
     q: 'Proč je želvovinová kočka skoro vždy samice?',
     options: [
-      'Alely oranžové a černé leží na X a samice v každé buňce umlčí jeden X',
+      'Alely pro oranžovou a černou srst leží na X a samice v každé buňce umlčí jeden X',
       'Kocouři mají gen pro barvu srsti na Y, a proto jen jednu barvu',
       'Samice mají v srsti dvakrát víc pigmentových buněk, a proto i dvě barvy',
     ],
