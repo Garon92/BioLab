@@ -153,7 +153,8 @@ function atWordStart(folded: string, token: string): boolean {
 }
 
 /**
- * Jak dobře pojem odpovídá dotazu: 0 = název začíná dotazem, 1 = slova dotazu začínají slova názvu
+ * Jak dobře pojem odpovídá dotazu: 0 = název začíná dotazem nebo je dotaz přesně jedno ze souvisejících
+ * slov (aliasů, třeba „anti-D“), 1 = slova dotazu začínají slova názvu
  * nebo souvisejícího slova (aliasu), 2 = dotaz je někde uvnitř názvu nebo aliasu, 3 = jen v popisu.
  * Pojem, který dotazu nevyhovuje, vrátí null.
  */
@@ -162,6 +163,7 @@ export function matchTier(e: GlossaryEntry, tokens: readonly string[]): 0 | 1 | 
   if (tokens.length === 0) return 0;
   const term = fold(e.term);
   const names = [term, ...(e.aliases ?? []).map(fold)];
+  if (names.slice(1).includes(tokens.join(' '))) return 0;
   const inTerm = tokens.map((t) => findToken(term, t));
   if (inTerm[0].some(([at]) => at === 0) && inTerm.every((r) => r.length > 0)) return 0;
   if (tokens.every((t) => names.some((n) => atWordStart(n, t)))) return 1;

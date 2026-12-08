@@ -22,6 +22,7 @@ import { ChapterHead } from './components/layout';
 import { GlossarySearch } from './components/GlossarySearch';
 import { ReadChaptersContext, SectionNavStore, ShellContext, prefersReducedMotion, requestTitleFocus } from './components/sectionNav';
 import { readStorage, useMediaQuery, writeStorage } from './lib/hooks';
+import { chapterIdFromHash } from './lib/route';
 import { watchCzechTypography } from './lib/typography';
 
 /** Kapitoly se načítají až při otevření; po chybě stažení jde komponenta vytvořit znovu. */
@@ -44,11 +45,7 @@ type Route = ChapterId | 'komponenty';
 const NARROW = '(max-width: 960px)';
 
 function readHash(): string {
-  try {
-    return decodeURIComponent(window.location.hash.replace(/^#/, ''));
-  } catch {
-    return '';
-  }
+  return chapterIdFromHash(window.location.hash);
 }
 
 function useRoute(): Route {
@@ -62,6 +59,14 @@ function useRoute(): Route {
     window.addEventListener('hashchange', onChange);
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
+  // adresu srovnej do tvaru #kapitola (neznámou kapitolu z adresy smaž) – bez nového záznamu v historii
+  useEffect(() => {
+    if (Showcase && hash === 'komponenty') return;
+    const canonical = isChapterId(hash) ? `#${hash}` : '';
+    if (window.location.hash !== canonical && !(canonical === '' && window.location.hash === '')) {
+      history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}${canonical}`);
+    }
+  }, [hash]);
   if (Showcase && hash === 'komponenty') return 'komponenty';
   return isChapterId(hash) ? hash : DEFAULT_CHAPTER;
 }

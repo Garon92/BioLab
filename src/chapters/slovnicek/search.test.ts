@@ -135,6 +135,11 @@ describe('pořadí výsledků hledání', () => {
     expect(top).toEqual(expect.arrayContaining(['gen', 'genom', 'genotyp', 'geneticky-kod']));
     expect(top).not.toContain('alela');
   });
+  it('přesná shoda se souvisejícím slovem jde nahoru („anti-D“, „transfuze“)', () => {
+    expect(rankByMatch(GLOSSARY, queryTokens('anti-D'))[0].entry.id).toBe('rh-faktor');
+    expect(rankByMatch(GLOSSARY, queryTokens('transfuze'))[0].entry.id).toBe('krevni-skupina');
+    expect(rankByMatch(GLOSSARY, queryTokens('Casgevy'))[0].entry.id).toBe('crispr');
+  });
   it('vrátí stejné pojmy jako filtr', () => {
     const t = queryTokens('x');
     expect(rankByMatch(GLOSSARY, t)).toHaveLength(GLOSSARY.filter((e) => matches(e, t)).length);
