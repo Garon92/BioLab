@@ -288,7 +288,7 @@ export function InheritanceQuiz() {
           })}
         </div>
         {!revealed && (
-          <Button size="sm" variant="ghost" icon="bulb" pressed={hints} onClick={() => setHints((h) => !h)}>
+          <Button reserve={['Skrýt nápovědu', 'Nápověda: čím se typy liší']} size="sm" variant="ghost" icon="bulb" pressed={hints} onClick={() => setHints((h) => !h)}>
             {hints ? 'Skrýt nápovědu' : 'Nápověda: čím se typy liší'}
           </Button>
         )}

@@ -204,7 +204,7 @@ export function LifeTimeline() {
     <Figure
       title="Celý život vaječníků a varlat"
       actions={
-        <Button size="sm" variant="primary" icon={playing ? 'pause' : 'play'} onClick={togglePlay}>
+        <Button reserve={['Pauza', 'Pokračovat', 'Přehrát život']} size="sm" variant="primary" icon={playing ? 'pause' : 'play'} onClick={togglePlay}>
           {playing ? 'Pauza' : paused ? 'Pokračovat' : 'Přehrát život'}
         </Button>
       }

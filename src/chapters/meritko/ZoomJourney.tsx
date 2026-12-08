@@ -269,7 +269,7 @@ export function ZoomJourney() {
     <Figure
       title="Zoom: z celého těla až k bázím"
       actions={
-        <Button
+        <Button reserve={TOUR_LABELS}
           size="sm"
           variant={touring ? 'secondary' : 'primary'}
           icon={touring ? 'pause' : 'play'}
@@ -281,18 +281,7 @@ export function ZoomJourney() {
             } else setTouring(true);
           }}
         >
-          {/* všechny popisky v jedné buňce: tlačítko má pořád stejnou šířku, lišta nadpisu se na telefonu
-              nepřeskládá a tlačítko pod prstem neuskočí */}
-          <span className={s.stackLabel}>
-            {TOUR_LABELS.map((l) => {
-              const off = l !== (touring ? 'Zastavit' : level >= LAST_LEVEL ? 'Projet znovu' : 'Projet celou cestu');
-              return (
-                <span key={l} data-off={off || undefined} aria-hidden={off || undefined}>
-                  {l}
-                </span>
-              );
-            })}
-          </span>
+          {touring ? 'Zastavit' : level >= LAST_LEVEL ? 'Projet znovu' : 'Projet celou cestu'}
         </Button>
       }
     >

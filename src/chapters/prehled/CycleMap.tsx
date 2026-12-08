@@ -659,7 +659,7 @@ export function CycleMap() {
         <div className={s.mapActions}>
           {/* detail > 0: klik myší nebo klepnutí (ne Enter/mezerník z klávesnice) */}
           <Button iconOnly icon="prev" size="sm" aria-label="Předchozí zastávka" title="Předchozí zastávka" onClick={(e) => step(-1, e.detail > 0)} />
-          <Button
+          <Button reserve={['Pauza', 'Přehrát']}
             variant="primary"
             size="sm"
             icon={playing ? 'pause' : 'play'}

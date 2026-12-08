@@ -600,7 +600,7 @@ export function ForkFigure() {
       ) : (
         <div className={s.playBar}>
           <div className={s.playButtons}>
-            <Button
+            <Button reserve={['Pauza', 'Znovu', 'Přehrát']}
               variant="primary"
               icon={playing ? 'pause' : 'play'}
               onClick={() => {

@@ -46,7 +46,7 @@ export function ScrubPlayer({
             }}
             disabled={stepper.isFirst}
           />
-          <Button variant="primary" icon={stepper.playing ? 'pause' : 'play'} onClick={stepper.toggle} aria-label={stepper.playing ? 'Pauza' : stepper.isLast ? 'Přehrát znovu' : 'Přehrát'}>
+          <Button reserve={['Pauza', 'Znovu', 'Přehrát']} variant="primary" icon={stepper.playing ? 'pause' : 'play'} onClick={stepper.toggle} aria-label={stepper.playing ? 'Pauza' : stepper.isLast ? 'Přehrát znovu' : 'Přehrát'}>
             {stepper.playing ? 'Pauza' : stepper.isLast ? 'Znovu' : 'Přehrát'}
           </Button>
           <Button

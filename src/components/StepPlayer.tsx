@@ -87,7 +87,7 @@ export function StepPlayer({
       <div className="bl-player__buttons">
         <Button iconOnly icon="restart" aria-label="Na začátek" title="Na začátek" onClick={stepper.reset} disabled={stepper.isFirst && !stepper.playing} />
         <Button iconOnly icon="prev" aria-label="Předchozí krok" title="Předchozí krok" onClick={() => { stepper.pause(); stepper.prev(); }} disabled={stepper.isFirst} />
-        <Button
+        <Button reserve={['Pauza', 'Znovu', 'Přehrát']}
           variant="primary"
           icon={stepper.playing ? 'pause' : 'play'}
           onClick={stepper.toggle}

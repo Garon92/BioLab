@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChapterLink, Figure, Legend, Term } from '@/components';
 import { FACTS } from '@/content/facts';
+import { useKeepInPlace } from '@/lib/hooks';
 import { createRng } from '@/lib/random';
 import s from './gamety.module.css';
 
@@ -247,6 +248,8 @@ function Zygote({ focus }: { focus: RowId }) {
 
 export function ZygoteLedger() {
   const [focus, setFocus] = useState<RowId>('dna');
+  // otevřený popis nad klepnutým řádkem se sbalí – řádek ale zůstane pod prstem
+  const keep = useKeepInPlace();
   return (
     <Figure
       title="Co dítě dostane od spermie a co od vajíčka"
@@ -269,7 +272,10 @@ export function ZygoteLedger() {
             const on = r.id === focus;
             return (
               <div key={r.id} role="listitem" className={s.ledgerItem}>
-                <button type="button" className={s.ledgerRow} aria-pressed={on} aria-expanded={on} onClick={() => setFocus(r.id)}>
+                <button type="button" className={s.ledgerRow} aria-pressed={on} aria-expanded={on} onClick={(e) => {
+                    keep(e.currentTarget);
+                    setFocus(r.id);
+                  }}>
                   <span className={s.ledgerTitle}>{r.title}</span>
                   <span className={s.ledgerBar} aria-hidden="true">
                     <span className={s.ledgerSperm} style={{ width: `${r.sperm * 100}%` }} />

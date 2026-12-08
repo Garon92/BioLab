@@ -286,6 +286,20 @@
   }
 }
 
+/* tlačítko s proměnlivým popiskem: všechny popisky v jedné buňce, šířka podle nejdelšího */
+.bl-btn__labels {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.bl-btn__labels > * {
+  grid-area: 1 / 1;
+}
+
+.bl-btn__ghost {
+  visibility: hidden;
+}
+
 .bl-btn--sm {
   min-height: 30px;
   padding: 0 11px;

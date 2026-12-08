@@ -210,7 +210,7 @@ export function SickleCell() {
     <Figure
       title="Srpkovitá anémie: od molekuly ke krvince"
       actions={
-        <Button size="sm" icon={cycle ? 'pause' : 'play'} pressed={cycle} onClick={() => setCycle((c) => !c)}>
+        <Button reserve={['Zastavit', 'Střídej plíce a tkáně']} size="sm" icon={cycle ? 'pause' : 'play'} pressed={cycle} onClick={() => setCycle((c) => !c)}>
           {cycle ? 'Zastavit' : 'Střídej plíce a tkáně'}
         </Button>
       }

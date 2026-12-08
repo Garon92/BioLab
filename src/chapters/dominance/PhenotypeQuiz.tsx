@@ -226,7 +226,7 @@ export function PhenotypeQuiz() {
                   Fenotyp: <Pill tone={STATUS_TONE[q.phenotype.status]}>{q.phenotype.labelCs}</Pill>
                 </span>
               )}
-              <Button variant={done ? 'primary' : 'secondary'} icon="shuffle" onClick={() => next()}>
+              <Button reserve={['Další genotyp', 'Jiný genotyp']} variant={done ? 'primary' : 'secondary'} icon="shuffle" onClick={() => next()}>
                 {done ? 'Další genotyp' : 'Jiný genotyp'}
               </Button>
               <Button

@@ -423,7 +423,7 @@ function MismatchDemo({ layers, reduced }: { layers: Layers; reduced: boolean })
     <div ref={boxRef} className={s.demo}>
       <div className={s.demoHead}>
         <span className={s.genKicker}>Detail: co se stane s jednou chybou</span>
-        <Button size="sm" icon={playing ? 'pause' : 'play'} onClick={() => (playing ? setPlaying(false) : play())}>
+        <Button reserve={['Pauza', 'Přehrát znovu']} size="sm" icon={playing ? 'pause' : 'play'} onClick={() => (playing ? setPlaying(false) : play())}>
           {playing ? 'Pauza' : 'Přehrát znovu'}
         </Button>
       </div>

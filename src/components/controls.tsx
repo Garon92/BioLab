@@ -11,9 +11,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconOnly?: boolean;
   /** stisknutý stav pro přepínací tlačítka */
   pressed?: boolean;
+  /**
+   * Všechny popisky, mezi kterými tlačítko přepíná (Přehrát / Pauza…). Tlačítko si vyhradí šířku
+   * nejdelšího, takže se po přepnutí nezmění a sousední ovládání neuhne.
+   */
+  reserve?: readonly string[];
 }
 
-export function Button({ variant = 'secondary', size = 'md', icon, iconOnly, pressed, className, children, type = 'button', ...rest }: ButtonProps) {
+export function Button({ variant = 'secondary', size = 'md', icon, iconOnly, pressed, reserve, className, children, type = 'button', ...rest }: ButtonProps) {
   const cls = [
     'bl-btn',
     variant !== 'secondary' && `bl-btn--${variant}`,
@@ -26,7 +31,19 @@ export function Button({ variant = 'secondary', size = 'md', icon, iconOnly, pre
   return (
     <button type={type} className={cls} aria-pressed={pressed} {...rest}>
       {icon && <Icon name={icon} size={size === 'sm' ? 14 : 16} />}
-      {!iconOnly && children}
+      {!iconOnly &&
+        (reserve ? (
+          <span className="bl-btn__labels">
+            {reserve.map((l) => (
+              <span key={l} className="bl-btn__ghost" aria-hidden="true">
+                {l}
+              </span>
+            ))}
+            <span>{children}</span>
+          </span>
+        ) : (
+          children
+        ))}
     </button>
   );
 }

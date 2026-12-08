@@ -211,7 +211,7 @@ export function EnvPku() {
       }
       actions={
         !reduced && (
-          <Button size="sm" variant="primary" icon={playing ? 'pause' : 'play'} onClick={togglePlay}>
+          <Button reserve={['Pauza', 'Přehrát prvních 6 let']} size="sm" variant="primary" icon={playing ? 'pause' : 'play'} onClick={togglePlay}>
             {playing ? 'Pauza' : 'Přehrát prvních 6 let'}
           </Button>
         )

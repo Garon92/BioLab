@@ -200,6 +200,24 @@ export function useCssVars<K extends string>(names: readonly K[]): Record<K, str
   return values;
 }
 
+/**
+ * Po klepnutí drží prvek na stejném místě obrazovky, i když se obsah nad ním změní (třeba se sbalí
+ * jiná položka akordeonu). Volej `keep(e.currentTarget)` těsně před změnou stavu.
+ */
+export function useKeepInPlace(): (el: Element | null) => void {
+  const pending = useRef<{ el: Element; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const p = pending.current;
+    if (!p) return;
+    pending.current = null;
+    const d = p.el.getBoundingClientRect().top - p.top;
+    if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+  });
+  return useCallback((el: Element | null) => {
+    if (el) pending.current = { el, top: el.getBoundingClientRect().top };
+  }, []);
+}
+
 /** true, když uživatel nechce animace (prefers-reduced-motion) */
 export function useReducedMotionPref(): boolean {
   return useReducedMotion() ?? false;
