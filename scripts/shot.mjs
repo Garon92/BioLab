@@ -158,7 +158,7 @@ try {
     innerWidth: window.innerWidth,
   }));
   if (opts.selector) {
-    await page.addStyleTag({ content: '.bl-topbar{visibility:hidden!important}' }).catch(() => {});
+    await page.addStyleTag({ content: '.bl-topbar{visibility:hidden!important}.bl-skip{display:none!important}' }).catch(() => {});
     await page.locator(opts.selector).first().screenshot({ path: opts.out, timeout: 20000 });
   } else {
     await page.screenshot({ path: opts.out, fullPage: !!opts.full });

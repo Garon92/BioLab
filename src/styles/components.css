@@ -471,6 +471,17 @@
   transform: translateX(14px);
 }
 
+/* dotyková obrazovka: posuvník a přepínač trefí prst i kolem (cíl ~40 px na výšku) */
+@media (pointer: coarse) {
+  .bl-slider {
+    height: 36px;
+  }
+
+  .bl-switch {
+    min-height: 40px;
+  }
+}
+
 .bl-select {
   min-height: 34px;
   padding: 0 32px 0 12px;

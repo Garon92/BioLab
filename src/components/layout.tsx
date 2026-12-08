@@ -76,6 +76,7 @@ export function Section({
   intro,
   id,
   navTitle,
+  hideTitle,
   children,
 }: {
   title: string;
@@ -86,6 +87,8 @@ export function Section({
   id?: string;
   /** kratší název do obsahu v postranním panelu (výchozí = title) */
   navTitle?: string;
+  /** nadpis jen pro čtečku a obsah kapitoly – když oddíl otevírá obrázek s vlastním názvem */
+  hideTitle?: boolean;
   children?: ReactNode;
 }) {
   const chapterId = useContext(ChapterIdContext);
@@ -115,13 +118,19 @@ export function Section({
 
   return (
     <section className="bl-section" id={domId} data-section={baseId} ref={ref}>
-      <div className="bl-section__head">
-        {kicker && <p className="bl-section__kicker">{kicker}</p>}
-        <h2 ref={headingRef} tabIndex={-1}>
+      {hideTitle ? (
+        <h2 ref={headingRef} tabIndex={-1} className="visually-hidden">
           {title}
         </h2>
-        {intro && <p className="bl-lead">{intro}</p>}
-      </div>
+      ) : (
+        <div className="bl-section__head">
+          {kicker && <p className="bl-section__kicker">{kicker}</p>}
+          <h2 ref={headingRef} tabIndex={-1}>
+            {title}
+          </h2>
+          {intro && <p className="bl-lead">{intro}</p>}
+        </div>
+      )}
       {children}
     </section>
   );

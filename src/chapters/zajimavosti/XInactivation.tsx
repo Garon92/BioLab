@@ -29,6 +29,26 @@ const STEPS = [
   },
 ];
 
+/** Kocour XY má jediný X – stejné kroky, ale bez umlčování a bez mozaiky. */
+const STEPS_XY = [
+  {
+    title: 'Raný zárodek: jen jeden X',
+    text: 'Kocour XY dostal jediný chromozom X, a to od matky. Druhý pohlavní chromozom je Y.',
+  },
+  {
+    title: 'Není co umlčet',
+    text: 'Buňky samic teď umlčují jeden ze dvou X. Kocour má X jen jeden a ten zůstane aktivní ve všech buňkách.',
+  },
+  {
+    title: 'Všechny buňky stejné',
+    text: 'Při každém dělení dostanou obě dceřiné buňky tentýž aktivní X. Skvrny jiné barvy proto nevzniknou.',
+  },
+  {
+    title: 'Srst jedné barvy',
+    text: 'Kocour XY je celý oranžový, nebo celý černý – podle alely na X od matky. Želvovinový může být jen se dvěma X, třeba XXY.',
+  },
+];
+
 const VARS = ['--origin-mom', '--origin-dad', '--origin-mgf', '--origin-mgf-ink', '--surface-3', '--line-strong', '--ink-2', '--surface', '--ink'] as const;
 
 function catMask(cols: number, rows: number): (c: number, r: number) => boolean {
@@ -264,16 +284,24 @@ export function XInactivation() {
           ) : (
             <Switch id="xi-carrier" label="Matčin X nese alelu hemofilie" checked={carrier} onChange={setCarrier} />
           )}
-          <Slider
-            id="xi-cells"
-            label="Buněk v zárodku při umlčení"
-            min={2}
-            max={6}
-            value={exp}
-            onChange={setExp}
-            format={(v) => `${2 ** v}\u00a0${plural(2 ** v, 'buňka', 'buňky', 'buněk')}`}
-            hint={single ? 'u kocoura XY se nic neumlčuje' : 'u člověka se odhaduje jen asi 6–16 buněk'}
-          />
+          {single ? (
+            // kocour XY nemá co umlčet – místo posuvníku, který by nic neměnil, jen vysvětlení
+            <div className="bl-field" style={{ minWidth: 180, flex: '1 1 200px' }}>
+              <span className="bl-field__label">Buněk v zárodku při umlčení</span>
+              <span className="bl-field__hint">Kocour XY má jen jeden X, v zárodku se nic neumlčuje – na počtu buněk tu nezáleží.</span>
+            </div>
+          ) : (
+            <Slider
+              id="xi-cells"
+              label="Buněk v zárodku při umlčení"
+              min={2}
+              max={6}
+              value={exp}
+              onChange={setExp}
+              format={(v) => `${2 ** v}\u00a0${plural(2 ** v, 'buňka', 'buňky', 'buněk')}`}
+              hint="u člověka se odhaduje jen asi 6–16 buněk"
+            />
+          )}
         </>
       }
     >
@@ -281,7 +309,7 @@ export function XInactivation() {
         <div className={s.xiGrid}>
           <div className={s.xiPanel}>
             <span className={s.panelLabel}>Zárodek{single ? '' : ` · ${n} ${plural(n, 'buňka', 'buňky', 'buněk')}`}</span>
-            <svg viewBox="0 0 200 200" width="100%" style={{ maxWidth: 260 }} role="img" aria-label={`Zárodek, ${n}\u00a0${plural(n, 'buňka', 'buňky', 'buněk')}, krok: ${STEPS[step].title}`}>
+            <svg viewBox="0 0 200 200" width="100%" style={{ maxWidth: 260 }} role="img" aria-label={`Zárodek, ${n}\u00a0${plural(n, 'buňka', 'buňky', 'buněk')}, krok: ${(single ? STEPS_XY : STEPS)[step].title}`}>
               <circle cx={100} cy={100} r={R + 10} strokeWidth={1.5} style={{ fill: 'var(--surface-2)', stroke: 'var(--line-strong)' }} />
               {mosaic.embryo.map((p, i) => {
                 const cx = 100 + p.x * R * 0.98;
@@ -369,7 +397,7 @@ export function XInactivation() {
         <p className={s.statLine} aria-live="polite">
           {statText}
         </p>
-        <StepPlayer stepper={stepper} steps={STEPS} />
+        <StepPlayer stepper={stepper} steps={single ? STEPS_XY : STEPS} />
       </div>
     </Figure>
   );

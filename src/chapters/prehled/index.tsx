@@ -10,25 +10,27 @@ import s from './sections.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="prehled">
-      <CycleMap />
+      <Section title="Koloběh dědičnosti" hideTitle>
+        <CycleMap />
 
-      <div className={s.heroNotes}>
-        <Callout kind="pointa" title="Napůl a zase celé">
-          <p>
-            V každé generaci se počet chromozomů nejdřív rozpůlí: v&nbsp;meióze ze 46 zbude 23. Při oplození se spojí dvě
-            poloviny od dvou lidí a je zase 46. Počet chromozomů tak zůstává stejný – a přitom je každé dítě nová
-            kombinace.
-          </p>
-        </Callout>
-        <Callout kind="zjednoduseni" title="Co mapa nekreslí">
-          <p>
-            Sledujeme jen jeden z&nbsp;23&nbsp;párů a chromozomy kreslíme jako tyčinky. Vynecháváme, že se před každým
-            dělením nejdřív zkopírují na dvě <Term id="chromatida">sesterské chromatidy</Term>. Crossing-over kreslíme jako
-            jednu výměnu; ve skutečnosti nese každá spermie kolem {formatInt(FACTS.crossoversMale.value)} takových výměn
-            a každé vajíčko kolem {formatInt(FACTS.crossoversFemale.value)}. A meióza vajíčka se dokončí až při oplození.
-          </p>
-        </Callout>
-      </div>
+        <div className={s.heroNotes}>
+          <Callout kind="pointa" title="Napůl a zase celé">
+            <p>
+              V každé generaci se počet chromozomů nejdřív rozpůlí: v&nbsp;meióze ze 46 zbude 23. Při oplození se spojí dvě
+              poloviny od dvou lidí a je zase 46. Počet chromozomů tak zůstává stejný – a přitom je každé dítě nová
+              kombinace.
+            </p>
+          </Callout>
+          <Callout kind="zjednoduseni" title="Co mapa nekreslí">
+            <p>
+              Sledujeme jen jeden z&nbsp;23&nbsp;párů a chromozomy kreslíme jako tyčinky. Vynecháváme, že se před každým
+              dělením nejdřív zkopírují na dvě <Term id="chromatida">sesterské chromatidy</Term>. Crossing-over kreslíme jako
+              jednu výměnu; ve skutečnosti nese každá spermie kolem {formatInt(FACTS.crossoversMale.value)} takových výměn
+              a každé vajíčko kolem {formatInt(FACTS.crossoversFemale.value)}. A meióza vajíčka se dokončí až při oplození.
+            </p>
+          </Callout>
+        </div>
+      </Section>
 
       <Section title="Čtyři hlavní myšlenky" kicker="Kdyby sis měl zapamatovat jen tohle">
         <Ideas />

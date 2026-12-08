@@ -20,6 +20,11 @@ describe('nbsp – česká typografie', () => {
     expect(nbsp('60–70 mutací')).toBe(`60–${WJ}70${NB}mutací`);
     expect(nbsp('krátce – a pak')).toBe(`krátce${NB}– a${NB}pak`);
   });
+  it('poměry a řadové číslovky drží pohromadě', () => {
+    expect(nbsp('štěpí se 9 : 3 : 3 : 1')).toBe(`štěpí se 9${NB}:${NB}3${NB}:${NB}3${NB}:${NB}1`);
+    expect(nbsp('od 3. kroku')).toBe(`od 3.${NB}kroku`);
+    expect(nbsp('28. 10. 2026')).toBe('28. 10. 2026');
+  });
   it('opakované použití už nic nezmění', () => {
     const once = nbsp('Asi v 1 % gamet a 60–70 nových mutací – zhruba 20 000 genů.');
     expect(nbsp(once)).toBe(once);

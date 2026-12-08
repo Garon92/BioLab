@@ -97,7 +97,7 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     part: 'funkce',
     title: 'Od genu k bílkovině',
     lead: 'Gen je recept. Buňka si ho přepíše do mRNA, ribozom ho čte po trojicích a skládá bílkovinu. Teprve bílkoviny dělají z genů vlastnosti.',
-    summary: 'Transkripce, translace a genetický kód.',
+    summary: 'Jak se podle genu vyrobí bílkovina: přepis, překlad a genetický kód.',
     load: () => import('../chapters/bilkoviny'),
   },
   {
@@ -106,7 +106,7 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     part: 'gamety',
     title: 'Mitóza a meióza',
     lead: 'Buňky se dělí dvěma způsoby. Mitóza vyrábí skoro přesné kopie pro růst a obnovu těla, meióza vyrábí spermie a vajíčka – s polovičním počtem chromozomů a pokaždé jinou kombinací.',
-    summary: 'Dva typy buněčného dělení vedle sebe.',
+    summary: 'Mitóza a meióza vedle sebe: co mají společné a v čem se liší.',
     load: () => import('../chapters/mitoza-meioza'),
   },
   {
@@ -115,7 +115,7 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     part: 'gamety',
     title: 'Meióza krok za krokem',
     lead: 'Tady vzniká rozmanitost. Chromozomy od mámy a od táty se spárují, vymění si kusy a náhodně se rozejdou. Vyzkoušej si to a uvidíš, kolik různých gamet z toho vyjde.',
-    summary: 'Crossing-over a náhodné rozdělení chromozomů, interaktivně.',
+    summary: 'Meióza v deseti krocích: crossing-over a náhodné rozdělení chromozomů.',
     load: () => import('../chapters/meioza'),
   },
   {
@@ -205,7 +205,7 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     part: 'navic',
     title: 'Slovníček pojmů',
     lead: 'Všechny odborné pojmy z této aplikace na jednom místě, s odkazy do kapitol, kde se o nich dozvíš víc.',
-    summary: 'Vyhledávání v pojmech.',
+    summary: 'Všechny odborné pojmy na jednom místě – s vyhledáváním a odkazy do kapitol.',
     load: () => import('../chapters/slovnicek'),
   },
 ];

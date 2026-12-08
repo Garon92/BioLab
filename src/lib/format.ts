@@ -69,8 +69,9 @@ export function formatMb(mb: number): string {
 
 /**
  * Česká typografie v hotovém textu: nezlomitelné mezery uvnitř čísel („20 000“), mezi číslem
- * a slovem či jednotkou („25 %“, „2 nm“, „46 chromozomů“), za jednopísmennými předložkami
- * a spojkami („v jádře“) a před pomlčkou uprostřed věty. Rozsah „60–70“ se nerozdělí za pomlčkou.
+ * a slovem či jednotkou („25 %“, „2 nm“, „46 chromozomů“), v poměrech („3 : 1“), za řadovou
+ * číslovkou („3. kroku“), za jednopísmennými předložkami a spojkami („v jádře“) a před pomlčkou
+ * uprostřed věty. Rozsah „60–70“ se nerozdělí za pomlčkou.
  * Opakované volání nic dalšího nezmění.
  */
 export function nbsp(text: string): string {
@@ -81,6 +82,9 @@ export function nbsp(text: string): string {
     .replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NB}`)
     .replace(/(\d) (?=[%\p{L}])/gu, `$1${NB}`)
     .replace(/(\d)–(?=\d)/g, `$1–${WJ}`)
+    // poměry („3 : 1“, „9 : 3 : 3 : 1“) a řadové číslovky („3. kroku“) se nerozdělí
+    .replace(/(\d) : (?=\d)/g, `$1${NB}:${NB}`)
+    .replace(/(\d\.) (?=\p{Ll})/gu, `$1${NB}`)
     .replace(/ – /g, `${NB}– `)
     .replace(prepositions, `$1$2${NB}`)
     // druhý průchod pro dvě předložky za sebou („a i k tomu“)

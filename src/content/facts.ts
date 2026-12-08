@@ -52,7 +52,7 @@ export const FACTS = {
   crossoversFemale: fact(42, 'asi 42 crossing-overů', 'na autozomech jednoho vajíčka (Kong a kol. 2002: 42,8; Campbell a kol. 2015: 41,6); s chromozomem X asi o 2 víc'),
   crossoversMale: fact(26, 'asi 26 crossing-overů', 'na autozomech jedné spermie (Kong a kol. 2002: 25,9; Campbell a kol. 2015: 26,6)'),
   eggDiameterUm: fact(110, 'asi 0,1 mm (100–120 µm)', 'lidský oocyt bez obalu'),
-  spermLengthUm: fact(55, 'asi 50–60 µm (hlavička ~5 µm)', 'lidská spermie'),
+  spermLengthUm: fact(55, 'asi 50–60 µm (hlavička asi 5 µm)', 'lidská spermie'),
   spermatogenesisDays: fact(70, 'zhruba 64–74 dní', 'Heller a Clermont 1963/1964; novější odhady ~70 dní'),
   oocytesFetalPeak: fact(7e6, 'asi 6–7 milionů', 'kolem 20. týdne nitroděložního vývoje'),
   oocytesAtBirth: fact(1.5e6, 'asi 1–2 miliony', 'při narození'),
