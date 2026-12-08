@@ -30,6 +30,7 @@ export type ChapterId =
   | 'puvod-mutaci'
   | 'zajimavosti'
   | 'zapinani-genu'
+  | 'populace'
   | 'slovnicek';
 
 export interface ChapterMeta {
@@ -43,9 +44,11 @@ export interface ChapterMeta {
   /** jedna věta pro přehled a rozcestníky */
   summary: string;
   load: () => Promise<{ default: ComponentType }>;
+  /** rozpracovaná kapitola: vidět jen ve vývojovém režimu (npm run dev), na webu se neukáže */
+  draft?: boolean;
 }
 
-export const CHAPTERS: readonly ChapterMeta[] = [
+const ALL_CHAPTERS: readonly ChapterMeta[] = [
   {
     id: 'prehled',
     number: null,
@@ -200,6 +203,16 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     load: () => import('../chapters/zapinani-genu'),
   },
   {
+    id: 'populace',
+    number: 17,
+    part: 'navic',
+    title: 'Jak se alely šíří populací',
+    lead: 'Proč se recesivní nemoc drží v populaci, i když nemocní mají méně dětí? Jak se rozšířilo trávení mléka? Podívej se, jak se četnost alel mění náhodou i výběrem, a spočítej, kolik lidí je přenašečem.',
+    summary: 'Genetický drift, přirozený výběr a kolik je v populaci přenašečů.',
+    load: () => import('../chapters/populace'),
+    draft: true,
+  },
+  {
     id: 'slovnicek',
     number: null,
     part: 'navic',
@@ -209,6 +222,9 @@ export const CHAPTERS: readonly ChapterMeta[] = [
     load: () => import('../chapters/slovnicek'),
   },
 ];
+
+/** Kapitoly v pořadí čtení; rozpracované (draft) jen ve vývojovém režimu. */
+export const CHAPTERS: readonly ChapterMeta[] = ALL_CHAPTERS.filter((c) => !c.draft || import.meta.env.DEV);
 
 export const DEFAULT_CHAPTER: ChapterId = 'prehled';
 
