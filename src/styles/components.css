@@ -1107,6 +1107,15 @@ button.bl-seq__base {
   color: var(--ink-3);
 }
 
+/* iPhone při klepnutí do pole s písmem pod 16 px přiblíží celou stránku (a už ji nevrátí);
+   na dotykových displejích mají proto pole pro psaní a výběr 16 px */
+@media (pointer: coarse) {
+  .bl-gsearch__input,
+  .bl-select {
+    font-size: 16px;
+  }
+}
+
 /* ───────── Tisk ───────── */
 
 @media print {

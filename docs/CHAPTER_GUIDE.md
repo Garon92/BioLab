@@ -183,6 +183,8 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   `@media (hover: hover)`. Na dotykovém displeji `:hover` po klepnutí ulpí, dokud uživatel neklepne
   jinam: písmeno ve slovníčku pak svítilo vedle aktuálního. Odezvu na klepnutí dává `:active`
   a vlastní vybraný stav. Šedé zvýraznění řádku při čtení tabulky obalovat nemusíš.
+- Pole pro psaní a výběr (`input`, `select`) mají na dotykových displejích (`@media (pointer: coarse)`)
+  písmo aspoň 16 px. S menším iPhone při klepnutí do pole přiblíží celou stránku.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.
 
