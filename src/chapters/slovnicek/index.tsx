@@ -208,10 +208,15 @@ export default function Chapter() {
               className={s.search}
               placeholder="Hledej pojem, např. meioza"
               autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect="off"
               spellCheck={false}
+              enterKeyHint="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
+                // výsledky už jsou vidět: na dotykovém displeji Enter jen schová klávesnici
+                if (e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches) e.currentTarget.blur();
                 if (e.key === 'Escape' && query) {
                   e.preventDefault();
                   setQuery('');

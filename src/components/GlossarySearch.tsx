@@ -32,6 +32,12 @@ export function GlossarySearch({ onNavigate }: { onNavigate?: () => void }) {
           placeholder="Hledat pojem…"
           aria-label="Hledat pojem ve slovníčku"
           aria-controls={id}
+          // klávesnice telefonu: odborné slovo neopravovat ani nezvětšovat, klávesa Enter = „Hledat“
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
@@ -39,6 +45,8 @@ export function GlossarySearch({ onNavigate }: { onNavigate?: () => void }) {
               e.stopPropagation();
               setQuery('');
             }
+            // výsledky už jsou vidět: na dotykovém displeji Enter jen schová klávesnici, ať je nezakrývá
+            if (e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches) e.currentTarget.blur();
           }}
         />
       </label>
