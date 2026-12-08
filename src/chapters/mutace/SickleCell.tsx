@@ -178,6 +178,14 @@ function Vessel({ jam, W }: { jam: boolean; W: number }) {
   );
 }
 
+/** Co se děje s krvinkou: normální hemoglobin, HbS s kyslíkem a HbS bez kyslíku. */
+const STORIES = {
+  normal: 'Normální hemoglobin zůstává rozpuštěný i bez kyslíku. Krvinka je pružný disk a protáhne se i kapilárou užší, než je sama.',
+  oxy: 'S kyslíkem se HbS chová skoro normálně: molekuly plavou volně a krvinka si drží tvar disku.',
+  deoxy:
+    'Bez kyslíku se molekuly HbS slepí – valin na pozici 6 zapadne do sousední molekuly – a vzniknou dlouhá vlákna. Ta krvinku natáhnou do srpku. Srpkovitá krvinka je tuhá, ucpává drobné cévy a rozpadne se za 10–20 dní místo asi 120.',
+} as const;
+
 export function SickleCell() {
   const reduce = useReducedMotionPref();
   const [wrapRef, size] = useElementSize<HTMLDivElement>();
@@ -196,12 +204,7 @@ export function SickleCell() {
   const lens = narrow ? { x: 180, y: 140, r: 112 } : { x: 170, y: 148, r: 116 };
   const cell = narrow ? { x: 180, y: 400, r: 76 } : { x: 560, y: 146, r: 86 };
 
-  const story =
-    hb === 'A'
-      ? 'Normální hemoglobin zůstává rozpuštěný i bez kyslíku. Krvinka je pružný disk a protáhne se i kapilárou užší, než je sama.'
-      : o2 === 'hi'
-        ? 'S kyslíkem se HbS chová skoro normálně: molekuly plavou volně a krvinka si drží tvar disku.'
-        : 'Bez kyslíku se molekuly HbS slepí – valin na pozici 6 zapadne do sousední molekuly – a vzniknou dlouhá vlákna. Ta krvinku natáhnou do srpku. Srpkovitá krvinka je tuhá, ucpává drobné cévy a rozpadne se za 10–20 dní místo asi 120.';
+  const storyKey: keyof typeof STORIES = hb === 'A' ? 'normal' : o2 === 'hi' ? 'oxy' : 'deoxy';
 
   return (
     <Figure
@@ -250,7 +253,7 @@ export function SickleCell() {
       caption="HbS tu znamená krvinku člověka se dvěma kopiemi HbS. Molekuly i krvinka jsou schematické a nejsou ve stejném měřítku – skutečná vlákna HbS jsou svazky 14 vláken."
     >
       <div className="bl-stack" ref={wrapRef}>
-        <svg viewBox={`0 0 ${W} ${H}`} width="100%" className={s.clipSvg} role="img" aria-label={story}>
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" className={s.clipSvg} role="img" aria-label={STORIES[storyKey]}>
           <defs>
             <clipPath id="sickle-lens">
               <circle cx={lens.x} cy={lens.y} r={lens.r} />
@@ -299,9 +302,17 @@ export function SickleCell() {
             {sticky ? 'srpkovitá krvinka: tuhá' : 'krvinka: pružný disk'}
           </text>
         </svg>
-        <p className={s.storyLine} aria-live="polite">
-          {story}
-        </p>
+        {/* všechny texty na sobě: místo má výšku nejdelšího, takže přepínače pod obrázkem neuskakují */}
+        <div className={s.storyBox}>
+          {Object.entries(STORIES).map(([k, t]) => (
+            <p key={k} className={s.storyLine} data-ghost aria-hidden="true">
+              {t}
+            </p>
+          ))}
+          <p className={s.storyLine} aria-live="polite">
+            {STORIES[storyKey]}
+          </p>
+        </div>
         <div className={s.vesselBox}>
           <span className={s.vesselTitle}>V tenké cévě</span>
           <Vessel jam={sticky} W={narrow ? 360 : 760} />
