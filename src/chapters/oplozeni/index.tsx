@@ -1,6 +1,7 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatPercent } from '@/lib/format';
+import { CHECK } from './check';
 import { BabySimulator } from './BabySimulator';
 import { FertilizationPlayer } from './FertilizationPlayer';
 import { InheritancePaths } from './InheritancePaths';
@@ -198,6 +199,9 @@ export default function Chapter() {
           <ChapterLink to="dominance">Dominance a recesivita – které alely z nové kombinace se projeví</ChapterLink>
           <ChapterLink to="zajimavosti">Zvláštní případy dědičnosti – mtDNA, Y, dvojčata a příbuznost</ChapterLink>
         </nav>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

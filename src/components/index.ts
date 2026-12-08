@@ -11,3 +11,4 @@ export { BarChart, Histogram, type BarDatum } from './BarChart';
 export { ChromosomeGlyph, ORIGIN_COLOR, ORIGIN_LABEL, originColor, type Locus, type ChromosomeGlyphProps } from './ChromosomeGlyph';
 export { CellShape } from './Cell';
 export { Icon, type IconName } from './Icon';
+export { SelfCheck, type CheckQuestion } from './SelfCheck';

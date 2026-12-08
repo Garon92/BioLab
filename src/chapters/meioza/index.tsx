@@ -1,6 +1,7 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Stat, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Stat, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
+import { CHECK } from './check';
 import { MeiosisLab } from './MeiosisLab';
 import { GameteFactory } from './GameteFactory';
 import { HumanGametes } from './HumanGametes';
@@ -143,6 +144,9 @@ export default function Chapter() {
             <ChapterLink to="krizeni" />
           </p>
         </Prose>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );

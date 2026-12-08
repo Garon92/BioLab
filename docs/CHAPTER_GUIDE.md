@@ -187,6 +187,9 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
   – kreslí `<g>` do tvého `<svg>`; `chromatids` = 1 nebo 2 chromatidy (pole úseků s původem);
   `loci` = `{ pos, alleles: [alela na chromatidě 1, alela na chromatidě 2] }`.
 - `CellShape({ cx, cy, rx, ry, nucleus?, spindle?: 'vertical'|'horizontal', label?, dashed? })`
+- `SelfCheck({ questions: { q, options, correct, explain }[] })` – „Ověř si“ na konci kapitoly: tři otázky
+  v `src/chapters/<id>/check.ts`, v oddílu `<Section title="Ověř si" kicker="Tři otázky na závěr">` za Shrnutím.
+  Špatné možnosti mají být běžné omyly, vysvětlení platí pro správnou i špatnou odpověď.
 - `Icon({ name })` – play, pause, next, prev, restart, shuffle, dice, plus, minus, check, close,
   menu, info, warning, bulb, spark, approx, flask, sun, moon, monitor, eye, eyeOff, search,
   arrowRight, arrowLeft, arrowUp, arrowDown, chevronRight, chevronDown

@@ -1,5 +1,6 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
 import { FACTS } from '@/content/facts';
+import { CHECK } from './check';
 import { LineageTree } from './LineageTree';
 import { DeNovoAge } from './DeNovoAge';
 import { NondisjunctionLab } from './NondisjunctionLab';
@@ -160,6 +161,9 @@ export default function Chapter() {
           <ChapterLink to="mutace">Typy mutací – co změna udělá s bílkovinou</ChapterLink>
           <ChapterLink to="gamety">Spermie a vajíčko – proč vajíčko čeká desítky let</ChapterLink>
         </nav>
+      </Section>
+      <Section title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
   );
