@@ -210,7 +210,6 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     lead: 'Proč se recesivní nemoc drží v populaci, i když nemocní mají méně dětí? Jak se rozšířilo trávení mléka? Podívej se, jak se četnost alel mění náhodou i výběrem, a spočítej, kolik lidí je přenašečem.',
     summary: 'Genetický drift, přirozený výběr a kolik je v populaci přenašečů.',
     load: () => import('../chapters/populace'),
-    draft: true,
   },
   {
     id: 'slovnicek',

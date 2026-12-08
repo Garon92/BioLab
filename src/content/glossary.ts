@@ -1211,6 +1211,43 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Rozhovor s lékařem genetikem před genetickým testem i po něm: co test umí, co výsledek znamená pro tebe a pro příbuzné a jaké máš možnosti.',
     chapter: 'zapinani-genu',
   },
+
+  // ── populační genetika ──
+  {
+    id: 'alelova-frekvence',
+    term: 'Četnost alely (alelová frekvence)',
+    short: 'Jaká část všech kopií genu v populaci je určitá alela. Když má alelu a 2 % kopií, je její četnost 0,02.',
+    chapter: 'populace',
+    aliases: ['alelová frekvence', 'frekvence alely'],
+  },
+  {
+    id: 'geneticky-drift',
+    term: 'Genetický drift',
+    short: 'Náhodné kolísání četnosti alel z generace na generaci. V malé populaci je silné: alela může zmizet, nebo převládnout, i když nemá žádnou výhodu.',
+    chapter: 'populace',
+    aliases: ['drift'],
+  },
+  {
+    id: 'prirozeny-vyber',
+    term: 'Přirozený výběr',
+    short: 'Alela, jejíž nositelé mají v průměru víc přeživších dětí, se v populaci z generace na generaci šíří.',
+    chapter: 'populace',
+    aliases: ['selekce', 'evoluce'],
+  },
+  {
+    id: 'hardy-weinberg',
+    term: 'Hardyho–Weinbergova rovnováha',
+    short: 'Ve velké populaci s náhodným pářením a bez výběru jsou podíly genotypů p², 2pq a q². Podle toho se z výskytu recesivní nemoci dá spočítat, kolik lidí je přenašečem.',
+    chapter: 'populace',
+    aliases: ['Hardy–Weinberg', 'HWE'],
+  },
+  {
+    id: 'heterozygotni-vyhoda',
+    term: 'Výhoda heterozygota',
+    short: 'Když má přenašeč (heterozygot) výhodu proti oběma homozygotům, drží se v populaci obě alely. Příkladem je alela HbS a malárie.',
+    chapter: 'populace',
+    aliases: ['heterozygotní výhoda', 'vyvážený polymorfismus'],
+  },
 ];
 
 /** Slovníček s českou typografií (nezlomitelné mezery v číslech a za předložkami). */

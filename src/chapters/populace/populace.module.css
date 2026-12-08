@@ -80,6 +80,43 @@
   }
 }
 
+.hwLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .hwLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.people {
+  display: block;
+}
+
+.person {
+  fill: var(--surface-3);
+}
+
+.personCarrier {
+  fill: var(--accent);
+}
+
+.hwStats {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.hwRatio {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
 .summaryList {
   display: grid;
   gap: var(--sp-2);
