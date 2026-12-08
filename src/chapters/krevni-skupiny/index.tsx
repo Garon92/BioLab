@@ -27,7 +27,7 @@ export default function Chapter() {
         <DonorMatrix />
         <Callout kind="zajimavost" title="Jaké skupiny mají lidé v Česku">
           <p>
-            Nejčastější je skupina A, o málo méně lidí má 0, výrazně méně B a nejméně AB. Rh negativních je u nás asi 15 až 20 % lidí.
+            Nejčastější je skupina A, za ní 0, méně lidí má B a nejméně AB. Rh negativních je u nás asi 15 až 20 % lidí.
             Krev 0− je proto poměrně vzácná, a přitom pro nemocnice cenná: krvinky 0− může dostat i zraněný, jehož skupinu ještě
             neznají.
           </p>

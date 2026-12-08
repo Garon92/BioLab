@@ -417,6 +417,10 @@ function DamageCounter() {
   const ref = useRef<HTMLParagraphElement>(null);
   const inView = useInView(ref);
   useInterval(() => setNow(Date.now()), inView ? 1000 : null);
+  // po návratu na obrazovku ukaž čas hned, ne až po prvním tiknutí
+  useEffect(() => {
+    if (inView) setNow(Date.now());
+  }, [inView]);
   const sec = (now - start.current) / 1000;
   const lo = Math.floor((sec * 10000) / 86400);
   const hi = Math.floor((sec * 100000) / 86400);

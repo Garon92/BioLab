@@ -16,10 +16,10 @@ export const CHECK: readonly CheckQuestion[] = [
       'Kodominance znamená, že se projeví obě alely vedle sebe. U neúplné dominance je naopak výsledek někde mezi oběma homozygoty.',
   },
   {
-    q: 'Huntingtonova nemoc je dominantní. Co z toho plyne?',
+    q: 'Huntingtonova choroba je dominantní. Co z toho plyne?',
     options: ['Stačí jedna kopie změněné alely a nemoc se projeví', 'Je to velmi častá nemoc', 'Postihuje jen muže'],
     correct: 0,
     explain:
-      'Dominantní alela se projeví i v jedné kopii – tady proto, že pozměněná bílkovina buňkám škodí. S častostí to nesouvisí: Huntingtonova nemoc je vzácná.',
+      'Dominantní alela se projeví i v jedné kopii – tady proto, že pozměněná bílkovina buňkám škodí. S častostí to nesouvisí: Huntingtonova choroba je vzácná.',
   },
 ];

@@ -73,7 +73,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Dominantní neznamená častá" kicker="Časté omyly">
+      <Section title="Co dominance neříká" kicker="Časté omyly">
         <Prose>
           <p>
             Slova dominantní a recesivní svádějí k představě, že dominantní alela „vyhrává“ a časem vytlačí tu druhou. Tak to

@@ -179,7 +179,8 @@ export function LineageFamily() {
     const rootP = BY_ID[root!];
     const stop = (
       <>
-        (značka <span className={s.inlineStop} aria-hidden="true" />)
+        (značka <span className={s.inlineStop} aria-hidden="true" />
+        <span className="visually-hidden">kolečko s vodorovnou čárou</span>)
       </>
     );
     if (rootP.sex === 'M') {
