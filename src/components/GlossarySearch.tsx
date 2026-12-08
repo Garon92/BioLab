@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from 'react';
 import { GLOSSARY } from '@/content/glossary';
 import { getChapter, type ChapterId } from '@/content/chapters';
 // stejné hledání jako na stránce slovníčku (bez diakritiky, české tvary slov, pořadí podle shody v názvu)
-import { correctTypos, queryTokens, rankByMatch } from '@/chapters/slovnicek/search';
+import { correctTypos, rankByMatch, searchTokens } from '@/chapters/slovnicek/search';
 import { handGlossaryQuery } from '@/lib/glossaryHandoff';
 import { Icon } from './Icon';
 
@@ -18,7 +18,7 @@ export function GlossarySearch({ onNavigate }: { onNavigate?: () => void }) {
   const active = query.trim().length >= 2;
   // překlep („chromozon“): když dotaz nic nenajde, hledá se nejbližší slovo z názvů pojmů
   const fix = useMemo(() => (active ? correctTypos(GLOSSARY, query) : null), [active, query]);
-  const tokens = useMemo(() => fix?.tokens ?? queryTokens(query), [fix, query]);
+  const tokens = useMemo(() => fix?.tokens ?? searchTokens(GLOSSARY, query), [fix, query]);
   const ranked = useMemo(() => (active ? rankByMatch(GLOSSARY, tokens) : []), [active, tokens]);
   const results = ranked.slice(0, MAX_RESULTS);
 

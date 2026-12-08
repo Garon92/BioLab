@@ -5,7 +5,7 @@ import { GLOSSARY, type GlossaryEntry } from '@/content/glossary';
 import { PARTS, getChapter, type ChapterId, type PartId } from '@/content/chapters';
 import { countLabel, formatInt, plural } from '@/lib/format';
 import { useReducedMotionPref } from '@/lib/hooks';
-import { correctTypos, groupByLetter, matches, queryTokens, rankByMatch, shownAliases, splitHighlights } from './search';
+import { correctTypos, groupByLetter, matches, rankByMatch, searchTokens, shownAliases, splitHighlights } from './search';
 import s from './slovnicek.module.css';
 
 type PartFilter = PartId | 'all';
@@ -58,7 +58,7 @@ export default function Chapter() {
 
   // překlep („chromozon“): když dotaz nic nenajde, hledá se nejbližší slovo z názvů pojmů
   const fix = useMemo(() => correctTypos(GLOSSARY, query), [query]);
-  const tokens = useMemo(() => fix?.tokens ?? queryTokens(query), [fix, query]);
+  const tokens = useMemo(() => fix?.tokens ?? searchTokens(GLOSSARY, query), [fix, query]);
   const searching = tokens.length > 0;
   const matching = useMemo(() => GLOSSARY.filter((e) => matches(e, tokens)), [tokens]);
   const visible = useMemo(() => (part === 'all' ? matching : matching.filter((e) => partOf(e) === part)), [matching, part]);

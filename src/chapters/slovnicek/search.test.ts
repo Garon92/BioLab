@@ -12,6 +12,7 @@ import {
   matches,
   queryTokens,
   rankByMatch,
+  searchTokens,
   shownAliases,
   splitHighlights,
   stem,
@@ -204,6 +205,18 @@ describe('překlepy a slova se stejným významem', () => {
     expect(ids(queryTokens('dedicnost'))[0]).toBe('dedicnost');
     expect(ids(queryTokens('znak')).length).toBeGreaterThan(0);
     expect(ids(queryTokens('lecba'))).toContain('crispr');
+  });
+
+  it('otázka celou větou hledá podle slov, na kterých záleží („proč mám modré oči“)', () => {
+    expect(ids(searchTokens(GLOSSARY, 'proč mám modré oči'))[0]).toBe('barva-oci');
+    expect(ids(searchTokens(GLOSSARY, 'jak se dědí barva očí'))).toContain('barva-oci');
+    expect(ids(searchTokens(GLOSSARY, 'po kom mám krevní skupinu'))[0]).toBe('krevni-skupina');
+    expect(ids(searchTokens(GLOSSARY, 'kolik máme chromozomů')).length).toBeGreaterThan(0);
+    // dotaz, který celý něco najde, zůstane celý; dotaz jen ze slov otázky se nezahodí
+    expect(searchTokens(GLOSSARY, 'meioza 23')).toEqual(['meioza', '23']);
+    expect(searchTokens(GLOSSARY, 'co je')).toEqual(['co', 'je']);
+    // překlep se opravuje jen ve slovech, na kterých záleží
+    expect(correctTypos(GLOSSARY, 'proč mám chromozon')?.shown.toLowerCase()).toBe('chromozom');
   });
 
   it('krevní skupina podle toho, jak se jí říká („0 negativní“, „Rh pozitivní“)', () => {

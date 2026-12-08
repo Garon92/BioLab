@@ -157,9 +157,9 @@ const ENTRIES: GlossaryEntry[] = [
   {
     id: 'pohlavni-chromozomy',
     term: 'Pohlavní chromozomy',
-    short: 'Chromozomy X a Y. Ženy mají obvykle XX, muži XY.',
+    short: 'Chromozomy X a Y. Ženy mají obvykle XX, muži XY. Jestli bude dítě kluk, nebo holka, rozhodne spermie: nese buď X, nebo Y.',
     chapter: 'chromozomy',
-    aliases: ['chromozom X', 'chromozom Y'],
+    aliases: ['chromozom X', 'chromozom Y', 'pohlaví dítěte', 'chlapec nebo dívka'],
   },
   {
     id: 'karyotyp',
@@ -480,6 +480,14 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'Polygenní vlastnost',
     short: 'Vlastnost ovlivněná mnoha geny a prostředím, například výška nebo barva očí. Nedá se popsat jedním Punnettovým čtvercem.',
     chapter: 'dominance',
+  },
+  {
+    id: 'barva-oci',
+    term: 'Barva očí',
+    short: 'Ovlivňuje ji víc genů, nejvíc oblast genů OCA2 a HERC2 na chromozomu 15. Modré oči nemají modrý pigment – v duhovce je málo hnědého melaninu a světlo se v ní rozptyluje.',
+    more: 'Protože genů je víc, školní pravidlo „hnědá dominuje nad modrou“ platí jen zhruba: dva hnědoocí rodiče mohou mít modrooké dítě a výjimečně i dva modroocí hnědooké. Děti se světlou pletí se často rodí s modrošedýma očima, které během prvních let ztmavnou.',
+    chapter: 'dominance',
+    aliases: ['modré oči', 'hnědé oči', 'zelené oči', 'duhovka', 'OCA2', 'HERC2'],
   },
   {
     id: 'zrzave-vlasy',

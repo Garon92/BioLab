@@ -38,6 +38,33 @@ export function queryTokens(query: string): string[] {
 }
 
 /**
+ * Slova otázky, která sama nic nehledají: „jak se dědí barva očí“, „po kom mám krevní skupinu“.
+ * Patří sem i obecné „dědí, dědičný“ – o dědičnosti je tu všechno.
+ */
+const QUESTION_WORDS = new Set(
+  ('a i k o s u v z ze ve ke se si na do od po za pro pri pred pod nad bez mezi nebo ani ale je jsou jsem byt bude by ' +
+    'jak jaky jaka jake jakou co proc kdy kde kdo kom koho cim kolik ktery ktera ktere kterou mam mame mas ma maji mit ' +
+    'muj moje me mi to ten ta ty tak uz jen tedy muze muzu mohu lze jestli zda li ' +
+    'dedi dedit zdedi zdedit zdedil zdedila dedicny dedicna dedicne dedicnou').split(' '),
+);
+
+/** Indexy slov dotazu bez slov otázky; dotaz jen ze slov otázky zůstane celý. */
+function coreIndexes(tokens: readonly string[]): number[] {
+  const core = tokens.flatMap((t, i) => (QUESTION_WORDS.has(t) ? [] : [i]));
+  return core.length ? core : tokens.map((_, i) => i);
+}
+
+/**
+ * Slova, podle kterých se hledá. Když celý dotaz nic nenajde, hledá se bez slov otázky
+ * („proč mám modré oči“ → modré oči) – lidé se často ptají celou větou.
+ */
+export function searchTokens(items: readonly GlossaryEntry[], query: string): string[] {
+  const tokens = queryTokens(query);
+  if (items.some((e) => matches(e, tokens))) return tokens;
+  return coreIndexes(tokens).map((i) => tokens[i]);
+}
+
+/**
  * Kmen slova dotazu pro české skloňování: delšímu slovu se utne koncová samohláska, takže
  * „meioza“ najde i „meióze“ a „meiózou“, „alela“ i „alely“. Kratší slova (dna, gen) zůstanou celá.
  */
@@ -180,8 +207,12 @@ export function editDistance(a: string, b: string, max: number): number {
  * a dotaz k zobrazení, nebo null, když není co opravit nebo oprava stejně nic nenajde.
  */
 export function correctTypos(items: readonly GlossaryEntry[], query: string): { tokens: string[]; shown: string } | null {
-  const tokens = queryTokens(query);
-  if (!tokens.length || items.some((e) => matches(e, tokens))) return null;
+  const all = queryTokens(query);
+  if (!all.length || items.some((e) => matches(e, all))) return null;
+  // slova otázky („proč mám …“) se neopravují; když bez nich dotaz něco najde, není co opravovat
+  const core = coreIndexes(all);
+  const tokens = core.map((i) => all[i]);
+  if (items.some((e) => matches(e, tokens))) return null;
   const vocab = new Map<string, string>();
   for (const e of items) {
     for (const name of [e.term, ...(e.aliases ?? [])]) {
@@ -191,7 +222,8 @@ export function correctTypos(items: readonly GlossaryEntry[], query: string): { 
       }
     }
   }
-  const words = query.trim().split(/[\s,;]+/).filter(Boolean);
+  const allWords = query.trim().split(/[\s,;]+/).filter(Boolean);
+  const words = core.map((i) => allWords[i]);
   let changed = false;
   const fixed = tokens.map((t, i) => {
     if (t.length < 5 || items.some((e) => matches(e, [t]))) return { token: t, shown: words[i] ?? t };
