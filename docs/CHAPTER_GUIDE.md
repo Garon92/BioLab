@@ -179,6 +179,10 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   zvětšená plocha pro klepnutí (jako tečky kroků v StepPlayeru). Sdílené `Button` a `Segmented`
   ji na dotykových displejích mají samy (`@media (pointer: coarse)`, vzhled se nemění); vlastní
   klikací prvky ve scéně (SVG) řeš větším průhledným „hit“ tvarem.
+- Zvýraznění při najetí myší (`:hover`), které vypadá jako výběr nebo zvedne prvek, obal do
+  `@media (hover: hover)`. Na dotykovém displeji `:hover` po klepnutí ulpí, dokud uživatel neklepne
+  jinam: písmeno ve slovníčku pak svítilo vedle aktuálního. Odezvu na klepnutí dává `:active`
+  a vlastní vybraný stav. Šedé zvýraznění řádku při čtení tabulky obalovat nemusíš.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.
 

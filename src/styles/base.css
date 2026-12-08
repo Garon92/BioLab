@@ -334,9 +334,13 @@ h2[tabindex="-1"]:focus-visible {
   transition: background var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
 }
 
-.bl-nav__link:hover {
-  background: var(--surface-2);
-  color: var(--ink);
+/* zvýraznění při najetí jen pro myš: na dotykovém displeji by po klepnutí ulpělo a vypadalo
+   jako vybraná položka (stejně u dalších pravidel v @media (hover: hover)) */
+@media (hover: hover) {
+  .bl-nav__link:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
 }
 
 .bl-nav__link[aria-current="page"] {
@@ -390,9 +394,11 @@ h2[tabindex="-1"]:focus-visible {
     border-color var(--dur-1) var(--ease-out);
 }
 
-.bl-toc__link:hover {
-  color: var(--ink);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .bl-toc__link:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
 }
 
 .bl-toc__link[aria-current="true"] {
@@ -787,8 +793,10 @@ h2[tabindex="-1"]:focus-visible {
   transition: border-color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
 }
 
-.bl-pager__link:hover {
-  border-color: var(--accent);
+@media (hover: hover) {
+  .bl-pager__link:hover {
+    border-color: var(--accent);
+  }
 }
 
 .bl-pager__link--prev {
@@ -822,12 +830,16 @@ h2[tabindex="-1"]:focus-visible {
   transition: transform var(--dur-1) var(--ease-out);
 }
 
-.bl-pager__link--prev:hover .bl-pager__dir svg {
-  transform: translateX(-3px);
+@media (hover: hover) {
+  .bl-pager__link--prev:hover .bl-pager__dir svg {
+    transform: translateX(-3px);
+  }
 }
 
-.bl-pager__link--next:hover .bl-pager__dir svg {
-  transform: translateX(3px);
+@media (hover: hover) {
+  .bl-pager__link--next:hover .bl-pager__dir svg {
+    transform: translateX(3px);
+  }
 }
 
 .bl-pager__title {

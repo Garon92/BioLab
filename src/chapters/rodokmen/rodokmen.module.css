@@ -321,9 +321,11 @@
   transition: border-color var(--dur-1), background var(--dur-1), transform var(--dur-1);
 }
 
-.choice:hover:not([aria-disabled='true']) {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .choice:hover:not([aria-disabled='true']) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 
 .choice:active:not([aria-disabled='true']) {

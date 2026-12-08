@@ -189,8 +189,10 @@
   transition: border-color var(--dur-1), background var(--dur-1);
 }
 
-.quickLink:hover {
-  border-color: var(--accent);
+@media (hover: hover) {
+  .quickLink:hover {
+    border-color: var(--accent);
+  }
 }
 
 .quickNum {
@@ -294,10 +296,12 @@
   transition: border-color var(--dur-1), transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1);
 }
 
-.chapterCard:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-1);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .chapterCard:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-1);
+    transform: translateY(-1px);
+  }
 }
 
 .chapterCard[data-quick='true'] {
@@ -398,8 +402,10 @@
   transition: background var(--dur-1);
 }
 
-.startLink:hover {
-  background: var(--accent-strong);
+@media (hover: hover) {
+  .startLink:hover {
+    background: var(--accent-strong);
+  }
 }
 
 .startNote {

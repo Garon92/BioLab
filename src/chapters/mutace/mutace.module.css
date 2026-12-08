@@ -28,9 +28,11 @@
   transition: border-color var(--dur-1), background var(--dur-1), box-shadow var(--dur-1);
 }
 
-.preset:hover {
-  border-color: var(--ink-3);
-  background: var(--surface-2);
+@media (hover: hover) {
+  .preset:hover {
+    border-color: var(--ink-3);
+    background: var(--surface-2);
+  }
 }
 
 .preset[aria-pressed='true'] {
@@ -314,9 +316,11 @@
   color: var(--ink-2);
 }
 
-.more:hover {
-  border-color: var(--accent);
-  color: var(--ink);
+@media (hover: hover) {
+  .more:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
 }
 
 /* na telefonu větší báze (lépe se do nich trefí prst); na 375+ px se vejdou 4 kodony vedle sebe */
@@ -395,9 +399,11 @@
   font-size: var(--fs-sm);
 }
 
-.subBtn:hover:not([disabled]) {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+@media (hover: hover) {
+  .subBtn:hover:not([disabled]) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
 }
 
 .subBtn[disabled] {

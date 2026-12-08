@@ -129,10 +129,12 @@ details.fold {
   transition: transform 0.2s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.foldSummary:hover .foldToggle {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent);
+@media (hover: hover) {
+  .foldSummary:hover .foldToggle {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 .fold[open] > .foldSummary .foldToggle {

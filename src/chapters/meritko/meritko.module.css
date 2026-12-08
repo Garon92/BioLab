@@ -319,9 +319,11 @@
   transition: background var(--dur-1), border-color var(--dur-1), color var(--dur-1);
 }
 
-.levelChip:hover {
-  border-color: var(--ink-3);
-  color: var(--ink);
+@media (hover: hover) {
+  .levelChip:hover {
+    border-color: var(--ink-3);
+    color: var(--ink);
+  }
 }
 
 .levelChip[aria-pressed='true'] {
