@@ -168,13 +168,14 @@ export const STOPS: readonly CycleStop[] = [
         text: (
           <>
             Při každém kopírování může zůstat chyba – <Term id="mutace">mutace</Term>. Když vznikne v buňce těla, zdědí ji
-            jen buňky, které z ní vzniknou. Dětem se nepředá.
+            jen buňky, které z ní vzniknou. Dětem se nepředá. Když se jich v jedné buněčné linii nasbírá víc, může z ní vyrůst
+            nádor.
           </>
         ),
         link: 'puvod-mutaci',
       },
     ],
-    links: ['mitoza-meioza', 'replikace'],
+    links: ['mitoza-meioza', 'replikace', 'rakovina'],
   },
   {
     name: 'Dítě a dospělý',
