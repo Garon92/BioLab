@@ -30,7 +30,7 @@ export default function Chapter() {
           <Callout kind="pointa" title="Čím dřív, tím víc buněk">
             <p>
               Mutace v jedné z prvních buněk zárodku se dostane do kusu každého orgánu – tělo je <Term id="mozaicismus">mozaika</Term> – a často
-              i do zárodečné linie. Mutace v kožní buňce dospělého zůstane v drobném klonu. <Term id="somaticka-mutace">Somatická mutace</Term>,
+              i do zárodečné linie. Mutace v kožní buňce dospělého zůstane v drobném <Term id="klon">klonu</Term>. <Term id="somaticka-mutace">Somatická mutace</Term>,
               která se do zárodečné linie nedostala, zanikne s tebou, ať je klon jakkoli velký.
             </p>
           </Callout>

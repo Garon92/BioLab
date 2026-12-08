@@ -465,6 +465,14 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Vlastnost ovlivněná mnoha geny a prostředím, například výška nebo barva očí. Nedá se popsat jedním Punnettovým čtvercem.',
     chapter: 'dominance',
   },
+  {
+    id: 'zrzave-vlasy',
+    term: 'Zrzavé vlasy',
+    short: 'Většina zrzavých lidí má dvě pozměněné kopie genu MC1R, zrzavost se tedy dědí převážně recesivně. Proto ji mohou mít i děti dvou nezrzavých rodičů.',
+    more: 'Když receptor MC1R nefunguje naplno, pigmentové buňky místo tmavého eumelaninu tvoří hlavně červenožlutý feomelanin. Lidé s jednou pozměněnou kopií bývají častěji pihovatí a hůř snášejí slunce. Zrzavých je na světě asi 1–2 %, v Irsku a ve Skotsku zhruba každý desátý. Odstín ovlivňují i další geny.',
+    chapter: 'dominance',
+    aliases: ['zrzavost', 'zrzek', 'MC1R', 'barva vlasů'],
+  },
 
   // ── mutace ──
   {
@@ -625,6 +633,14 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Jednovaječná vzniknou rozdělením jednoho embrya a mají téměř stejnou DNA. Dvojvaječná vzniknou ze dvou vajíček a dvou spermií – stejně jako jiní sourozenci sdílejí v průměru polovinu DNA.',
     chapter: 'zajimavosti',
     aliases: ['dvojčata'],
+  },
+  {
+    id: 'klon',
+    term: 'Klon',
+    short: 'Buňky nebo organismy se stejnou DNA, protože pocházejí z jediné buňky. Klonem jsou potomci jedné buňky v těle (třeba mateřské znaménko) i jednovaječná dvojčata.',
+    more: 'Ovce Dolly (1996) vznikla tak, že do vajíčka bez jádra vložili jádro buňky z vemene dospělé ovce. Mitochondrie ale měla z vajíčka dárkyně, takže úplná kopie to nebyla. Reprodukční klonování lidí zakazuje Listina základních práv EU.',
+    chapter: 'zajimavosti',
+    aliases: ['klonování', 'klonovat', 'Dolly'],
   },
   {
     id: 'sdilena-dna',
@@ -1111,6 +1127,22 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Jaká část rozdílů ve vlastnosti mezi lidmi určité skupiny jde v daném prostředí na vrub rozdílům v genech. Neříká, nakolik je vlastnost jednoho člověka „daná geny“, a v jiném prostředí může vyjít jinak.',
     chapter: 'zapinani-genu',
     aliases: ['dědivost'],
+  },
+  {
+    id: 'levactvi',
+    term: 'Leváctví',
+    short: 'Levou rukou píše zhruba každý desátý člověk. Geny k tomu přispívají jen zčásti (dědivost kolem 25 %) a velkou roli má náhoda během vývoje – i jednovaječná dvojčata se v tom často liší.',
+    more: 'Nejde o jeden „gen pro leváctví“: podílí se mnoho genových variant, každá nepatrně. Proto se leváctví nedědí podle Mendelových pravidel – dva leváci mají leváka častěji než dva praváci (asi čtvrtinu dětí), většina jejich dětí ale píše pravou.',
+    chapter: 'zapinani-genu',
+    aliases: ['levák', 'leváci', 'levoruký', 'praváctví'],
+  },
+  {
+    id: 'inteligence',
+    term: 'Inteligence',
+    short: 'Ovlivňuje ji obrovské množství genových variant, každá jen nepatrně, a k tomu prostředí – jeden „gen pro inteligenci“ neexistuje.',
+    more: 'Studie dvojčat odhadují dědivost výsledků testů IQ u dospělých zhruba na 50–80 %, u malých dětí je nižší. To popisuje rozdíly mezi lidmi v jedné skupině a v jejím prostředí – neříká, kolik inteligence jednomu člověku „daly geny“, ani nic o rozdílech mezi skupinami. Velký vliv má škola, výživa i nemoci (viz fenylketonurie).',
+    chapter: 'zapinani-genu',
+    aliases: ['IQ'],
   },
   {
     id: 'fenylketonurie',
