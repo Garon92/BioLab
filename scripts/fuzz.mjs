@@ -15,10 +15,16 @@ import { chromium } from 'playwright-core';
 
 const args = process.argv.slice(2);
 const mobile = args.includes('--mobile');
-const picked = args.filter((a) => !a.startsWith('--'));
+const picked = args.filter((a) => !a.startsWith('--')).flatMap((a) => a.split(',').filter(Boolean));
 const base = process.env.BIOLAB_URL ?? 'http://localhost:5188';
 const registry = readFileSync(new URL('../src/content/chapters.ts', import.meta.url), 'utf8');
-const chapters = picked.length ? picked : [...registry.matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m) => m[1]);
+const all = [...registry.matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m) => m[1]);
+const chapters = picked.length ? picked : all;
+const unknown = chapters.filter((id) => !all.includes(id));
+if (unknown.length) {
+  console.error(`Neznámé kapitoly: ${unknown.join(', ')}`);
+  process.exit(2);
+}
 const MAX_CLICKS = 160;
 const ignore = (text, url) => /fonts\.(googleapis|gstatic)\.com/.test(url ?? '') || /You have Reduced Motion enabled/.test(text);
 

@@ -240,7 +240,6 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     lead: 'Proč nejde dát krev komukoli? Na krvinkách jsou zděděné značky a v plazmě protilátky. Vyzkoušej, kdo může darovat komu, a podívej se, proč je Rh faktor důležitý v těhotenství.',
     summary: 'Značky na krvinkách, protilátky, transfuze a Rh faktor v těhotenství.',
     load: () => import('../chapters/krevni-skupiny'),
-    draft: true,
   },
   {
     id: 'slovnicek',

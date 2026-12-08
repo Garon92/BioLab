@@ -28,12 +28,17 @@ const picked = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--modes') modes = args[++i].split(',');
   else if (args[i] === '--shots') shots = args[++i];
-  else picked.push(args[i]);
+  else picked.push(...args[i].split(',').filter(Boolean));
 }
 const base = process.env.BIOLAB_URL ?? 'http://localhost:5188';
 const registry = readFileSync(new URL('../src/content/chapters.ts', import.meta.url), 'utf8');
 const all = [...registry.matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m) => m[1]);
 const chapters = picked.length ? picked : all;
+const unknown = chapters.filter((id) => !all.includes(id));
+if (unknown.length) {
+  console.error(`Neznámé kapitoly: ${unknown.join(', ')}`);
+  process.exit(2);
+}
 if (shots) mkdirSync(shots, { recursive: true });
 
 const ignore = (text, url) => /fonts\.(googleapis|gstatic)\.com/.test(url ?? '') || /You have Reduced Motion enabled/.test(text);

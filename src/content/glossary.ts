@@ -1314,6 +1314,29 @@ const ENTRIES: GlossaryEntry[] = [
     chapter: 'crispr',
     aliases: ['úprava embrya', 'dědičná úprava genomu'],
   },
+
+  // ── krevní skupiny ──
+  {
+    id: 'krevni-skupina',
+    term: 'Krevní skupina',
+    short: 'Zděděné značky na povrchu červených krvinek (A, B, D a další). Proti značkám AB0, které člověk nemá, má v plazmě protilátky – proto musí krev dárce k příjemci pasovat.',
+    chapter: 'krevni-skupiny',
+    aliases: ['AB0', 'krevní skupiny'],
+  },
+  {
+    id: 'rh-faktor',
+    term: 'Rh faktor (antigen D)',
+    short: 'Značka D na červených krvinkách. Kdo ji má, je Rh+; kdo ne, je Rh−. Protilátky anti-D si Rh− člověk vytvoří až po setkání s Rh+ krví.',
+    chapter: 'krevni-skupiny',
+    aliases: ['Rh', 'Rh+', 'Rh−', 'antigen D'],
+  },
+  {
+    id: 'hemolyticka-nemoc',
+    term: 'Hemolytická nemoc plodu a novorozence',
+    short: 'Protilátky matky projdou placentou a ničí krvinky dítěte. Nejčastěji jde o anti-D u Rh− matky a Rh+ dítěte; předchází se jí injekcí anti-D.',
+    chapter: 'krevni-skupiny',
+    aliases: ['Rh inkompatibilita', 'anti-D profylaxe'],
+  },
 ];
 
 /** Slovníček s českou typografií (nezlomitelné mezery v číslech a za předložkami). */
