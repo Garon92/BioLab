@@ -766,6 +766,18 @@ button.bl-seq__base:hover {
   font-family: var(--font-display);
 }
 
+.bl-chart__focus {
+  fill: none;
+  stroke: none;
+  pointer-events: none;
+}
+
+.bl-chart__bar:focus-visible .bl-chart__focus {
+  stroke: var(--focus-ring);
+  stroke-width: 2px;
+  stroke-dasharray: 5 4;
+}
+
 .bl-chart__tip {
   position: absolute;
   z-index: 5;

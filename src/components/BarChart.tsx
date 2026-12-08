@@ -140,6 +140,7 @@ export function BarChart({
           return (
             <g
               key={d.key}
+              className="bl-chart__bar"
               onMouseEnter={() => setHover(i)}
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(i)}
@@ -149,6 +150,8 @@ export function BarChart({
               style={{ outline: 'none' }}
             >
               <rect x={margin.left + band * i} y={margin.top} width={band} height={innerH} fill="transparent" />
+              {/* rámeček fokusu z klávesnice: celý sloupec i s popiskem */}
+              <rect className="bl-chart__focus" x={margin.left + band * i + 2} y={margin.top - 2} width={band - 4} height={height - margin.top} rx={6} />
               <path
                 d={roundedTopRect(x, y, barW, h, 4)}
                 style={{ fill: d.color ?? 'var(--accent)', opacity: hover === null || active ? 1 : 0.55, transition: 'opacity 120ms' }}
