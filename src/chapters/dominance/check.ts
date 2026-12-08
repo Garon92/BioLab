@@ -22,4 +22,11 @@ export const CHECK: readonly CheckQuestion[] = [
     explain:
       'Dominantní alela se projeví i v jedné kopii – tady proto, že pozměněná bílkovina buňkám škodí. S častostí to nesouvisí: Huntingtonova choroba je vzácná.',
   },
+  {
+    q: 'Dva modroocí rodiče mají hnědooké dítě. Co z toho plyne?',
+    options: ['Dítě nemůže být jejich, protože modrá barva očí je recesivní', 'Je to vzácné, ale možné – barvu očí ovlivňuje víc genů', 'U dítěte musela vzniknout nová mutace, která oči ztmavila'],
+    correct: 1,
+    explain:
+      'Barva očí se nedědí jako jeden gen s dominantní hnědou: nejvíc ji ovlivňuje oblast genů OCA2 a HERC2, přispívá ale řada dalších. Proto se výjimečně stane i tohle a o otcovství to nic neříká.',
+  },
 ];
