@@ -5,23 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>BioLab</title>
     <meta name="claude:viewport-fit-sides" content="cover" />
-    <script>
-      // ručně zvolený motiv platí už od prvního vykreslení: jinak stránka při načtení blikne
-      // motivem systému, než aplikace naběhne (stejný klíč a značka jako useThemePref v App.tsx)
-      try {
-        var blTheme = JSON.parse(localStorage.getItem('biolab.theme'));
-        if (blTheme === 'light' || blTheme === 'dark') {
-          document.documentElement.setAttribute('data-theme', blTheme);
-          document.documentElement.dataset.blTheme = 'set';
-        }
-      } catch (e) {}
-    </script>
     <meta
       name="description"
       content="Interaktivní průvodce dědičností DNA u lidí: od dvoušroubovice a chromozomů přes meiózu, oplození, dominanci a rodokmeny až po mutace, rakovinu, CRISPR a krevní skupiny."
     />
     <meta name="theme-color" content="#fcfbfe" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#161828" media="(prefers-color-scheme: dark)" />
+    <script>
+      // ručně zvolený motiv platí už od prvního vykreslení (i barva lišty prohlížeče): jinak stránka
+      // při načtení blikne motivem systému, než aplikace naběhne (stejný klíč, značka a barvy
+      // --surface jako useThemePref v App.tsx)
+      try {
+        var blTheme = JSON.parse(localStorage.getItem('biolab.theme'));
+        if (blTheme === 'light' || blTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', blTheme);
+          document.documentElement.dataset.blTheme = 'set';
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+            meta.dataset.default = meta.content;
+            meta.content = blTheme === 'dark' ? '#161828' : '#fcfbfe';
+          });
+        }
+      } catch (e) {}
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
     <meta property="og:site_name" content="BioLab" />
