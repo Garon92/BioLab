@@ -97,7 +97,7 @@ export default function Chapter() {
             <Term id="homozygot">homozygot</Term>).
           </p>
           <p>
-            Většina dětí příbuzných rodičů je zdravá. Odhaduje se, že u dětí bratrance a sestřenice je riziko vážné vrozené vady nebo genetické
+            Většina dětí příbuzných rodičů je zdravá. Odhaduje se, že u dětí bratrance a sestřenice je riziko vážné <Term id="vrozena-vada">vrozené vady</Term> nebo genetické
             nemoci asi o 1,7–2,8 procentního bodu vyšší než u dětí nepříbuzných rodičů. V některých částech světa jsou takové sňatky běžné a
             rodinám pomáhá genetické poradenství.
           </p>

@@ -116,7 +116,7 @@ export default function Chapter() {
         <div className={s.calloutRow}>
           <Callout kind="omyl" title="„Hnědé oči dominují nad modrými“ je zjednodušení">
             <p>
-              Barvu očí nejvíc ovlivňuje oblast genů OCA2 a HERC2 na chromozomu 15, přispívá k ní ale řada dalších genů. Odstínů je
+              <Term id="barva-oci">Barvu očí</Term> nejvíc ovlivňuje oblast genů OCA2 a HERC2 na chromozomu 15, přispívá k ní ale řada dalších genů. Odstínů je
               proto spousta a dva modroocí rodiče můžou výjimečně mít hnědooké dítě.
             </p>
           </Callout>
@@ -132,7 +132,7 @@ export default function Chapter() {
       <Section title="Mendel a hrách" kicker="Česká stopa">
         <Prose>
           <p>
-            Slova dominantní a recesivní zavedl Gregor Johann Mendel, augustiniánský mnich z opatství na Starém Brně. V letech
+            Slova dominantní a recesivní zavedl <Term id="mendelovy-zakony">Gregor Johann Mendel</Term>, augustiniánský mnich z opatství na Starém Brně. V letech
             1856–1863 tam na klášterní zahradě křížil hrách a pečlivě počítal semena.
           </p>
           <p>
