@@ -64,6 +64,7 @@ export function Origins() {
   return (
     <Figure
       title="Závod s časem: chromozom 1 za jednu S fázi"
+      controlsPosition="top"
       actions={
         <Button size="sm" variant="primary" icon={playing ? 'pause' : 'play'} onClick={() => (playing ? setPlaying(false) : start())}>
           {playing ? 'Pauza' : 'Spustit S\u00a0fázi (8\u00a0h)'}

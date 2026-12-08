@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ChromosomeGlyph, Figure, Icon, Pill, Segmented } from '@/components';
 import { AUTOSOMES, CHROMOSOMES, chromosome } from '@/lib/genetics/chromosomes';
@@ -52,6 +52,22 @@ export function AneuploidyExplorer() {
   const [wrapRef, size] = useElementSize<HTMLDivElement>();
   const narrow = size.width > 0 && size.width < 560;
   const cols = narrow ? 12 : 24;
+  // jedna zastávka Tabu pro celou sadu; šipky se pohybují mřížkou, Home/End na kraj
+  const karyoRef = useRef<HTMLDivElement>(null);
+  const onKaryoKey = (e: KeyboardEvent) => {
+    const ids = CHROMOSOMES.map((c) => c.id);
+    const i = ids.indexOf(sel);
+    const step: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols };
+    let next: number;
+    if (e.key in step) next = i + step[e.key];
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = ids.length - 1;
+    else return;
+    e.preventDefault();
+    next = Math.max(0, Math.min(ids.length - 1, next));
+    setSel(ids[next]);
+    karyoRef.current?.querySelectorAll<HTMLButtonElement>('button')[next]?.focus();
+  };
   const tall = cols === 24 ? 84 : 66;
 
   const res = useMemo(() => outcome(mode, sel), [mode, sel]);
@@ -110,7 +126,14 @@ export function AneuploidyExplorer() {
           </p>
         </div>
 
-        <div className={s.karyo} role="group" aria-label="Vyber chromozom" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+        <div
+          ref={karyoRef}
+          className={s.karyo}
+          role="group"
+          aria-label="Vyber chromozom (šipkami)"
+          onKeyDown={onKaryoKey}
+          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+        >
           {CHROMOSOMES.map((c) => {
             const v = outcome(mode, c.id).viability;
             const L = (tall - 6) * (c.lengthMb / LONGEST);
@@ -121,6 +144,7 @@ export function AneuploidyExplorer() {
                 type="button"
                 className={s.karyoBtn}
                 aria-pressed={active}
+                tabIndex={active ? 0 : -1}
                 aria-label={`Chromozom ${c.id}: ${VIABILITY_SHORT[v]}`}
                 title={`${mode === 'tri' ? 'Trisomie' : 'Monosomie'} ${c.id}: ${VIABILITY_SHORT[v]}`}
                 onClick={() => setSel(c.id)}

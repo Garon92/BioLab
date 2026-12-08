@@ -254,6 +254,7 @@ export function XInactivation() {
   return (
     <Figure
       title="Inaktivace X: z jednoho zárodku mozaika"
+      controlsPosition="top"
       actions={
         <Button size="sm" icon="shuffle" onClick={() => setSeed(randomSeed())} disabled={single}>
           Zamíchat

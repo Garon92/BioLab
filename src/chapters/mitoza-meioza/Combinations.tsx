@@ -69,6 +69,7 @@ export function Combinations() {
   return (
     <Figure
       title="Kolik různých gamet může vzniknout"
+      controlsPosition="top"
       actions={
         <Button size="sm" variant="primary" icon="dice" onClick={draw}>
           Vylosuj gametu
