@@ -69,9 +69,14 @@ export function stemVariants(token: string): string[] {
 
 /**
  * Slova se stejným významem (bez diakritiky, jako začátky slov): hledané slovo, které začíná jedním
- * z nich, najde i slova začínající ostatními. Slovníček píše „nemoc“, lidé hledají i „choroby“.
+ * z nich, najde i slova začínající ostatními. Slovníček píše „nemoc“ a „vlastnost“, lidé hledají
+ * i „choroby“ a „znaky“.
  */
-const SYNONYMS: readonly (readonly string[])[] = [['nemoc', 'chorob', 'onemocn']];
+const SYNONYMS: readonly (readonly string[])[] = [
+  ['nemoc', 'chorob', 'onemocn'],
+  ['lecb', 'lecen', 'terapi'],
+  ['vlastnost', 'znak'],
+];
 
 /** Je na pozici `at` začátek slova? */
 function wordStartAt(folded: string, at: number): boolean {

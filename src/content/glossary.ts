@@ -440,6 +440,13 @@ const ENTRIES: GlossaryEntry[] = [
     aliases: ['cM'],
   },
   {
+    id: 'dedicnost',
+    term: 'Dědičnost',
+    short: 'Předávání vlastností z rodičů na potomky prostřednictvím genů. Každý rodič předá dítěti polovinu svých chromozomů (z každého páru jeden), takže dítě má od většiny genů jednu alelu od matky a jednu od otce.',
+    chapter: 'prehled',
+    aliases: ['dědění', 'dědit'],
+  },
+  {
     id: 'x-vazana',
     term: 'Dědičnost vázaná na X',
     short: 'Gen leží na chromozomu X. Muži mají jen jeden X, proto se u nich recesivní alely projeví mnohem častěji než u žen.',
@@ -1302,7 +1309,7 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'CRISPR–Cas9',
     short: 'Nástroj na úpravy genů převzatý z obrany bakterií proti virům: bílkovina Cas9 s vodicí RNA najde v DNA zvolené místo a přestřihne ho.',
     chapter: 'crispr',
-    aliases: ['CRISPR', 'Cas9', 'genové nůžky', 'Casgevy', 'úprava genů'],
+    aliases: ['CRISPR', 'Cas9', 'genové nůžky', 'Casgevy', 'úprava genů', 'genová terapie'],
   },
   {
     id: 'vodici-rna',

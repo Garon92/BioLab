@@ -200,6 +200,12 @@ describe('překlepy a slova se stejným významem', () => {
     expect(findToken(fold('Vážné onemocnění'), 'choroby')).toEqual([[6, 16]]);
   });
 
+  it('základní slova najdou obecné heslo („dědičnost“, „znak“, „léčba“)', () => {
+    expect(ids(queryTokens('dedicnost'))[0]).toBe('dedicnost');
+    expect(ids(queryTokens('znak')).length).toBeGreaterThan(0);
+    expect(ids(queryTokens('lecba'))).toContain('crispr');
+  });
+
   it('krevní skupina podle toho, jak se jí říká („0 negativní“, „Rh pozitivní“)', () => {
     expect(ids(queryTokens('0 negativni'))[0]).toBe('krevni-skupina');
     expect(ids(queryTokens('rh pozitivni'))[0]).toBe('rh-faktor');
