@@ -4,7 +4,7 @@ import { Button, Figure } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatNumber, formatPercent, nbsp, plural } from '@/lib/format';
 import { createRng, randomSeed } from '@/lib/random';
-import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useKeepInPlace, useReducedMotionPref } from '@/lib/hooks';
 import { layoutPedigree, parentToChildPath } from '../rodokmen/layout';
 import { PedLegend, type ChartLine, type ChartPerson } from '../rodokmen/PedigreeChart';
 import { PedCanvas } from '../rodokmen/PedView';
@@ -62,6 +62,7 @@ function quantile(xs: readonly number[], p: number): number {
 }
 
 export function Relatedness() {
+  const keep = useKeepInPlace();
   const reduced = useReducedMotionPref();
   const [selected, setSelected] = useState('br');
   const [seed, setSeed] = useState(44);
@@ -292,7 +293,10 @@ export function Relatedness() {
               const b = quantile(vs, 0.975);
               const active = row.id === selected;
               return (
-                <button key={row.id} type="button" className={s.ladderRow} aria-pressed={active} onClick={() => setSelected(row.id)}>
+                <button key={row.id} type="button" className={s.ladderRow} aria-pressed={active} onClick={(e) => {
+                  keep(e.currentTarget);
+                  setSelected(row.id);
+                }}>
                   <span className={s.ladderLabel}>{row.label}</span>
                   <span className={s.ladderTrack}>
                     {vs.length > 5 && b - a > 0.001 && <span className={s.ladderBand} style={{ left: `${(a / 0.6) * 100}%`, width: `${((b - a) / 0.6) * 100}%` }} />}

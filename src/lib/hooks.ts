@@ -200,9 +200,14 @@ export function useCssVars<K extends string>(names: readonly K[]): Record<K, str
   return values;
 }
 
+/** poslední hlídání polohy – nové klepnutí to předchozí ukončí */
+let keepToken = 0;
+
 /**
  * Po klepnutí drží prvek na stejném místě obrazovky, i když se obsah nad ním změní (třeba se sbalí
- * jiná položka akordeonu). Volej `keep(e.currentTarget)` těsně před změnou stavu.
+ * jiná položka akordeonu nebo se překreslí obrázek výš). Volej `keep(prvek)` těsně před změnou stavu.
+ * Obsah se může dorovnat i chvíli po vykreslení (měření šířky, animace), proto se poloha hlídá ještě
+ * asi 0,6 s – dokud uživatel sám nezačne posouvat stránku.
  */
 export function useKeepInPlace(): (el: Element | null) => void {
   const pending = useRef<{ el: Element; top: number } | null>(null);
@@ -210,8 +215,30 @@ export function useKeepInPlace(): (el: Element | null) => void {
     const p = pending.current;
     if (!p) return;
     pending.current = null;
-    const d = p.el.getBoundingClientRect().top - p.top;
-    if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+    const token = ++keepToken;
+    const fix = () => {
+      if (!p.el.isConnected) return;
+      const d = p.el.getBoundingClientRect().top - p.top;
+      if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+    };
+    fix();
+    const end = performance.now() + 600;
+    let stop = false;
+    // vlastní posouvání (kolečko, prst mimo prvek, klávesy jinde) hlídání ukončí
+    const cancel = (e: Event) => {
+      if (!(e.target instanceof Node) || !p.el.contains(e.target)) stop = true;
+    };
+    const events = ['wheel', 'touchmove', 'keydown'] as const;
+    for (const ev of events) window.addEventListener(ev, cancel, { passive: true });
+    const tick = () => {
+      if (stop || token !== keepToken || performance.now() > end) {
+        for (const ev of events) window.removeEventListener(ev, cancel);
+        return;
+      }
+      fix();
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   });
   return useCallback((el: Element | null) => {
     if (el) pending.current = { el, top: el.getBoundingClientRect().top };

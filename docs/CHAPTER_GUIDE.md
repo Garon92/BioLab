@@ -194,6 +194,10 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   variantách do jedné buňky mřížky (`grid-area: 1 / 1`): neaktivní mají `visibility: hidden` a
   `aria-hidden`, rámeček má výšku nejdelší varianty. Volba, na které závisí ostatní ovládání (typ
   dědičnosti), patří nad ně. Vedlejší panel vedle scény zarovnej nahoru, ne na střed.
+  Tlačítko, které přepíná popisek (Přehrát / Pauza), dostane `reserve={[…všechny popisky]}` – drží
+  šířku nejdelšího. Když se po klepnutí nutně mění obsah nad tlačítkem (akordeon, sdílený stav s
+  obrázkem výš), zavolej před změnou stavu `keep(e.currentTarget)` z `useKeepInPlace()` – stránka se
+  dorovná a prvek zůstane pod prstem (StepPlayer to dělá sám).
   Kontrola: na šířce 390 px klepni na každou volbu – prvek pod prstem musí zůstat na místě.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.

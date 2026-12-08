@@ -1,5 +1,5 @@
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
-import type { Stepper } from '@/lib/hooks';
+import { useKeepInPlace, type Stepper } from '@/lib/hooks';
 import { Button, Segmented } from './controls';
 
 export interface StepInfo {
@@ -39,6 +39,8 @@ export function StepPlayer({
 }) {
   const step = steps[stepper.index];
   const dotsRef = useRef<HTMLDivElement>(null);
+  // scéna nad přehrávačem může mít v každém kroku jinou výšku – klepnuté tlačítko ale zůstane pod prstem
+  const keep = useKeepInPlace();
 
   // tečky kroků se chovají jako jedna zastávka klávesy Tab: šipky vlevo/vpravo, Home a End přepínají krok
   const onDotsKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -134,7 +136,7 @@ export function StepPlayer({
   );
 
   return (
-    <div className="bl-player">
+    <div className="bl-player" onClickCapture={(e) => keep((e.target as Element).closest('button'))}>
       {narrationPosition === 'bottom' ? (
         <>
           {bar}

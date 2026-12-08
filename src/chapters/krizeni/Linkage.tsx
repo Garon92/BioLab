@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { BarChart, Button, ChromosomeGlyph, ChapterLink, Figure, Segmented, Slider } from '@/components';
-import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useKeepInPlace, useReducedMotionPref } from '@/lib/hooks';
 import { createRng, randomSeed, type Rng } from '@/lib/random';
 import { cmToRecombination } from '@/lib/genetics/inheritance';
 import type { Chromatid } from '@/lib/genetics/meiosis';
@@ -41,6 +41,8 @@ export function rOf(st: LinkState): number {
 
 function LinkControls({ st, onChange, idPrefix }: { st: LinkState; onChange: (s: LinkState) => void; idPrefix: string }) {
   const r = rOf(st);
+  // vzdálenost genů mění i obrázek nad druhým obrázkem – posuvník ale zůstane pod prstem
+  const keep = useKeepInPlace();
   return (
     <>
       <Segmented
@@ -54,7 +56,7 @@ function LinkControls({ st, onChange, idPrefix }: { st: LinkState; onChange: (s:
       />
       {/* posuvník i poznámka leží na stejném místě (skrytý je neviditelný): výška se při přepnutí nemění,
           takže volba ani obrázky pod ní neuskočí */}
-      <div className={s.linkDetail}>
+      <div className={s.linkDetail} onInputCapture={(e) => keep(e.target as Element)}>
         <div data-off={st.mode !== 'linked' || undefined} aria-hidden={st.mode !== 'linked' || undefined}>
           <Slider
             id={`${idPrefix}-cm`}

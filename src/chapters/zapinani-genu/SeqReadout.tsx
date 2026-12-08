@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Button, Figure, Icon, Legend, Segmented } from '@/components';
 import { FACTS } from '@/content/facts';
 import { baseColor, baseInk, type DnaBase } from '@/lib/genetics/dna';
-import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useKeepInPlace, useReducedMotionPref } from '@/lib/hooks';
 import { formatInt } from '@/lib/format';
 import {
   CAPTURE_TARGETS,
@@ -145,6 +145,7 @@ const BADGE_Y = STRIP_Y + 36;
 const HEIGHT = BADGE_Y + 16;
 
 export function SeqReadout() {
+  const keep = useKeepInPlace();
   const reduced = useReducedMotionPref();
   const [test, setTest] = useState<SeqTest>('cip');
   const [seed, setSeed] = useState(21);
@@ -410,7 +411,10 @@ export function SeqReadout() {
               const t = VARIANT_TEXT[v.id];
               return (
                 <li key={v.id}>
-                  <button type="button" className={s.rdRow} aria-pressed={picked === v.id} onClick={() => setPicked(v.id)}>
+                  <button type="button" className={s.rdRow} aria-pressed={picked === v.id} onClick={(e) => {
+                    keep(e.currentTarget);
+                    setPicked(v.id);
+                  }}>
                     <span className={s.rdNum} data-status={st} aria-hidden="true">
                       {v.num}
                     </span>

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BarChart, Button, Figure, GenotypeLabel, Icon, Segmented, Switch, type BarDatum } from '@/components';
-import { useInterval, useReducedMotionPref } from '@/lib/hooks';
+import { useInterval, useKeepInPlace, useReducedMotionPref } from '@/lib/hooks';
 import { createRng, randomSeed, type Rng } from '@/lib/random';
 import { countLabel, formatInt, formatPercent } from '@/lib/format';
 import { cross, genotypeParts, randomChild, type CrossResult, type SimulatedChild, type TraitDef } from '@/lib/genetics/inheritance';
@@ -64,6 +64,7 @@ function generate(rng: Rng, trait: TraitDef, st: CrossState, n: number): Simulat
 }
 
 export function Births({ state, onPreset }: { state: CrossState; onPreset: (s: CrossState) => void }) {
+  const keep = useKeepInPlace();
   const reduced = useReducedMotionPref();
   const trait = traitOf(state.traitId);
   const res = useMemo(() => cross(trait, state.mother, state.father), [trait, state.mother, state.father]);
@@ -239,7 +240,11 @@ export function Births({ state, onPreset }: { state: CrossState; onPreset: (s: C
                 key={p.id}
                 size="sm"
                 pressed={p.state.traitId === state.traitId && p.state.mother.join('') === state.mother.join('') && p.state.father.join('') === state.father.join('')}
-                onClick={() => onPreset(p.state)}
+                onClick={(e) => {
+                  // předvolba mění i čtverec v obrázku nad Porodnicí – tlačítko ale zůstane pod prstem
+                  keep(e.currentTarget);
+                  onPreset(p.state);
+                }}
               >
                 {p.label}
               </Button>

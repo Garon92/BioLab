@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useId, useMemo, useRef, useState } from 'react';
 import { Button, Figure, Legend, Pill, Segmented, Slider, type SegmentedOption } from '@/components';
-import { useElementSize, useRafLoop, useReducedMotionPref } from '@/lib/hooks';
+import { useElementSize, useKeepInPlace, useRafLoop, useReducedMotionPref } from '@/lib/hooks';
 import { formatInt } from '@/lib/format';
 import {
   AGE_BREAKS,
@@ -130,6 +130,7 @@ function scenarioLabel(genotype: PahGenotype, diet: PkuDiet): string {
 }
 
 export function EnvPku() {
+  const keep = useKeepInPlace();
   const reduced = useReducedMotionPref();
   const clipId = `pku-clip-${useId().replace(/:/g, '')}`;
   const [genotype, setGenotype] = useState<PahGenotype>('pku');
@@ -407,7 +408,10 @@ export function EnvPku() {
               <span className={s.fatesTitle}>Stejné geny, tři osudy – jak je na tom dítě s PKU v 6 letech:</span>
               <div className={s.fateRow} role="group" aria-label="Výsledek v 6 letech podle stravy">
                 {fates.map((f) => (
-                  <button key={f.diet} type="button" className={s.fate} aria-pressed={f.diet === diet} onClick={() => setDietChoice(f.diet)}>
+                  <button key={f.diet} type="button" className={s.fate} aria-pressed={f.diet === diet} onClick={(e) => {
+                    keep(e.currentTarget);
+                    setDietChoice(f.diet);
+                  }}>
                     <span className={s.fateDiet}>{FATE_LABEL[f.diet]}</span>
                     <span className={s.fateOutcome}>
                       <span className={`${s.fateDot} ${f.tone === 'good' ? s.fillGood : f.tone === 'warn' ? s.fillWarn : s.fillBad}`} aria-hidden="true" />
