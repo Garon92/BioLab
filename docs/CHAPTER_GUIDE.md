@@ -185,6 +185,10 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   a vlastní vybraný stav. Šedé zvýraznění řádku při čtení tabulky obalovat nemusíš.
 - Pole pro psaní a výběr (`input`, `select`) mají na dotykových displejích (`@media (pointer: coarse)`)
   písmo aspoň 16 px. S menším iPhone při klepnutí do pole přiblíží celou stránku.
+- Tlačítka kroků nesmí mezi kroky poskočit, jinak další klepnutí mine. StepPlayer drží místo pro
+  vyprávění na výšku nejdelšího kroku. Scéna nad ním má mít stejnou výšku ve všech krocích
+  (rezervuj místo pro to, co přibude později). Ovládání, které se objeví až v jednom kroku, patří
+  pod přehrávač (Figure `controls` dole), ne nad scénu.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.
 

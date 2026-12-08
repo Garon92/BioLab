@@ -75,7 +75,7 @@ export function Scissors() {
   return (
     <Figure
       title="Genové nůžky na genu pro hemoglobin"
-      controlsPosition="top"
+      // volba opravy se objeví až v posledním kroku: pod přehrávačem, ať neodsune scénu a tlačítka kroků
       controls={
         step >= 3 ? (
           <>
@@ -93,6 +93,9 @@ export function Scissors() {
                 Jiné slepení
               </Button>
             )}
+            <p className={s.verdict} data-ok={repair === 'hdr' || undefined} aria-live="polite">
+              {verdict(result, repair)}
+            </p>
           </>
         ) : undefined
       }
@@ -108,7 +111,8 @@ export function Scissors() {
         )}
         <div ref={scrollRef} className={narrow ? s.stageScroll : undefined}>
           <svg
-            viewBox={`-8 0 ${W + 16} ${step >= 3 ? 200 : 136}`}
+            // výška i s řádkem výsledku od začátku: v posledním kroku by jinak scéna narostla a odsunula tlačítka
+            viewBox={`-8 0 ${W + 16} 200`}
             width={narrow ? (W + 16) * NARROW_SCALE : '100%'}
             role="img" aria-label={`${STEPS[step].title}. Úsek genu HBB, pozice ${from + 1} až ${to + 1}.`}>
             {/* PAM na spodním vlákně */}
@@ -169,11 +173,6 @@ export function Scissors() {
         </div>
       </div>
       <StepPlayer stepper={stepper} steps={STEPS} />
-      {step >= 3 && (
-        <p className={s.verdict} data-ok={repair === 'hdr' || undefined} aria-live="polite">
-          {verdict(result, repair)}
-        </p>
-      )}
     </Figure>
   );
 }

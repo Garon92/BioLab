@@ -512,8 +512,22 @@
 
 .bl-player__narration {
   display: grid;
+  align-content: start;
   gap: var(--sp-1);
   min-height: 4.6em;
+}
+
+/* všechny kroky na sobě: místo pro vyprávění má výšku nejdelšího, tlačítka pod ním neposkakují */
+.bl-player__narration-box {
+  display: grid;
+}
+
+.bl-player__narration-box > .bl-player__narration {
+  grid-area: 1 / 1;
+}
+
+.bl-player__narration--ghost {
+  visibility: hidden;
 }
 
 .bl-player__step-label {

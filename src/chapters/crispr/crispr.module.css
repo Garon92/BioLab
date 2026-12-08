@@ -135,8 +135,10 @@
   fill: var(--ink-2);
 }
 
+/* v řádku ovládání pod přehrávačem: na vlastním řádku pod volbou opravy */
 .verdict {
-  margin: var(--sp-3) 0 0;
+  flex-basis: 100%;
+  margin: 0;
   padding: 10px 14px;
   border-left: 3px solid var(--bad);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;

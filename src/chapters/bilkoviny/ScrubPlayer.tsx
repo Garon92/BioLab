@@ -32,11 +32,6 @@ export function ScrubPlayer({
 }) {
   return (
     <div className="bl-player">
-      <div className={`bl-player__narration ${s.narration}`} aria-live={stepper.playing ? 'off' : 'polite'}>
-        <span className="bl-player__step-label">{stepLabel}</span>
-        <span className="bl-player__title">{title}</span>
-        <div className="bl-player__text">{text}</div>
-      </div>
       <div className={`bl-player__bar ${s.scrubBar}`}>
         <div className="bl-player__buttons">
           <Button iconOnly icon="restart" aria-label="Na začátek" title="Na začátek" onClick={stepper.reset} disabled={stepper.isFirst && !stepper.playing} />
@@ -88,6 +83,12 @@ export function ScrubPlayer({
             />
           </div>
         )}
+      </div>
+      {/* vyprávění pod tlačítky: text se mění s každým krokem a jinak by „Další krok“ uhýbal zpod prstu */}
+      <div className={`bl-player__narration ${s.narration}`} aria-live={stepper.playing ? 'off' : 'polite'}>
+        <span className="bl-player__step-label">{stepLabel}</span>
+        <span className="bl-player__title">{title}</span>
+        <div className="bl-player__text">{text}</div>
       </div>
     </div>
   );

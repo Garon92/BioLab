@@ -55,13 +55,28 @@ export function StepPlayer({
     dotsRef.current?.querySelector<HTMLButtonElement>(`[data-step="${target}"]`)?.focus();
   };
 
-  const narration = showNarration && step && (
-    <div className="bl-player__narration" aria-live="polite">
+  const narrationOf = (st: StepInfo, i: number) => (
+    <>
       <span className="bl-player__step-label">
-        {label} {stepper.index + 1} / {stepper.count}
+        {label} {i + 1} / {stepper.count}
       </span>
-      <span className="bl-player__title">{step.title}</span>
-      <div className="bl-player__text">{step.text}</div>
+      <span className="bl-player__title">{st.title}</span>
+      <div className="bl-player__text">{st.text}</div>
+    </>
+  );
+
+  // Pod vyprávěním jsou tlačítka: kdyby se výška textu měnila s krokem, „Další krok“ by uhnul zpod
+  // prstu. Všechny kroky proto leží neviditelně na sobě a místo má výšku toho nejdelšího.
+  const narration = showNarration && step && (
+    <div className="bl-player__narration-box">
+      {steps.map((st, i) => (
+        <div key={i} className="bl-player__narration bl-player__narration--ghost" aria-hidden="true">
+          {narrationOf(st, i)}
+        </div>
+      ))}
+      <div className="bl-player__narration" aria-live="polite">
+        {narrationOf(step, stepper.index)}
+      </div>
     </div>
   );
 
