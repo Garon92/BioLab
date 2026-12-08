@@ -26,9 +26,9 @@ export function SectionTests() {
           <p>
             <Term id="sekvenovani">Sekvenování</Term> čte písmena jedno po druhém. DNA se rozláme na kousky, z každého se přečte asi 150 písmen
             a počítač kousky poskládá podle <Term id="referencni-genom">referenčního genomu</Term> – jako puzzle podle obrázku na krabici. Když
-            se na stejném místě od reference liší víc čtení, máš tam variantu. Celý genom se čte asi třicetkrát – tomu se říká{' '}
-            <Term id="pokryti">pokrytí</Term>. Čte se buď jen <Term id="exom">exom</Term>, tedy všechny{' '}
-            <Term id="exon-intron">exony</Term> genů dohromady, nebo celý genom.
+            se na stejném místě od reference liší víc čtení, máš tam variantu. Čte se buď jen <Term id="exom">exom</Term>, tedy všechny{' '}
+            <Term id="exon-intron">exony</Term> genů dohromady, nebo celý genom. Každé místo se přitom přečte mnohokrát – u celého genomu
+            v průměru asi třicetkrát. Tomu se říká <Term id="pokryti">pokrytí</Term>.
           </p>
           <p>
             Vyber test a podívej se, které ze čtyř změn v tomhle úseku DNA najde. Klikni na změnu a uvidíš ji v lupě zblízka. Jaké změny v DNA

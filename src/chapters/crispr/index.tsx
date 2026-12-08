@@ -36,7 +36,7 @@ export default function Chapter() {
       <Section
         title="Léčba, která už funguje"
         kicker="Casgevy"
-        intro="Koncem roku 2023 schválili v Británii a v USA první lék založený na CRISPR – pro srpkovitou anémii a později i pro β-talasémii."
+        intro="Koncem roku 2023 schválili v Británii a v USA první lék založený na CRISPR. Léčí srpkovitou anémii a β-talasémii."
       >
         <Prose>
           <p>Casgevy mutaci v genu HBB neopravuje. Místo toho znovu zapne fetální hemoglobin, který tělo vyrábí před narozením:</p>
@@ -72,7 +72,7 @@ export default function Chapter() {
         </div>
         <Callout kind="omyl" title="„Upravené děti už se rodí“">
           <p>
-            V roce 2018 oznámil čínský vědec He Ťien-kchuej narození dvojčat, kterým jako embryím upravil gen CCR5. Vědecký svět to
+            V roce 2018 oznámil čínský vědec Che Ťien-kchuej (He Jiankui) narození dvojčat, kterým jako embryím upravil gen CCR5. Vědecký svět to
             odsoudil: zásah nebyl potřeba, nebyl bezpečný a rodiče nebyli řádně informováni. Dostal tři roky vězení. V Česku a ve většině
             Evropy úpravy, které by zdědili potomci, zakazuje Úmluva o lidských právech a biomedicíně (článek 13).
           </p>
