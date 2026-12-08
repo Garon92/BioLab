@@ -19,7 +19,7 @@ import { CHAPTERS, DEFAULT_CHAPTER, PARTS, getChapter, isChapterId, neighbours, 
 import { Icon } from './components/Icon';
 import { Segmented } from './components/controls';
 import { ChapterHead } from './components/layout';
-import { SectionNavStore, ShellContext, prefersReducedMotion, requestTitleFocus } from './components/sectionNav';
+import { ReadChaptersContext, SectionNavStore, ShellContext, prefersReducedMotion, requestTitleFocus } from './components/sectionNav';
 import { readStorage, useMediaQuery, writeStorage } from './lib/hooks';
 import { watchCzechTypography } from './lib/typography';
 
@@ -520,7 +520,9 @@ export default function App() {
       </aside>
       <main className="bl-main" id="obsah" ref={mainRef}>
         <div className="bl-main__inner">
-          <ShellContext.Provider value={shell}>{content}</ShellContext.Provider>
+          <ShellContext.Provider value={shell}>
+            <ReadChaptersContext.Provider value={read}>{content}</ReadChaptersContext.Provider>
+          </ShellContext.Provider>
           {route !== 'komponenty' && <Pager route={route} />}
         </div>
       </main>

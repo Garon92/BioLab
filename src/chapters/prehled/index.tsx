@@ -1,6 +1,7 @@
 import { Callout, ChapterShell, Prose, Section, Term } from '@/components';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
+import { StartOrContinue, WelcomeBack } from './Continue';
 import { CycleMap } from './CycleMap';
 import { Ideas } from './Ideas';
 import { KeyNumbers } from './KeyNumbers';
@@ -10,6 +11,7 @@ import s from './sections.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="prehled">
+      <WelcomeBack />
       <Section title="Koloběh dědičnosti" hideTitle>
         <CycleMap />
 
@@ -49,12 +51,7 @@ export default function Chapter() {
         </Prose>
         <QuickPath />
         <ReadingMap />
-        <div className={s.start}>
-          <a href="#meritko" className={s.startLink}>
-            Začít: Od člověka k DNA →
-          </a>
-          <span className={s.startNote}>Všechny kapitoly najdeš i v hlavní nabídce.</span>
-        </div>
+        <StartOrContinue />
       </Section>
     </ChapterShell>
   );

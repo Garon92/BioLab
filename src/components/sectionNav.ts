@@ -204,6 +204,9 @@ export interface ShellContextValue {
 /** Spojení kapitoly s aplikací (registr oddílů, značka „přečteno“). Mimo aplikaci je null. */
 export const ShellContext = createContext<ShellContextValue | null>(null);
 
+/** Kapitoly dočtené do konce (uložené v prohlížeči). Mimo aplikaci prázdná množina. */
+export const ReadChaptersContext = createContext<ReadonlySet<string>>(new Set());
+
 /** Id kapitoly, ve které se oddíl kreslí (předpona id oddílů). */
 export const ChapterIdContext = createContext<string | null>(null);
 
