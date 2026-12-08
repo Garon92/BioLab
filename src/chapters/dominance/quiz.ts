@@ -11,7 +11,7 @@ export const QUIZ_TRAIT_LABEL: Readonly<Record<QuizTraitId, string>> = {
   abo: 'Krevní skupina',
   rh: 'Rh faktor',
   cf: 'Cystická fibróza',
-  hd: 'Huntingtonova ch.',
+  hd: 'Huntingtonova nemoc',
   colorblind: 'Barvoslepost',
 };
 

@@ -148,6 +148,8 @@ export function InheritanceQuiz() {
   const [seed, setSeed] = useState(QUIZ_START_SEED);
   const [answer, setAnswer] = useState<PedMode | null>(null);
   const [score, setScore] = useState({ right: 0, total: 0 });
+  // nápovědy pod odpověďmi skoro prozrazují řešení – ukážou se na požádání, po odpovědi vždy
+  const [hints, setHints] = useState(false);
   const [stageRef, stage] = useElementSize<HTMLDivElement>();
   // velikost rodiny se volí podle šířky panelu, ale jen pro nový rodokmen – rozehraný se při otočení telefonu nemění pod rukama
   const [compactSet, setCompactSet] = useState<boolean | null>(null);
@@ -211,6 +213,7 @@ export function InheritanceQuiz() {
   const next = () => {
     setSeed(randomSeed());
     setAnswer(null);
+    setHints(false);
     if (stage.width > 0) setCompactSet(stage.width < COMPACT_QUIZ_BELOW);
   };
 
@@ -279,11 +282,16 @@ export function InheritanceQuiz() {
               // po odpovědi zůstanou tlačítka v pořadí Tabu (aria-disabled místo disabled), ať klávesnice neztratí místo
               <button key={c.mode} type="button" className={s.choice} data-state={state} aria-disabled={revealed || undefined} onClick={() => choose(c.mode)}>
                 <span className={s.choiceTitle}>{c.title}</span>
-                <span className={s.choiceHint}>{c.hint}</span>
+                {(hints || revealed) && <span className={s.choiceHint}>{c.hint}</span>}
               </button>
             );
           })}
         </div>
+        {!revealed && (
+          <Button size="sm" variant="ghost" icon="bulb" pressed={hints} onClick={() => setHints((h) => !h)}>
+            {hints ? 'Skrýt nápovědu' : 'Nápověda: čím se typy liší'}
+          </Button>
+        )}
         {revealed && (
           <div className={s.verdict} data-ok={ok} aria-live="polite">
             <div className={s.verdictHead}>

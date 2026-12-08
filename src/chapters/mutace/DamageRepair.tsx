@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Figure, Segmented, Switch } from '@/components';
 import { useInterval, useReducedMotionPref } from '@/lib/hooks';
@@ -413,7 +413,10 @@ function hexagon(cx: number, cy: number, r: number): string {
 function DamageCounter() {
   const start = useRef(Date.now());
   const [now, setNow] = useState(Date.now());
-  useInterval(() => setNow(Date.now()), 1000);
+  // počítadlo tiká jen na obrazovce; čas se bere z hodin, takže po návratu hned ukáže správnou hodnotu
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref);
+  useInterval(() => setNow(Date.now()), inView ? 1000 : null);
   const sec = (now - start.current) / 1000;
   const lo = Math.floor((sec * 10000) / 86400);
   const hi = Math.floor((sec * 100000) / 86400);
@@ -421,7 +424,7 @@ function DamageCounter() {
   const ss = Math.floor(sec % 60);
   const time = m > 0 ? `${m}\u00a0min ${ss}\u00a0s` : `${ss}\u00a0s`;
   return (
-    <p className={s.counter} aria-live="off">
+    <p ref={ref} className={s.counter} aria-live="off">
       <span className={s.counterDot} aria-hidden="true" />
       <span>
         V DNA každé tvé buňky vzniká zhruba <strong>7–70 poškození za minutu</strong>. Od otevření kapitoly ({time}) je to asi{' '}

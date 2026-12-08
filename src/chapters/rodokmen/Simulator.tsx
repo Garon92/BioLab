@@ -144,6 +144,7 @@ export function PedigreeSimulator() {
   return (
     <Figure
       title="Simulátor rodokmenu"
+      controlsPosition="top"
       actions={
         <div className={s.genButtons} ref={genButtonsRef}>
           <Button

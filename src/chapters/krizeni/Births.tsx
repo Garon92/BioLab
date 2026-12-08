@@ -202,7 +202,7 @@ export function Births({ state, onPreset }: { state: CrossState; onPreset: (s: C
   };
   const famChart: BarDatum[] = famHist.map((c, k) => ({
     key: String(k),
-    label: String(k),
+    label: `${k} z 4`,
     value: famTotal ? c / famTotal : 0,
     expected: binom(4, k, key.p),
     color: STATUS_COLOR[key.phenotype.status],
