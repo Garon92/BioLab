@@ -116,6 +116,14 @@ const ENTRIES: GlossaryEntry[] = [
     chapter: 'chromozomy',
   },
   {
+    id: 'pocet-chromozomu',
+    term: 'Počet chromozomů',
+    short: 'Člověk má v tělních buňkách 46 chromozomů (23 párů). Jiné druhy mají jiný počet – šimpanz 48, kočka 38, pes 78, hrách 14 – a víc chromozomů neznamená složitější organismus.',
+    more: 'Šimpanz má o pár víc, protože se u předků člověka dva chromozomy spojily v jeden – dnešní chromozom 2. Rekordmany jsou některé kapradiny s víc než tisícem chromozomů.',
+    chapter: 'chromozomy',
+    aliases: ['46 chromozomů', 'chromozomy zvířat', 'chromozom 2'],
+  },
+  {
     id: 'homologni-chromozomy',
     term: 'Homologní chromozomy',
     short: 'Dva chromozomy jednoho páru – jeden od matky, druhý od otce. Nesou stejné geny ve stejném pořadí, ale mohou mít jiné alely.',
@@ -1236,8 +1244,9 @@ const ENTRIES: GlossaryEntry[] = [
     id: 'dna-cip',
     term: 'DNA čip (genotypizace)',
     short: 'Test, který přečte jen předem vybraná místa genomu – statisíce známých variant. Je levný, ale novou nebo vzácnou mutaci mimo tato místa nenajde.',
+    more: 'Na čipu stojí i většina testů původu a příbuznosti, které si lidé kupují: porovnají statisíce variant s databází a odhadnou, odkud předkové pocházeli a kdo z testovaných je příbuzný.',
     chapter: 'zapinani-genu',
-    aliases: ['genotypizace', 'genotypizační čip', 'SNP čip'],
+    aliases: ['genotypizace', 'genotypizační čip', 'SNP čip', 'test předků', 'test původu', 'genealogický test'],
   },
   {
     id: 'sekvenovani',
