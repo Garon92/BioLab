@@ -73,9 +73,11 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
       </ol>
       <div className="bl-check__foot">
         <span aria-live="polite">
-          {done === questions.length
-            ? `Správně ${right} ${fromNum(questions.length)}.`
-            : `Zodpovězeno ${done} ${fromNum(questions.length)}.`}
+          {done === 0
+            ? 'Vyber u každé otázky jednu odpověď.'
+            : done === questions.length
+              ? `Správně ${right} ${fromNum(questions.length)}.`
+              : `Zodpovězeno ${done} ${fromNum(questions.length)}.`}
         </span>
         {done > 0 && (
           <Button size="sm" variant="ghost" icon="restart" onClick={() => setAnswers(questions.map(() => null))}>
