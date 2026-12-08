@@ -69,6 +69,18 @@
   color: var(--good);
 }
 
+/* na telefonu jen názvy – zápis i štítek „skutečná mutace“ ukáže výsledek pod nimi */
+@media (max-width: 520px) {
+  .preset {
+    padding: var(--sp-2) var(--sp-3);
+  }
+
+  .presetCode,
+  .presetBadge {
+    display: none;
+  }
+}
+
 .result {
   display: grid;
   gap: var(--sp-3);

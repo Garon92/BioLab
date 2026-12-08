@@ -166,6 +166,7 @@ export default function Chapter() {
           <ChapterLink to="krizeni" />
           <ChapterLink to="rodokmen" />
           <ChapterLink to="mutace" />
+          <ChapterLink to="krevni-skupiny" />
         </div>
       </Section>
       <Section title="Ověř si" kicker="Tři otázky na závěr">
