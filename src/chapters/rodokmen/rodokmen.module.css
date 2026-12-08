@@ -71,8 +71,29 @@
   overscroll-behavior-x: contain;
 }
 
+/* posunutelný strom: zeslabený okraj na straně, kde pokračuje (data-fade-* nastavuje PedView) */
+.scroller[data-fade-start="true"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px);
+  mask-image: linear-gradient(to right, transparent, #000 24px);
+}
+
+.scroller[data-fade-end="true"] {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 24px);
+  mask-image: linear-gradient(to left, transparent, #000 24px);
+}
+
+.scroller[data-fade-start="true"][data-fade-end="true"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
 /* tisk: rodokmen spočítaný pro šířku obrazovky se zmenší na šířku papíru, místo aby se ořízl */
 @media print {
+  .scroller {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
   .scroller > svg {
     max-width: 100%;
     height: auto;

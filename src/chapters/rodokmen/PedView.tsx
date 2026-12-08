@@ -171,6 +171,20 @@ export function PedCanvas({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layout, size.width, focusKey]);
+  // okraj, za kterým pokračuje strom, se zeslabí (useknuté jméno pak nevypadá jako chyba);
+  // na konci posuvu zůstane okraj ostrý, ať jsou vidět i čísla generací vlevo
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      el.dataset.fadeStart = String(max > 1 && el.scrollLeft > 1);
+      el.dataset.fadeEnd = String(max > 1 && el.scrollLeft < max - 1);
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    return () => el.removeEventListener('scroll', update);
+  }, [ref, layout, size.width, w]);
   return (
     <div className="bl-stack" style={{ gap: 6 }}>
       <div className={s.scroller} ref={ref}>
