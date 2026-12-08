@@ -294,6 +294,7 @@ export function LineageFamily() {
           highlights={highlights}
           ariaLabel={mode === 'mt' ? 'Rodina: dědičnost mitochondriální DNA' : 'Rodina: dědičnost chromozomu Y'}
           onSelect={(id) => setSelected((prev) => ({ ...prev, [mode]: id }))}
+          selectedId={sel}
           maxScale={1.25}
           minScaleNarrow={0.76}
           minTextPx={9.5}

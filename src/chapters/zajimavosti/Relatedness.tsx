@@ -237,6 +237,7 @@ export function Relatedness() {
             highlights={highlights}
             ariaLabel="Rodina: klikni na příbuzného a uvidíš, kolik DNA s tebou sdílí"
             onSelect={(id) => id !== 'ty' && setSelected(id)}
+            selectedId={selected}
             maxScale={1.05}
             minScaleNarrow={0.86}
             showGenLabels={false}

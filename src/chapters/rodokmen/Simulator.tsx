@@ -228,6 +228,7 @@ export function PedigreeSimulator() {
             ariaLabel={`Rodokmen, ${generations} ${generations === 1 ? 'generace' : generations < 5 ? 'generace' : 'generací'}. Klikni na člověka pro podrobnosti.`}
             onHover={setHover}
             onSelect={onSelect}
+            selectedId={selected}
             minScaleNarrow={0.62}
             minTextPx={10}
           >

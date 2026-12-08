@@ -107,6 +107,7 @@ export function PedCanvas({
   ariaLabel,
   onHover,
   onSelect,
+  selectedId,
   children,
   showGenLabels = true,
   maxScale = 1.3,
@@ -121,6 +122,8 @@ export function PedCanvas({
   ariaLabel: string;
   onHover?: (id: string | null) => void;
   onSelect?: (id: string) => void;
+  /** vybraný člověk – zastávka klávesy Tab v rodokmenu */
+  selectedId?: string | null;
   children?: ReactNode;
   showGenLabels?: boolean;
   maxScale?: number;
@@ -182,6 +185,7 @@ export function PedCanvas({
           ariaLabel={ariaLabel}
           onHover={onHover}
           onSelect={onSelect}
+          selectedId={selectedId}
           offsetX={offsetX}
           scale={scale}
           textScale={textScale}

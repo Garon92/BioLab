@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import type { KeyboardEvent, ReactNode } from 'react';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useReducedMotionPref } from '@/lib/hooks';
 import type { PedSex } from './layout';
 import s from './rodokmen.module.css';
@@ -64,6 +64,8 @@ export interface PedigreeChartProps {
   ariaLabel: string;
   onHover?: (id: string | null) => void;
   onSelect?: (id: string) => void;
+  /** vybraný člověk: na něm je zastávka klávesy Tab (jinak na posledním navštíveném, nebo prvním) */
+  selectedId?: string | null;
   /** posun celého stromu vodorovně (vycentrování v širším plátně) */
   offsetX?: number;
   /** obsah navíc (nad vším ostatním) v souřadnicích stromu */
@@ -146,6 +148,7 @@ export function PedigreeChart({
   ariaLabel,
   onHover,
   onSelect,
+  selectedId = null,
   offsetX = 0,
   children,
   compactLabels = false,
@@ -160,11 +163,47 @@ export function PedigreeChart({
   /** účaří prvního řádku popisku pod symbolem */
   const labelTop = half + 6 + labelSize;
 
-  const onKey = (id: string) => (e: KeyboardEvent<SVGGElement>) => {
+  // klávesnice: rodokmen je jedna zastávka Tabu, mezi lidmi se chodí šipkami k nejbližšímu
+  // člověku daným směrem (fokus jen ukáže náhled), Enter nebo mezerník vybere
+  const [rove, setRove] = useState<string | null>(null);
+  const refs = useRef(new Map<string, SVGGElement>());
+  const has = (id: string | null): id is string => id !== null && people.some((p) => p.id === id);
+  const first = people.length ? people.reduce((a, b) => (b.y < a.y - 1 || (Math.abs(b.y - a.y) <= 1 && b.x < a.x) ? b : a)).id : null;
+  const tabStop = has(rove) ? rove : has(selectedId) ? selectedId : first;
+
+  const nearest = (from: ChartPerson, key: string): ChartPerson | null => {
+    let best: ChartPerson | null = null;
+    let bestScore = Infinity;
+    for (const q of people) {
+      if (q.id === from.id) continue;
+      const dx = q.x - from.x;
+      const dy = q.y - from.y;
+      // hlavní směr musí sedět; napříč se trestá víc, ať šipka drží řádek (generaci) nebo sloupec
+      const main = key === 'ArrowRight' ? dx : key === 'ArrowLeft' ? -dx : key === 'ArrowDown' ? dy : -dy;
+      const cross = key === 'ArrowRight' || key === 'ArrowLeft' ? Math.abs(dy) : Math.abs(dx);
+      if (main <= 1) continue;
+      const score = main + 2.5 * cross;
+      if (score < bestScore) {
+        bestScore = score;
+        best = q;
+      }
+    }
+    return best;
+  };
+
+  const onKey = (p: ChartPerson) => (e: KeyboardEvent<SVGGElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      onSelect?.(id);
+      onSelect?.(p.id);
+      return;
     }
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const sorted = [...people].sort((a, b) => a.y - b.y || a.x - b.x);
+    const target = e.key === 'Home' ? sorted[0] : e.key === 'End' ? sorted[sorted.length - 1] : nearest(p, e.key);
+    if (!target) return;
+    setRove(target.id);
+    refs.current.get(target.id)?.focus();
   };
 
   return (
@@ -174,7 +213,7 @@ export function PedigreeChart({
       height={height * scale}
       viewBox={`0 0 ${width} ${height}`}
       role="group"
-      aria-label={ariaLabel}
+      aria-label={onSelect ? `${ariaLabel} – mezi lidmi se pohybuješ šipkami, Enter vybere` : ariaLabel}
       onMouseLeave={() => onHover?.(null)}
     >
       <g transform={`translate(${offsetX} 0)`}>
@@ -235,10 +274,21 @@ export function PedigreeChart({
                 <g
                   className={onSelect ? s.person : undefined}
                   role={onSelect ? 'button' : 'img'}
-                  tabIndex={onSelect ? 0 : undefined}
+                  tabIndex={onSelect ? (p.id === tabStop ? 0 : -1) : undefined}
+                  ref={(el) => {
+                    if (el) refs.current.set(p.id, el);
+                    else refs.current.delete(p.id);
+                  }}
                   aria-label={p.ariaLabel}
-                  onClick={onSelect ? () => onSelect(p.id) : undefined}
-                  onKeyDown={onSelect ? onKey(p.id) : undefined}
+                  onClick={
+                    onSelect
+                      ? () => {
+                          setRove(p.id);
+                          onSelect(p.id);
+                        }
+                      : undefined
+                  }
+                  onKeyDown={onSelect ? onKey(p) : undefined}
                   onMouseEnter={onHover ? () => onHover(p.id) : undefined}
                   onFocus={onHover ? () => onHover(p.id) : undefined}
                   onBlur={onHover ? () => onHover(null) : undefined}
