@@ -412,17 +412,6 @@ export function Translation() {
           </svg>
         </div>
 
-        <div className={s.chainRow} role="group" aria-label={`Řetězec zatím: ${countLabel(chainLen, 'aminokyselina', 'aminokyseliny', 'aminokyselin')}`}>
-          <span className={s.chainLabel}>
-            Řetězec: <strong className="tabular">{chainLen}</strong> / {PROTEIN_LEN}
-          </span>
-          <div className={s.chainChips}>
-            {chainChips.map((aa, i) => (
-              <AaChip key={i} aa={aa} size="xs" code={1} mark={i === chainLen - 1 && !released ? 'focus' : undefined} title={`${i + 1}: ${aa.nameCs} (${aa.code3})`} />
-            ))}
-          </div>
-        </div>
-
         <ScrubPlayer
           stepper={stepper}
           stepLabel={stepLabel}
@@ -436,6 +425,18 @@ export function Translation() {
             { value: 6, label: 'jako v buňce', title: 'Asi 5 kodonů za sekundu, zhruba tak rychle jako skutečný ribozom' },
           ]}
         />
+
+        {/* řetězec roste s každým kodonem (přibývají řádky): pod přehrávačem, ať neodsouvá tlačítka kroků */}
+        <div className={s.chainRow} role="group" aria-label={`Řetězec zatím: ${countLabel(chainLen, 'aminokyselina', 'aminokyseliny', 'aminokyselin')}`}>
+          <span className={s.chainLabel}>
+            Řetězec: <strong className="tabular">{chainLen}</strong> / {PROTEIN_LEN}
+          </span>
+          <div className={s.chainChips}>
+            {chainChips.map((aa, i) => (
+              <AaChip key={i} aa={aa} size="xs" code={1} mark={i === chainLen - 1 && !released ? 'focus' : undefined} title={`${i + 1}: ${aa.nameCs} (${aa.code3})`} />
+            ))}
+          </div>
+        </div>
       </div>
     </Figure>
   );
