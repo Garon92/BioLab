@@ -1082,3 +1082,31 @@ button.bl-seq__base:hover {
   font-size: var(--fs-xs);
   color: var(--ink-3);
 }
+
+/* ───────── Vysoký kontrast (vynucené barvy ve Windows) ───────── */
+
+/* Prohlížeč v tomhle režimu zahodí barvy pozadí a stíny, kterými se jinde kreslí stisknuté tlačítko,
+   vybraná karta nebo aktuální krok – všechny by vypadaly stejně. Vybrané proto dostane systémovou
+   barvu zvýraznění jako vybraná položka seznamu; text uvnitř převezme její kontrastní barvu
+   a barevné značky v SVG si nechají svoje barvy. */
+@media (forced-colors: active) {
+  /* !important: kapitoly mají pro vybraný stav vlastní (silnější) pravidla s barvami motivu */
+  button[aria-pressed="true"],
+  button[aria-current="step"] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    border-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  button[aria-pressed="true"] :not(svg, svg *),
+  button[aria-current="step"] :not(svg, svg *) {
+    color: inherit !important;
+  }
+
+  /* fokus kreslený stínem by zmizel – vrátí se obrys */
+  .bl-gsearch__input:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}

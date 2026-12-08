@@ -162,6 +162,10 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   Tabu**: `tabIndex={vybrané ? 0 : -1}` a mezi políčky šipky (Home/End na kraj) – vzor
   `DonorMatrix`, `PairStrip`, `CodeTable`. Vybraný stav kresli kroužkem uvnitř (`box-shadow`),
   ne `outline`, jinak přebije obrys fokusu.
+- Vysoký kontrast ve Windows (`@media (forced-colors: active)`) zahodí pozadí a stíny. Vybraný stav
+  tlačítek s `aria-pressed="true"` nebo `aria-current="step"` za tebe řeší pravidlo v
+  `components.css` (barva Highlight) – vybraný stav proto vždy označ těmito atributy. Fokus
+  kreslený jen stínem (`outline: none` + `box-shadow`) musí v tomhle režimu dostat obrys.
 - Odkazy jen na kapitoly (`#meioza`) – routing je přes hash, kotvy uvnitř stránky nepoužívej.
 - Obsah kapitoly („Na této stránce“) dělá aplikace sama: každý `<Section>` se zapíše do seznamu
   oddílů pod odkazem kapitoly v postranním panelu (na mobilu ve vysouvacím seznamu; horní lišta

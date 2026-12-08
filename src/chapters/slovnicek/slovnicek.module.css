@@ -79,6 +79,14 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent);
 }
 
+/* vysoký kontrast: stín zmizí, fokus ukáže obrys */
+@media (forced-colors: active) {
+  .search:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
+
 .clear {
   position: absolute;
   right: 8px;
