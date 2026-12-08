@@ -46,7 +46,7 @@ describe('highlightRanges', () => {
     expect(text.slice(r[0], r[1])).toBe('Meióza');
   });
   it('slučuje překryvy a vrací kousky v pořadí', () => {
-    const parts = splitHighlights('Alela alela', queryTokens('ale ela'));
+    const parts = splitHighlights('Alela alela', queryTokens('alel lela'));
     expect(parts.map((p) => p.hit)).toEqual([true, false, true]);
     expect(parts.map((p) => p.text).join('')).toBe('Alela alela');
   });
@@ -145,6 +145,15 @@ describe('pořadí výsledků hledání', () => {
     expect(rankByMatch(GLOSSARY, queryTokens('hemofilie'))[0].entry.id).toBe('x-vazana');
     expect(rankByMatch(GLOSSARY, queryTokens('rakovina'))[0].entry.id).toBe('rakovina');
     expect(rankByMatch(GLOSSARY, queryTokens('rakoviny'))[0].entry.id).toBe('rakovina');
+    expect(rankByMatch(GLOSSARY, queryTokens('kouření'))[0].entry.id).toBe('mutagen');
+    expect(rankByMatch(GLOSSARY, queryTokens('věk otce'))[0].entry.id).toBe('de-novo');
+  });
+  it('krátké slovo hledá jen na začátku slov („UV“ ≠ „Downův“, „lék“ ≠ „mléko“)', () => {
+    const ids = (q: string) => rankByMatch(GLOSSARY, queryTokens(q)).map((x) => x.entry.id);
+    expect(ids('UV')).toContain('thyminovy-dimer');
+    expect(ids('UV')).not.toContain('downuv-syndrom');
+    expect(ids('lék')).not.toContain('laktaza');
+    expect(ids('Rh')[0]).toBe('rh-faktor');
   });
   it('vrátí stejné pojmy jako filtr', () => {
     const t = queryTokens('x');

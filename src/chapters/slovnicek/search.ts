@@ -75,10 +75,15 @@ function wordStartAt(folded: string, at: number): boolean {
 /**
  * Výskyty slova dotazu ve složeném textu jako úseky [od, do): celé slovo kdekoli, utnutý kmen jen na
  * začátku slova a i s koncovkou (nejvýš 3 písmena) – „alela“ tak najde „alely“, ale ne „paralelní“.
+ * Krátké slovo (do 3 písmen) jen na začátku slova: „UV“ nenajde „Downův“, „lék“ nenajde „mléko“.
  */
 export function findToken(folded: string, token: string): [number, number][] {
   const out: [number, number][] = [];
-  for (let at = folded.indexOf(token); at >= 0; at = folded.indexOf(token, at + 1)) out.push([at, at + token.length]);
+  const short = token.length <= 3;
+  for (let at = folded.indexOf(token); at >= 0; at = folded.indexOf(token, at + 1)) {
+    if (short && !wordStartAt(folded, at)) continue;
+    out.push([at, at + token.length]);
+  }
   const k = stem(token);
   const stems = k !== token ? [k, ...stemVariants(token)] : stemVariants(token);
   for (const v of stems) {

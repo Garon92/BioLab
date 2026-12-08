@@ -523,6 +523,7 @@ const ENTRIES: GlossaryEntry[] = [
     term: 'De novo mutace',
     short: 'Nová mutace, kterou má dítě, ale žádný z rodičů ji nemá ve svém těle. Vznikla ve spermii, ve vajíčku nebo krátce po oplození.',
     chapter: 'puvod-mutaci',
+    aliases: ['věk otce'],
   },
   {
     id: 'nondisjunkce',
@@ -934,6 +935,13 @@ const ENTRIES: GlossaryEntry[] = [
     short: 'Poškození UV zářením: dvě sousední báze (typicky dva thyminy) se k sobě chemicky přivážou a zdeformují vlákno DNA.',
     chapter: 'mutace',
     aliases: ['pyrimidinový dimer', 'UV poškození'],
+  },
+  {
+    id: 'mutagen',
+    term: 'Mutagen',
+    short: 'Vliv, který poškozuje DNA a zvyšuje počet mutací – třeba UV záření ze slunce, rentgenové záření, radon nebo látky z cigaretového kouře.',
+    chapter: 'mutace',
+    aliases: ['mutageny', 'kouření', 'UV záření', 'ionizující záření'],
   },
 
   // ── gamety a oplození ──

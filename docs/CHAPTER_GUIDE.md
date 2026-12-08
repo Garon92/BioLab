@@ -56,7 +56,7 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   vodikovy-mustek cukr-fosfatova-kostra zlabky chargaffova-pravidla replikacni-vidlicka
   pocatek-replikace vedouci-vlakno primaza ligaza semikonzervativni-replikace kontrolni-cteni
   oprava-chybneho-parovani oprava-dna rna-polymeraza promotor antikodon cteci-ramec hemoglobin
-  duplikace inverze translokace robertsonska-translokace srpkovita-anemie cpg deaminace thyminovy-dimer
+  duplikace inverze translokace robertsonska-translokace srpkovita-anemie cpg deaminace thyminovy-dimer mutagen
   akrozom zona-pellucida corona-radiata oocyt spermatida vejcovod prvojadro korova-reakce centriola
   penetrance pribuzensky-snatek polorody-sourozenec haploskupina barrovo-telisko upd monosomie
   downuv-syndrom turneruv-syndrom klinefelteruv-syndrom delece spojovaci-dna kondenzin spermatogonie
