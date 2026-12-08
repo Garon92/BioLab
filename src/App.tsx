@@ -23,6 +23,7 @@ import { GlossarySearch } from './components/GlossarySearch';
 import { ReadChaptersContext, SectionNavStore, ShellContext, prefersReducedMotion, requestTitleFocus } from './components/sectionNav';
 import { readStorage, useMediaQuery, writeStorage } from './lib/hooks';
 import { chapterIdFromHash } from './lib/route';
+import { enterHistoryEntry, settleScroll, trackScrollPositions } from './lib/scrollMemory';
 import { watchCzechTypography } from './lib/typography';
 
 /** Kapitoly se načítají až při otevření; po chybě stažení jde komponenta vytvořit znovu. */
@@ -51,13 +52,19 @@ function readHash(): string {
 function useRoute(): Route {
   const [hash, setHash] = useState(readHash);
   useEffect(() => {
+    // Zpět/Vpřed vrací na místo, kde čtenář v kapitole byl (viz lib/scrollMemory)
+    const untrack = trackScrollPositions();
     const onChange = () => {
       // nová kapitola převezme fokus na svůj nadpis (při prvním načtení stránky ne)
       requestTitleFocus();
+      enterHistoryEntry();
       setHash(readHash());
     };
     window.addEventListener('hashchange', onChange);
-    return () => window.removeEventListener('hashchange', onChange);
+    return () => {
+      untrack();
+      window.removeEventListener('hashchange', onChange);
+    };
   }, []);
   // adresu srovnej do tvaru #kapitola (neznámou kapitolu z adresy smaž) – bez nového záznamu v historii
   useEffect(() => {
@@ -296,8 +303,9 @@ export default function App() {
 
   useEffect(() => {
     setNavOpen(false);
-    window.scrollTo(0, 0);
     document.title = `${title} · BioLab`;
+    // nová kapitola začne nahoře, po Zpět se vrátí tam, kde čtenář skončil
+    return settleScroll();
   }, [route, title]);
 
   // otevřená kapitola musí být v postranním panelu vidět (i když je panel posunutý jinam)
