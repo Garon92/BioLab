@@ -52,20 +52,25 @@ function LinkControls({ st, onChange, idPrefix }: { st: LinkState; onChange: (s:
           { value: 'linked', label: 'Stejný chromozom' },
         ]}
       />
-      {st.mode === 'linked' ? (
-        <Slider
-          id={`${idPrefix}-cm`}
-          label="Vzdálenost genů"
-          min={0}
-          max={100}
-          value={st.cM}
-          onChange={(v) => onChange({ ...st, cM: v })}
-          format={(v) => `${formatInt(v)} cM`}
-          hint={`≈ ${pctText(r, r > 0 && r < 0.1 ? 1 : 0)} rekombinantních gamet`}
-        />
-      ) : (
-        <p className={s.freeNote}>Geny na různých chromozomech se rozcházejí nezávisle: rekombinantních gamet je 50 %.</p>
-      )}
+      {/* posuvník i poznámka leží na stejném místě (skrytý je neviditelný): výška se při přepnutí nemění,
+          takže volba ani obrázky pod ní neuskočí */}
+      <div className={s.linkDetail}>
+        <div data-off={st.mode !== 'linked' || undefined} aria-hidden={st.mode !== 'linked' || undefined}>
+          <Slider
+            id={`${idPrefix}-cm`}
+            label="Vzdálenost genů"
+            min={0}
+            max={100}
+            value={st.cM}
+            onChange={(v) => onChange({ ...st, cM: v })}
+            format={(v) => `${formatInt(v)} cM`}
+            hint={`≈ ${pctText(r, r > 0 && r < 0.1 ? 1 : 0)} rekombinantních gamet`}
+          />
+        </div>
+        <p className={s.freeNote} data-off={st.mode === 'linked' || undefined} aria-hidden={st.mode === 'linked' || undefined}>
+          Geny na různých chromozomech se rozcházejí nezávisle: rekombinantních gamet je 50 %.
+        </p>
+      </div>
     </>
   );
 }

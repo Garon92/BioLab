@@ -537,8 +537,24 @@
 
 /* ───────── Dva geny ───────── */
 
-.freeNote {
+/* posuvník vzdálenosti a poznámka o nezávislém rozchodu na sobě, vidět je jen platný */
+.linkDetail {
+  display: grid;
   flex: 1 1 260px;
+  align-items: center;
+}
+
+.linkDetail > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.linkDetail > [data-off] {
+  visibility: hidden;
+}
+
+.freeNote {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-sm);
   color: var(--ink-2);
