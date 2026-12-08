@@ -292,7 +292,7 @@ const ENTRIES: GlossaryEntry[] = [
   {
     id: 'crossing-over',
     term: 'Crossing-over',
-    short: 'Výměna úseků mezi homologními chromozomy v meióze. Díky ní je každý chromozom ve spermii či vajíčku mozaikou chromozomů od dědečka a babičky.',
+    short: 'Výměna úseků mezi homologními chromozomy v meióze. Díky ní je většina chromozomů ve spermii či vajíčku mozaikou DNA od dědečka a babičky.',
     chapter: 'meioza',
     aliases: ['crossover', 'překřížení'],
   },
@@ -613,7 +613,7 @@ const ENTRIES: GlossaryEntry[] = [
   {
     id: 'dvojcata',
     term: 'Jednovaječná a dvojvaječná dvojčata',
-    short: 'Jednovaječná vzniknou rozdělením jednoho embrya a mají téměř stejnou DNA. Dvojvaječná vzniknou ze dvou vajíček a dvou spermií – sdílejí asi polovinu DNA jako jiní sourozenci.',
+    short: 'Jednovaječná vzniknou rozdělením jednoho embrya a mají téměř stejnou DNA. Dvojvaječná vzniknou ze dvou vajíček a dvou spermií – stejně jako jiní sourozenci sdílejí v průměru polovinu DNA.',
     chapter: 'zajimavosti',
     aliases: ['dvojčata'],
   },
@@ -1112,7 +1112,7 @@ const ENTRIES: GlossaryEntry[] = [
   {
     id: 'screening',
     term: 'Screeningový test',
-    short: 'Vyšetření velké skupiny lidí, které vytipuje ty s vyšším rizikem. Neříká diagnózu – pozitivní výsledek je potřeba ověřit diagnostickým testem.',
+    short: 'Vyšetření velké skupiny lidí, které vytipuje ty s vyšším rizikem. Diagnózu nestanoví – pozitivní výsledek je potřeba ověřit diagnostickým testem.',
     chapter: 'zapinani-genu',
     aliases: ['screening', 'diagnostický test'],
   },
@@ -1181,7 +1181,7 @@ const ENTRIES: GlossaryEntry[] = [
   {
     id: 'fetalni-frakce',
     term: 'Fetální frakce',
-    short: 'Podíl DNA z placenty mezi všemi volnými úlomky DNA v krvi těhotné ženy, kolem 10. týdne obvykle asi desetina. Když je moc nízký, NIPT nedá spolehlivý výsledek.',
+    short: 'Podíl DNA z placenty mezi všemi volnými úlomky DNA v krvi těhotné ženy, kolem 10. týdne obvykle asi desetina. Když je podíl moc nízký, NIPT nedá spolehlivý výsledek.',
     chapter: 'zapinani-genu',
   },
   {
