@@ -1,5 +1,6 @@
 import { ChapterShell, Prose, Section, Term } from '@/components';
 import { DriftLab } from './DriftLab';
+import { SelectionLab } from './SelectionLab';
 
 export default function Chapter() {
   return (
@@ -18,6 +19,23 @@ export default function Chapter() {
           <p>Zvol velikost populace, pusť deset populací naráz a porovnej, kolik z nich alelu ztratí.</p>
         </Prose>
         <DriftLab />
+      </Section>
+
+      <Section
+        title="Výhodná alela se šíří"
+        kicker="Přirozený výběr"
+        intro="Když alela dává o něco víc přeživších dětí, její četnost roste z generace na generaci – pomalu, ale jistě."
+      >
+        <Prose>
+          <p>
+            Výhoda nemusí být velká. Stačí, aby nositelé alely měli v průměru o pár procent víc dětí, které se samy dožijí dospělosti.
+            Za stovky generací se pak z alely, kterou měla hrstka lidí, stane alela většiny. Záleží ale i na tom, jestli výhodu dá už jedna
+            kopie (<Term id="dominantni">dominantní</Term> výhoda), nebo až dvě (<Term id="recesivni">recesivní</Term>) – vzácnou
+            recesivní alelu mají ve dvou kopiích jen málokteří, a tak se zpočátku šíří velmi pomalu.
+          </p>
+          <p>Nastav výhodu a sleduj, za jak dlouho by alela převládla.</p>
+        </Prose>
+        <SelectionLab />
       </Section>
     </ChapterShell>
   );
