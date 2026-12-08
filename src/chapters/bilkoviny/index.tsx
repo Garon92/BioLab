@@ -71,7 +71,7 @@ export default function Chapter() {
           </p>
           <p>
             Ribozom aminokyseliny spojuje do řetězce, dokud nenarazí na stop kodon. Krokuj kodon po kodonu, nebo přepni rychlost „jako v buňce“: lidský
-            ribozom přidá zhruba 5 aminokyselin za sekundu, celý β-globin tak má asi za půl minuty.
+            ribozom přidá zhruba 5 aminokyselin za sekundu, celý β-globin tak poskládá asi za půl minuty.
           </p>
         </Prose>
         <Translation />

@@ -288,7 +288,7 @@ export function PrintedGenome() {
             </dd>
           </div>
           <div>
-            <dt>Z toho recepty na bílkoviny (asi {formatNumber(FACTS.codingFraction.value * 100, 1)} %)</dt>
+            <dt>Recepty na bílkoviny v obou sadách (asi {formatNumber(FACTS.codingFraction.value * 100, 1)} %)</dt>
             <dd>
               asi <strong>{formatInt(round3(coding))}</strong> {booksWord(coding)}
             </dd>
