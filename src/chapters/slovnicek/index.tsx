@@ -148,11 +148,17 @@ export default function Chapter() {
     };
   }, [groups, searching]);
 
-  // na mobilu je řádek písmen posuvný – aktuální písmeno v něm drž na očích
+  // na mobilu je řádek písmen posuvný – aktuální písmeno v něm drž na očích;
+  // nad prvním písmenem (rychlý skok na začátek stránky) ukaž zase začátek abecedy
   useEffect(() => {
     const row = lettersRowRef.current;
-    const btn = current ? row?.querySelector<HTMLElement>(`[data-letter="${current}"]`) : null;
-    if (!row || !btn || row.scrollWidth <= row.clientWidth) return;
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    if (!current) {
+      row.scrollLeft = 0;
+      return;
+    }
+    const btn = row.querySelector<HTMLElement>(`[data-letter="${current}"]`);
+    if (!btn) return;
     const rb = btn.getBoundingClientRect();
     const rr = row.getBoundingClientRect();
     if (rb.left < rr.left + 16) row.scrollLeft -= rr.left + 16 - rb.left;
