@@ -1,4 +1,4 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Button } from './controls';
 import { Icon } from './Icon';
 
@@ -25,9 +25,32 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
   const done = answers.filter((a) => a !== null).length;
   const right = answers.filter((a, i) => a === questions[i].correct).length;
   const answer = (i: number, k: number) => setAnswers((prev) => (prev[i] !== null ? prev : prev.map((v, j) => (j === i ? k : v))));
+  // klávesnice: každá otázka je jedna zastávka Tabu, mezi odpověďmi šipky; vybírá až Enter nebo
+  // mezerník – samotný pohyb šipkami nic neprozradí
+  const [rove, setRove] = useState<number[]>(() => questions.map(() => 0));
+  const onOptKey = (i: number, k: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
+    const n = questions[i].options.length;
+    const next =
+      e.key === 'ArrowDown' || e.key === 'ArrowRight'
+        ? (k + 1) % n
+        : e.key === 'ArrowUp' || e.key === 'ArrowLeft'
+          ? (k - 1 + n) % n
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? n - 1
+              : null;
+    if (next === null) return;
+    e.preventDefault();
+    setRove((prev) => prev.map((v, j) => (j === i ? next : v)));
+    (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
+  };
 
   return (
     <div className="bl-check">
+      <span id={`${baseId}-hint`} className="visually-hidden">
+        Mezi odpověďmi se pohybuješ šipkami, Enter odpověď vybere.
+      </span>
       <ol className="bl-check__list">
         {questions.map((item, i) => {
           const a = answers[i];
@@ -38,7 +61,7 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
               <p className="bl-check__q" id={qId}>
                 {item.q}
               </p>
-              <div className="bl-check__opts" role="group" aria-labelledby={qId}>
+              <div className="bl-check__opts" role="group" aria-labelledby={qId} aria-describedby={`${baseId}-hint`}>
                 {item.options.map((o, k) => {
                   const state = !answered ? undefined : k === item.correct ? 'right' : k === a ? 'wrong' : 'dim';
                   return (
@@ -49,7 +72,9 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
                       data-state={state}
                       aria-pressed={a === k}
                       aria-disabled={answered || undefined}
+                      tabIndex={k === (answered ? a : rove[i]) ? 0 : -1}
                       onClick={() => answer(i, k)}
+                      onKeyDown={onOptKey(i, k)}
                     >
                       <span className="bl-check__mark" aria-hidden="true">
                         {state === 'right' ? <Icon name="check" size={15} /> : state === 'wrong' ? <Icon name="close" size={15} /> : String.fromCharCode(65 + k)}
@@ -80,7 +105,10 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
               : `Zodpovězeno ${done} ${fromNum(questions.length)}.`}
         </span>
         {done > 0 && (
-          <Button size="sm" variant="ghost" icon="restart" onClick={() => setAnswers(questions.map(() => null))}>
+          <Button size="sm" variant="ghost" icon="restart" onClick={() => {
+            setAnswers(questions.map(() => null));
+            setRove(questions.map(() => 0));
+          }}>
             Zkusit znovu
           </Button>
         )}
