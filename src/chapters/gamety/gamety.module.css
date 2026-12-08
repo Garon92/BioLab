@@ -53,6 +53,19 @@
   }
 }
 
+/* telefon na výšku: scéna zůstane nahoře, když čtenář sjede k výběru částí pod ní –
+   přiblížení je pak vidět hned po klepnutí */
+@media (max-width: 900px) and (min-height: 640px) {
+  .scaleMain {
+    position: sticky;
+    top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+    z-index: 2;
+    padding-bottom: var(--sp-2);
+    background: var(--surface);
+    box-shadow: 0 10px 12px -12px color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+}
+
 .scaleMain {
   display: grid;
   gap: var(--sp-3);
