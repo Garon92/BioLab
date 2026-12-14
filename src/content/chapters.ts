@@ -6,13 +6,15 @@ export const PARTS: readonly { id: PartId; title: string }[] = [
   { id: 'uvod', title: 'Úvod' },
   { id: 'dna', title: 'Co je DNA' },
   { id: 'funkce', title: 'Jak DNA pracuje' },
-  { id: 'gamety', title: 'Jak vznikají spermie a vajíčka' },
+  { id: 'gamety', title: 'Dělení buněk a gamety' },
   { id: 'dedicnost', title: 'Oplození a dědičnost' },
   { id: 'mutace', title: 'Mutace' },
-  { id: 'navic', title: 'Navíc' },
+  { id: 'navic', title: 'Další témata' },
 ];
 
 export type ChapterId =
+  | 'uvod'
+  | 'ulozene'
   | 'prehled'
   | 'meritko'
   | 'dvousroubovice'
@@ -38,7 +40,7 @@ export type ChapterId =
 
 export interface ChapterMeta {
   id: ChapterId;
-  /** číslo kapitoly; úvod a slovníček číslo nemají */
+  /** Číslo v pořadí čtení, null pro rozcestníky, mapu a slovníček. */
   number: number | null;
   part: PartId;
   title: string;
@@ -53,10 +55,28 @@ export interface ChapterMeta {
 
 const ALL_CHAPTERS: readonly ChapterMeta[] = [
   {
+    id: 'uvod',
+    number: null,
+    part: 'uvod',
+    title: 'Přehled',
+    lead: 'Co máš po mámě a co po tátovi? Prozkoumej dědičnost ve 20 kapitolách s animacemi a pokusy.',
+    summary: 'Jak se dědí DNA',
+    load: () => import('../chapters/uvod'),
+  },
+  {
+    id: 'ulozene',
+    number: null,
+    part: 'uvod',
+    title: 'Uložené kapitoly',
+    lead: 'Kapitoly, ke kterým se chceš vrátit.',
+    summary: 'Tvoje záložky',
+    load: () => import('../chapters/uvod').then(({ Saved }) => ({ default: Saved })),
+  },
+  {
     id: 'prehled',
     number: null,
     part: 'uvod',
-    title: 'Velký obraz',
+    title: 'Koloběh dědičnosti',
     lead: 'Jak se ze dvou lidí stane třetí: od chromozomů rodičů přes spermii a vajíčko až k první buňce, ze které vyroste dítě. Celý koloběh na jedné mapě.',
     summary: 'Celý koloběh DNA z generace na generaci na jedné mapě.',
     load: () => import('../chapters/prehled'),
@@ -67,7 +87,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     part: 'dna',
     title: 'Od člověka k DNA',
     lead: 'Projeď zoomem z celého těla až k jednotlivým písmenům DNA a uvidíš, jak se dva metry DNA vejdou do buněčného jádra.',
-    summary: 'Zoom z těla do buňky, jádra, chromozomu a dvoušroubovice.',
+    summary: 'Přibliž si lidské tělo až k buňce, jejímu jádru a samotné DNA.',
     load: () => import('../chapters/meritko'),
   },
   {
@@ -76,7 +96,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     part: 'dna',
     title: 'Dvoušroubovice',
     lead: 'DNA je dlouhý žebřík stočený do šroubovice. Příčky tvoří páry bází A–T a G–C a právě jejich pořadí je zápis dědičné informace.',
-    summary: 'Stavba DNA, párování bází a proč je informace uložená dvakrát.',
+    summary: 'Prozkoumej stavbu DNA a vyzkoušej si, jak se párují báze.',
     load: () => import('../chapters/dvousroubovice'),
   },
   {
@@ -85,7 +105,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     part: 'dna',
     title: 'Chromozomy, geny a alely',
     lead: 'Tvoje DNA je rozdělená do 46 chromozomů ve 23 párech. Z každého páru máš jeden od mámy a jeden od táty – se stejnými geny, často v jiných verzích.',
-    summary: '23 párů chromozomů; co je gen, alela a lokus.',
+    summary: 'Objev 23 párů chromozomů a zjisti, jak se liší gen od alely.',
     load: () => import('../chapters/chromozomy'),
   },
   {
@@ -255,7 +275,10 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
 /** Kapitoly v pořadí čtení; rozpracované (draft) jen ve vývojovém režimu. */
 export const CHAPTERS: readonly ChapterMeta[] = ALL_CHAPTERS.filter((c) => !c.draft || import.meta.env.DEV);
 
-export const DEFAULT_CHAPTER: ChapterId = 'prehled';
+export const NUMBERED = CHAPTERS.filter((c) => c.number !== null);
+const READING_ORDER = CHAPTERS.filter((c) => c.id !== 'uvod' && c.id !== 'ulozene');
+
+export const DEFAULT_CHAPTER: ChapterId = 'uvod';
 
 export function getChapter(id: ChapterId): ChapterMeta {
   const c = CHAPTERS.find((x) => x.id === id);
@@ -272,6 +295,6 @@ export function getPart(id: PartId) {
 }
 
 export function neighbours(id: ChapterId): { prev?: ChapterMeta; next?: ChapterMeta } {
-  const i = CHAPTERS.findIndex((c) => c.id === id);
-  return { prev: CHAPTERS[i - 1], next: CHAPTERS[i + 1] };
+  const i = READING_ORDER.findIndex((c) => c.id === id);
+  return i < 0 ? {} : { prev: READING_ORDER[i - 1], next: READING_ORDER[i + 1] };
 }

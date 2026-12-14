@@ -38,9 +38,9 @@ export function slugify(text: string): string {
 const byDocumentOrder = (a: SectionEntry, b: SectionEntry) =>
   a.el === b.el ? 0 : a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
 
-/** Výška lepivé horní lišty (na počítači 0). */
+/** Výška lepivé horní lišty včetně prostoru pro výřez displeje. */
 export function topbarHeight(): number {
-  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0;
+  return document.querySelector<HTMLElement>('.bl-topbar')?.offsetHeight ?? 0;
 }
 
 export function prefersReducedMotion(): boolean {

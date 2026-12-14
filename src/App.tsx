@@ -15,13 +15,15 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from 'react';
-import { CHAPTERS, DEFAULT_CHAPTER, PARTS, getChapter, isChapterId, neighbours, type ChapterId } from './content/chapters';
-import { Icon } from './components/Icon';
-import { Segmented } from './components/controls';
+import { NUMBERED, DEFAULT_CHAPTER, PARTS, getChapter, isChapterId, neighbours, type ChapterId, type ChapterMeta, type PartId } from './content/chapters';
+import { Icon, type IconName } from './components/Icon';
+import { ThemePicker, type ThemePref } from './components/ThemePicker';
+import { useBookmarks } from './components/Bookmarks';
+import logo from './assets/logo.svg';
 import { ChapterHead } from './components/layout';
 import { GlossarySearch } from './components/GlossarySearch';
 import { ReadChaptersContext, SectionNavStore, ShellContext, prefersReducedMotion, requestTitleFocus } from './components/sectionNav';
-import { readStorage, useMediaQuery, writeStorage } from './lib/hooks';
+import { readStorage, useMediaQuery, usePersistentState, writeStorage } from './lib/hooks';
 import { chapterIdFromHash } from './lib/route';
 import { enterHistoryEntry, settleScroll, trackScrollPositions } from './lib/scrollMemory';
 import { watchCzechTypography } from './lib/typography';
@@ -77,8 +79,6 @@ function useRoute(): Route {
   if (Showcase && hash === 'komponenty') return 'komponenty';
   return isChapterId(hash) ? hash : DEFAULT_CHAPTER;
 }
-
-type ThemePref = 'system' | 'light' | 'dark';
 
 function useThemePref(): [ThemePref, (p: ThemePref) => void] {
   const [pref, setPref] = useState<ThemePref>(() => readStorage<ThemePref>('biolab.theme', 'system'));
@@ -247,7 +247,7 @@ function SectionToc({ store, route, onJump }: { store: SectionNavStore; route: C
   // aktuální oddíl drž v postranním panelu na očích (jen když panel zrovna neprohlížíš myší)
   useEffect(() => {
     const list = listRef.current;
-    const sidebar = list?.closest<HTMLElement>('.bl-sidebar');
+    const sidebar = list?.closest<HTMLElement>('.bl-nav');
     const link = list?.querySelector<HTMLElement>('[aria-current="true"]');
     if (!sidebar || !link || sidebar.matches(':hover')) return;
     revealInside(sidebar, link, 'nearest');
@@ -283,7 +283,7 @@ function TopbarTitle({ store, title }: { store: SectionNavStore; title: string }
   return (
     <div className="bl-topbar__title" data-two-lines={section ? 'true' : undefined}>
       <span className="bl-topbar__chapter">
-        <strong>BioLab</strong> · {title}
+        {title}
       </span>
       {section && <span className="bl-topbar__section">{section.title}</span>}
     </div>
@@ -296,6 +296,10 @@ export default function App() {
   const [navOpen, setNavOpen] = useState(false);
   const narrow = useMediaQuery(NARROW);
   const drawer = narrow && navOpen;
+  const saved = useBookmarks();
+  const [collapsed, setCollapsed] = usePersistentState('biolab.sidebarCollapsed', false);
+  const [folded, setFolded] = useState<PartId[]>([]);
+  const navRef = useRef<HTMLElement>(null);
   const [read, setRead] = useState<Set<string>>(() => new Set(readStorage<string[]>('biolab.visited', [])));
   const [attempt, setAttempt] = useState(0);
   const [store] = useState(() => new SectionNavStore());
@@ -315,12 +319,19 @@ export default function App() {
     return settleScroll();
   }, [route, title]);
 
+  // Odkaz z vyhledávání nebo karty může vést do sbalené skupiny.
+  useLayoutEffect(() => {
+    if (route === 'komponenty') return;
+    const part = getChapter(route).part;
+    setFolded((prev) => prev.includes(part) ? prev.filter((id) => id !== part) : prev);
+  }, [route]);
+
   // otevřená kapitola musí být v postranním panelu vidět (i když je panel posunutý jinam)
   useEffect(() => {
-    const sidebar = sidebarRef.current;
+    const sidebar = navRef.current;
     const link = sidebar?.querySelector<HTMLElement>('.bl-nav__link[aria-current="page"]');
     if (sidebar && link && !narrow) revealInside(sidebar, link, 'nearest');
-  }, [route, narrow]);
+  }, [route, narrow, collapsed]);
 
   // jednopísmenné předložky, čísla s jednotkami a rozsahy se nezalomí na konci řádku
   useEffect(() => (appRef.current ? watchCzechTypography(appRef.current) : undefined), []);
@@ -354,14 +365,14 @@ export default function App() {
 
   useEffect(() => {
     if (!drawer) return;
-    const sidebar = sidebarRef.current;
-    const link = sidebar?.querySelector<HTMLElement>('.bl-nav__link[aria-current="page"]');
+    const sidebar = navRef.current;
+    const link = sidebar?.querySelector<HTMLElement>('.bl-nav__list:not([hidden]) > li > .bl-nav__link[aria-current="page"]');
     if (sidebar && link) {
       revealInside(sidebar, link, 'top');
       link.focus({ preventScroll: true });
     } else {
       // stránka bez kapitoly v seznamu: fokus aspoň na křížek (tlačítko menu je teď inert)
-      sidebar?.querySelector<HTMLElement>('.bl-sidebar__close')?.focus();
+      sidebarRef.current?.querySelector<HTMLElement>('.bl-sidebar__close')?.focus();
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeNav(true);
@@ -422,12 +433,43 @@ export default function App() {
     [route, attempt, retry, Current],
   );
 
-  // počítají se jen číslované kapitoly (bez Velkého obrazu a slovníčku), stejně jako na úvodní stránce
-  const numbered = CHAPTERS.filter((c) => c.number !== null);
-  const readCount = numbered.filter((c) => read.has(c.id)).length;
+  const readCount = NUMBERED.filter((c) => read.has(c.id)).length;
+  const isChapter = route !== 'komponenty' && getChapter(route).number !== null;
+  const currentClick = (id: ChapterId) => route === id ? onCurrentChapterClick : undefined;
+  const brand = (
+    <a href="#uvod" className="bl-brand" onClick={currentClick('uvod')}>
+      <img src={logo} alt="" width="34" height="34" />
+      <span>Bio<em>Lab</em></span>
+    </a>
+  );
+
+  function navItem(c: ChapterMeta, icon?: IconName) {
+    const current = c.id === route;
+    const done = c.number !== null && read.has(c.id);
+    return (
+      <li key={c.id}>
+        <a
+          href={`#${c.id}`}
+          className="bl-nav__link"
+          aria-current={current ? 'page' : undefined}
+          onClick={currentClick(c.id)}
+        >
+          {icon ? <Icon name={icon} size={19} /> : (
+            <span className="bl-nav__num" data-read={done}>
+              {done ? <><Icon name="check" size={15} strokeWidth={2.5} />
+                <span className="visually-hidden">Přečteno, kapitola {c.number}</span></> : c.number}
+            </span>
+          )}
+          <span>{c.title}</span>
+          {c.id === 'ulozene' && saved.size > 0 && <span className="bl-nav__count">{saved.size}</span>}
+        </a>
+        {current && <SectionToc store={store} route={c.id} onJump={jumpToSection} />}
+      </li>
+    );
+  }
 
   return (
-    <div className="bl-app" ref={appRef}>
+    <div className="bl-app" ref={appRef} data-collapsed={!narrow && collapsed}>
       <a
         href="#obsah"
         className="bl-skip"
@@ -439,107 +481,101 @@ export default function App() {
       >
         Přeskočit na obsah
       </a>
-      <header className="bl-topbar" ref={topbarRef}>
-        <button
-          type="button"
-          ref={menuRef}
-          className="bl-btn bl-btn--ghost bl-btn--icon bl-topbar__menu"
-          aria-label="Otevřít seznam kapitol"
-          aria-expanded={navOpen}
-          aria-controls="bl-sidebar"
-          onClick={() => setNavOpen(true)}
-        >
-          <Icon name="menu" size={22} />
-        </button>
-        <TopbarTitle store={store} title={title} />
+      <header className="bl-topbar" ref={topbarRef} data-reading={isChapter}>
+        <div className="bl-topbar__inner">
+          {(narrow || collapsed) && (
+            <button
+              type="button"
+              ref={menuRef}
+              className="bl-tool"
+              aria-label="Otevřít seznam kapitol"
+              title="Otevřít seznam kapitol"
+              aria-expanded={navOpen}
+              aria-controls="bl-sidebar"
+              onClick={() => {
+                if (narrow) setNavOpen(true);
+                else {
+                  setCollapsed(false);
+                  requestAnimationFrame(() => sidebarRef.current?.querySelector<HTMLButtonElement>('.bl-tool')?.focus());
+                }
+              }}
+            >
+              <Icon name={narrow ? 'menu' : 'panel'} size={22} />
+            </button>
+          )}
+          {narrow ? (route === 'uvod' ? brand : <TopbarTitle store={store} title={title} />) : collapsed && brand}
+          <GlossarySearch />
+          <a className="bl-tool bl-tool--glossary" href="#slovnicek" onClick={currentClick('slovnicek')}
+            aria-current={route === 'slovnicek' ? 'page' : undefined} aria-label="Slovníček pojmů" title="Slovníček pojmů">
+            <Icon name="book" size={20} />
+            <span>Slovníček pojmů</span>
+          </a>
+          <ThemePicker pref={pref} onChange={setPref} />
+        </div>
       </header>
-      {navOpen && <div className="bl-scrim" onClick={() => closeNav(true)} />}
+      {drawer && <div className="bl-scrim" onClick={() => closeNav(true)} />}
       <aside
         id="bl-sidebar"
         ref={sidebarRef}
         className="bl-sidebar"
-        data-open={navOpen}
+        data-open={drawer}
         role={drawer ? 'dialog' : undefined}
         aria-modal={drawer || undefined}
         aria-label={drawer ? 'Seznam kapitol' : 'Navigace'}
       >
         <div className="bl-sidebar__head">
-          <a href="#prehled" className="bl-brand">
-            <span className="bl-brand__name">
-              Bio<span>Lab</span>
-            </span>
-            <span className="bl-brand__tag">Jak se dědí DNA</span>
-          </a>
+          {brand}
           <button
             type="button"
-            className="bl-btn bl-btn--ghost bl-btn--icon bl-sidebar__close"
-            aria-label="Zavřít seznam kapitol"
-            onClick={() => closeNav(true)}
+            className="bl-tool bl-sidebar__close"
+            aria-label={narrow ? 'Zavřít seznam kapitol' : 'Skrýt seznam kapitol'}
+            title={narrow ? 'Zavřít seznam kapitol' : 'Skrýt seznam kapitol'}
+            onClick={() => {
+              if (narrow) closeNav(true);
+              else {
+                setCollapsed(true);
+                requestAnimationFrame(() => menuRef.current?.focus());
+              }
+            }}
           >
-            <Icon name="close" size={20} />
+            <Icon name={narrow ? 'close' : 'panel'} size={20} />
           </button>
         </div>
-        <GlossarySearch onNavigate={() => closeNav(false)} />
-        {readCount > 0 && (
-          <p className="bl-progress">
-            <span className="bl-progress__text">
-              Přečteno {readCount} z {numbered.length} kapitol
-            </span>
-            <span className="bl-progress__bar" aria-hidden="true">
-              <span style={{ width: `${(readCount / numbered.length) * 100}%` }} />
-            </span>
-          </p>
-        )}
-        <nav className="bl-nav" aria-label="Kapitoly">
-          {PARTS.map((part) => (
-            <div className="bl-nav__part" key={part.id}>
-              <p className="bl-nav__part-title" id={`bl-part-${part.id}`}>
-                {part.title}
-              </p>
-              <ul className="bl-nav__list" aria-labelledby={`bl-part-${part.id}`}>
-                {CHAPTERS.filter((c) => c.part === part.id).map((c) => {
-                  const current = c.id === route;
-                  const done = read.has(c.id);
-                  return (
-                    <li key={c.id}>
-                      <a
-                        href={`#${c.id}`}
-                        className="bl-nav__link"
-                        aria-current={current ? 'page' : undefined}
-                        onClick={current ? onCurrentChapterClick : undefined}
-                      >
-                        <span className="bl-nav__num" aria-hidden={c.number === null || undefined}>
-                          {c.number ?? '◦'}
-                        </span>
-                        <span className="bl-nav__title">{c.title}</span>
-                        {done && (
-                          <span className="bl-nav__read" title="Kapitolu už máš přečtenou">
-                            <Icon name="check" size={13} strokeWidth={2.4} />
-                            <span className="visually-hidden"> (přečteno)</span>
-                          </span>
-                        )}
-                      </a>
-                      {current && <SectionToc store={store} route={route} onJump={jumpToSection} />}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+        <nav className="bl-nav" aria-label="Kapitoly" ref={navRef}>
+          <ul className="bl-nav__list bl-nav__main">
+            {navItem(getChapter('uvod'), 'grid')}
+            {navItem(getChapter('prehled'), 'cycle')}
+            {navItem(getChapter('ulozene'), 'bookmark')}
+            {narrow && navItem(getChapter('slovnicek'), 'book')}
+          </ul>
+          {PARTS.filter(({ id }) => id !== 'uvod').map((part) => {
+            const expanded = !folded.includes(part.id);
+            return (
+              <div className="bl-nav__part" key={part.id}>
+                <button
+                  type="button"
+                  className="bl-nav__part-title"
+                  id={`bl-part-${part.id}`}
+                  aria-expanded={expanded}
+                  aria-controls={`bl-list-${part.id}`}
+                  onClick={() => setFolded(expanded ? [...folded, part.id] : folded.filter((id) => id !== part.id))}
+                >
+                  {part.title}
+                  <Icon name={expanded ? 'chevronDown' : 'chevronRight'} size={16} />
+                </button>
+                <ul className="bl-nav__list" hidden={!expanded} id={`bl-list-${part.id}`} aria-labelledby={`bl-part-${part.id}`}>
+                  {NUMBERED.filter((c) => c.part === part.id).map((c) => navItem(c))}
+                </ul>
+              </div>
+            );
+          })}
         </nav>
-        <div className="bl-sidebar__foot">
-          <span className="bl-sidebar__foot-label">Vzhled</span>
-          <Segmented
-            label="Vzhled"
-            hideLabel
-            value={pref}
-            onChange={setPref}
-            options={[
-              { value: 'system', label: 'Podle systému' },
-              { value: 'light', label: 'Světlý' },
-              { value: 'dark', label: 'Tmavý' },
-            ]}
-          />
+        <div className="bl-progress">
+          <div className="bl-progress__text">
+            <strong>Tvůj pokrok</strong>
+            <span>{readCount} z {NUMBERED.length} kapitol</span>
+          </div>
+          <progress aria-label="Přečtené kapitoly" max={NUMBERED.length} value={readCount} />
         </div>
       </aside>
       <main className="bl-main" id="obsah" ref={mainRef}>

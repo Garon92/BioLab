@@ -8,6 +8,12 @@ test DNA, jak se alely šíří celou populací, jak fungují genové nůžky CR
 
 Aplikace běží na **https://garon92.github.io/BioLab/**.
 
+V [přehledu](https://garon92.github.io/BioLab/#uvod) si můžeš vybrat téma nebo pokračovat první
+nedočtenou kapitolou. Záložka na kartě nebo u nadpisu přidá kapitolu mezi
+[uložené](https://garon92.github.io/BioLab/#ulozene). Záložky, postup a vzhled si pamatuje tento prohlížeč.
+Klávesami **Ctrl+K** nebo **⌘K** prohledáš kapitoly i slovníček.
+[Koloběh dědičnosti](https://garon92.github.io/BioLab/#prehled) má dál původní adresu.
+
 ## Spuštění
 
 Potřebuješ Node.js 18 nebo novější.
@@ -30,6 +36,7 @@ Další příkazy:
 | `npm run build:single` | celá aplikace v jednom HTML souboru (`dist-single/BioLab.html`), který jde otevřít i bez serveru |
 | `npm test` | testy genetického jádra (meióza, crossing-over, genetický kód, Punnettův čtverec) a výpočtů v kapitolách |
 | `npm run typecheck` | jen kontrola typů |
+| `npm run test:nav` | kontrola hledání, záložek, pokroku a mobilní nabídky v Chromu (vyžaduje běžící `npm run dev`) |
 | `npm run sweep` | projde všechny kapitoly na počítači, tabletu, mobilu a v tmavém režimu a nahlásí chyby v konzoli a přetečení (běžící `npm run dev`) |
 | `npm run fuzz` | v každé kapitole proklikne tlačítka a posuvníky a hlídá chyby (běžící `npm run dev`; `-- --mobile` pro telefon) |
 

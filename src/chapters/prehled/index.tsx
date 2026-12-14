@@ -16,7 +16,7 @@ export default function Chapter() {
   return (
     <ChapterShell id="prehled">
       <WelcomeBack />
-      <Section title="Koloběh dědičnosti" hideTitle>
+      <Section title="Od rodičů k dítěti" hideTitle>
         <CycleMap />
 
         <div className={s.heroNotes}>

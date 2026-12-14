@@ -1,6 +1,34 @@
 import type { SVGProps } from 'react';
 
 const PATHS = {
+  grid: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </>
+  ),
+  list: <path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" />,
+  panel: (
+    <>
+      <rect x="2.5" y="3.5" width="19" height="17" rx="3" />
+      <path d="M9 4v16" />
+    </>
+  ),
+  book: <path d="M12 6C9 4 6 3.8 2 4.5v14c4-.7 7-.5 10 1.5 3-2 6-2.2 10-1.5v-14C18 3.8 15 4 12 6Zm0 0v14" />,
+  bookmark: <path d="M5.2 5A2 2 0 0 1 7.2 3h9.6a2 2 0 0 1 2 2v16L12 16.7 5.2 21z" />,
+  cycle: (
+    <>
+      <path d="M3 10a9 9 0 0 1 15-4l2.5 2.5m0-5v5h-5M21 14a9 9 0 0 1-15 4l-2.5-2.5m0 5v-5h5" />
+    </>
+  ),
+  playCircle: (
+    <>
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M10 8v8l6-4z" fill="currentColor" stroke="none" />
+    </>
+  ),
   play: <path d="M7 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none" />,
   pause: (
     <>

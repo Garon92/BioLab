@@ -42,6 +42,7 @@ export default function Chapter() {
   useEffect(() => {
     clearGlossaryQuery();
     const onQuery = (e: Event) => {
+      setPart('all');
       setQuery((e as CustomEvent<string>).detail);
       clearGlossaryQuery();
     };

@@ -1,5 +1,7 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { getChapter, getPart, type ChapterId } from '@/content/chapters';
+import { chapterCover } from '@/content/covers';
+import { BookmarkButton } from './Bookmarks';
 import { ChapterIdContext, ShellContext, consumeTitleFocus, slugify } from './sectionNav';
 
 /** Štítek, nadpis a úvodní odstavec kapitoly (ChapterShell; App ho kreslí i při načítání). */
@@ -7,9 +9,15 @@ export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HT
   const meta = getChapter(id);
   const part = getPart(meta.part);
   return (
-    <header className="bl-chapter__head">
+    <header className="bl-chapter__head" data-illustrated={meta.number !== null}>
+      {meta.number !== null && (
+        <>
+          <img className="bl-chapter__cover" src={chapterCover(id)} alt="" />
+          <BookmarkButton chapter={meta} />
+        </>
+      )}
       <p className="bl-eyebrow">
-        {meta.number !== null ? `Kapitola ${meta.number}` : part.title} · {meta.number !== null ? part.title : 'BioLab'}
+        {meta.number !== null ? `Kapitola ${String(meta.number).padStart(2, '0')} · ${part.title}` : 'BioLab'}
       </p>
       <h1 id={`${id}-title`} ref={titleRef} tabIndex={-1} data-chapter-title>
         {meta.title}

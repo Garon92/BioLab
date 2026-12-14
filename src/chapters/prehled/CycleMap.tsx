@@ -653,7 +653,7 @@ export function CycleMap() {
 
   return (
     <Figure
-      title="Koloběh dědičnosti"
+      title="Od rodičů k dítěti"
       className={s.heroFigure}
       actions={
         <div className={s.mapActions}>

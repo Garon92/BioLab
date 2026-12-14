@@ -181,6 +181,7 @@ const ENTRIES: GlossaryEntry[] = [
   {
     id: 'gen',
     term: 'Gen',
+    aliases: ['geny', 'genů'],
     short: 'Úsek DNA s návodem na jednu bílkovinu (nebo funkční RNA). Člověk má asi 20 000 genů pro bílkoviny.',
     chapter: 'chromozomy',
   },

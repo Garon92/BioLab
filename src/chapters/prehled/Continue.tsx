@@ -1,13 +1,11 @@
 import { useContext } from 'react';
 import { ReadChaptersContext } from '@/components/sectionNav';
-import { CHAPTERS, type ChapterMeta } from '@/content/chapters';
+import { NUMBERED, type ChapterMeta } from '@/content/chapters';
 import { plural } from '@/lib/format';
 import s from './sections.module.css';
 
-const NUMBERED = CHAPTERS.filter((c) => c.number !== null);
-
 /** Kolik číslovaných kapitol je dočtených a která je první nedočtená (v pořadí čtení). */
-function useProgress(): { done: number; total: number; next: ChapterMeta | null } {
+export function useProgress(): { done: number; total: number; next: ChapterMeta | null } {
   const read = useContext(ReadChaptersContext);
   const done = NUMBERED.filter((c) => read.has(c.id)).length;
   return { done, total: NUMBERED.length, next: NUMBERED.find((c) => !read.has(c.id)) ?? null };

@@ -156,7 +156,7 @@ export default function Chapter() {
       <Section title="Shrnutí" kicker="Co si odnést" intro="Čtyři místa a chvíle, kdy v DNA vznikají změny – a které z nich můžou přejít na dítě.">
         <LifeCycleRecap />
         <nav className={r.nextLinks} aria-label="Navazující kapitoly">
-          <ChapterLink to="prehled">Velký obraz – celý koloběh DNA z generace na generaci</ChapterLink>
+          <ChapterLink to="prehled">Koloběh dědičnosti – DNA z generace na generaci</ChapterLink>
           <ChapterLink to="replikace">Kopírování DNA – kde se rodí chyby a jak se opravují</ChapterLink>
           <ChapterLink to="mutace">Typy mutací – co změna udělá s bílkovinou</ChapterLink>
           <ChapterLink to="gamety">Spermie a vajíčko – proč vajíčko čeká desítky let</ChapterLink>
