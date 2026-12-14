@@ -27,6 +27,8 @@ export interface ZoomLevel {
   name: string;
   /** krátký popisek pod posuvníkem */
   tick: string;
+  /** obrys v navigaci, souřadnice 24 × 24 */
+  symbol: string;
   /** typická velikost toho, co je na obrázku */
   size: string;
   /** skutečná výška záběru v metrech */
@@ -39,26 +41,30 @@ export interface ZoomLevel {
   focusNote?: string;
   Art: ComponentType<ArtProps>;
   fact: ReactNode;
+  hint?: string;
 }
 
 export const LEVELS: readonly ZoomLevel[] = [
   {
     name: 'Člověk',
     tick: 'člověk',
+    symbol: 'M14.4 4.3a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0ZM5 15l2.4-5.2Q8 8.6 9.5 8.6h5q1.5 0 2.1 1.2L19 15m-4.4-3 .8 10M9.4 12l-.8 10M12 16v6',
     size: 'asi 1,7 m',
     frameM: 2.2,
     focus: HUMAN_FOCUS,
     focusSymbolic: true,
     Art: HumanArt,
+    hint: 'Klikni na rámeček u ruky a podívej se do kousku tkáně.',
     fact: (
       <>
-        Tělo dospělého tvoří {keepNum(FACTS.cellsInBody.text)}. Klikni na rámeček u ruky a podívej se do kousku tkáně.
+        Tělo dospělého tvoří <strong>{keepNum(FACTS.cellsInBody.text)}</strong>.
       </>
     ),
   },
   {
     name: 'Tkáň a buňky',
     tick: 'buňky',
+    symbol: 'M3 9V5l4-2.3L11 5v4l-4 2.3ZM13 9V5l4-2.3L21 5v4l-4 2.3ZM8 18v-4l4-2.3 4 2.3v4l-4 2.3ZM7 7h.1M17 7h.1M12 16h.1',
     size: 'typická buňka 10–30 µm',
     frameM: 80e-6,
     focus: TISSUE_FOCUS,
@@ -73,6 +79,7 @@ export const LEVELS: readonly ZoomLevel[] = [
   {
     name: 'Jádro',
     tick: 'jádro',
+    symbol: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM15.7 12a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 1 1 7.4 0ZM9.8 5.8h.1m7.6 3.4h.1M16 17.4h.1M6.5 14h.1',
     size: FACTS.nucleusDiameterUm.text,
     frameM: 15e-6,
     focus: NUCLEUS_FOCUS,
@@ -89,6 +96,7 @@ export const LEVELS: readonly ZoomLevel[] = [
   {
     name: 'Chromozom při dělení',
     tick: 'chromozom',
+    symbol: 'M6 3a2 2 0 0 1 3-.1l3 5.5 3-5.5q1.5-1.6 3-.1 1.2 1.3.2 3L14.5 12l3.7 6.2q1 1.7-.2 3-1.5 1.5-3-.1l-3-5.5-3 5.5q-1.5 1.6-3 .1-1.2-1.3-.2-3L9.5 12 5.8 5.8Q5 4 6 3ZM12 12h.1',
     size: 'několik µm',
     frameM: 5e-6,
     focus: CHROMOSOME_FOCUS,
@@ -105,6 +113,7 @@ export const LEVELS: readonly ZoomLevel[] = [
   {
     name: 'Chromatin',
     tick: 'chromatin',
+    symbol: 'M12 2v20M12 8C1-3-.7 9 12 8c14 0 10-10 0 0Zm0 5C0 4 0 19 12 13c12 6 12-9 0 0Zm0 5C0 15 1 27 12 18c10 9 12-3 0 0Z',
     size: 'smyčky stovky nm',
     frameM: 600e-9,
     focus: LOOPS_FOCUS,
@@ -119,6 +128,7 @@ export const LEVELS: readonly ZoomLevel[] = [
   {
     name: 'Nukleozomy',
     tick: 'nukleozomy',
+    symbol: 'M2 14l4-2m4 0 4 1m5-2 3-2M11 11a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0Zm10.5 2a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0Z',
     size: 'asi 11 nm',
     frameM: 60e-9,
     focus: NUCLEOSOME_FOCUS,
@@ -134,6 +144,7 @@ export const LEVELS: readonly ZoomLevel[] = [
   {
     name: 'Dvoušroubovice',
     tick: 'šroubovice',
+    symbol: 'M2 6c9.5 0 10.5 12 20 12M2 18c9.5 0 10.5-12 20-12M4 6v12M8 8v8m8-8v8m4-10v12',
     size: 'průměr 2 nm',
     frameM: 8e-9,
     focus: HELIX_FOCUS,
@@ -149,6 +160,7 @@ export const LEVELS: readonly ZoomLevel[] = [
   {
     name: 'Páry bází',
     tick: 'báze',
+    symbol: 'M2 5h20M2 19h20M5 5v5m4.7-5v7m4.6-7v5M19 5v7M5 19v-6m4.7 6v-4m4.6 4v-6M19 19v-4',
     size: '0,34 nm na pár',
     frameM: 3e-9,
     Art: BasePairsArt,

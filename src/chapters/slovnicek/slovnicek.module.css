@@ -1,483 +1,358 @@
-/* Slovníček pojmů */
-
 .page {
-  /* kde začíná lepivá oblast: nahoře okna, na mobilu pod horní lištou aplikace */
   --gl-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
-  /* výška lepivého hledání */
-  --gl-search-h: 64px;
-  /* výška řádku písmen; používá se pro odsazení prvků s fokusem */
-  --gl-letters-h: 44px;
-  display: grid;
-  gap: var(--sp-4);
-  max-width: 780px;
+  --gl-search-h: 68px;
+  --gl-letters-h: 62px;
+  margin-top: -1rem;
   min-width: 0;
+  container: glossary / inline-size;
+  overflow-wrap: anywhere;
 }
 
-/* ───────── Vyhledávání ───────── */
-
+/* Výběr tématu i přepínač pro opakování zůstávají při listování u hledání. */
 .toolbar {
   position: sticky;
   top: var(--gl-top);
   z-index: 20;
+  display: flex;
+  gap: 10px;
   height: var(--gl-search-h);
-  padding-block: var(--sp-2);
+  padding-block: 10px;
   background: var(--bg);
 }
 
-/* jemný přechod pod lepivým hledáním, ať text pod ním nemizí ostrou hranou */
-.toolbar::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 10px;
-  background: linear-gradient(var(--bg), transparent);
-  pointer-events: none;
-}
-
 .searchRow {
-  position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
+  position: relative;
 }
 
 .searchIcon {
   position: absolute;
-  left: 14px;
-  display: inline-flex;
-  color: var(--ink-3);
+  left: 16px;
+  display: flex;
+  color: var(--accent);
   pointer-events: none;
 }
 
-.search {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 48px 0 44px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
+.search,
+.topic,
+.mode {
+  height: 100%;
+  border-radius: 13px;
+  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--fs-base);
   box-shadow: var(--shadow-1);
-  transition: border-color var(--dur-1), box-shadow var(--dur-1);
+  transition: background var(--dur-1), border-color var(--dur-1);
+}
+
+.search {
+  min-width: 0;
+  width: 100%;
+  padding: 0 46px;
   appearance: none;
   -webkit-appearance: none;
 }
 
-.search::placeholder {
-  color: var(--ink-3);
-}
+.search::placeholder { color: var(--ink-3); }
+.search::-webkit-search-cancel-button { -webkit-appearance: none; }
 
-.search::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-.search:focus {
-  outline: none;
-  border-color: var(--focus-ring);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 22%, transparent);
-}
-
-/* vysoký kontrast: stín zmizí, fokus ukáže obrys */
-@media (forced-colors: active) {
-  .search:focus {
-    outline: 2px solid Highlight;
-    outline-offset: 1px;
-  }
+.search:focus,
+.topic:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
 }
 
 .clear {
   position: absolute;
-  right: 8px;
-  display: inline-grid;
+  right: 7px;
+  display: grid;
   place-items: center;
   width: 34px;
   height: 34px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--surface-2);
   color: var(--ink-2);
-}
-
-.clear:hover {
-  background: var(--surface-3);
-  color: var(--ink);
 }
 
 .kbd {
   position: absolute;
-  right: 16px;
+  right: 15px;
   pointer-events: none;
 }
 
-@media (hover: none), (max-width: 560px) {
-  .kbd {
-    display: none;
-  }
+.topic,
+.mode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-inline: 16px;
+  font-size: var(--fs-sm);
+  font-weight: 590;
 }
 
-/* ───────── Filtry ───────── */
+.topic > svg,
+.mode > svg { color: var(--ink-2); }
 
-.filters {
+.topic select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.topic[data-active="true"],
+.mode[data-active="true"] {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+[data-active="true"]:is(.mode, .topic) > svg { color: currentColor; }
+
+.summary,
+.examples,
+.removeTopic {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2);
-}
-
-.chip {
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 34px;
-  padding: 0 6px 0 13px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink-2);
-  font-family: var(--font-display);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  transition: background var(--dur-1), border-color var(--dur-1), color var(--dur-1);
+  gap: 4px 14px;
 }
 
-@media (hover: hover) {
-  .chip:hover {
-    border-color: var(--ink-3);
-    color: var(--ink);
-  }
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.chip[data-empty="true"]:not([aria-pressed="true"]) {
-  opacity: 0.55;
-}
-
-.chipCount {
-  min-width: 24px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-.chip[aria-pressed="true"] .chipCount {
-  background: var(--accent-strong);
-  color: var(--accent-ink);
-}
-
-/* ───────── Počet a písmena ───────── */
-
-.count {
-  font-family: var(--font-display);
+.summary {
+  min-height: 36px;
+  margin-block: 2px 6px;
+  color: var(--ink-3);
   font-size: var(--fs-sm);
-  color: var(--ink-2);
-}
-
-/* při hledání chybí řádek písmen, oddělí výsledky čára pod počtem */
-.count[data-line="true"] {
-  padding-bottom: var(--sp-2);
-  border-bottom: 1px solid var(--line);
 }
 
 .count strong {
   color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 680;
 }
 
-/* ukázkové otázky pod počtem pojmů – jen bez hledání; k počtu blíž než ostatní řádky */
-.askHint {
-  margin: calc(var(--sp-2) - var(--sp-4)) 0 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
+.removeTopic {
+  max-width: 100%;
+  gap: 6px;
+  border: 0;
+  border-radius: 20px;
+  padding: 5px 10px 5px 13px;
+  font-size: 0.8125rem;
+  font-weight: 620;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
 }
+
+.examples,
+.tip { margin-inline-start: auto; }
 
 .askLink {
-  padding: 0;
-  border: 0;
+  padding: 4px 0;
+  color: var(--accent-strong);
   background: none;
-  font: inherit;
-  color: var(--accent);
+  border: none;
+  font-weight: 560;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  cursor: pointer;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
-@media (hover: hover) {
-  .askLink:hover {
-    text-decoration-thickness: 2px;
-  }
-}
-
-/* řádek písmen zůstává přilepený pod hledáním – skákat jde odkudkoli */
+/* Písmena v jedné řadě, se šipkami na úzkém displeji. */
 .lettersBar {
   position: sticky;
   top: calc(var(--gl-top) + var(--gl-search-h));
   z-index: 19;
-  /* položka mřížky: bez tohohle by řádek písmen na mobilu roztáhl stránku do šířky */
-  min-width: 0;
-  margin-top: calc(-1 * var(--sp-2));
-  padding-block: 2px var(--sp-2);
+  display: flex;
+  align-items: center;
+  height: var(--gl-letters-h);
+  padding: 0 6px 12px;
+  isolation: isolate;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
+}
+
+.lettersBar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 12px;
+  z-index: -1;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
 }
 
 .letters {
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
   gap: 2px;
+  align-items: center;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-block: 5px;
+  scroll-padding-inline: 4px;
 }
 
-.letter {
-  min-width: 30px;
-  height: 30px;
-  padding: 0 6px;
-  border: 0;
-  border-radius: var(--radius-sm);
+.letters::-webkit-scrollbar { display: none; }
+
+.letter,
+.pan {
+  display: grid;
+  place-items: center;
+  flex: 1 0 30px;
+  padding: 0;
+  height: 38px;
+  border: none;
+  border-radius: 9px;
+  font-weight: 650;
+  font-size: 0.9375rem;
   background: transparent;
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  font-weight: 700;
+  color: var(--ink-2);
+  transition: background var(--dur-1), color var(--dur-1);
 }
 
-@media (hover: hover) {
-  .letter:hover:not([disabled]) {
-    background: var(--accent-soft);
-  }
+.letter:focus-visible { outline-offset: -2px; }
+
+.letter:disabled {
+  opacity: 0.36;
+  cursor: default;
+  font-weight: 460;
 }
 
-/* písmeno skupiny, kterou právě čteš */
-.letter[aria-current="location"] {
+.letter[aria-current] {
   background: var(--accent);
   color: var(--accent-ink);
 }
 
-.letter[disabled] {
-  color: var(--ink-3);
-  opacity: 0.4;
-  cursor: default;
+.pan {
+  display: none;
+  color: var(--accent);
+  flex: 0 0 32px;
 }
 
-/* dotyková obrazovka: písmena a filtry aspoň 40 px, ať se do nich dá trefit prstem
-   (řádek písmen se na mobilu posouvá do stran, širší tlačítka se do něj vejdou) */
-@media (pointer: coarse) {
-  .letter {
-    min-width: 40px;
-    height: 40px;
-  }
+.pan:first-child svg { transform: rotate(180deg); }
+.pan:disabled { opacity: 0.3; cursor: default; }
 
-  .chip {
-    min-height: 40px;
-  }
-}
-
-/* na úzké obrazovce: filtry i písmena v jednom vodorovně posuvném řádku až k okrajům */
-@media (max-width: 560px) {
-  .filters,
-  .lettersBar {
-    margin-inline: -16px;
-  }
-
-  /* lepivé hledání musí zakrýt i řádek filtrů, který přesahuje do okrajů */
-  .toolbar {
-    margin-inline: -16px;
-    padding-inline: 16px;
-  }
-
-  .filters,
-  .letters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    padding-inline: 16px;
-    padding-block: 2px;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, var(--ink) 16px, var(--ink) calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, var(--ink) 16px, var(--ink) calc(100% - 28px), transparent 100%);
-  }
-
-  .filters::-webkit-scrollbar,
-  .letters::-webkit-scrollbar {
-    display: none;
-  }
-
-  .chip,
-  .letter {
-    flex: none;
-  }
-}
-
-/* nízké okno (telefon na šířku): hledání, písmena a horní lišta by spolu zakryly přes polovinu
-   výšky – písmena proto zůstanou na svém místě nad seznamem (přilepené zůstane jen hledání)
-   a vejdou se do jednoho posuvného řádku */
-@media (max-height: 520px) and (pointer: coarse) {
-  .page {
-    --gl-letters-h: 0px;
-  }
-
-  .lettersBar {
-    position: static;
-  }
-
-  .letters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    padding-block: 2px;
-    -webkit-mask-image: linear-gradient(to right, var(--ink) calc(100% - 28px), transparent 100%);
-    mask-image: linear-gradient(to right, var(--ink) calc(100% - 28px), transparent 100%);
-  }
-
-  .letters::-webkit-scrollbar {
-    display: none;
-  }
-
-  .letter {
-    flex: none;
-  }
-}
-
-/* ───────── Seznam ───────── */
-
-.list {
-  display: grid;
-  gap: var(--sp-6);
-  min-width: 0;
-}
-
+/* Slovníková hesla */
+.list,
 .group {
   display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr);
-  gap: var(--sp-3);
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-@media (max-width: 560px) {
-  .group {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sp-2);
-  }
+.list {
+  gap: 28px;
+  padding-top: 12px;
 }
 
-.groupLetter {
-  font-size: var(--fs-2xl);
-  font-weight: 720;
-  color: var(--accent);
-  line-height: 1;
-  padding-top: 4px;
-  outline-offset: 4px;
-}
+.group { gap: 13px; }
 
-/* ───────── Výsledky hledání ───────── */
-
-.results {
-  display: grid;
-  gap: var(--sp-6);
-  min-width: 0;
-}
-
-.mentions {
-  display: grid;
-  gap: var(--sp-3);
-  min-width: 0;
-}
-
+.groupLetter,
 .mentionsHead {
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
-  font-family: var(--font-display);
+  gap: 12px;
+  color: var(--accent);
+  width: fit-content;
+  font-size: 1.75rem;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+}
+
+.mentionsHead {
+  font-size: 1.25rem;
+  color: var(--ink);
+  flex-wrap: wrap;
+}
+
+.groupLetter span,
+.mentionsHead span {
+  color: var(--ink-3);
   font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--ink-2);
+  font-weight: 510;
+  letter-spacing: normal;
 }
 
-.mentionsCount {
-  min-width: 24px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  font-weight: 600;
-  text-align: center;
-}
-
-.entries {
+.entries,
+.empty {
   margin: 0;
-  display: grid;
-  min-width: 0;
+  padding-inline: clamp(16px, 2.7cqi, 30px);
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
 }
 
 .entry {
-  display: grid;
-  gap: var(--sp-1);
-  padding: var(--sp-3) 0 var(--sp-4);
-  border-bottom: 1px solid var(--line);
-  min-width: 0;
+  padding-block: 22px;
+  scroll-margin-top: calc(var(--gl-search-h) + var(--gl-letters-h));
 }
 
-.entry:first-child {
-  padding-top: 0;
-}
+.entry + .entry { border-top: 1px solid var(--line); }
 
-/* odkaz nebo pojem s fokusem se nesmí schovat pod lepivé hledání a písmena (html má scroll-padding 72 px) */
 .entry :is(a, button) {
-  scroll-margin-top: calc(var(--gl-top) + var(--gl-search-h) + var(--gl-letters-h) - 64px);
+  scroll-margin-top: calc(var(--gl-search-h) + var(--gl-letters-h));
 }
 
 .term {
-  font-family: var(--font-display);
-  font-size: var(--fs-md);
-  font-weight: 680;
-  line-height: 1.3;
-  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 705;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
 }
+
+.term button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  letter-spacing: inherit;
+}
+
+.term button svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform var(--dur-2);
+}
+
+.term button[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 .def {
-  margin: 0;
   display: grid;
-  gap: var(--sp-2);
-  color: var(--ink);
-  max-width: 64ch;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 31%, 302px);
+  gap: clamp(26px, 4cqi, 54px);
+  margin: 6px 0 0;
 }
 
-.more {
+.copy {
+  display: grid;
+  gap: 7px;
   color: var(--ink-2);
+  line-height: 1.6;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-4);
-  font-family: var(--font-display);
+.aliases {
   font-size: var(--fs-sm);
   color: var(--ink-3);
 }
 
-.aliases {
-  color: var(--ink-3);
-}
-
-.where {
-  color: var(--ink-2);
-}
-
-.where :global(.bl-chapter-link) {
-  white-space: normal;
+.related {
+  margin-right: 4px;
+  font-weight: 620;
 }
 
 .mark {
@@ -487,44 +362,161 @@
   padding: 0 1px;
 }
 
-/* ───────── Prázdný výsledek ───────── */
+/* Odkaz vede přímo do kapitoly, ve které je pojem vysvětlený. */
+.where {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  align-self: center;
+  margin: -6px -8px 0;
+  padding: 8px;
+  border-radius: 13px;
+  text-decoration: none;
+  color: var(--accent-strong);
+  transition: background var(--dur-1);
+}
+
+.where img,
+.map {
+  width: 100%;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.map {
+  display: grid;
+  place-items: center;
+}
+
+.chapterTitle {
+  display: grid;
+  gap: 4px;
+  line-height: 1.35;
+  font-size: var(--fs-sm);
+  font-weight: 640;
+}
+
+.chapterTitle small {
+  color: var(--ink-3);
+  font-weight: 545;
+  font-size: var(--fs-xs);
+}
+
+.where > svg { transition: transform var(--dur-1); }
+
+@container glossary (min-width: 681px) {
+  .term:not(:has(button)) + .def .where { margin-top: -30px; }
+}
+
+@media screen {
+  .entry[data-folded="true"] { padding: 0; }
+  .entry[data-folded="true"] .def { display: none; }
+  .entry[data-folded="true"] button {
+    font-size: var(--fs-base);
+    padding-block: 15px;
+    font-weight: 610;
+  }
+}
 
 .empty {
+  padding-block: 26px;
   display: grid;
-  gap: var(--sp-3);
   justify-items: start;
-  padding: var(--sp-5);
-  border-radius: var(--radius-lg);
-  border: 1px dashed var(--line-strong);
-  background: var(--surface);
+  gap: 12px;
+  margin-top: 10px;
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
 }
 
 .emptyTitle {
-  font-family: var(--font-display);
   font-size: var(--fs-md);
-  font-weight: 680;
+  font-weight: 670;
   color: var(--ink);
-}
-
-.emptyText {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
 }
 
 .emptyRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-2) var(--sp-3);
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
+  gap: 10px;
 }
 
-/* tisk: heslo se nepřelomí mezi dvě stránky */
-@media print {
-  .entry {
-    break-inside: avoid;
+@media (hover: hover) {
+  .search:hover,
+  .mode:hover,
+  .topic:hover { border-color: var(--line-strong); }
+
+  .clear:hover { background: var(--surface-3); }
+  .askLink:hover { text-decoration-color: currentColor; }
+
+  .letter:enabled:not([aria-current]):hover,
+  .pan:enabled:hover,
+  .where:hover { background: var(--accent-soft); color: var(--accent-strong); }
+
+  .where:hover > svg { transform: translateX(3px); }
+  .term button:hover { color: var(--accent-strong); }
+  .removeTopic:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+}
+
+@container glossary (max-width: 860px) {
+  .pan { display: grid; }
+  .letters { scroll-snap-type: x mandatory; scroll-padding-inline: 0; }
+  .letter { flex-basis: calc((100% + 2px) / var(--letter-count, 6) - 2px); scroll-snap-align: start; }
+  .mode { width: 48px; padding: 0; }
+  .mode span { display: none; }
+}
+
+@container glossary (max-width: 680px) {
+  .toolbar { gap: 7px; }
+  .topic,
+  .mode { width: 46px; padding: 0; }
+  .topic > svg:last-child,
+  .topic > span,
+  .kbd { display: none; }
+
+  .search { padding-left: 39px; }
+  .search:placeholder-shown { padding-right: 10px; }
+  .searchIcon { left: 12px; }
+
+  .summary { font-size: 0.8125rem; gap: 0 12px; }
+  .count strong { font-size: var(--fs-sm); }
+  .examples span,
+  .askLink:nth-of-type(2) { display: none; }
+  .tip { margin-left: 0; }
+
+  .list { padding-top: 7px; gap: 20px; }
+  .group { gap: 10px; }
+  .groupLetter { font-size: 1.5rem; }
+  .term { font-size: var(--fs-md); }
+  .entry { padding-block: 17px; }
+  .def { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .copy { font-size: 0.9375rem; }
+  .where {
+    margin: -6px;
+    padding: 6px;
+    grid-template-columns: 60px minmax(0, 1fr) 18px;
+    gap: 10px;
   }
+  .where img,
+  .map { height: 44px; border-radius: 8px; }
+  .chapterTitle { gap: 2px; }
+}
+
+@media (max-height: 510px) {
+  .lettersBar { position: relative; top: 0; }
+}
+
+@media print {
+  .toolbar, .lettersBar, .examples, .tip, .term button svg, .where img, .map, .where > svg { display: none; }
+  .page { container-type: normal; margin: 0; }
+  .group, .list, .def, .where { display: block; }
+  .groupLetter, .mentionsHead { break-after: avoid; }
+  .group + .group { margin-top: 16px; }
+  .entry { break-inside: avoid; padding-block: 10px; }
+  .entries { box-shadow: none; padding: 0; border: 0; }
+  .where { margin: 4px 0 0; padding: 0; }
+  .chapterTitle { display: flex; align-items: baseline; }
 }

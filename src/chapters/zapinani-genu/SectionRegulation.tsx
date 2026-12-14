@@ -16,6 +16,7 @@ export function SectionRegulation() {
         kicker="Vypínače v DNA"
         intro="Gen se nezapíná sám. Rozhodují o tom bílkoviny, které si sednou na DNA, a krátké úseky DNA, na které sedají."
       >
+        <RegSwitch />
         <Prose>
           <p>
             Lidé mají {FACTS.proteinCodingGenes.text}, ale každá buňka jich používá jen část – to znáš z kapitoly <ChapterLink to="meritko" />.
@@ -33,8 +34,6 @@ export function SectionRegulation() {
             <Term id="chromatin">chromatinu</Term> nemají bílkoviny kam sednout. Vyber situaci, nebo přepínej sám, a sleduj, kolik mRNA z genu vzniká.
           </p>
         </Prose>
-
-        <RegSwitch />
 
         <div className={z.calloutStack}>
           <Callout kind="pointa" title="Gen se nemění, mění se to, co sedí kolem něj">

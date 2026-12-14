@@ -1,6 +1,8 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { getChapter, getPart, type ChapterId } from '@/content/chapters';
-import { chapterCover } from '@/content/covers';
+import { lessonBanner } from '@/content/covers';
+import { ChapterShortcuts } from './ChapterShortcuts';
+import { Icon } from './Icon';
 import { BookmarkButton } from './Bookmarks';
 import { ChapterIdContext, ShellContext, consumeTitleFocus, slugify } from './sectionNav';
 
@@ -8,14 +10,11 @@ import { ChapterIdContext, ShellContext, consumeTitleFocus, slugify } from './se
 export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HTMLHeadingElement> }) {
   const meta = getChapter(id);
   const part = getPart(meta.part);
+  const banner = lessonBanner(id);
   return (
-    <header className="bl-chapter__head" data-illustrated={meta.number !== null}>
-      {meta.number !== null && (
-        <>
-          <img className="bl-chapter__cover" src={chapterCover(id)} alt="" />
-          <BookmarkButton chapter={meta} />
-        </>
-      )}
+    <header className="bl-chapter__head" data-illustrated={!!banner}>
+      {banner && <img className="bl-chapter__cover" src={banner} alt="" />}
+      {meta.number !== null && <BookmarkButton chapter={meta} />}
       <p className="bl-eyebrow">
         {meta.number !== null ? `Kapitola ${String(meta.number).padStart(2, '0')} · ${part.title}` : 'BioLab'}
       </p>
@@ -23,6 +22,7 @@ export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HT
         {meta.title}
       </h1>
       <p className="bl-lead">{meta.lead}</p>
+      {meta.number !== null && titleRef && <ChapterShortcuts />}
     </header>
   );
 }
@@ -85,6 +85,7 @@ export function Section({
   id,
   navTitle,
   hideTitle,
+  kind,
   children,
 }: {
   title: string;
@@ -97,6 +98,7 @@ export function Section({
   navTitle?: string;
   /** nadpis jen pro čtečku a obsah kapitoly – když oddíl otevírá obrázek s vlastním názvem */
   hideTitle?: boolean;
+  kind?: 'summary' | 'quiz';
   children?: ReactNode;
 }) {
   const chapterId = useContext(ChapterIdContext);
@@ -125,13 +127,16 @@ export function Section({
   }, [store, key, domId, label]);
 
   return (
-    <section className="bl-section" id={domId} data-section={baseId} ref={ref}>
+    <section className="bl-section" id={domId} data-section={baseId} data-kind={kind} ref={ref}>
       {hideTitle ? (
         <h2 ref={headingRef} tabIndex={-1} className="visually-hidden">
           {title}
         </h2>
       ) : (
         <div className="bl-section__head">
+          <span className="bl-section__index" aria-hidden="true">
+            {kind && <Icon name={kind === 'quiz' ? 'quiz' : 'list'} size={23} />}
+          </span>
           {kicker && <p className="bl-section__kicker">{kicker}</p>}
           <h2 ref={headingRef} tabIndex={-1}>
             {title}

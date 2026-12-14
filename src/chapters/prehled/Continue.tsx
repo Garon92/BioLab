@@ -32,25 +32,3 @@ export function WelcomeBack() {
     </p>
   );
 }
-
-/** Hlavní tlačítko na konci přehledu: napoprvé „Začít“, jindy „Pokračovat“ u první nedočtené kapitoly. */
-export function StartOrContinue() {
-  const { done, total, next } = useProgress();
-  const target = done === 0 ? NUMBERED[0] : next;
-  return (
-    <div className={s.start}>
-      {target ? (
-        <a href={`#${target.id}`} className={s.startLink}>
-          {done === 0 ? 'Začít' : 'Pokračovat'}: {target.title} →
-        </a>
-      ) : (
-        <a href="#slovnicek" className={s.startLink}>
-          Zopakovat pojmy ve slovníčku →
-        </a>
-      )}
-      <span className={s.startNote}>
-        {done === 0 ? 'Všechny kapitoly najdeš i v hlavní nabídce.' : `Přečteno ${done} z ${total}; dočtené kapitoly mají v nabídce značku.`}
-      </span>
-    </div>
-  );
-}

@@ -17,8 +17,10 @@ import {
 } from 'react';
 import { NUMBERED, DEFAULT_CHAPTER, PARTS, getChapter, isChapterId, neighbours, type ChapterId, type ChapterMeta, type PartId } from './content/chapters';
 import { Icon, type IconName } from './components/Icon';
+import { useDisclosure } from './components/useDisclosure';
 import { ThemePicker, type ThemePref } from './components/ThemePicker';
 import { useBookmarks } from './components/Bookmarks';
+import { lessonBanner } from './content/covers';
 import logo from './assets/logo.svg';
 import { ChapterHead } from './components/layout';
 import { GlossarySearch } from './components/GlossarySearch';
@@ -227,6 +229,7 @@ function Pager({ route }: { route: ChapterId }) {
       )}
       {next && (
         <a className="bl-pager__link bl-pager__link--next" href={`#${next.id}`}>
+          {lessonBanner(next.id) && <img className="bl-pager__cover" loading="lazy" src={lessonBanner(next.id)} alt="" />}
           <span className="bl-pager__dir">
             Další{next.number !== null ? ` · kapitola ${next.number}` : ''}
             <Icon name="arrowRight" size={14} />
@@ -276,16 +279,43 @@ function SectionToc({ store, route, onJump }: { store: SectionNavStore; route: C
   );
 }
 
-/** Název kapitoly v horní liště (mobil) a pod ním oddíl, ve kterém právě jsi. */
+/** Z názvu v mobilní liště se dá přejít na libovolný oddíl i bez otevření postranního panelu. */
 function TopbarTitle({ store, title }: { store: SectionNavStore; title: string }) {
   const { sections, active } = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
+  const { root, trigger, open, setOpen, onKeyDown } = useDisclosure();
   const section = sections.find((s) => s.key === active);
+
+  function jump(key?: string) {
+    setOpen(false);
+    if (key) return store.jumpTo(key);
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+    document.querySelector<HTMLElement>('[data-chapter-title]')?.focus({ preventScroll: true });
+  }
+
+  if (sections.length < 2) {
+    return <span className="bl-topbar__title"><span className="bl-topbar__chapter">{title}</span></span>;
+  }
   return (
-    <div className="bl-topbar__title" data-two-lines={section ? 'true' : undefined}>
-      <span className="bl-topbar__chapter">
-        {title}
-      </span>
-      {section && <span className="bl-topbar__section">{section.title}</span>}
+    <div className="bl-topbar__title" data-two-lines={section ? 'true' : undefined} ref={root} onKeyDown={onKeyDown}>
+      <button className="bl-topbar__jump" ref={trigger} type="button" aria-expanded={open}
+        aria-label={`Obsah kapitoly – ${title}`} onClick={() => setOpen(!open)}>
+        <span className="bl-topbar__chapter">{title}</span>
+        {section && <span className="bl-topbar__section">{section.title}</span>}
+        <Icon name="chevronDown" size={15} />
+      </button>
+      {open && (
+        <ol className="bl-shortcuts__menu bl-topbar__toc" aria-label="Obsah kapitoly">
+          <li><button type="button" onClick={() => jump()}><Icon name="arrowUp" size={16} />Začátek kapitoly</button></li>
+          {sections.map((entry, i) => (
+            <li key={entry.key}>
+              <button type="button" aria-current={entry.key === active || undefined} onClick={() => jump(entry.key)}>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                {entry.title}
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }
@@ -503,7 +533,7 @@ export default function App() {
               <Icon name={narrow ? 'menu' : 'panel'} size={22} />
             </button>
           )}
-          {narrow ? (route === 'uvod' ? brand : <TopbarTitle store={store} title={title} />) : collapsed && brand}
+          {narrow ? (route === 'uvod' ? brand : <TopbarTitle key={route} store={store} title={title} />) : collapsed && brand}
           <GlossarySearch />
           <a className="bl-tool bl-tool--glossary" href="#slovnicek" onClick={currentClick('slovnicek')}
             aria-current={route === 'slovnicek' ? 'page' : undefined} aria-label="Slovníček pojmů" title="Slovníček pojmů">

@@ -31,6 +31,7 @@ export default function Chapter() {
         kicker="Animace"
         intro="Stejná výchozí buňka, stejný první krok – a úplně jiný výsledek. Pusť obě dělení najednou a sleduj, kde se rozejdou."
       >
+        <SideBySide />
         <Prose>
           <p>
             <Term id="mitoza">Mitóza</Term> dělá z jedné buňky dvě přesné kopie. Tak roste tělo a obnovují se tkáně: z jediné oplozené buňky
@@ -41,7 +42,6 @@ export default function Chapter() {
             zdvojnásobil. A přitom je pokaždé promíchá jinak.
           </p>
         </Prose>
-        <SideBySide />
         <Callout kind="pointa" title="DNA se zkopíruje jednou, buňka se rozdělí dvakrát">
           <p>
             Před mitózou i meiózou se DNA zdvojí právě jednou. Mitóza pak buňku rozdělí jednou, takže počet chromozomů zůstane stejný. Meióza ji
@@ -108,9 +108,9 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <Prose>
-          <ul className={s.summaryList}>
+          <ul className="bl-recap">
             <li>Mitóza: jedno dělení, dvě stejné buňky se 46 chromozomy. Tělo díky ní roste a obnovuje se.</li>
             <li>
               Meióza: jedna replikace a dvě dělení, buňky s 23 chromozomy – u muže čtyři spermie, u ženy jedno vajíčko a dvě, někdy tři{' '}
@@ -129,7 +129,7 @@ export default function Chapter() {
           </p>
         </Prose>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

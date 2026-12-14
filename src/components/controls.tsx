@@ -1,4 +1,4 @@
-import { useId, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useId, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost';
@@ -143,6 +143,7 @@ export function Slider({
       <input
         id={id}
         className="bl-slider"
+        style={{ '--progress': (max > min ? (value - min) / (max - min) * 100 : 0) + '%' } as CSSProperties}
         type="range"
         min={min}
         max={max}

@@ -14,40 +14,6 @@
   }
 }
 
-.summaryList {
-  display: grid;
-  gap: var(--sp-3);
-  max-width: var(--prose-w);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: sum;
-}
-
-.summaryList li {
-  position: relative;
-  margin: 0;
-  padding-left: 2.2em;
-  counter-increment: sum;
-}
-
-.summaryList li::before {
-  content: counter(sum);
-  position: absolute;
-  left: 0;
-  top: 0.15em;
-  display: inline-grid;
-  place-items: center;
-  width: 1.55em;
-  height: 1.55em;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  font-weight: 700;
-}
-
 .next {
   display: grid;
   gap: var(--sp-3);

@@ -13,6 +13,7 @@
     "test": "vitest run",
     "shot": "node scripts/shot.mjs",
     "test:nav": "node scripts/navigation.mjs",
+    "test:lessons": "node scripts/lessons.mjs",
     "sweep": "node scripts/sweep.mjs",
     "fuzz": "node scripts/fuzz.mjs"
   },

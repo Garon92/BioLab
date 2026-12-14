@@ -15,7 +15,10 @@ const SON_FROM_MOM = nuclearDnaFromParents('M').momShare;
 export default function Chapter() {
   return (
     <ChapterShell id="oplozeni">
-      <Section title="Cesta k vajíčku a oplození" kicker="Krok za krokem">
+      <Section title="Cesta k vajíčku a oplození" kicker="Krok za krokem"
+        intro="Sleduj, co se stane s chromozomy vajíčka a spermie v jednotlivých krocích oplození."
+      >
+        <FertilizationPlayer />
         <Prose>
           <p>
             Vajíčko se po ovulaci dostane do <Term id="vejcovod">vejcovodu</Term> a oplodit se dá jen zhruba den. Spermie v těle ženy vydrží déle, až asi pět dní. Vyrazí
@@ -26,7 +29,6 @@ export default function Chapter() {
             chromozomů a teprve v zygotě se obě sady sejdou.
           </p>
         </Prose>
-        <FertilizationPlayer />
         <div className={s.calloutRow}>
           <Callout kind="pointa" title="23 + 23 = 46">
             <p>
@@ -174,8 +176,8 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ol className={s.summary}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ol className="bl-recap">
           <li>
             Vajíčko a spermie přinesou po 23 chromozomech. Vznikne zygota se 46 chromozomy; sady obou rodičů se poprvé sejdou až na vřeténku
             prvního dělení.
@@ -200,7 +202,7 @@ export default function Chapter() {
           <ChapterLink to="zajimavosti">Zvláštní případy dědičnosti – mtDNA, Y, dvojčata a příbuznost</ChapterLink>
         </nav>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

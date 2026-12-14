@@ -25,6 +25,7 @@ export default function Chapter() {
         kicker="Ve stejném měřítku"
         intro="Vajíčko patří k největším buňkám lidského těla, spermie k nejmenším. Ve stejném měřítku vedle sebe vypadají takhle."
       >
+        <ScaleCompare />
         <Prose>
           <p>
             Spermie i vajíčko jsou <Term id="gameta">gamety</Term>: nesou jen jednu sadu chromozomů, 23 místo 46. Každá ale má jiný úkol.
@@ -39,7 +40,6 @@ export default function Chapter() {
             ve stejném měřítku.
           </p>
         </Prose>
-        <ScaleCompare />
         <div className={s.calloutRow}>
           <Callout kind="pointa" title="Stejná zpráva, úplně jiné balení">
             <p>
@@ -177,8 +177,8 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ol className={s.summary}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ol className="bl-recap">
           <li>
             Spermie i vajíčko nesou jednu sadu 23 chromozomů: vajíčko 22&nbsp;+&nbsp;X, spermie 22&nbsp;+&nbsp;X, nebo 22&nbsp;+&nbsp;Y. Z každého
             páru jde do gamety jeden, náhodně.
@@ -203,7 +203,7 @@ export default function Chapter() {
           <ChapterLink to="meioza">Meióza krok za krokem – jak se chromozomy promíchají</ChapterLink>
         </nav>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

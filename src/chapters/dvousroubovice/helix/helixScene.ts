@@ -207,6 +207,10 @@ export class HelixScene {
     const key = new THREE.DirectionalLight(WHITE, 1.7);
     key.position.set(3, 4, 6);
     this.camera.add(key);
+    // Chladné boční světlo oddělí zadní vlákno od tmavého pozadí.
+    const rim = new THREE.DirectionalLight(0x83dcff, 2.4);
+    rim.position.set(-4, 1, -3);
+    this.camera.add(rim);
     this.scene.add(this.camera);
     this.scene.add(this.root);
 
@@ -240,7 +244,7 @@ export class HelixScene {
     }
     // 5′ konce nesou volný fosfát: vlákno 0 nahoře, vlákno 1 dole
     this.phosPositions.push({ s: -0.5, strand: 0 }, { s: this.n - 0.5, strand: 1 });
-    this.phosMat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0 });
+    this.phosMat = new THREE.MeshStandardMaterial({ roughness: 0.28, metalness: 0.1 });
     this.phosMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.15, 16, 12), this.phosMat, this.phosPositions.length);
     this.phosMesh.frustumCulled = false;
     this.root.add(this.phosMesh);
@@ -254,7 +258,7 @@ export class HelixScene {
     this.coneMesh.frustumCulled = false;
     this.root.add(this.coneMesh);
 
-    this.tubeMat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0 });
+    this.tubeMat = new THREE.MeshStandardMaterial({ roughness: 0.32, metalness: 0.1 });
 
     // ── písmena bází (sprity) ──
     for (const l of ['A', 'C', 'G', 'T'] as Letter[]) {

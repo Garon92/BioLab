@@ -631,13 +631,6 @@
 
 /* ───────── shrnutí ───────── */
 
-.summary {
-  display: grid;
-  gap: var(--sp-2);
-  max-width: var(--prose-w);
-  margin: 0;
-}
-
 .nextLinks {
   font-family: var(--font-display);
   color: var(--ink-2);

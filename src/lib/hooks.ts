@@ -216,10 +216,11 @@ export function useKeepInPlace(): (el: Element | null) => void {
     if (!p) return;
     pending.current = null;
     const token = ++keepToken;
+    const viewport = p.el.closest('dialog[open]') ?? window;
     const fix = () => {
-      if (!p.el.isConnected) return;
+      if (!p.el.isConnected || (p.el.closest('dialog[open]') ?? window) !== viewport) return;
       const d = p.el.getBoundingClientRect().top - p.top;
-      if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+      if (Math.abs(d) > 1) viewport.scrollBy({ top: d, behavior: 'instant' });
     };
     fix();
     const end = performance.now() + 600;

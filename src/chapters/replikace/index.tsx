@@ -12,7 +12,10 @@ import s from './replikace.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="replikace">
-      <Section title="Replikační vidlička" kicker="Krok za krokem">
+      <Section title="Replikační vidlička" kicker="Krok za krokem"
+        intro="Projdi si kroky jeden po druhém, nebo přepni na plynulé přehrávání a sleduj celý proces najednou."
+      >
+        <ForkFigure />
         <Prose>
           <p>
             Před každým dělením buňka zkopíruje celou svou DNA – {FACTS.genomeDiploidBp.text}. Postará se o to parta enzymů,
@@ -21,10 +24,9 @@ export default function Chapter() {
           <p>
             Dvoušroubovice se nejdřív rozplete do tvaru Y, <Term id="replikacni-vidlicka">replikační vidličky</Term>, a obě vlákna poslouží
             jako předlohy: ke každé bázi se přiloží její partner,
-            A k T a G k C. Projdi si kroky jeden po druhém, nebo přepni na plynulé přehrávání a sleduj celý proces najednou.
+            A k T a G k C.
           </p>
         </Prose>
-        <ForkFigure />
         <div className={s.calloutPair}>
           <Callout kind="pointa" title="Proč jedno vlákno roste plynule a druhé po kouscích">
             <p>
@@ -119,8 +121,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summary}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>
             <Term id="helikaza">Helikáza</Term> rozplete DNA, primáza položí RNA primery, <strong>DNA polymeráza</strong> staví
             nová vlákna a ligáza spojí kousky.
@@ -146,7 +148,7 @@ export default function Chapter() {
           Pokračuj: <ChapterLink to="mutace" /> · <ChapterLink to="puvod-mutaci" /> · <ChapterLink to="mitoza-meioza" />
         </p>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

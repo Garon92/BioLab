@@ -151,14 +151,6 @@
   border-left-color: var(--good);
 }
 
-.summaryList {
-  display: grid;
-  gap: var(--sp-2);
-  max-width: var(--prose-w);
-  margin: 0;
-  padding-left: 1.2em;
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;

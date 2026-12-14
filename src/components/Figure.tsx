@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Icon } from './Icon';
 
 /**
  * Interaktivní panel („pracovní stůl“): hlavička s názvem a akcemi, scéna, ovládání, legenda, popisek.
@@ -37,19 +38,65 @@ export function Figure({
     .filter(Boolean)
     .join(' ');
   const controlsTop = controls && controlsPosition === 'top';
+  const panel = useRef<HTMLElement>(null);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
+  const [expanded, setExpanded] = useState(false);
+
+  // V dialogu necháme stejný panel včetně stavu ovladačů, plátna i rozehrané animace.
+  // Původní místo drží výšku, takže při návratu neodskočí zbytek stránky.
+  useLayoutEffect(() => {
+    if (!expanded) return;
+    const figure = panel.current!;
+    const dialog = viewer.current!;
+    const slot = figure.parentElement!;
+    slot.style.height = figure.offsetHeight + 'px';
+    dialog.append(figure);
+    dialog.showModal();
+    toggle.current?.focus({ preventScroll: true });
+    dialog.scrollTop = 0;
+    return () => {
+      dialog.close();
+      slot.insertBefore(figure, dialog);
+      slot.style.removeProperty('height');
+      // React po změně DOM nejprve obnoví fokus na původním ovladači.
+      queueMicrotask(() => toggle.current?.focus({ preventScroll: true }));
+    };
+  }, [expanded]);
+
   return (
-    <figure className={['bl-figure', className].filter(Boolean).join(' ')} id={id}>
-      {(title || actions) && (
+    <div className="bl-workspace">
+      <figure ref={panel} tabIndex={-1} aria-labelledby={title ? titleId : undefined}
+        className={['bl-figure', className].filter(Boolean).join(' ')} id={id}>
         <div className="bl-figure__bar">
-          {title ? <span className="bl-figure__title">{title}</span> : <span />}
+          <span className="bl-figure__title" id={titleId}>
+            <Icon name="flask" size={19} />{title ?? 'Ukázka'}
+          </span>
           {actions && <div className="bl-figure__actions">{actions}</div>}
+          <button type="button" className="bl-figure__expand" ref={toggle}
+            aria-label={expanded ? 'Zavřít zvětšenou ukázku' : 'Zvětšit ukázku'}
+            title={expanded ? 'Zavřít (Esc)' : 'Zvětšit ukázku'}
+            aria-haspopup={expanded ? undefined : 'dialog'}
+            onClick={() => setExpanded(!expanded)}>
+            <Icon name={expanded ? 'close' : 'expand'} size={19} />
+          </button>
         </div>
-      )}
-      {controlsTop && <div className="bl-figure__controls bl-figure__controls--top">{controls}</div>}
-      <div className={stageCls}>{children}</div>
-      {controls && !controlsTop && <div className="bl-figure__controls">{controls}</div>}
-      {legend && <div className="bl-figure__legend">{legend}</div>}
-      {caption && <figcaption className="bl-figure__caption">{caption}</figcaption>}
-    </figure>
+        {controlsTop && <div className="bl-figure__controls bl-figure__controls--top">{controls}</div>}
+        <div className={stageCls}>{children}</div>
+        {controls && !controlsTop && <div className="bl-figure__controls">{controls}</div>}
+        {legend && <div className="bl-figure__legend">{legend}</div>}
+        {caption && <figcaption className="bl-figure__caption">{caption}</figcaption>}
+      </figure>
+      <dialog className="bl-viewer" ref={viewer} aria-labelledby={titleId}
+        onCancel={(event) => {
+          event.preventDefault();
+          setExpanded(false);
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setExpanded(false);
+        }}
+      />
+    </div>
   );
 }

@@ -13,6 +13,7 @@ export default function Chapter() {
         kicker="Genetický drift"
         intro="Ani v populaci, kde žádná alela nemá výhodu, nezůstávají četnosti alel stejné. Každá generace je jen náhodný vzorek té předchozí."
       >
+        <DriftLab />
         <Prose>
           <p>
             Každé dítě dostane od každého rodiče jednu ze dvou <Term id="alela">alel</Term> – náhodně. V celé populaci se proto z generace na
@@ -21,7 +22,6 @@ export default function Chapter() {
           </p>
           <p>Zvol velikost populace, pusť deset populací naráz a porovnej, kolik z nich alelu ztratí.</p>
         </Prose>
-        <DriftLab />
       </Section>
 
       <Section
@@ -78,8 +78,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summaryList}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>Četnost alel se v populaci mění náhodou (genetický drift) – v malé populaci rychle, ve velké pomalu.</li>
           <li>Alela, která dává víc přeživších dětí, se šíří; za stovky generací může převládnout.</li>
           <li>Výhoda, kterou dá už jedna kopie, se šíří rychle. Recesivní výhoda se zpočátku skoro neprojeví.</li>
@@ -93,7 +93,7 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

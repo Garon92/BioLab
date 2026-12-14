@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { animate } from 'framer-motion';
-import { Button, Figure } from '@/components';
+import { Button, Figure, Icon } from '@/components';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
-import { FRAME_H, FRAME_W, TISSUE_WALL_MATCH, isCompact } from './zoomArt';
+import { FRAME_H, FRAME_W, TISSUE_WALL_MATCH, ZoomGradients, isCompact } from './zoomArt';
 import { LAST_LEVEL, LEVELS } from './zoomLevels';
 import { formatLength, formatZoom, scaleBar } from './scale';
 import s from './meritko.module.css';
@@ -140,6 +140,7 @@ export function ZoomJourney() {
   const zRef = useRef(0);
   zRef.current = z;
   const anim = useRef<{ stop: () => void } | null>(null);
+  const targetRef = useRef(0);
 
   const k = stage.width > 0 ? FRAME_W / stage.width : 1;
   const compact = isCompact(k);
@@ -154,6 +155,7 @@ export function ZoomJourney() {
     (target: number, onDone?: () => void) => {
       stopAnim();
       const to = Math.max(0, Math.min(LAST_LEVEL, target));
+      targetRef.current = to;
       const from = zRef.current;
       if (reduced || Math.abs(to - from) < 1e-4) {
         setZ(to);
@@ -162,7 +164,7 @@ export function ZoomJourney() {
       }
       const dist = Math.abs(to - from);
       anim.current = animate(from, to, {
-        duration: Math.min(2.4, 0.75 + 0.55 * dist),
+        duration: Math.min(2.4, 0.5 + 0.4 * dist),
         ease: [0.45, 0, 0.3, 1],
         onUpdate: (v) => setZ(v),
         onComplete: () => {
@@ -211,13 +213,14 @@ export function ZoomJourney() {
     if (!row || !chip || row.scrollWidth <= row.clientWidth) return;
     const left = chip.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2;
     row.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' });
-  }, [level, reduced]);
+  }, [level, reduced, wrap.width]);
   const go = (target: number) => {
     setTouring(false);
     animateTo(target);
   };
-  const next = () => go(Math.floor(zRef.current + 1e-6) + 1);
-  const prev = () => go(Math.ceil(zRef.current - 1e-6) - 1);
+  // Rychlé opakované stisky počítáme od cíle, i když ještě dobíhá animace.
+  const next = () => go(targetRef.current + 1);
+  const prev = () => go(targetRef.current - 1);
 
   const onKey = (e: KeyboardEvent<HTMLElement>) => {
     const keys: Record<string, () => void> = {
@@ -267,7 +270,7 @@ export function ZoomJourney() {
 
   return (
     <Figure
-      title="Zoom: z celého těla až k bázím"
+      title="Cesta k DNA"
       actions={
         <Button reserve={TOUR_LABELS}
           size="sm"
@@ -300,6 +303,7 @@ export function ZoomJourney() {
                 <clipPath id="meritko-frame" clipPathUnits="userSpaceOnUse">
                   <rect x={0} y={0} width={FRAME_W} height={FRAME_H} />
                 </clipPath>
+                <ZoomGradients />
                 <FeatherGradients />
                 {!atRest && feather > 0.5 && <FeatherMask e={feather} />}
               </defs>
@@ -347,8 +351,8 @@ export function ZoomJourney() {
               )}
               {/* měřítko – platí pro to, co je právě vidět */}
               <g opacity={1 - jump} transform={`translate(${(compact ? 10 : 16) * k} ${FRAME_H - (compact ? 10 : 16) * k})`}>
-                <rect x={-6 * k} y={-27 * k} width={bar.units + 12 * k} height={35 * k} rx={7 * k} className={s.scaleBg} />
-                <rect x={0} y={-2.5 * k} width={bar.units} height={5 * k} rx={2 * k} className={s.scaleBar} />
+                <rect x={-6 * k} y={-27 * k} width={Math.max(bar.units, 39 * k) + 12 * k} height={35 * k} rx={7 * k} className={s.scaleBg} />
+                <rect x={0} y={-1 * k} width={bar.units} height={2 * k} className={s.scaleBar} />
                 <line x1={0} y1={-6 * k} x2={0} y2={6 * k} strokeWidth={1.6 * k} className={s.scaleTick} />
                 <line x1={bar.units} y1={-6 * k} x2={bar.units} y2={6 * k} strokeWidth={1.6 * k} className={s.scaleTick} />
                 <text x={0} y={-11 * k} fontSize={(compact ? 11.5 : 12.5) * k} fontWeight={700} className={s.scaleText}>
@@ -356,52 +360,41 @@ export function ZoomJourney() {
                 </text>
               </g>
             </svg>
-            <div className={s.stageBadge} aria-hidden="true">
-              <span className={s.stageBadgeNum}>{level + 1}/{LEVELS.length}</span> {L.name}
-            </div>
           </div>
-          <div className={s.zoomControls}>
-            <div className={s.sliderRow}>
-              <Button iconOnly size="sm" icon="minus" aria-label="Oddálit o úroveň" title="Oddálit" onClick={prev} disabled={z <= 1e-4} />
-              <div className={s.sliderTrack}>
-                <input
-                  id="meritko-zoom"
-                  className={`bl-slider ${s.zoomSlider}`}
-                  type="range"
-                  min={0}
-                  max={LAST_LEVEL}
-                  step={0.001}
-                  value={z}
-                  aria-label="Přiblížení"
-                  aria-valuetext={`${L.name} (úroveň ${level + 1} z ${LEVELS.length})`}
-                  onPointerDown={() => {
-                    setTouring(false);
-                    stopAnim();
-                  }}
-                  onChange={(e) => {
-                    stopAnim();
-                    setZ(Number(e.target.value));
-                  }}
-                  onPointerUp={() => animateTo(Math.round(zRef.current))}
-                  onPointerCancel={() => animateTo(Math.round(zRef.current))}
-                  onKeyDown={onKey}
-                />
-                <div className={s.ticks} aria-hidden="true">
-                  {LEVELS.map((_, i) => (
-                    <span key={i} className={s.tickMark} style={{ left: `calc(var(--thumb) / 2 + (100% - var(--thumb)) * ${i / LAST_LEVEL})` }} data-active={i === level} />
-                  ))}
-                </div>
+          <div className={s.sliderRow}>
+            <Button iconOnly icon="minus" aria-label="Oddálit o úroveň" title="Oddálit" onClick={prev} disabled={z <= 1e-4} />
+            <div className={s.sliderTrack}>
+              <input
+                id="meritko-zoom"
+                className={`bl-slider ${s.zoomSlider}`}
+                style={{ '--progress': (z / LAST_LEVEL * 100) + '%' } as CSSProperties}
+                type="range"
+                min={0}
+                max={LAST_LEVEL}
+                step={0.001}
+                value={z}
+                aria-label="Přiblížení"
+                aria-valuetext={`${L.name} (úroveň ${level + 1} z ${LEVELS.length})`}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  setTouring(false);
+                  stopAnim();
+                }}
+                onChange={(e) => {
+                  stopAnim();
+                  targetRef.current = Math.round(e.currentTarget.valueAsNumber);
+                  setZ(e.currentTarget.valueAsNumber);
+                }}
+                onLostPointerCapture={(e) => animateTo(Math.round(e.currentTarget.valueAsNumber))}
+                onKeyDown={onKey}
+              />
+              <div className={s.ticks} aria-hidden="true">
+                {LEVELS.map((_, i) => (
+                  <span key={i} className={s.tickMark} style={{ left: `calc(var(--thumb) / 2 + (100% - var(--thumb)) * ${i / LAST_LEVEL})` }} data-active={i === level} />
+                ))}
               </div>
-              <Button iconOnly size="sm" icon="plus" aria-label="Přiblížit o úroveň" title="Přiblížit" onClick={next} disabled={z >= LAST_LEVEL - 1e-4} />
             </div>
-            <div ref={chipsRef} className={s.levelChips} role="group" aria-label="Úrovně zoomu">
-              {LEVELS.map((lv, i) => (
-                <button key={i} type="button" className={s.levelChip} aria-pressed={i === level} aria-label={`Úroveň ${i + 1}: ${lv.name}`} onClick={() => go(i)}>
-                  <span className={s.levelChipNum}>{i + 1}</span>
-                  {lv.tick}
-                </button>
-              ))}
-            </div>
+            <Button iconOnly icon="plus" aria-label="Přiblížit o úroveň" title="Přiblížit" onClick={next} disabled={z >= LAST_LEVEL - 1e-4} />
           </div>
         </div>
 
@@ -410,10 +403,27 @@ export function ZoomJourney() {
             <div key={level} className={s.zoomTextInner}>
               <p className={s.zoomKicker}>
                 Úroveň {level + 1} z {LEVELS.length}
+                <span className={s.progress} aria-hidden="true">
+                  {LEVELS.map((lv, i) => <span key={lv.name} data-reached={i <= level} />)}
+                </span>
               </p>
               <h3 className={s.zoomTitle}>{L.name}</h3>
-              <p className={s.zoomSize}>{L.size}</p>
+              <p className={s.zoomSize}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2 16.5 16.5 2 22 7.5 7.5 22zM6 12.5l2 2m1.5-5.5 3 3m.5-6.5 2 2" />
+                </svg>
+                {L.size}
+              </p>
               <p className={s.zoomFact}>{L.fact}</p>
+              {L.hint && (
+                <p className={s.zoomHint}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="7.5" />
+                    <path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6" />
+                  </svg>
+                  {L.hint}
+                </p>
+              )}
             </div>
           </div>
           <dl className={s.zoomStats}>
@@ -422,7 +432,7 @@ export function ZoomJourney() {
               <dd>{offScale ? <JumpValue /> : formatLength(Number(cam.frameM.toPrecision(2)))}</dd>
             </div>
             <div>
-              <dt>Přiblížení oproti člověku</dt>
+              <dt>Zvětšení <span>oproti člověku</span></dt>
               <dd>{offScale ? <JumpValue /> : formatZoom(zoom)}</dd>
             </div>
           </dl>
@@ -430,10 +440,27 @@ export function ZoomJourney() {
             <Button icon="arrowLeft" onClick={prev} disabled={z <= 1e-4}>
               Oddálit
             </Button>
-            <Button variant="primary" icon="arrowRight" onClick={next} disabled={z >= LAST_LEVEL - 1e-4}>
-              Přiblížit
-            </Button>
+            {z >= LAST_LEVEL - 1e-4 ? (
+              <Button variant="primary" icon="restart" onClick={() => go(0)}>
+                Na začátek
+              </Button>
+            ) : (
+              <Button variant="primary" onClick={next}>
+                Přiblížit <Icon name="arrowRight" size={16} />
+              </Button>
+            )}
           </div>
+        </div>
+
+        <div ref={chipsRef} className={s.levelChips} role="group" aria-label="Úrovně zoomu">
+          {LEVELS.map((lv, i) => (
+            <button key={lv.name} type="button" className={s.levelChip} aria-pressed={i === level} aria-label={`Úroveň ${i + 1}: ${lv.name}`} onClick={() => go(i)}>
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={lv.symbol} />
+              </svg>
+              <span>{lv.tick}</span>
+            </button>
+          ))}
         </div>
       </div>
     </Figure>
@@ -464,7 +491,7 @@ function FocusBox({ f, k, opacity, symbolic, onClick }: { f: { x: number; y: num
   const w = f.h * 1.5;
   const x = f.x - w / 2;
   const y = f.y - f.h / 2;
-  const r = 9 * k;
+  const r = 12 * k;
   return (
     <g opacity={opacity} className={onClick ? s.focusClickable : undefined} onClick={onClick}>
       {/* neviditelný okraj kolem rámečku: na telefonu je rámeček u ruky jen asi 28 × 19 px, prst ho takhle trefí snáz */}
@@ -482,9 +509,11 @@ function FocusBox({ f, k, opacity, symbolic, onClick }: { f: { x: number; y: num
         pointerEvents={onClick ? 'all' : 'none'}
       />
       {onClick && (
-        <g transform={`translate(${x + w} ${y})`}>
+        <g transform={`translate(${x + w + (symbolic && isCompact(k) ? 6 * k : 0)} ${y})`}>
+          <circle r={22 * k} fill="none" pointerEvents="all" />
+          <circle r={r + 4 * k} className={s.focusHalo} />
           <circle r={r} className={s.focusBtn} vectorEffect="non-scaling-stroke" />
-          <path d={`M ${-r * 0.45} 0 H ${r * 0.45} M 0 ${-r * 0.45} V ${r * 0.45}`} className={s.focusPlus} strokeWidth={1.8 * k} />
+          <path d={`M ${-r * 0.45} 0 H ${r * 0.45} M 0 ${-r * 0.45} V ${r * 0.45}`} className={s.focusPlus} strokeWidth={2 * k} />
         </g>
       )}
     </g>

@@ -14,18 +14,19 @@ import r from './recap.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="puvod-mutaci">
-      <Section title="Tělo, nebo zárodečná linie" kicker="Rodokmen buněk">
+      <Section title="Tělo, nebo zárodečná linie" kicker="Rodokmen buněk"
+        intro="Vyber buňku, stiskni „Vyvolej mutaci“ a sleduj, kam se rozšíří."
+      >
+        <LineageTree />
         <Prose>
           <p>
             Všech asi 30{NB}bilionů buněk tvého těla pochází z jediné – ze <Term id="zygota">zygoty</Term>. Dělením z ní vznikl obrovský rodokmen. Když
             se v některé buňce objeví <Term id="mutace">mutace</Term>, zdědí ji všichni její potomci – a nikdo jiný.
           </p>
           <p>
-            Proto rozhoduje, <strong>kdy</strong> a <strong>kde</strong> mutace vznikne. Vyber buňku, stiskni „Vyvolej mutaci“ a sleduj, kam se
-            rozšíří. Dětem se předá jen to, co se dostane do zárodečné linie – do buněk, ze kterých budou spermie nebo vajíčka.
+            Proto rozhoduje, <strong>kdy</strong> a <strong>kde</strong> mutace vznikne. Dětem se předá jen to, co se dostane do zárodečné linie – do buněk, ze kterých budou spermie nebo vajíčka.
           </p>
         </Prose>
-        <LineageTree />
         <div className={s.calloutRow}>
           <Callout kind="pointa" title="Čím dřív, tím víc buněk">
             <p>
@@ -153,7 +154,7 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést" intro="Čtyři místa a chvíle, kdy v DNA vznikají změny – a které z nich můžou přejít na dítě.">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést" intro="Čtyři místa a chvíle, kdy v DNA vznikají změny – a které z nich můžou přejít na dítě.">
         <LifeCycleRecap />
         <nav className={r.nextLinks} aria-label="Navazující kapitoly">
           <ChapterLink to="prehled">Koloběh dědičnosti – DNA z generace na generaci</ChapterLink>
@@ -162,7 +163,7 @@ export default function Chapter() {
           <ChapterLink to="gamety">Spermie a vajíčko – proč vajíčko čeká desítky let</ChapterLink>
         </nav>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

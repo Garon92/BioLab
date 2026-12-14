@@ -711,44 +711,6 @@
 
 /* ───────── Shrnutí ───────── */
 
-.summary {
-  display: grid;
-  gap: var(--sp-3);
-  max-width: var(--prose-w);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: sum;
-}
-
-.summary li {
-  position: relative;
-  margin: 0;
-  padding: var(--sp-3) var(--sp-4) var(--sp-3) 52px;
-  border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  counter-increment: sum;
-  line-height: 1.5;
-}
-
-.summary li::before {
-  content: counter(sum);
-  position: absolute;
-  left: 16px;
-  top: 13px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  font-weight: 700;
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;

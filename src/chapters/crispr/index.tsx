@@ -11,6 +11,7 @@ export default function Chapter() {
         kicker="CRISPR–Cas9"
         intro="Bakterie se tak brání virům: zapamatují si kus jejich DNA a příště ho najdou a přestřihnou. Vědci z toho udělali nástroj, který umí přestřihnout DNA na jediném zvoleném místě."
       >
+        <Scissors />
         <Prose>
           <p>
             <Term id="crispr">CRISPR–Cas9</Term> má dvě části. Bílkovina Cas9 je nůžky, <Term id="vodici-rna">vodicí RNA</Term> je
@@ -23,7 +24,6 @@ export default function Chapter() {
             ). Projdi kroky a nakonec zvol, jak buňka přestřiženou DNA opraví.
           </p>
         </Prose>
-        <Scissors />
         <Callout kind="zjednoduseni" title="Oprava podle předlohy je vzácná">
           <p>
             Přesná <Term id="nhej-hdr">oprava podle předlohy</Term> funguje hlavně v buňkách, které se zrovna dělí, a i tam jen u části
@@ -85,8 +85,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summaryList}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>CRISPR–Cas9 přestřihne DNA tam, kde vodicí RNA najde svých 20 písmen vedle signálu PAM.</li>
           <li>Buňka střih většinou jen slepí s malou chybou a gen tím vyřadí. Přesná oprava podle předlohy je vzácnější.</li>
           <li>První léčba (Casgevy) přestřihne zesilovač genu BCL11A, a tím znovu zapne fetální hemoglobin.</li>
@@ -99,7 +99,7 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

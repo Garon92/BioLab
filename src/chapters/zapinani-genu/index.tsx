@@ -19,9 +19,9 @@ export default function Chapter() {
       <SectionRegulation />
       <SectionEnvironment />
       <SectionTests />
-      <Section title="Shrnutí" kicker="Co si odnést">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <div className={s.summary}>
-          <ul className={s.summaryList}>
+          <ul className="bl-recap">
             <li>
               Gen se zapíná a vypíná, aniž se změní pořadí jeho bází. Rozhodují o tom transkripční faktory na promotoru a zesilovačích a to, jak
               těsně je DNA zabalená. Proto má každá buňka stejnou DNA, a přece jinou práci.
@@ -66,7 +66,7 @@ export default function Chapter() {
           </nav>
         </div>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

@@ -1,12 +1,13 @@
-import { Callout, ChapterShell, Prose, Section, Term } from '@/components';
+import { Callout, ChapterShell, Section, Term } from '@/components';
+import { Icon } from '@/components/Icon';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
 import { handGlossaryQuery } from '@/lib/glossaryHandoff';
-import { StartOrContinue, WelcomeBack } from './Continue';
+import { WelcomeBack } from './Continue';
 import { CycleMap } from './CycleMap';
 import { Ideas } from './Ideas';
 import { KeyNumbers } from './KeyNumbers';
-import { QuickPath, ReadingMap } from './ReadingMap';
+import { ReadingMap } from './ReadingMap';
 import s from './sections.module.css';
 
 /** ukázkové otázky – odkaz otevře slovníček s otázkou rovnou vyhledanou */
@@ -38,38 +39,26 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Čtyři hlavní myšlenky" kicker="Kdyby sis měl zapamatovat jen tohle">
+      <Section title="Čtyři hlavní myšlenky">
         <Ideas />
       </Section>
 
-      <Section title="Pár čísel na začátek" kicker="V číslech" intro="Klikni na číslo a otevře se kapitola, která ho vysvětluje.">
+      <Section title="Pár čísel na začátek">
         <KeyNumbers />
       </Section>
 
-      <Section title="Kudy dál" kicker="Mapa kapitol">
-        <Prose>
-          <p>
-            Kapitoly na sebe navazují, takže se nejlíp čtou popořadě. Když chceš rychle k jádru věci, stačí těchhle šest –
-            dohromady dávají celý příběh od DNA v buňce až po mutace:
-          </p>
-        </Prose>
-        <QuickPath />
+      <Section title="Kudy dál">
         <ReadingMap />
-        <Prose>
-          <p>
-            Hledáš odpověď na konkrétní otázku? Zeptej se slovníčku celou větou, třeba{' '}
-            {ASK.map((q, i) => (
-              <span key={q}>
-                {i > 0 && (i === ASK.length - 1 ? ' nebo ' : ', ')}
-                <a href="#slovnicek" onClick={() => handGlossaryQuery(q)}>
-                  „{q}“
-                </a>
-              </span>
+        <aside className={s.glossary}>
+          <h3><Icon name="book" size={20} /> <a href="#slovnicek">Zeptej se slovníčku</a></h3>
+          <div>
+            {ASK.map((q) => (
+              <a key={q} href="#slovnicek" onClick={() => handGlossaryQuery(q)}>
+                {q[0].toUpperCase()}{q.slice(1)}? <Icon name="arrowRight" size={15} />
+              </a>
             ))}
-            .
-          </p>
-        </Prose>
-        <StartOrContinue />
+          </div>
+        </aside>
       </Section>
     </ChapterShell>
   );

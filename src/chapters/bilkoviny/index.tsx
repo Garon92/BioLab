@@ -16,16 +16,17 @@ import s from './bilkoviny.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="bilkoviny">
-      <Section id={SECTION_IDS.dogma} kicker="Celkový obraz" title="Z genu bílkovina, z bílkoviny vlastnost">
+      <Section id={SECTION_IDS.dogma} kicker="Celkový obraz" title="Z genu bílkovina, z bílkoviny vlastnost"
+        intro="Celou cestu budeme sledovat na jednom skutečném genu: HBB, návodu na β-globin – součást hemoglobinu v červených krvinkách."
+      >
+        <DogmaOverview />
         <Prose>
           <p>
             <Term id="gen">Gen</Term> sám nic nedělá. Je to návod uložený v <Term id="dna">DNA</Term>. Práci v buňce odvádějí{' '}
             <Term id="bilkovina">bílkoviny</Term> a ty buňka staví podle genů ve dvou krocích. Nejdřív gen přepíše do <Term id="mrna">mRNA</Term> –
             to je <Term id="transkripce">transkripce</Term>. Pak podle mRNA poskládá bílkovinu – to je <Term id="translace">translace</Term>.
           </p>
-          <p>Celou cestu budeme sledovat na jednom skutečném genu: HBB, návodu na β-globin – součást hemoglobinu v červených krvinkách.</p>
         </Prose>
-        <DogmaOverview />
         <Callout kind="pointa" title="Z bílkoviny zpátky do DNA cesta nevede">
           <p>
             Informace teče z DNA přes RNA do bílkoviny, opačně ne: bílkovina neumí přepsat gen, podle kterého vznikla. Vytrénované svaly ani naučené
@@ -151,14 +152,14 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <div className={s.stats}>
           <Stat value={`≈\u00a0${formatInt(FACTS.proteinCodingGenes.value)}`} label="genů pro bílkoviny" hint="v lidském genomu" />
           <Stat value="1–2 %" label="genomu kóduje bílkoviny" hint="zbytek tvoří introny, řídicí úseky a další DNA" />
           <Stat value="≈ 5" label="aminokyselin za sekundu" hint="přidá lidský ribozom (přibližně)" />
           <Stat value="≈ 270 mil." label="molekul hemoglobinu" hint="v jedné červené krvince (přibližně)" />
         </div>
-        <ul className={s.summary}>
+        <ul className="bl-recap">
           <li>
             Gen je návod. Buňka ho v jádře přepíše do mRNA (transkripce), vystřihne introny a mRNA pošle do cytoplazmy.
           </li>
@@ -172,7 +173,7 @@ export default function Chapter() {
           <ChapterLink to="replikace">Kopírování DNA</ChapterLink>
         </p>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

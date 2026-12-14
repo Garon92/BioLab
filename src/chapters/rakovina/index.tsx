@@ -12,6 +12,7 @@ export default function Chapter() {
         kicker="Dvouzásahová hypotéza"
         intro="Retinoblastom je vzácný nádor sítnice malých dětí. Na něm v roce 1971 Alfred Knudson ukázal, proč se sklon k rakovině může dědit."
       >
+        <TwoHit />
         <Prose>
           <p>
             Gen RB1 je v buňce jako brzda dělení. Každá buňka ho má ve dvou kopiích – jednu od matky, jednu od otce – a dokud funguje
@@ -23,7 +24,6 @@ export default function Chapter() {
             jediný zásah. Přepni, jestli dítě poškozenou kopii zdědilo, a spusť prvních pět let života.
           </p>
         </Prose>
-        <TwoHit />
         <Callout kind="pointa" title="Dědí se sklon, ne nádor">
           <p>
             Dítě nezdědí nádor, ale buňky, které jsou o jeden krok blíž k němu. Proto se u dědičné formy nádor objeví dřív a často v obou
@@ -91,8 +91,8 @@ export default function Chapter() {
         </Prose>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summaryList}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>Rakovina je nemoc genů jedné buněčné linie: mutace se v ní hromadí během života.</li>
           <li>Onkogen (plyn) stačí změnit v jedné kopii, nádorový supresor (brzda) musí ztratit obě.</li>
           <li>Kdo zdědí jednu poškozenou brzdu, má ji ve všech buňkách – nádor u něj vzniká snáz a dřív. Dědí se sklon, ne nádor.</li>
@@ -105,7 +105,7 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

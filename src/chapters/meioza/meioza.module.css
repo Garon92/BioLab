@@ -451,11 +451,6 @@
   gap: var(--sp-5);
 }
 
-.summaryList {
-  display: grid;
-  gap: var(--sp-2);
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;

@@ -1,7 +1,11 @@
-import { useId, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useContext, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { isChapterId } from '@/content/chapters';
+import { chapterCover } from '@/content/covers';
 import { optionOrder } from './checkOrder';
 import { Button } from './controls';
 import { Icon } from './Icon';
+import { ChapterIdContext, prefersReducedMotion } from './sectionNav';
+import s from './SelfCheck.module.css';
 
 export interface CheckQuestion {
   q: ReactNode;
@@ -12,112 +16,201 @@ export interface CheckQuestion {
   explain: ReactNode;
 }
 
-/** „ze 3“, „z 5“ – předložka podle výslovnosti čísla */
-const fromNum = (n: number) => (n === 2 || n === 3 || n === 4 || n === 7 ? `ze ${n}` : `z ${n}`);
+const fromNum = (n: number) => ([2, 3, 4, 7].includes(n) ? `ze ${n}` : `z ${n}`);
 
-/**
- * „Ověř si“: pár otázek na konci kapitoly. Po kliknutí na odpověď se ukáže, jestli je správná,
- * a vysvětlení – i u správné, ať si čtenář ověří proč. Odpověď na otázku jde dát jen jednou,
- * „Zkusit znovu“ začne od začátku.
- */
+/** Odpovědi ukládáme pod původními indexy. Zamíchané pořadí mění jen zobrazení. */
 export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }) {
-  const baseId = useId();
-  const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
-  const done = answers.filter((a) => a !== null).length;
-  const right = answers.filter((a, i) => a === questions[i].correct).length;
-  const answer = (i: number, k: number) => setAnswers((prev) => (prev[i] !== null ? prev : prev.map((v, j) => (j === i ? k : v))));
-  // možnosti v zamíchaném pořadí (správná odpověď jinak často stála uprostřed); odpovědi se dál
-  // ukládají jako původní index, pořadí na obrazovce je „pos“
+  const id = useId();
+  const chapter = useContext(ChapterIdContext);
+  const cover = chapter && isChapterId(chapter) ? chapterCover(chapter) : null;
   const orders = useMemo(() => questions.map((item) => optionOrder(item.q, item.options)), [questions]);
-  // klávesnice: každá otázka je jedna zastávka Tabu, mezi odpověďmi šipky; vybírá až Enter nebo
-  // mezerník – samotný pohyb šipkami nic neprozradí
-  const [rove, setRove] = useState<number[]>(() => questions.map(() => 0));
-  const onOptKey = (i: number, pos: number) => (e: KeyboardEvent<HTMLButtonElement>) => {
-    const n = questions[i].options.length;
-    const next =
-      e.key === 'ArrowDown' || e.key === 'ArrowRight'
-        ? (pos + 1) % n
-        : e.key === 'ArrowUp' || e.key === 'ArrowLeft'
-          ? (pos - 1 + n) % n
-          : e.key === 'Home'
-            ? 0
-            : e.key === 'End'
-              ? n - 1
-              : null;
-    if (next === null) return;
+  const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
+  const [current, setCurrent] = useState(0);
+  const [cursor, setCursor] = useState(0);
+  const [review, setReview] = useState(false);
+  const title = useRef<HTMLHeadingElement>(null);
+  const footer = useRef<HTMLDivElement>(null);
+  const reveal = useRef<'question' | 'feedback' | null>(null);
+  const firstOpen = answers.indexOf(null);
+  const complete = firstOpen < 0;
+  const right = answers.filter((a, i) => a === questions[i].correct).length;
+  const total = questions.length;
+  const canRetryMissed = right > 0 && right < total;
+
+  // Nová otázka převezme fokus. Po odpovědi se jen odkryje vysvětlení, pokud je pod okrajem displeje.
+  useLayoutEffect(() => {
+    if (!reveal.current) return;
+    if (reveal.current === 'question') title.current?.focus({ preventScroll: true });
+    const target = reveal.current === 'question' ? title.current : footer.current;
+    target?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    reveal.current = null;
+  }, [current, answers]);
+
+  function go(index: number) {
+    setCurrent(index);
+    const previous = answers[index];
+    setCursor(previous === null ? 0 : orders[index].indexOf(previous));
+    reveal.current = 'question';
+  }
+
+  function retry(onlyMissed: boolean) {
+    const next = answers.map((a, i) => (onlyMissed && a === questions[i].correct ? a : null));
+    setAnswers(next);
+    setReview(onlyMissed);
+    setCurrent(next.indexOf(null));
+    setCursor(0);
+    reveal.current = 'question';
+  }
+
+  function answer(k: number) {
+    if (answers[current] !== null) return;
+    reveal.current = 'feedback';
+    setCursor(orders[current].indexOf(k));
+    setAnswers(answers.map((a, i) => (i === current ? k : a)));
+  }
+
+  // Klávesnice: šipky jen přesouvají fokus. Odpověď potvrdí Enter nebo mezerník.
+  function onOptionKey(e: KeyboardEvent<HTMLButtonElement>, pos: number) {
+    const n = orders[current].length;
+    let next;
+    switch (e.key) {
+      case 'ArrowDown': case 'ArrowRight': next = (pos + 1) % n; break;
+      case 'ArrowUp': case 'ArrowLeft': next = (pos + n - 1) % n; break;
+      case 'Home': next = 0; break;
+      case 'End': next = n - 1; break;
+      default: return;
+    }
     e.preventDefault();
-    setRove((prev) => prev.map((v, j) => (j === i ? next : v)));
+    setCursor(next);
     (e.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus();
-  };
+  }
+
+  if (!total) return null;
+  const nextOpen = answers.indexOf(null, current + 1);
+  const item = questions[current];
+  const selected = answers[current];
+  const answered = selected !== null;
+  const correct = selected === item.correct;
 
   return (
-    <div className="bl-check">
-      <span id={`${baseId}-hint`} className="visually-hidden">
-        Mezi odpověďmi se pohybuješ šipkami, Enter odpověď vybere.
-      </span>
-      <ol className="bl-check__list">
-        {questions.map((item, i) => {
-          const a = answers[i];
-          const answered = a !== null;
-          const qId = `${baseId}-q${i}`;
-          return (
-            <li key={i} className="bl-check__item">
-              <p className="bl-check__q" id={qId}>
-                {item.q}
+    <div className={`bl-check ${s.quiz}`}>
+      <div className={s.card} role="region" aria-label="Kvíz">
+        <div className={s.prompt}>
+          <div className={s.progress}>
+            <span id={`${id}-progress`}>{review ? 'Oprava' : 'Otázka'} {current + 1} {fromNum(total)}</span>
+            <div className={s.steps} role="group" aria-label="Přejít na otázku">
+              {answers.map((a, i) => {
+                const state = a === null ? undefined : a === questions[i].correct ? 'right' : 'wrong';
+                const label = `Otázka ${i + 1}, ${!state ? 'bez odpovědi' : state === 'right' ? 'správně' : 'chybně'}`;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={label}
+                    title={label}
+                    data-state={state}
+                    aria-current={current === i ? 'step' : undefined}
+                    onClick={() => { if (i !== current) go(i); }}
+                  >
+                    {state ? <Icon name={state === 'right' ? 'check' : 'close'} size={16} strokeWidth={2.5} /> : i + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <h3 ref={title} id={`${id}-q`} aria-describedby={`${id}-progress`} tabIndex={-1}>{item.q}</h3>
+          {cover && <img className={s.cover} src={cover} alt="" loading="lazy" />}
+        </div>
+
+        <div className={s.body}>
+          <p className={s.hint} id={`${id}-hint`}>
+            {answered ? 'Tvoje odpověď' : 'Vyber jednu odpověď'}
+            {!answered && <span className="visually-hidden"> Mezi možnostmi se pohybuješ šipkami, Enter odpověď vybere.</span>}
+          </p>
+          <div key={current} className={s.options} role="group" aria-labelledby={`${id}-q`} aria-describedby={`${id}-hint`}>
+            {orders[current].map((k, pos) => {
+              const state = !answered ? undefined : k === item.correct ? 'right' : k === selected ? 'wrong' : 'dim';
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  className={`bl-check__opt ${s.option}`}
+                  data-state={state}
+                  aria-disabled={answered || undefined}
+                  aria-pressed={selected === k}
+                  tabIndex={pos === cursor ? 0 : -1}
+                  onClick={() => answer(k)}
+                  onKeyDown={(e) => onOptionKey(e, pos)}
+                >
+                  <span className={s.letter} aria-hidden="true">{String.fromCharCode(65 + pos)}</span>
+                  <span>{item.options[k]}</span>
+                  {(state === 'right' || state === 'wrong') && (
+                    <span className={s.mark}>
+                      <Icon name={state === 'right' ? 'check' : 'close'} size={19} strokeWidth={2.5} />
+                      <span className="visually-hidden">{state === 'right' ? 'Správná odpověď' : 'Chybná odpověď'}</span>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div role="status" aria-atomic="true">
+            {answered && (
+              <div key={current} className={s.feedback}>
+                <strong data-state={correct ? 'right' : 'wrong'}>
+                  {correct ? 'Správně!' : 'Ne tak docela.'}
+                </strong>{' '}
+                {!correct && <span className="visually-hidden">Správná odpověď je {item.options[item.correct]}. </span>}
+                {item.explain}
+              </div>
+            )}
+            {complete && (
+              <p className={s.score}>
+                <Icon name={right === total ? 'spark' : 'list'} size={19} />
+                {right === total ? 'Vše správně!' : 'Správné odpovědi'} {right} {fromNum(total)}
               </p>
-              <div className="bl-check__opts" role="group" aria-labelledby={qId} aria-describedby={`${baseId}-hint`}>
-                {orders[i].map((k, pos) => {
-                  const o = item.options[k];
-                  const state = !answered ? undefined : k === item.correct ? 'right' : k === a ? 'wrong' : 'dim';
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      className="bl-check__opt"
-                      data-state={state}
-                      aria-pressed={a === k}
-                      aria-disabled={answered || undefined}
-                      tabIndex={pos === (answered ? orders[i].indexOf(a) : rove[i]) ? 0 : -1}
-                      onClick={() => answer(i, k)}
-                      onKeyDown={onOptKey(i, pos)}
-                    >
-                      <span className="bl-check__mark" aria-hidden="true">
-                        {state === 'right' ? <Icon name="check" size={15} /> : state === 'wrong' ? <Icon name="close" size={15} /> : String.fromCharCode(65 + pos)}
-                      </span>
-                      <span>{o}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div aria-live="polite">
-                {answered && (
-                  <p className="bl-check__explain" data-ok={a === item.correct}>
-                    <strong>{a === item.correct ? 'Správně. ' : 'Ne tak docela. '}</strong>
-                    {item.explain}
-                  </p>
+            )}
+          </div>
+          <div className={s.actions} ref={footer}>
+            {complete ? (
+              <>
+                <Button icon="restart" variant={canRetryMissed ? 'ghost' : 'primary'} onClick={() => retry(false)}>
+                  Zkusit znovu
+                </Button>
+                {canRetryMissed && (
+                  <Button variant="primary" onClick={() => retry(true)}>Opravit chyby <Icon name="arrowRight" /></Button>
                 )}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="bl-check__foot">
-        <span aria-live="polite">
-          {done === 0
-            ? 'Vyber u každé otázky jednu odpověď.'
-            : done === questions.length
-              ? `Správně ${right} ${fromNum(questions.length)}.`
-              : `Zodpovězeno ${done} ${fromNum(questions.length)}.`}
-        </span>
-        {done > 0 && (
-          <Button size="sm" variant="ghost" icon="restart" onClick={() => {
-            setAnswers(questions.map(() => null));
-            setRove(questions.map(() => 0));
-          }}>
-            Zkusit znovu
-          </Button>
-        )}
+              </>
+            ) : (
+              <>
+                {current > 0 && <Button variant="ghost" icon="arrowLeft" onClick={() => go(current - 1)}>Zpět</Button>}
+                <Button variant="primary" disabled={!answered} onClick={() => go(nextOpen < 0 ? firstOpen : nextOpen)}>
+                  Další otázka <Icon name="arrowRight" />
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
       </div>
+
+      {/* Na papíře je potřeba zobrazit všechny otázky najednou včetně případných výsledků. */}
+      <ol className={s.print}>
+        {questions.map((q, i) => (
+          <li key={i}>
+            <strong>{q.q}</strong>
+            <ol type="A">
+              {orders[i].map((k) => (
+                <li key={k}>
+                  {q.options[k]}
+                  {answers[i] !== null && (k === q.correct ? ' ✓' : k === answers[i] ? ' ✗' : '')}
+                </li>
+              ))}
+            </ol>
+            {answers[i] !== null && <p>{q.explain}</p>}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

@@ -11,6 +11,7 @@ export default function Chapter() {
   return (
     <ChapterShell id="dvousroubovice">
       <Section title="Žebřík stočený do šroubovice" kicker="3D model">
+        <HelixFigure />
         <Prose>
           <p>
             <Term id="dna">DNA</Term> tvoří dvě dlouhá vlákna. Každé má pevnou <Term id="cukr-fosfatova-kostra">kostru z cukru a fosfátu</Term> a z ní trčí{' '}
@@ -22,7 +23,6 @@ export default function Chapter() {
             přitom roztáčí.
           </p>
         </Prose>
-        <HelixFigure />
         <div className={s.calloutPair}>
           <Callout kind="pointa" title="Tvar je všude stejný, liší se pořadí">
             <p>
@@ -124,8 +124,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summary}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>
             DNA jsou dvě <strong>protiběžná vlákna</strong> stočená do pravotočivé šroubovice. Kostru tvoří cukr a fosfát,
             příčky páry bází.
@@ -145,7 +145,7 @@ export default function Chapter() {
           Pokračuj: <ChapterLink to="chromozomy" /> · <ChapterLink to="replikace" /> · <ChapterLink to="bilkoviny" />
         </p>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

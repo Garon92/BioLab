@@ -1,4 +1,4 @@
-/* Kapitola Dvoušroubovice – jen tokeny, žádné přímé barvy */
+/* Kapitola Dvoušroubovice */
 
 /* ───────── 3D šroubovice ───────── */
 
@@ -21,11 +21,18 @@
 }
 
 .helixCanvas {
+  --focus-ring: #91ffe0;
   position: relative;
+  cursor: grab;
+  background:
+    radial-gradient(#c0f7ff24 0.75px, transparent 1px) center / 22px 22px,
+    radial-gradient(ellipse at 50% 45%, #0c495a, #042735 61%, #021b29);
   width: 100%;
-  height: 600px;
+  height: clamp(530px, 71dvh, 705px);
   touch-action: pan-y;
 }
+
+.helixCanvas:active { cursor: grabbing; }
 
 .helixCanvas:focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -84,7 +91,7 @@
   }
 
   .helixCanvas {
-    height: 470px;
+    height: clamp(340px, 55dvh, 480px);
   }
 }
 
@@ -95,7 +102,7 @@
   gap: var(--sp-3);
   padding: var(--sp-4);
   border-radius: var(--radius);
-  background: var(--surface-2);
+  background: color-mix(in srgb, var(--surface-2) 68%, var(--surface));
   min-width: 0;
 }
 
@@ -107,7 +114,7 @@
 }
 
 .kicker {
-  font-family: var(--font-mono);
+  font-weight: 720;
   font-size: var(--fs-2xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -299,13 +306,6 @@
 
 .calloutPair > * {
   max-width: none;
-}
-
-.summary {
-  display: grid;
-  gap: var(--sp-2);
-  max-width: var(--prose-w);
-  margin: 0;
 }
 
 .nextLinks {

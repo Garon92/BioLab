@@ -1,6 +1,13 @@
 import type { SVGProps } from 'react';
 
 const PATHS = {
+  expand: <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />,
+  quiz: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.3c-1.3.8-1.8 1.1-1.8 2.1M12 16.7v.1" />
+    </>
+  ),
   grid: (
     <>
       <rect x="3" y="3" width="7" height="7" rx="1.5" />

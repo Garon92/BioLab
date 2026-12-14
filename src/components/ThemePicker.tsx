@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useDisclosure } from './useDisclosure';
 import { Icon } from './Icon';
 import { useMediaQuery } from '@/lib/hooks';
 
@@ -11,34 +11,12 @@ const options = [
 export type ThemePref = (typeof options)[number]['id'];
 
 export function ThemePicker({ pref, onChange }: { pref: ThemePref; onChange: (p: ThemePref) => void }) {
-  const root = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = useState(false);
+  const { root, trigger, open, setOpen, close, onKeyDown } = useDisclosure();
   const systemDark = useMediaQuery('(prefers-color-scheme: dark)');
   const dark = pref === 'dark' || (pref === 'system' && systemDark);
 
-  useEffect(() => {
-    if (!open) return;
-    const dismiss = (e: Event) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', dismiss);
-    document.addEventListener('focusin', dismiss);
-    return () => {
-      document.removeEventListener('pointerdown', dismiss);
-      document.removeEventListener('focusin', dismiss);
-    };
-  }, [open]);
-
-  function close() {
-    setOpen(false);
-    trigger.current?.focus();
-  }
-
   return (
-    <div className="bl-theme" ref={root} onKeyDown={(e) => {
-      if (e.key === 'Escape' && open) close();
-    }}>
+    <div className="bl-theme" ref={root} onKeyDown={onKeyDown}>
       <button
         type="button"
         ref={trigger}

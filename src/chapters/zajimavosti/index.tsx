@@ -24,6 +24,7 @@ export default function Chapter() {
         kicker="Dvě zvláštní linie"
         intro="Většina DNA se při každém předání promíchá. Dvě části genomu ale putují rodem skoro beze změny: mitochondriální DNA po matkách a chromozom Y po otcích."
       >
+        <LineageFamily />
         <Prose>
           <p>
             Mitochondrie, buněčné elektrárny, mají vlastní malou kruhovou <Term id="mitochondrialni-dna">DNA</Term>:{' '}
@@ -39,7 +40,6 @@ export default function Chapter() {
             jako příjmení, které se tradičně dědí po otci.
           </p>
         </Prose>
-        <LineageFamily />
         <Prose>
           <p>
             Proč mitochondrie nedostáváme i od otce? Spermie jich do vajíčka vnese jen několik desítek (vajíčko jich má statisíce), navíc skoro bez DNA, a zárodek se jich brzy
@@ -182,8 +182,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summaryList}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>Mitochondriální DNA se dědí jen po matce, chromozom Y jen z otce na syna. Obě linie putují rodem skoro beze změny.</li>
           <li>Každá buňka ženského zárodku náhodně umlčí jeden X, proto je tělo ženy mozaika – a přenašečky nemocí na X mohou mít mírné příznaky.</li>
           <li>Jednovaječná dvojčata mají téměř stejnou DNA, dvojvaječná sdílejí asi polovinu jako jiní sourozenci.</li>
@@ -198,7 +198,7 @@ export default function Chapter() {
           <ChapterLink to="puvod-mutaci" />
         </div>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

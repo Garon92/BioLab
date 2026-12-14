@@ -1189,18 +1189,6 @@ li.level + li.level {
   background: var(--surface);
 }
 
-.summary {
-  display: grid;
-  gap: var(--sp-2);
-  max-width: var(--prose-w);
-  margin: 0;
-  padding-left: 1.2em;
-}
-
-.summary li + li {
-  margin-top: 0;
-}
-
 .next {
   font-family: var(--font-display);
   font-size: var(--fs-sm);

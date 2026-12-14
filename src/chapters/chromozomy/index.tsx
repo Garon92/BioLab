@@ -15,7 +15,10 @@ export default function Chapter() {
   const chr1Cm = formatNumber(stretchedCm(chromosome('1')), 1);
   return (
     <ChapterShell id="chromozomy">
-      <Section title="23 párů chromozomů" kicker="Karyogram">
+      <Section title="23 párů chromozomů" kicker="Karyogram"
+        intro="Klikni na kterýkoli pár a podívej se, jak je dlouhý, kolik nese genů a které známé geny na něm leží. Přepni si i na muže."
+      >
+        <Karyogram />
         <Prose>
           <p>
             Každá buňka tvého těla, která má jádro, v něm nese DNA rozdělenou do 46 dlouhých kusů – <Term id="chromozom">chromozomů</Term>.
@@ -27,9 +30,7 @@ export default function Chapter() {
             <Term id="autozom">autozomy</Term>, stejné u žen i mužů. Poslední pár jsou <Term id="pohlavni-chromozomy">pohlavní chromozomy</Term>:
             XX u žen, XY u mužů.
           </p>
-          <p>Klikni na kterýkoli pár a podívej se, jak je dlouhý, kolik nese genů a které známé geny na něm leží. Přepni si i na muže.</p>
         </Prose>
-        <Karyogram />
         <Callout kind="zjednoduseni">
           <p>
             Chromozomy kreslíme jako hladké tyčinky, ve stejném měřítku podle skutečné délky jejich DNA. Proužky jsou jen ilustrační – skutečné
@@ -116,7 +117,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <Callout kind="pointa" title="Každý gen máš dvakrát">
           <p>
             Jednu kopii od matky, druhou od otce. Výjimkou jsou u mužů geny na X a Y: ty mají jen jednou (kromě krátkých společných úseků na
@@ -125,7 +126,7 @@ export default function Chapter() {
           </p>
         </Callout>
         <Prose>
-          <ul className={s.summary}>
+          <ul className="bl-recap">
             <li>46 chromozomů = 23 párů. V každém páru je jeden chromozom od matky a jeden od otce.</li>
             <li>Chromozom je jedna molekula DNA. Po replikaci má dvě sesterské chromatidy; tvar X má jen kolem dělení buňky.</li>
             <li>Gen leží na určitém místě, lokusu. Homologní chromozomy mají stejné geny, ale můžou nést různé alely.</li>
@@ -145,7 +146,7 @@ export default function Chapter() {
           </ul>
         </Prose>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

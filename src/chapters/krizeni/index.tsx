@@ -15,7 +15,10 @@ export default function Chapter() {
 
   return (
     <ChapterShell id="krizeni">
-      <Section title="Punnettův čtverec" kicker="Tabulka všech kombinací">
+      <Section title="Punnettův čtverec" kicker="Tabulka všech kombinací"
+        intro="Vyber vlastnost a genotypy rodičů a sleduj, jak se alely sejdou."
+      >
+        <PunnettBuilder state={crossState} onChange={setCrossState} />
         <Prose>
           <p>
             Každý rodič má od genu dvě <Term id="alela">alely</Term>, ale do vajíčka nebo spermie dá jen jednu – náhodně jednu
@@ -23,10 +26,9 @@ export default function Chapter() {
           </p>
           <p>
             <Term id="punnettuv-ctverec">Punnettův čtverec</Term> je tabulka všech možností: vajíčka matky v řádcích, spermie
-            otce ve sloupcích a v políčkách děti. Vyber vlastnost a genotypy rodičů a sleduj, jak se alely sejdou.
+            otce ve sloupcích a v políčkách děti.
           </p>
         </Prose>
-        <PunnettBuilder state={crossState} onChange={setCrossState} />
         <Callout kind="pointa" title="Jedno políčko = 25 %">
           <p>
             Každá ze dvou alel matky se dostane do vajíčka s pravděpodobností 1/2 a stejně tak každá alela otce do spermie.
@@ -97,8 +99,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ol className={s.summary}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ol className="bl-recap">
           <li>Každý rodič dá dítěti jednu ze svých dvou alel – náhodně, každou s pravděpodobností 50 %.</li>
           <li>Punnettův čtverec je tabulka všech dvojic vajíčko + spermie. U jednoho genu má každé políčko 25 %.</li>
           <li>Pravděpodobnost platí pro každé dítě zvlášť. Malé rodiny se od poměru běžně odchylují a předchozí děti ty další neovlivní.</li>
@@ -113,7 +115,7 @@ export default function Chapter() {
           <ChapterLink to="krevni-skupiny" />
         </div>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

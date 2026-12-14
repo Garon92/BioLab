@@ -9,6 +9,7 @@ import { complement } from '@/lib/genetics/dna';
 import { HBB_CDS } from '@/lib/genetics/genes';
 import { solid } from '@/lib/genetics/meiosis';
 import { createRng } from '@/lib/random';
+import human from './human.webp';
 import s from './meritko.module.css';
 
 export const FRAME_W = 480;
@@ -56,7 +57,7 @@ function Label({
   to,
   anchor = 'start',
   children,
-  size = 12.5,
+  size = 13.5,
   compact,
 }: {
   k: number;
@@ -103,8 +104,72 @@ function Label({
   );
 }
 
-function Frame({ fill = 'var(--surface)' }: { fill?: string }) {
-  return <rect x={0} y={0} width={FRAME_W} height={FRAME_H} style={{ fill }} />;
+// Jeden světelný zdroj pro všechny vrstvy. Přechody jsou v defs scény,
+// takže ani při současném vykreslení dvou úrovní nevzniknou duplicitní ID.
+const particles = (() => {
+  const rng = createRng(42);
+  return Array.from({ length: 118 }, () => ({
+    cx: rng.next() * FRAME_W,
+    cy: rng.next() * FRAME_H,
+    r: 0.3 + Math.pow(rng.next(), 4) * 2,
+    opacity: 0.06 + rng.next() * 0.25,
+  }));
+})();
+
+export const ZoomGradients = memo(function ZoomGradients() {
+  return (
+    <>
+      <radialGradient id="zoom-field" r="72%">
+        <stop stopColor="#064f59" />
+        <stop offset="1" stopColor="#01131f" />
+      </radialGradient>
+      <radialGradient id="zoom-cell" r="60%" cx="44%" cy="42%">
+        <stop stopColor="#106777" />
+        <stop offset=".7" stopColor="#074858" />
+        <stop offset=".93" stopColor="#0d5364" />
+        <stop offset="1" stopColor="#2c8990" />
+      </radialGradient>
+      <radialGradient id="zoom-nucleus" r="70%" cx="30%" cy="27%">
+        <stop stopColor="#84ffdf" />
+        <stop offset=".55" stopColor="#2bb8b6" />
+        <stop offset="1" stopColor="#12546e" />
+      </radialGradient>
+      <radialGradient id="zoom-rbc">
+        <stop stopColor="#9b2848" />
+        <stop offset=".72" stopColor="#ff8793" />
+        <stop offset="1" stopColor="#da395d" />
+      </radialGradient>
+      <linearGradient id="zoom-chromatid">
+        <stop stopColor="#b43270" />
+        <stop offset=".24" stopColor="#f76794" />
+        <stop offset=".42" stopColor="#ff8daf" />
+        <stop offset=".74" stopColor="#e05185" />
+        <stop offset="1" stopColor="#9b2357" />
+      </linearGradient>
+      <linearGradient id="zoom-fiber" x2="0" y2="1">
+        <stop stopColor="#ffaec5" />
+        <stop offset=".55" stopColor="var(--origin-mom)" />
+        <stop offset="1" stopColor="#be3f77" />
+      </linearGradient>
+      <linearGradient id="zoom-strand" x2="0" y2="1">
+        <stop stopColor="#f4f4ff" />
+        <stop offset=".35" stopColor="#c0c2e3" />
+        <stop offset="1" stopColor="#888bb7" />
+      </linearGradient>
+      <g id="zoom-field-lights" fill="#b9fff0">
+        {particles.map((particle, i) => <circle key={i} {...particle} />)}
+      </g>
+    </>
+  );
+});
+
+function Frame() {
+  return (
+    <>
+      <rect width={FRAME_W} height={FRAME_H} fill="url(#zoom-field)" />
+      <use href="#zoom-field-lights" />
+    </>
+  );
 }
 
 /** Lomená čára jako hladká křivka (Catmull-Rom → Bézier). */
@@ -131,47 +196,36 @@ const polygon = (pts: readonly Pt[]) => `M ${pts.map((p) => `${p[0].toFixed(1)} 
 // ───────────────────────── 0 · člověk ─────────────────────────
 // Rám 2,2 m vysoký → 145,5 jednotky na metr; postava 1,7 m = 247 jednotek.
 
-export const HUMAN_FOCUS: Focus = { x: 263, y: 178, h: 30 };
-
-const HUMAN_LIMBS = ['M 194 97 L 180 176', 'M 246 97 L 263 174', 'M 209 170 L 206 287', 'M 231 170 L 236 287'];
-const HUMAN_TORSO = 'M 197 87 Q 220 81 243 87 Q 253 91 252 104 L 244 148 L 247 177 Q 220 184 193 177 L 196 148 L 188 104 Q 187 91 197 87 Z';
+export const HUMAN_FOCUS: Focus = { x: 292, y: 165, h: 31 };
 
 export const HumanArt = memo(function HumanArt({ k }: ArtProps) {
   return (
     <g>
-      <Frame />
-      <line x1={70} y1={297} x2={410} y2={297} strokeWidth={1.5} style={{ stroke: 'var(--line-strong)' }} />
-      <ellipse cx={221} cy={297} rx={44} ry={5} style={{ fill: 'var(--ink)', opacity: 0.08 }} />
-      {/* obrys */}
-      <g strokeLinecap="round" strokeLinejoin="round" fill="none" style={{ stroke: 'var(--ink-3)' }}>
-        {HUMAN_LIMBS.map((d) => (
-          <path key={d} d={d} strokeWidth={20} />
-        ))}
-        <path d={HUMAN_TORSO} strokeWidth={3.4} />
-        <rect x={213} y={76} width={14} height={14} strokeWidth={3.4} />
-        <circle cx={220} cy={64} r={15.5} strokeWidth={3.4} />
-      </g>
-      {/* výplň */}
-      <g strokeLinecap="round" fill="none" style={{ stroke: 'var(--surface-3)' }}>
-        {HUMAN_LIMBS.map((d) => (
-          <path key={d} d={d} strokeWidth={16.4} />
-        ))}
-      </g>
-      <path d={HUMAN_TORSO} style={{ fill: 'var(--surface-3)' }} />
-      <rect x={213} y={76} width={14} height={14} style={{ fill: 'var(--surface-3)' }} />
-      <circle cx={220} cy={64} r={15.5} style={{ fill: 'var(--surface-3)' }} />
-      {/* rozměr */}
-      <g className={s.labels} strokeWidth={1.3 * k} style={{ stroke: 'var(--ink-3)' }}>
-        <line x1={150} y1={49} x2={150} y2={297} />
-        <line x1={143} y1={49} x2={157} y2={49} />
-        <line x1={143} y1={297} x2={157} y2={297} />
-      </g>
+      <defs>
+        <radialGradient id="zoom-portrait-edge" cy=".49" r=".49">
+          <stop offset=".91" stopColor="white" />
+          <stop offset="1" stopColor="white" stopOpacity="0" />
+        </radialGradient>
+        <mask id="zoom-portrait-mask">
+          <rect x={40} y={32} width={400} height={267} fill="url(#zoom-portrait-edge)" />
+        </mask>
+      </defs>
+      <rect width={FRAME_W} height={FRAME_H} fill="#021b26" />
+      <use href="#zoom-field-lights" />
+      {/* Postava měří 949 z 1024 px zdrojové ilustrace. */}
+      <image href={human} x={40} y={32} width={400} height={267} mask="url(#zoom-portrait-mask)" />
       <g className={s.labels}>
-        <Label k={k} x={142} y={178} anchor="end">
+        <g stroke="#9eebe2" strokeWidth={k} fill="none">
+          <path d="M125 37 V284 M118 37 H132 M118 284 H132" />
+          {Array.from({ length: 16 }, (_, i) => (
+            <path key={i} opacity=".6" d={`M125 ${37 + (i + 1) * 247 / 17} h${i % 5 === 4 ? 7 : 3.5}`} />
+          ))}
+        </g>
+        <Label k={k} x={114} y={161 + 4 * k} anchor="end">
           ≈ 1,7 m
         </Label>
         {/* obecný kousek tkáně: v kůži by vlásečnice mezi buňkami nebyla (pokožka je bez cév) */}
-        <Label k={k} x={330} y={118} to={[270, 168]}>
+        <Label k={k} x={338} y={104} to={[285, 148]} compact={{ x: 427, y: 80, anchor: 'end', text: 'tkáň' }}>
           kousek tkáně
         </Label>
       </g>
@@ -257,11 +311,12 @@ const RBCS: { x: number; y: number; rot: number }[] = [
 export const TissueArt = memo(function TissueArt({ k }: ArtProps) {
   return (
     <g>
-      <Frame fill="var(--surface-2)" />
+      <Frame />
       {/* tloušťku stěn při přibližování k jádru ztenčuje ZoomJourney (--tissue-wall), aby navázala na kresbu jádra */}
       {TISSUE.map((c) => (
         <path key={c.id} d={polygon(c.poly)} strokeLinejoin="round" className={s.cell} style={{ strokeWidth: 'var(--tissue-wall, 2.2px)' }} />
       ))}
+      <use href="#zoom-field-lights" />
       {TISSUE.map((c) => (
         <g key={c.id} transform={`rotate(${c.nucleus.rot} ${c.nucleus.x} ${c.nucleus.y})`}>
           <ellipse cx={c.nucleus.x} cy={c.nucleus.y} rx={c.nucleus.rx} ry={c.nucleus.ry} className={s.nucleus} />
@@ -269,22 +324,21 @@ export const TissueArt = memo(function TissueArt({ k }: ArtProps) {
         </g>
       ))}
       {/* vlásečnice s červenými krvinkami */}
-      <path d={CAPILLARY} fill="none" strokeWidth={40} strokeLinecap="round" style={{ stroke: 'var(--line-strong)' }} />
-      <path d={CAPILLARY} fill="none" strokeWidth={36} strokeLinecap="round" style={{ stroke: 'var(--surface)' }} />
+      <path d={CAPILLARY} fill="none" strokeWidth={40} strokeLinecap="round" stroke="#f5919e" />
+      <path d={CAPILLARY} fill="none" strokeWidth={36} strokeLinecap="round" stroke="#71354b" />
       {RBCS.map((r, i) => (
         <g key={i} transform={`rotate(${r.rot} ${r.x} ${r.y})`}>
           <ellipse cx={r.x} cy={r.y} rx={15} ry={11.5} strokeWidth={1.4} className={s.rbc} />
-          <ellipse cx={r.x} cy={r.y} rx={7} ry={5} className={s.rbcCenter} />
         </g>
       ))}
       <g className={s.labels}>
-        <Label k={k} x={330} y={40} to={[CHOSEN_CELL.cx + 52, CHOSEN_CELL.cy - 74]} compact={{ text: 'buňka ≈ 20 µm' }}>
+        <Label k={k} x={465} y={40} anchor="end" to={[CHOSEN_CELL.cx + 52, CHOSEN_CELL.cy - 74]} compact={{ text: 'buňka ≈ 20 µm' }}>
           jedna buňka ≈ 20 µm
         </Label>
         <Label k={k} x={392} y={250} to={[CHOSEN_CELL.cx + HEX_W - 4, CHOSEN_CELL.cy + 4]}>
           jádro
         </Label>
-        <Label k={k} x={196} y={312} to={[170, 286]} anchor="start" compact={{ text: 'krvinky bez jádra' }}>
+        <Label k={k} x={196} y={300} to={[170, 286]} anchor="start" compact={{ text: 'krvinky bez jádra' }}>
           červené krvinky: bez jádra
         </Label>
       </g>
@@ -356,10 +410,11 @@ export const NucleusArt = memo(function NucleusArt({ k }: ArtProps) {
   const pores = Array.from({ length: 24 }, (_, i) => (i * 15 * Math.PI) / 180);
   return (
     <g>
-      <Frame fill="var(--surface-2)" />
+      <Frame />
       {L2_CELLS.map((c) => (
         <path key={c.id} d={c.d} strokeWidth={L2_WALL} strokeLinejoin="round" className={s.cell} />
       ))}
+      <use href="#zoom-field-lights" />
       <circle cx={CX} cy={CY} r={NUC_R} className={s.nucleusBig} />
       <ellipse cx={CX + 16} cy={CY - 10} rx={14} ry={11} className={s.nucleolusBig} />
       {TERRITORIES.map((t, i) => (
@@ -371,10 +426,10 @@ export const NucleusArt = memo(function NucleusArt({ k }: ArtProps) {
         <circle key={i} cx={CX + (NUC_R - 1.7) * Math.cos(a)} cy={CY + (NUC_R - 1.7) * Math.sin(a)} r={1.9} style={{ fill: 'var(--surface-2)' }} />
       ))}
       <g className={s.labels}>
-        <Label k={k} x={330} y={52} to={[CX + 44, CY - 46]}>
+        <Label k={k} x={320} y={52} to={[CX + 44, CY - 46]}>
           jaderný obal
         </Label>
-        <Label k={k} x={40} y={276} to={[CX - 34, CY + 34]} anchor="start" compact={{ x: 470, y: 304, anchor: 'end', text: '46 chromozomů' }}>
+        <Label k={k} x={140} y={276} to={[CX - 34, CY + 34]} anchor="start" compact={{ x: 470, y: 304, anchor: 'end', text: '46 chromozomů' }}>
           46 chromozomů, rozvolněných
         </Label>
         <Label k={k} x={92} y={60} to={[CX + 6, CY - 16]} anchor="start">
@@ -438,18 +493,18 @@ const FUZZ = buildFuzz();
 export const ChromosomeArt = memo(function ChromosomeArt({ k }: ArtProps) {
   return (
     <g>
-      <Frame fill="var(--surface-2)" />
+      <Frame />
       <g className={s.fuzz} aria-hidden="true">
         {FUZZ.map((f, i) => (
           <ellipse key={i} cx={f.x} cy={f.y} rx={f.rx} ry={1.6} transform={`rotate(${f.rot.toFixed(1)} ${f.x.toFixed(1)} ${f.y.toFixed(1)})`} fill="none" strokeWidth={1.3} style={{ stroke: 'var(--origin-mom)' }} />
         ))}
       </g>
-      <ChromosomeGlyph chromatids={[solid('mom'), solid('mom')]} centromere={CHR_CEN} length={CHR_LEN} width={CHR_W} x={CX} y={CHR_Y} splay={CHR_SPLAY} bands="meritko-chr" />
+      <ChromosomeGlyph colors={{ mom: 'url(#zoom-chromatid)' }} chromatids={[solid('mom'), solid('mom')]} centromere={CHR_CEN} length={CHR_LEN} width={CHR_W} x={CX} y={CHR_Y} splay={CHR_SPLAY} bands="meritko-chr" />
       <g className={s.labels}>
         <Label k={k} x={CX} y={306} to={[chromatidAxis(0, 116, -8), chromatidAxis(1, 116, 8)]} anchor="middle">
           sesterské chromatidy
         </Label>
-        <Label k={k} x={330} y={56} to={[CX + 4, CHR_Y]} anchor="start">
+        <Label k={k} x={318} y={56} to={[CX + 4, CHR_Y]} anchor="start">
           centromera
         </Label>
       </g>
@@ -507,11 +562,13 @@ export const LOOPS_FOCUS: Focus = { x: 322, y: 138.5, h: 32 };
 export const LoopsArt = memo(function LoopsArt({ k }: ArtProps) {
   return (
     <g>
-      <Frame fill="var(--surface-2)" />
-      {LOOPS.map((l, i) => (
-        <path key={i} d={l.d} fill="none" strokeWidth={5.6} strokeLinecap="round" strokeDasharray="5.2 1.5" style={{ stroke: 'var(--origin-mom)', opacity: l.opacity }} />
+      <Frame />
+      {[...LOOPS, { d: LOOP_FOCUS_PATH, opacity: 1 }].map((l, i) => (
+        <g key={i} fill="none" stroke="url(#zoom-fiber)" opacity={l.opacity}>
+          <path d={l.d} strokeWidth={1.6} />
+          <path d={l.d} strokeWidth={5.6} strokeLinecap="round" strokeDasharray=".2 6" />
+        </g>
       ))}
-      <path d={LOOP_FOCUS_PATH} fill="none" strokeWidth={5.6} strokeLinecap="round" strokeDasharray="5.2 1.5" style={{ stroke: 'var(--origin-mom)' }} />
       <line x1={CX} y1={-10} x2={CX} y2={FRAME_H + 10} strokeWidth={9} strokeLinecap="round" style={{ stroke: 'var(--ink-3)', opacity: 0.35 }} />
       {Array.from({ length: 15 }, (_, i) => (
         <rect key={i} x={CX - 6} y={4 + i * 22} width={12} height={7} rx={3.5} style={{ fill: 'var(--ink-2)', opacity: 0.55 }} />
@@ -520,7 +577,7 @@ export const LoopsArt = memo(function LoopsArt({ k }: ArtProps) {
         <Label k={k} x={16} y={LOOP_LABEL_TIP[1] - 22} to={[LOOP_LABEL_TIP[0] + 4, LOOP_LABEL_TIP[1]]} anchor="start">
           smyčky DNA
         </Label>
-        <Label k={k} x={300} y={300} to={[CX + 4, 266]} anchor="start" compact={{ text: 'bílkovinná osa' }}>
+        <Label k={k} x={464} y={300} to={[CX + 4, 266]} anchor="end" compact={{ text: 'bílkovinná osa' }}>
           bílkoviny drží smyčky u osy
         </Label>
       </g>
@@ -615,10 +672,10 @@ export const NucleosomeArt = memo(function NucleosomeArt({ k }: ArtProps) {
         <Label k={k} x={c2x} y={c2y - 54} anchor="middle">
           nukleozom ≈ 11 nm
         </Label>
-        <Label k={k} x={300} y={268} to={[392 - 4, 178]} anchor="start" compact={{ x: 314, y: 262, text: '8 histonů' }}>
+        <Label k={k} x={300} y={268} to={[392 - 4, 178]} anchor="start" compact={{ x: 450, y: 262, anchor: 'end', text: '8 histonů' }}>
           cívka z 8 histonů
         </Label>
-        <Label k={k} x={60} y={262} to={[200, 162]} anchor="start" compact={{ x: 160 }}>
+        <Label k={k} x={60} y={252} to={[200, 162]} anchor="start" compact={{ x: 128, y: 242 }}>
           spojovací DNA
         </Label>
       </g>
@@ -696,7 +753,7 @@ export const HelixArt = memo(function HelixArt({ k }: ArtProps) {
         );
       })}
       {STRAND_A.front.concat(STRAND_B.front).map((d, i) => (
-        <path key={`f${i}`} d={d} fill="none" strokeWidth={9} strokeLinecap="round" style={{ stroke: 'var(--backbone)' }} />
+        <path key={`f${i}`} d={d} fill="none" strokeWidth={9} strokeLinecap="round" stroke="url(#zoom-strand)" />
       ))}
       <g className={s.labels}>
         <g strokeWidth={1.3 * k} style={{ stroke: 'var(--ink-3)' }}>
@@ -707,7 +764,7 @@ export const HelixArt = memo(function HelixArt({ k }: ArtProps) {
           <line x1={460} y1={CY - H_R} x2={472} y2={CY - H_R} />
           <line x1={460} y1={CY + H_R} x2={472} y2={CY + H_R} />
         </g>
-        <Label k={k} x={turnX + H_PITCH / 2} y={76} anchor="middle" compact={{ x: turnX, anchor: 'start', text: '1 otáčka ≈ 3,5 nm' }}>
+        <Label k={k} x={turnX} y={76} anchor="start" compact={{ x: turnX, anchor: 'start', text: '1 otáčka ≈ 3,5 nm' }}>
           1 otáčka ≈ 10,5 páru bází ≈ 3,5 nm
         </Label>
         <Label k={k} x={472} y={CY - H_R - 12} anchor="end" compact={{ hide: true }}>
@@ -754,17 +811,17 @@ export const BasePairsArt = memo(function BasePairsArt({ k }: ArtProps) {
         const bonds = b === 'A' || b === 'T' ? 2 : 3;
         return (
           <g key={i}>
-            {i === SICKLE_INDEX && <rect x={x - 17} y={BP_TOP - 4} width={34} height={BP_BOT - BP_TOP + 8} rx={8} style={{ fill: 'var(--highlight)' }} />}
+            {i === SICKLE_INDEX && <rect x={x - 17} y={BP_TOP - 4} width={34} height={BP_BOT - BP_TOP + 8} rx={8} fill="#ffda5866" stroke="#ffe985" strokeWidth={2.2 * k} />}
             <rect x={x - 12} y={yTop} width={24} height={yMidA - yTop} rx={5} style={{ fill: BASE_VAR[b] }} />
             <rect x={x - 12} y={yMidB} width={24} height={yBot - yMidB} rx={5} style={{ fill: BASE_VAR[c] }} />
             {Array.from({ length: bonds }, (_, j) => {
               const bx = x + (j - (bonds - 1) / 2) * 7;
               return <line key={j} x1={bx} y1={yMidA + 1} x2={bx} y2={yMidB - 1} strokeWidth={1.8} strokeDasharray="2.2 1.6" style={{ stroke: 'var(--ink-2)' }} />;
             })}
-            <text x={x} y={yTop + 22} fontSize={15} fontWeight={700} textAnchor="middle" style={{ fill: BASE_INK[b], fontFamily: 'var(--font-mono)' }}>
+            <text x={x} y={yTop + 22} fontSize={Math.max(15, 11 * k)} fontWeight={700} textAnchor="middle" style={{ fill: BASE_INK[b], fontFamily: 'var(--font-mono)' }}>
               {b}
             </text>
-            <text x={x} y={yBot - 10} fontSize={15} fontWeight={700} textAnchor="middle" style={{ fill: BASE_INK[c], fontFamily: 'var(--font-mono)' }}>
+            <text x={x} y={yBot - 10} fontSize={Math.max(15, 11 * k)} fontWeight={700} textAnchor="middle" style={{ fill: BASE_INK[c], fontFamily: 'var(--font-mono)' }}>
               {c}
             </text>
           </g>
@@ -791,7 +848,7 @@ export const BasePairsArt = memo(function BasePairsArt({ k }: ArtProps) {
         <Label k={k} x={472} y={34} anchor="end" compact={{ text: 'kostra' }}>
           kostra: cukr a fosfát
         </Label>
-        <Label k={k} x={x0 + 9.4 * BP_DX} y={300} to={[x0 + 9 * BP_DX, 160]} anchor="middle">
+        <Label k={k} x={x0 + 9 * BP_DX} y={300} to={[x0 + 9 * BP_DX, 160]} anchor="middle">
           vodíkové můstky
         </Label>
       </g>

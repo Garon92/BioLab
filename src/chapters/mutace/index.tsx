@@ -12,6 +12,7 @@ export default function Chapter() {
   return (
     <ChapterShell id="mutace">
       <Section kicker="Mutační laboratoř" title="Změň bázi, sleduj bílkovinu">
+        <MutationLab />
         <Prose>
           <p>
             <Term id="mutace">Mutace</Term> je trvalá změna v pořadí bází DNA. Nejmenší je záměna jediné báze – <Term id="bodova-mutace">bodová mutace</Term>.
@@ -23,7 +24,6 @@ export default function Chapter() {
             vlož novou nebo ji smaž. Hned uvidíš, co se stane s bílkovinou.
           </p>
         </Prose>
-        <MutationLab />
         <Callout kind="pointa" title="Rozhoduje dopad na bílkovinu">
           <p>
             <Term id="ticha-mutace">Tichá mutace</Term> nechá stejnou aminokyselinu a obvykle nic nezmění. <Term id="missense">Záměnová</Term> vymění jednu
@@ -154,8 +154,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section kicker="Shrnutí" title="Co si odnést">
-        <ul className={s.summary}>
+      <Section kind="summary" kicker="Shrnutí" title="Co si odnést">
+        <ul className="bl-recap">
           <li>Mutace je trvalá změna DNA: od jediné báze až po kusy chromozomů.</li>
           <li>Záměna báze může být tichá, záměnová nebo nesmyslná. Vložení či ztráta bází v počtu, který není násobkem tří, posune čtecí rámec.</li>
           <li>Jediná báze v genu HBB (Glu6Val) stačí, aby se krvinky bez kyslíku deformovaly. Kdo má tuto alelu dvakrát, má srpkovitou anémii.</li>
@@ -167,7 +167,7 @@ export default function Chapter() {
           <ChapterLink to="bilkoviny">Od genu k bílkovině</ChapterLink>
         </p>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

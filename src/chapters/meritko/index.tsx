@@ -15,8 +15,9 @@ export default function Chapter() {
       <Section
         title="Zoom z těla až k písmenům"
         kicker="Osm úrovní"
-        intro="Posuň jezdec, klikni na rámeček v obrázku nebo použij šipky na klávesnici. Měřítko vlevo dole vždy odpovídá tomu, co právě vidíš."
+        intro="Přibližuj obraz rámečkem, posuvníkem nebo šipkami. Měřítko najdeš vlevo dole."
       >
+        <ZoomJourney />
         <Prose>
           <p>
             Vlákno DNA je asi stokrát tenčí, než kolik dokáže rozlišit běžný světelný mikroskop – a přitom ho má každá tvoje
@@ -29,7 +30,6 @@ export default function Chapter() {
             <Term id="dvousroubovice">dvoušroubovici</Term> a <Term id="par-bazi">páry bází</Term>.
           </p>
         </Prose>
-        <ZoomJourney />
         <div className={s.callouts}>
           <Callout kind="pointa" title="Navinout, ne zmenšit">
             <p>
@@ -86,9 +86,9 @@ export default function Chapter() {
         <PrintedGenome />
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <div className={s.summary}>
-          <ul className={s.summaryList}>
+          <ul className="bl-recap">
             <li>
               Každá buňka s jádrem má {keepNum(FACTS.dnaPerCellMeters.text)} DNA v jádře o průměru{' '}
               {FACTS.nucleusDiameterUm.text}.
@@ -109,7 +109,7 @@ export default function Chapter() {
           </div>
         </div>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

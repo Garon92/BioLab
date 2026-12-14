@@ -14,6 +14,7 @@ export default function Chapter() {
         kicker="Simulátor"
         intro="Rodokmen je mapa rodiny, na které je vidět, kdo vlastnost má. Nech narodit děti, vnoučata a pravnoučata a sleduj, kudy alely putují."
       >
+        <PedigreeSimulator />
         <Prose>
           <p>
             <Term id="rodokmen">Rodokmen</Term> se kreslí standardními značkami: čtverec je muž, kruh žena, vodorovná čára mezi nimi je pár a od
@@ -26,7 +27,6 @@ export default function Chapter() {
             najedeš myší nebo na něj klepneš, uvidíš, kterou alelu má od matky a kterou od otce.
           </p>
         </Prose>
-        <PedigreeSimulator />
         <Callout kind="pointa" title="Přenašeče v rodokmenu nevidíš">
           <p>
             Skutečný rodokmen ukazuje jen <Term id="fenotyp">fenotyp</Term> – kdo je nemocný. <Term id="prenasec">Přenašeči</Term> vypadají jako
@@ -105,8 +105,8 @@ export default function Chapter() {
         <Consanguinity />
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summaryList}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>Čtverec je muž, kruh žena, plná výplň znamená, že se vlastnost projevuje. Přenašeče v rodokmenu obvykle nevidíš.</li>
           <li>Autozomálně recesivní: přeskakuje generace, nemocné dítě mívá zdravé rodiče-přenašeče, muži i ženy stejně často.</li>
           <li>Autozomálně dominantní: v každé generaci, každý nemocný má nemocného rodiče a každé jeho dítě nemoc zdědí s pravděpodobností ½.</li>
@@ -121,7 +121,7 @@ export default function Chapter() {
           <ChapterLink to="mutace" />
         </div>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

@@ -12,6 +12,7 @@ export default function Chapter() {
         kicker="Transfuze"
         intro="Na krvinkách jsou značky, v plazmě protilátky. Transfuze jde, jen když se nepotkají protilátky se značkou, proti které míří."
       >
+        <DonorMatrix />
         <Prose>
           <p>
             <Term id="krevni-skupina">Krevní skupina</Term> je dědičná: alely A a B jsou <Term id="kodominance">kodominantní</Term>, alela
@@ -24,7 +25,6 @@ export default function Chapter() {
             rozpadnou. Klikni na políčko tabulky a přepni mezi krvinkami a plazmou.
           </p>
         </Prose>
-        <DonorMatrix />
         <Callout kind="zajimavost" title="Jaké skupiny mají lidé v Česku">
           <p>
             Nejčastější je skupina A, za ní 0, méně lidí má B a nejméně AB. Rh negativních je u nás asi 15 až 20 % lidí.
@@ -54,8 +54,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ul className={s.summaryList}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
           <li>Krevní skupina je zděděná sada značek na krvinkách; proti chybějícím značkám AB0 máme v plazmě protilátky.</li>
           <li>U krvinek rozhodují značky dárce a protilátky příjemce: 0− dá krvinky komukoli, AB+ je přijme od kohokoli.</li>
           <li>U plazmy je to obráceně: AB dá plazmu všem.</li>
@@ -68,7 +68,7 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

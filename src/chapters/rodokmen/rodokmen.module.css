@@ -103,7 +103,7 @@
 /* na telefonu rodokmen využije i vnitřní okraj panelu – každý pixel šířky zvětší symboly */
 @media (max-width: 560px) {
   .scroller {
-    margin-inline: calc(-1 * var(--sp-4));
+    margin-inline: calc(-1 * var(--inset, var(--sp-4)));
   }
 }
 
@@ -497,14 +497,6 @@
 
 .riskRatio b {
   font-family: var(--font-mono);
-}
-
-.summaryList {
-  display: grid;
-  gap: var(--sp-2);
-  max-width: var(--prose-w);
-  margin: 0;
-  padding-left: 1.2em;
 }
 
 .links {

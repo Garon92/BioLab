@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Button, Segmented } from '@/components';
 import type { Stepper } from '@/lib/hooks';
 import s from './bilkoviny.module.css';
@@ -64,6 +64,7 @@ export function ScrubPlayer({
         <input
           type="range"
           className={`bl-slider ${s.scrub}`}
+          style={{ '--progress': (stepper.index / Math.max(1, stepper.count - 1) * 100) + '%' } as CSSProperties}
           min={0}
           max={Math.max(0, stepper.count - 1)}
           step={1}

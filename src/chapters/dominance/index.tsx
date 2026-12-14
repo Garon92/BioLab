@@ -10,7 +10,10 @@ import s from './dominance.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="dominance">
-      <Section title="Buněčná továrna" kicker="Dvě kopie, jedna buňka">
+      <Section title="Buněčná továrna" kicker="Dvě kopie, jedna buňka"
+        intro="Vyber příklad, nastav obě kopie genu a sleduj, co buňka vyrábí."
+      >
+        <Factory />
         <Prose>
           <p>
             Od každého genu máš dvě kopie – jednu od mámy, druhou od táty. Každá může být v jiné verzi, v jiné{' '}
@@ -19,11 +22,9 @@ export default function Chapter() {
           </p>
           <p>
             Jestli je alela <Term id="dominantni">dominantní</Term>, nebo <Term id="recesivni">recesivní</Term>, nerozhodují
-            velká a malá písmena. Rozhoduje, co dělá její bílkovina – a kolik jí buňka potřebuje. Vyber příklad, nastav obě
-            kopie genu a sleduj, co buňka vyrábí.
+            velká a malá písmena. Rozhoduje, co dělá její bílkovina – a kolik jí buňka potřebuje.
           </p>
         </Prose>
-        <Factory />
         <div className={s.calloutRow}>
           <Callout kind="pointa" title="O dominanci rozhodují bílkoviny, ne písmenka">
             <p>
@@ -150,8 +151,8 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
-        <ol className={s.summary}>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ol className="bl-recap">
           <li>Od každého genu máš dvě kopie a buňka obvykle čte obě. Výsledek závisí na tom, co jejich bílkoviny dělají dohromady.</li>
           <li>Recesivní bývají nefunkční alely: jedna funkční kopie obvykle stačí. Proto jsou přenašeči zdraví.</li>
           <li>
@@ -169,7 +170,7 @@ export default function Chapter() {
           <ChapterLink to="krevni-skupiny" />
         </div>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

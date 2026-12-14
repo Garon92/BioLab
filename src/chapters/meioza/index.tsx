@@ -17,6 +17,7 @@ export default function Chapter() {
         kicker="Krok za krokem"
         intro="Jedna buňka, tři páry chromozomů, deset kroků. Na konci z ní budou čtyři buňky s poloviční sadou – a každá jiná."
       >
+        <MeiosisLab />
         <Prose>
           <p>
             Spermie a vajíčka vznikají <Term id="meioza">meiózou</Term>. Buňka ve varleti nebo ve vaječníku jednou zkopíruje DNA a pak se
@@ -36,7 +37,6 @@ export default function Chapter() {
             <Term id="spermatogeneze">spermatogenezi</Term> a <Term id="oogeneze">oogenezi</Term>.
           </p>
         </Prose>
-        <MeiosisLab />
         <div className="bl-grid">
           <Callout kind="pointa" title="Crossing-over není nehoda">
             <p>
@@ -127,9 +127,9 @@ export default function Chapter() {
         </div>
       </Section>
 
-      <Section title="Shrnutí" kicker="Co si odnést">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <Prose>
-          <ul className={s.summaryList}>
+          <ul className="bl-recap">
             <li>
               Meióza = jedna replikace DNA a dvě dělení. Z buňky 2n vzniknou ve varleti čtyři buňky n, ve vaječníku jedno vajíčko a dvě, někdy tři pólová tělíska.
             </li>
@@ -145,7 +145,7 @@ export default function Chapter() {
           </p>
         </Prose>
       </Section>
-      <Section title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
