@@ -1163,16 +1163,6 @@
   color: var(--ink-2);
 }
 
-.next {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  align-items: baseline;
-}
-
 .chromBody {
   fill: var(--surface-2);
   stroke: var(--line-strong);

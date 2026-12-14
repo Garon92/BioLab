@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { useSectionVisible } from './sectionVisibility';
 
 // ───────────────────────── Krokový přehrávač ─────────────────────────
 
@@ -36,6 +37,7 @@ export interface Stepper {
  * Komponenta vykreslí stav podle `index` a animace přechodů si řeší sama.
  */
 export function useStepper(opts: StepperOptions): Stepper {
+  const visible = useSectionVisible();
   const { count, intervalMs = 3200, loop = false, initial = 0, onChange } = opts;
   const [index, setIndex] = useState(initial);
   const [playing, setPlaying] = useState(false);
@@ -57,7 +59,7 @@ export function useStepper(opts: StepperOptions): Stepper {
   }, [count, index]);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!visible || !playing) return;
     const base = typeof intervalMs === 'function' ? intervalMs(index) : intervalMs;
     const id = window.setTimeout(() => {
       if (index >= count - 1) {
@@ -68,7 +70,7 @@ export function useStepper(opts: StepperOptions): Stepper {
       }
     }, base / speed);
     return () => window.clearTimeout(id);
-  }, [playing, index, count, loop, speed, intervalMs, goTo]);
+  }, [visible, playing, index, count, loop, speed, intervalMs, goTo]);
 
   const isLast = index >= count - 1;
   return {
@@ -124,21 +126,23 @@ export function useElementSize<T extends HTMLElement>(): [React.RefObject<T>, { 
 
 /** setInterval, který respektuje aktuální callback; delay null = zastaveno */
 export function useInterval(callback: () => void, delay: number | null): void {
+  const visible = useSectionVisible();
   const saved = useRef(callback);
   saved.current = callback;
   useEffect(() => {
-    if (delay === null) return;
+    if (!visible || delay === null) return;
     const id = window.setInterval(() => saved.current(), delay);
     return () => window.clearInterval(id);
-  }, [delay]);
+  }, [visible, delay]);
 }
 
 /** requestAnimationFrame smyčka: callback(dt v sekundách, čas v sekundách) */
 export function useRafLoop(callback: (dt: number, time: number) => void, active = true): void {
+  const visible = useSectionVisible();
   const saved = useRef(callback);
   saved.current = callback;
   useEffect(() => {
-    if (!active) return;
+    if (!visible || !active) return;
     let frame = 0;
     let last = performance.now();
     const loop = (now: number) => {
@@ -149,7 +153,7 @@ export function useRafLoop(callback: (dt: number, time: number) => void, active 
     };
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
-  }, [active]);
+  }, [visible, active]);
 }
 
 // ───────────────────────── Motiv a pohyb ─────────────────────────
@@ -218,7 +222,7 @@ export function useKeepInPlace(): (el: Element | null) => void {
     const token = ++keepToken;
     const viewport = p.el.closest('dialog[open]') ?? window;
     const fix = () => {
-      if (!p.el.isConnected || (p.el.closest('dialog[open]') ?? window) !== viewport) return;
+      if (!p.el.getClientRects().length || (p.el.closest('dialog[open]') ?? window) !== viewport) return;
       const d = p.el.getBoundingClientRect().top - p.top;
       if (Math.abs(d) > 1) viewport.scrollBy({ top: d, behavior: 'instant' });
     };

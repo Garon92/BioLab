@@ -1,9 +1,9 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { CarrierCalc } from './CarrierCalc';
 import { CHECK } from './check';
 import { DriftLab } from './DriftLab';
 import { SelectionLab } from './SelectionLab';
-import s from './populace.module.css';
 
 export default function Chapter() {
   return (
@@ -12,8 +12,8 @@ export default function Chapter() {
         title="Náhoda v malé populaci"
         kicker="Genetický drift"
         intro="Ani v populaci, kde žádná alela nemá výhodu, nezůstávají četnosti alel stejné. Každá generace je jen náhodný vzorek té předchozí."
+        feature={<DriftLab />}
       >
-        <DriftLab />
         <Prose>
           <p>
             Každé dítě dostane od každého rodiče jednu ze dvou <Term id="alela">alel</Term> – náhodně. V celé populaci se proto z generace na
@@ -85,12 +85,7 @@ export default function Chapter() {
           <li>Výhoda, kterou dá už jedna kopie, se šíří rychle. Recesivní výhoda se zpočátku skoro neprojeví.</li>
           <li>Recesivní alela se skrývá hlavně v přenašečích: u cystické fibrózy je jich asi stokrát víc než nemocných.</li>
         </ul>
-        <div className={s.links}>
-          <ChapterLink to="krizeni" />
-          <ChapterLink to="rodokmen" />
-          <ChapterLink to="zapinani-genu" />
-          <ChapterLink to="mutace" />
-        </div>
+        <RelatedChapters chapters={['krizeni', 'rodokmen', 'zapinani-genu', 'mutace']} />
       </Section>
 
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">

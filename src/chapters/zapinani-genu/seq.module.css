@@ -2,27 +2,6 @@
 
 /* ───────── společné ───────── */
 
-.calloutGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: var(--sp-4);
-  align-items: start;
-  min-width: 0;
-}
-
-.calloutGrid > * {
-  max-width: none;
-}
-
-/* nejvýš dva bloky vedle sebe; lichý poslední blok přes celou šířku, ať nezůstane osamocený v půlce řádku */
-.calloutGrid4 {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-}
-
-.calloutGrid4 > :last-child:nth-child(odd) {
-  grid-column: 1 / -1;
-}
-
 .subhead {
   margin-top: var(--sp-4);
 }

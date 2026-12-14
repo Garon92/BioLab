@@ -1,4 +1,5 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { Callout, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { formatPercent } from '@/lib/format';
 import { CHECK } from './check';
@@ -7,7 +8,6 @@ import { NucleusCalculator } from './NucleusCalculator';
 import { formatZoom, keepNum } from './scale';
 import { ZoomJourney } from './ZoomJourney';
 import { LEVELS } from './zoomLevels';
-import s from './meritko.module.css';
 
 export default function Chapter() {
   return (
@@ -16,8 +16,8 @@ export default function Chapter() {
         title="Zoom z těla až k písmenům"
         kicker="Osm úrovní"
         intro="Přibližuj obraz rámečkem, posuvníkem nebo šipkami. Měřítko najdeš vlevo dole."
+        feature={<ZoomJourney />}
       >
-        <ZoomJourney />
         <Prose>
           <p>
             Vlákno DNA je asi stokrát tenčí, než kolik dokáže rozlišit běžný světelný mikroskop – a přitom ho má každá tvoje
@@ -30,7 +30,7 @@ export default function Chapter() {
             <Term id="dvousroubovice">dvoušroubovici</Term> a <Term id="par-bazi">páry bází</Term>.
           </p>
         </Prose>
-        <div className={s.callouts}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Navinout, ne zmenšit">
             <p>
               Dva metry DNA se do jádra o průměru šesti tisícin milimetru vejdou díky navíjení: dvoušroubovice se omotá kolem
@@ -44,7 +44,7 @@ export default function Chapter() {
             </p>
           </Callout>
         </div>
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="Kde se mění měřítko a čas">
           <p>
             Kresby jsou schematické, ale velikosti sedí: každý záběr je ve skutečném měřítku a další úroveň leží v rámečku té
             předchozí. Výjimkou je skok z člověka na buňky (asi {formatZoom(LEVELS[0].frameM / LEVELS[1].frameM)}). Mezi
@@ -87,27 +87,22 @@ export default function Chapter() {
       </Section>
 
       <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
-        <div className={s.summary}>
-          <ul className="bl-recap">
-            <li>
-              Každá buňka s jádrem má {keepNum(FACTS.dnaPerCellMeters.text)} DNA v jádře o průměru{' '}
-              {FACTS.nucleusDiameterUm.text}.
-            </li>
-            <li>Vejde se tam díky navíjení: dvoušroubovice → nukleozomy → smyčky → při dělení hutný chromozom.</li>
-            <li>Tvar X má chromozom jen při dělení: dvě kopie téže DNA spojené v centromeře.</li>
-            <li>Všechny buňky s jádrem mají stejné geny, liší se tím, které čtou. Červené krvinky jádro nemají.</li>
-            <li>Recepty na bílkoviny jsou {FACTS.codingFraction.text}.</li>
-          </ul>
-          <div className={s.next}>
-            <p>
-              <ChapterLink to="dvousroubovice" /> – podívej se zblízka, jak se páruje A s T a G s C a proč je informace uložená
-              dvakrát.
-            </p>
-            <p>
-              <ChapterLink to="chromozomy" /> – co je gen, alela a proč máš od každého chromozomu dvě verze.
-            </p>
-          </div>
-        </div>
+        <ul className="bl-recap">
+          <li>
+            Každá buňka s jádrem má {keepNum(FACTS.dnaPerCellMeters.text)} DNA v jádře o průměru{' '}
+            {FACTS.nucleusDiameterUm.text}.
+          </li>
+          <li>Vejde se tam díky navíjení: dvoušroubovice → nukleozomy → smyčky → při dělení hutný chromozom.</li>
+          <li>Tvar X má chromozom jen při dělení: dvě kopie téže DNA spojené v centromeře.</li>
+          <li>Všechny buňky s jádrem mají stejné geny, liší se tím, které čtou. Červené krvinky jádro nemají.</li>
+          <li>Recepty na bílkoviny jsou {FACTS.codingFraction.text}.</li>
+        </ul>
+        <RelatedChapters
+          chapters={[
+            { id: 'dvousroubovice', description: 'Podívej se zblízka, jak se páruje A s T a G s C a proč je informace uložená dvakrát.' },
+            { id: 'chromozomy', description: 'Co je gen, alela a proč máš od každého chromozomu dvě verze.' },
+          ]}
+        />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

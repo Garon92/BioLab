@@ -536,28 +536,3 @@
 .nuclearBar > span:nth-child(2) {
   border-radius: 0 6px 6px 0;
 }
-
-/* ───────── text kapitoly ───────── */
-
-.calloutRow {
-  display: grid;
-  /* dva sloupce až od ~820 px – užší sloupce by z odstavců udělaly vysoké úzké věže */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-  gap: var(--sp-4);
-  align-items: start;
-  min-width: 0;
-}
-
-.calloutRow > * {
-  max-width: none;
-}
-
-.nextLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-4);
-}
-
-.nextLinks :global(.bl-chapter-link) {
-  white-space: normal;
-}

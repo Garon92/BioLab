@@ -157,9 +157,12 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   `@media print { … break-inside: avoid; }` – celému obrázku ho nedávej, bývá vyšší než stránka.
   Tisk nepřepočítá rozměry spočítané v JS pro šířku obrazovky: SVG s `width={W}` proto v tisku
   potřebuje `max-width: 100%; height: auto`, jinak se na užším papíře ořízne (viz rodokmen `.scroller`).
-- Struktura: `<ChapterShell>` → 3–6× `<Section title kicker intro>` → v každém krátká
-  `<Prose>` (2–4 odstavce) + `<Figure>`; klíčové myšlenky v `<Callout kind="pointa">`;
-  na konci oddíl se shrnutím (3–5 bodů) a odkazy `<ChapterLink to="…">` na navazující kapitoly.
+- Do `<ChapterShell>` vlož oddíly `<Section>` s krátkým výkladem a ukázkami.
+  V prvním oddílu předej úvodní ukázku přes `feature={<MojeUkazka />}`. Její `<Figure>`
+  pak zobrazí společný nadpis. Vlastní `title` panelu se používá v seznamu ukázek a při zvětšení.
+  Klíčové myšlenky patří do `<Callout kind="pointa">`. Několik poznámek seskup do
+  `<div className="bl-notes">`. V závěru použij `<Section kind="summary" title="Shrnutí">`
+  se seznamem `bl-recap` a odkazy `<RelatedChapters chapters={…} />`. Poslední oddíl je kvíz.
 - Tlačítka mají text nebo `aria-label`; SVG scény `role="img"` + `aria-label`; ovládání jde
   klávesnicí; měnící se vyprávění má `aria-live` (StepPlayer ho má).
 - Mřížka nebo řada mnoha stejných tlačítek (tabulka, matice, proužek bází) je **jedna zastávka
@@ -171,10 +174,10 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   `components.css` (barva Highlight) – vybraný stav proto vždy označ těmito atributy. Fokus
   kreslený jen stínem (`outline: none` + `box-shadow`) musí v tomhle režimu dostat obrys.
 - Odkazy jen na kapitoly (`#meioza`) – routing je přes hash, kotvy uvnitř stránky nepoužívej.
-- Obsah kapitoly („Na této stránce“) dělá aplikace sama: každý `<Section>` se zapíše do seznamu
-  oddílů pod odkazem kapitoly v postranním panelu (na mobilu ve vysouvacím seznamu; horní lišta
-  ukazuje oddíl, který právě čteš). Klik posune stránku skriptem, hash zůstává `#<kapitola>`.
-  Proto dávej oddílům krátké, výstižné názvy; příliš dlouhý název zkrať pro panel přes `navTitle`.
+- `Reader` sestaví obsah z oddílů a seznam ukázek z panelů `Figure`. Dlouhý název oddílu zkrať
+  pro navigaci přes `navTitle`. Výchozí režim ukazuje jeden oddíl, přepínač **Celá kapitola**
+  odhalí všechny. Pro přesun z kódu použij `sections.jumpTo` ze `ShellContext`, aby se cílový
+  oddíl také zobrazil. Hash zůstává `#<kapitola>`.
 - Velikost cílů pro prst: tlačítka a přepínače aspoň ~40 px na výšku, nebo aspoň neviditelně
   zvětšená plocha pro klepnutí (jako tečky kroků v StepPlayeru). Sdílené `Button` a `Segmented`
   ji na dotykových displejích mají samy (`@media (pointer: coarse)`, vzhled se nemění); vlastní
@@ -206,12 +209,13 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
 
 Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#komponenty`).
 
-- `ChapterShell({ id })`, `Section({ title, kicker?, intro?, id?, navTitle? })`, `Prose`, `Split({ variant: 'default'|'even'|'reverse' })`
+- `ChapterShell({ id })`, `Section({ title, kicker?, intro?, id?, navTitle?, feature?, kind? })`, `Prose`, `Split({ variant: 'default'|'even'|'reverse' })`
   – `Section` dostane id sám z názvu (`meioza--meioticka-laborator`, stabilní a jedinečné);
   vlastní `id` zadávej jen tehdy, když na oddíl skáčeš z kódu. `navTitle` = kratší název do obsahu.
 - `Figure({ title, actions?, controls?, controlsPosition?: 'top'|'bottom', legend?, caption?, flush?, scroll? })` – rámeček panelu;
   `controlsPosition="top"` dá ovládání hned pod hlavičku nad scénu (když nastavení určuje, co scéna ukáže)
-- `Callout({ kind: 'pointa'|'omyl'|'zajimavost'|'zjednoduseni'|'priklad', title? })`
+- `Callout({ kind: 'pointa'|'omyl'|'zajimavost'|'zjednoduseni'|'priklad', title?, collapsible? })`
+  – zajímavosti a zjednodušení s názvem se dají rozbalit. V názvu vystihni obsah poznámky.
 - `Term({ id })` – řádkový `<span role="button">`, zalamuje se jako běžný text; `ChapterLink({ to })`
 - `Button({ variant: 'primary'|'secondary'|'ghost', size: 'sm'|'md', icon?, iconOnly?, pressed? })`,
   `Segmented({ label, options, value, onChange, hideLabel? })`, `Slider({ id, label, min, max, step, value, onChange, format?, hint? })`,
@@ -233,7 +237,7 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
   `loci` = `{ pos, alleles: [alela na chromatidě 1, alela na chromatidě 2] }`.
 - `CellShape({ cx, cy, rx, ry, nucleus?, spindle?: 'vertical'|'horizontal', label?, dashed? })`
 - `SelfCheck({ questions: { q, options, correct, explain }[] })` – „Ověř si“ na konci kapitoly: tři otázky
-  v `src/chapters/<id>/check.ts`, v oddílu `<Section title="Ověř si" kicker="Tři otázky na závěr">` za Shrnutím.
+  v `src/chapters/<id>/check.ts`, v oddílu `<Section kind="quiz" title="Ověř si">` za Shrnutím.
   Možnosti se na obrazovce stále stejně zamíchají (`checkOrder.ts`), takže je piš v libovolném pořadí;
   `correct` je index v zápisu. Pořadí plyne z textu otázky; test hlídá, aby správná odpověď nestála
   nápadně často na jednom místě (když po nové otázce neprojde, vyber v `checkOrder.ts` jinou sůl).

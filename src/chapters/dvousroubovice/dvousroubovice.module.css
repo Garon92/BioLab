@@ -295,28 +295,6 @@
   background: repeating-linear-gradient(to bottom, var(--ink-3) 0 3px, transparent 3px 5px);
 }
 
-/* ───────── obecné ───────── */
-
-.calloutPair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: var(--sp-4);
-  align-items: start;
-}
-
-.calloutPair > * {
-  max-width: none;
-}
-
-.nextLinks {
-  font-family: var(--font-display);
-  color: var(--ink-2);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-3);
-  align-items: baseline;
-}
-
 /* ───────── nukleotidy (krokování) ───────── */
 
 .nucleoScene {

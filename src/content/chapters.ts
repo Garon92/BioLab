@@ -266,7 +266,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     number: null,
     part: 'navic',
     title: 'Slovníček pojmů',
-    lead: 'Všechny odborné pojmy z této aplikace na jednom místě, s odkazy do kapitol, kde se o nich dozvíš víc.',
+    lead: 'Vyhledej pojem nebo se zeptej celou větou. Definice můžeš skrýt a procvičit si je.',
     summary: 'Všechny odborné pojmy na jednom místě – s vyhledáváním a odkazy do kapitol.',
     load: () => import('../chapters/slovnicek'),
   },

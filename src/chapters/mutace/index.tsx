@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Pill, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { CHECK } from './check';
 import { ChromosomeMutations } from './ChromosomeMutations';
@@ -11,8 +12,11 @@ import s from './mutace.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="mutace">
-      <Section kicker="Mutační laboratoř" title="Změň bázi, sleduj bílkovinu">
-        <MutationLab />
+      <Section
+        kicker="Mutační laboratoř"
+        title="Změň bázi, sleduj bílkovinu"
+        feature={<MutationLab />}
+      >
         <Prose>
           <p>
             <Term id="mutace">Mutace</Term> je trvalá změna v pořadí bází DNA. Nejmenší je záměna jediné báze – <Term id="bodova-mutace">bodová mutace</Term>.
@@ -38,7 +42,7 @@ export default function Chapter() {
             ATG, kde se A změnilo na T. Všechno jsou názvy pro tutéž mutaci.
           </p>
         </Callout>
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="Které části genu jsou vidět">
           <p>
             Ukazujeme jen kódující část genu, exony spojené za sebou. Mutace v intronech nebo v řídicích úsecích umí pokazit sestřih nebo snížit
             množství bílkoviny. Třeba častá středomořská β-talasémie IVS-I-110 (G&gt;A) leží v prvním intronu.
@@ -103,7 +107,7 @@ export default function Chapter() {
             zkopíruje, dostane špatnou bázi i nové vlákno. Pak už není podle čeho opravovat – změna je trvalá.
           </p>
         </Callout>
-        <Callout kind="zajimavost">
+        <Callout kind="zajimavost" title="Nobelova cena za výzkum oprav DNA">
           <p>
             Za objasnění tří hlavních oprav DNA – vystřižení báze, vystřižení nukleotidů a opravy chybného párování – dostali Tomas Lindahl, Aziz
             Sancar a Paul Modrich v roce 2015 Nobelovu cenu za chemii.
@@ -154,7 +158,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section kind="summary" kicker="Shrnutí" title="Co si odnést">
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <ul className="bl-recap">
           <li>Mutace je trvalá změna DNA: od jediné báze až po kusy chromozomů.</li>
           <li>Záměna báze může být tichá, záměnová nebo nesmyslná. Vložení či ztráta bází v počtu, který není násobkem tří, posune čtecí rámec.</li>
@@ -162,10 +166,7 @@ export default function Chapter() {
           <li>DNA v každé buňce se denně poškodí desetitisíckrát i víckrát, ale opravy skoro všechno spraví. Mutace vznikne, když oprava selže a chyba se zkopíruje.</li>
           <li>Většina mutací je neutrální, některé škodí, vzácně pomohou. Vznikají náhodně a jsou surovinou evoluce.</li>
         </ul>
-        <p className={s.next}>
-          Pokračuj: <ChapterLink to="puvod-mutaci">Kde a kdy mutace vznikají</ChapterLink> · <ChapterLink to="dominance">Dominance a recesivita</ChapterLink> ·{' '}
-          <ChapterLink to="bilkoviny">Od genu k bílkovině</ChapterLink>
-        </p>
+        <RelatedChapters chapters={['puvod-mutaci', 'dominance', 'bilkoviny']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

@@ -1,10 +1,10 @@
-import { useContext, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { isChapterId } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
 import { optionOrder } from './checkOrder';
 import { Button } from './controls';
 import { Icon } from './Icon';
-import { ChapterIdContext, prefersReducedMotion } from './sectionNav';
+import { ChapterIdContext, ShellContext, prefersReducedMotion } from './sectionNav';
 import s from './SelfCheck.module.css';
 
 export interface CheckQuestion {
@@ -36,6 +36,11 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
   const right = answers.filter((a, i) => a === questions[i].correct).length;
   const total = questions.length;
   const canRetryMissed = right > 0 && right < total;
+  const onEnd = useContext(ShellContext)?.onChapterEnd;
+
+  useEffect(() => {
+    if (complete && total && chapter) onEnd?.(chapter);
+  }, [chapter, complete, onEnd, total]);
 
   // Nová otázka převezme fokus. Po odpovědi se jen odkryje vysvětlení, pokud je pod okrajem displeje.
   useLayoutEffect(() => {

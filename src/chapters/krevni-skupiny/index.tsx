@@ -1,8 +1,8 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { DonorMatrix } from './DonorMatrix';
 import { RhPregnancy } from './RhPregnancy';
-import s from './krevni.module.css';
 
 export default function Chapter() {
   return (
@@ -11,8 +11,8 @@ export default function Chapter() {
         title="Kdo může darovat komu"
         kicker="Transfuze"
         intro="Na krvinkách jsou značky, v plazmě protilátky. Transfuze jde, jen když se nepotkají protilátky se značkou, proti které míří."
+        feature={<DonorMatrix />}
       >
-        <DonorMatrix />
         <Prose>
           <p>
             <Term id="krevni-skupina">Krevní skupina</Term> je dědičná: alely A a B jsou <Term id="kodominance">kodominantní</Term>, alela
@@ -61,11 +61,7 @@ export default function Chapter() {
           <li>U plazmy je to obráceně: AB dá plazmu všem.</li>
           <li>Rh− matka s Rh+ dítětem dostává injekci anti-D, aby si nevytvořila protilátky, které by ohrozily další dítě.</li>
         </ul>
-        <div className={s.links}>
-          <ChapterLink to="dominance" />
-          <ChapterLink to="krizeni" />
-          <ChapterLink to="chromozomy" />
-        </div>
+        <RelatedChapters chapters={['dominance', 'krizeni', 'chromozomy']} />
       </Section>
 
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">

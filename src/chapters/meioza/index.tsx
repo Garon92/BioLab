@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Stat, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
 import { CHECK } from './check';
@@ -16,8 +17,8 @@ export default function Chapter() {
         title="Meiotická laboratoř"
         kicker="Krok za krokem"
         intro="Jedna buňka, tři páry chromozomů, deset kroků. Na konci z ní budou čtyři buňky s poloviční sadou – a každá jiná."
+        feature={<MeiosisLab />}
       >
-        <MeiosisLab />
         <Prose>
           <p>
             Spermie a vajíčka vznikají <Term id="meioza">meiózou</Term>. Buňka ve varleti nebo ve vaječníku jednou zkopíruje DNA a pak se
@@ -37,7 +38,7 @@ export default function Chapter() {
             <Term id="spermatogeneze">spermatogenezi</Term> a <Term id="oogeneze">oogenezi</Term>.
           </p>
         </Prose>
-        <div className="bl-grid">
+        <div className="bl-notes">
           <Callout kind="pointa" title="Crossing-over není nehoda">
             <p>
               Je to řízený proces. Buňka v profázi I sama nastřihne DNA (enzymem SPO11) a zlomy opraví podle homologního chromozomu – část
@@ -46,7 +47,7 @@ export default function Chapter() {
               hrozí chybné rozdělení chromozomů, takzvaná <Term id="nondisjunkce">nondisjunkce</Term>.
             </p>
           </Callout>
-          <Callout kind="zjednoduseni">
+          <Callout kind="zjednoduseni" title="Proč vidíš jen tři páry chromozomů">
             <p>
               Ukazujeme 3 páry chromozomů místo 23 a 4 geny místo asi {formatInt(FACTS.proteinCodingGenes.value)}. Chromozomy kreslíme stažené už od 1. kroku; ve skutečnosti jsou při kopírování DNA rozvolněné a zhušťují se až v profázi I. Chromatidy kreslíme rovně a chiasmata jen jako značky – ve skutečnosti jsou chromozomy v profázi I propletené a stočené.
               Sesterské chromatidy drží pohromadě po celé délce <Term id="kohezin">kohezin</Term>, my kreslíme jen spojku v centromeře. Ani
@@ -72,7 +73,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <GameteFactory />
-        <div className="bl-grid">
+        <div className="bl-notes">
           <Callout kind="pointa" title="Geny na stejném chromozomu se dědí spolu">
             <p>
               Tomu se říká <Term id="vazba-genu">vazba genů</Term>. Rozdělit je může jen crossing-over, který proběhne mezi nimi – a čím jsou
@@ -110,7 +111,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <HumanGametes />
-        <div className="bl-grid">
+        <div className="bl-notes">
           <Callout kind="omyl" title={`„Mám přesně 25${NB}% od každého prarodiče“`}>
             <p>
               Od každého rodiče máš přesně jednu sadu <Term id="autozom">autozomů</Term> – to je opravdu polovina. Jenže chromozomy ve spermii i
@@ -128,22 +129,15 @@ export default function Chapter() {
       </Section>
 
       <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
-        <Prose>
-          <ul className="bl-recap">
-            <li>
-              Meióza = jedna replikace DNA a dvě dělení. Z buňky 2n vzniknou ve varleti čtyři buňky n, ve vaječníku jedno vajíčko a dvě, někdy tři pólová tělíska.
-            </li>
-            <li>V profázi I se homology spárují a crossing-over mezi nesesterskými chromatidami promíchá DNA od mámy a od táty.</li>
-            <li>V metafázi I se každý pár natočí náhodně – u člověka to dává 2²³ kombinací chromozomů v jedné gametě.</li>
-            <li>Meióza I rozděluje homologní chromozomy, meióza II sesterské chromatidy.</li>
-          </ul>
-          <p className={s.links}>
-            <span>Pokračuj:</span>
-            <ChapterLink to="gamety" />
-            <ChapterLink to="oplozeni" />
-            <ChapterLink to="krizeni" />
-          </p>
-        </Prose>
+        <ul className="bl-recap">
+          <li>
+            Meióza = jedna replikace DNA a dvě dělení. Z buňky 2n vzniknou ve varleti čtyři buňky n, ve vaječníku jedno vajíčko a dvě, někdy tři pólová tělíska.
+          </li>
+          <li>V profázi I se homology spárují a crossing-over mezi nesesterskými chromatidami promíchá DNA od mámy a od táty.</li>
+          <li>V metafázi I se každý pár natočí náhodně – u člověka to dává 2²³ kombinací chromozomů v jedné gametě.</li>
+          <li>Meióza I rozděluje homologní chromozomy, meióza II sesterské chromatidy.</li>
+        </ul>
+        <RelatedChapters chapters={['gamety', 'oplozeni', 'krizeni']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

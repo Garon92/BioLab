@@ -4,7 +4,7 @@ import { DOWN_RISK_BY_MATERNAL_AGE } from '@/content/facts';
 import { useReducedMotionPref } from '@/lib/hooks';
 import { formatInt, formatNumber, formatOneIn, formatPercent, plural } from '@/lib/format';
 import { NEXT_STUDY, SCREEN_PERF, TEST_WEEK, riskAtWeek, screenOutcome, type ScreenTest } from './seqModel';
-import { Sources } from './Fold';
+import { Sources } from './Sources';
 import s from './seq.module.css';
 
 const AGES = DOWN_RISK_BY_MATERNAL_AGE.map((d) => d.age);

@@ -499,13 +499,6 @@
   font-family: var(--font-mono);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  font-family: var(--font-display);
-}
-
 .labelShort {
   display: none;
 }

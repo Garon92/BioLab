@@ -1,5 +1,8 @@
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
+
+/** Pokud oddíl začíná ukázkou, má výklad i panel jeden společný nadpis. */
+export const FeatureHeading = createContext<ReactNode>(null);
 
 /**
  * Interaktivní panel („pracovní stůl“): hlavička s názvem a akcemi, scéna, ovládání, legenda, popisek.
@@ -38,6 +41,7 @@ export function Figure({
     .filter(Boolean)
     .join(' ');
   const controlsTop = controls && controlsPosition === 'top';
+  const heading = useContext(FeatureHeading);
   const panel = useRef<HTMLElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -69,9 +73,10 @@ export function Figure({
     <div className="bl-workspace">
       <figure ref={panel} tabIndex={-1} aria-labelledby={title ? titleId : undefined}
         className={['bl-figure', className].filter(Boolean).join(' ')} id={id}>
-        <div className="bl-figure__bar">
-          <span className="bl-figure__title" id={titleId}>
-            <Icon name="flask" size={19} />{title ?? 'Ukázka'}
+        <div className="bl-figure__bar" data-feature={heading && !expanded ? true : undefined}>
+          {heading}
+          <span className={heading && !expanded ? 'bl-figure__title visually-hidden' : 'bl-figure__title'} id={titleId}>
+            {title ?? 'Ukázka'}
           </span>
           {actions && <div className="bl-figure__actions">{actions}</div>}
           <button type="button" className="bl-figure__expand" ref={toggle}

@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS, germlineDivisions } from '@/content/facts';
 import { AUTOSOME_SET_MB, chromosome } from '@/lib/genetics/chromosomes';
 import { formatInt, formatPercent } from '@/lib/format';
@@ -9,7 +10,6 @@ import { LifeTimeline } from './LifeTimeline';
 import { ScaleCompare } from './ScaleCompare';
 import { ZygoteLedger } from './ZygoteLedger';
 import { nb } from './model';
-import s from './gamety.module.css';
 
 /** procenta s nezlomitelnou mezerou před % */
 const pct = (x: number) => formatPercent(x).replace(' ', '\u00a0');
@@ -24,8 +24,8 @@ export default function Chapter() {
         title="Obr a trpaslík"
         kicker="Ve stejném měřítku"
         intro="Vajíčko patří k největším buňkám lidského těla, spermie k nejmenším. Ve stejném měřítku vedle sebe vypadají takhle."
+        feature={<ScaleCompare />}
       >
-        <ScaleCompare />
         <Prose>
           <p>
             Spermie i vajíčko jsou <Term id="gameta">gamety</Term>: nesou jen jednu sadu chromozomů, 23 místo 46. Každá ale má jiný úkol.
@@ -40,7 +40,7 @@ export default function Chapter() {
             ve stejném měřítku.
           </p>
         </Prose>
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Stejná zpráva, úplně jiné balení">
             <p>
               Obě buňky nesou stejně velkou porci jaderné DNA – jednu sadu chromozomů (spermie s chromozomem Y asi o&nbsp;
@@ -88,7 +88,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <ZygoteLedger />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Jaderná DNA napůl, skoro všechno ostatní od mámy">
             <p>
               Autozomy má dítě přesně napůl od mámy a od táty. Mitochondrie, zásoby i skoro celá cytoplazma první buňky jsou ale z vajíčka.
@@ -126,7 +126,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <LifeTimeline />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Vajíčko je staré jako žena, spermie je čerstvá">
             <p>
               Oocyt, ze kterého vznikne vajíčko 35leté ženy, čekal v profázi&nbsp;I celých 35&nbsp;let. Spermie 35letého muže vznikla během posledních{' '}
@@ -161,7 +161,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <GenesisCompare />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Nerovné dělení šetří zásoby">
             <p>
               Kdyby se oocyt dělil napůl jako spermatocyt, vznikla by čtyři malá vajíčka, každé se čtvrtinou zásob. Takhle dostane jediné vajíčko
@@ -197,11 +197,13 @@ export default function Chapter() {
           </li>
           <li>Z jednoho spermatocytu vzniknou 4 spermie, z jednoho oocytu 1 vajíčko a 2, někdy 3 pólová tělíska.</li>
         </ol>
-        <nav className={s.nextLinks} aria-label="Navazující kapitoly">
-          <ChapterLink to="oplozeni">Oplození a nové dítě – jak se spermie a vajíčko spojí</ChapterLink>
-          <ChapterLink to="puvod-mutaci">Kde a kdy mutace vznikají – proč záleží na věku rodičů</ChapterLink>
-          <ChapterLink to="meioza">Meióza krok za krokem – jak se chromozomy promíchají</ChapterLink>
-        </nav>
+        <RelatedChapters
+          chapters={[
+            { id: 'oplozeni', description: 'Jak se spermie a vajíčko spojí' },
+            { id: 'puvod-mutaci', description: 'Proč záleží na věku rodičů' },
+            { id: 'meioza', description: 'Jak se chromozomy promíchají' },
+          ]}
+        />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

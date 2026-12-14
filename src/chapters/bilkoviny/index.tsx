@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Stat, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
 import { CHECK } from './check';
@@ -16,10 +17,13 @@ import s from './bilkoviny.module.css';
 export default function Chapter() {
   return (
     <ChapterShell id="bilkoviny">
-      <Section id={SECTION_IDS.dogma} kicker="Celkový obraz" title="Z genu bílkovina, z bílkoviny vlastnost"
+      <Section
+        id={SECTION_IDS.dogma}
+        kicker="Celkový obraz"
+        title="Z genu bílkovina, z bílkoviny vlastnost"
         intro="Celou cestu budeme sledovat na jednom skutečném genu: HBB, návodu na β-globin – součást hemoglobinu v červených krvinkách."
+        feature={<DogmaOverview />}
       >
-        <DogmaOverview />
         <Prose>
           <p>
             <Term id="gen">Gen</Term> sám nic nedělá. Je to návod uložený v <Term id="dna">DNA</Term>. Práci v buňce odvádějí{' '}
@@ -76,7 +80,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <Translation />
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="Jak se liší skutečné čtení kódu">
           <p>
             Každou tRNA kreslíme s antikodonem přesně párujícím s kodonem. Ve skutečnosti si jedna tRNA často poradí s několika kodony, protože třetí
             báze se páruje volněji. Na jedné mRNA navíc obvykle jede za sebou víc ribozomů najednou.
@@ -136,7 +140,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <GeneToTrait />
-        <div className={s.calloutPair}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Vlastnost je to, co dělají bílkoviny">
             <p>
               Změna v DNA se projeví, jen když změní bílkovinu, nebo to, kolik jí kde vzniká. Proto může být záměna jediné báze neškodná i vážná –
@@ -168,10 +172,7 @@ export default function Chapter() {
           <li>Posun čtecího rámce rozhodí všechno za sebou – i jediná báze navíc nebo méně.</li>
           <li>Vlastnosti vznikají z toho, co bílkoviny dělají. Jedna báze v genu HBB rozhoduje o tvaru krvinky.</li>
         </ul>
-        <p className={s.next}>
-          Pokračuj: <ChapterLink to="mutace">Typy mutací</ChapterLink> · <ChapterLink to="dominance">Dominance a recesivita</ChapterLink> ·{' '}
-          <ChapterLink to="replikace">Kopírování DNA</ChapterLink>
-        </p>
+        <RelatedChapters chapters={['mutace', 'dominance', 'replikace']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

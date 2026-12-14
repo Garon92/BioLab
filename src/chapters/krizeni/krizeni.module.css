@@ -739,29 +739,6 @@
   font-size: var(--fs-md);
 }
 
-/* ───────── Shrnutí ───────── */
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--sp-2) var(--sp-5);
-  font-family: var(--font-display);
-}
-
-.linksLabel {
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-}
-
-/* na telefonu popisek na vlastním řádku – odkazy pak začínají pod sebou, ne jeden za popiskem */
-@media (max-width: 560px) {
-  .linksLabel {
-    flex-basis: 100%;
-  }
-}
-
 /* přepínače: při zalomení do více řádků méně oblé */
 .builder :global(.bl-seg__track),
 .births :global(.bl-seg__track),

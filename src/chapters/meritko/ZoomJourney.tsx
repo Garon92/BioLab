@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Keyb
 import { animate } from 'framer-motion';
 import { Button, Figure, Icon } from '@/components';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
+import { useSectionVisible } from '@/lib/sectionVisibility';
 import { FRAME_H, FRAME_W, TISSUE_WALL_MATCH, ZoomGradients, isCompact } from './zoomArt';
 import { LAST_LEVEL, LEVELS } from './zoomLevels';
 import { formatLength, formatZoom, scaleBar } from './scale';
@@ -132,6 +133,7 @@ function FeatherMask({ e }: { e: number }) {
 const TOUR_LABELS = ['Projet celou cestu', 'Projet znovu', 'Zastavit'] as const;
 
 export function ZoomJourney() {
+  const visible = useSectionVisible();
   const reduced = useReducedMotionPref();
   const [wrapRef, wrap] = useElementSize<HTMLDivElement>();
   const [stageRef, stage] = useElementSize<HTMLDivElement>();
@@ -180,6 +182,13 @@ export function ZoomJourney() {
 
   // prohlídka: přibližuje úroveň po úrovni s krátkou zastávkou
   useEffect(() => {
+    if (!visible) {
+      // Po návratu ukážeme zvolený záběr včetně popisků i při přerušení přechodu.
+      stopAnim();
+      setZ(targetRef.current);
+      setTouring(false);
+      return;
+    }
     if (!touring) return;
     let timer = 0;
     let cancelled = false;
@@ -203,7 +212,7 @@ export function ZoomJourney() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [touring, animateTo]);
+  }, [visible, touring, animateTo]);
 
   const level = Math.max(0, Math.min(LAST_LEVEL, Math.round(z)));
   const chipsRef = useRef<HTMLDivElement>(null);

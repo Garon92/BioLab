@@ -117,13 +117,6 @@
   color: var(--ink-2);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  font-family: var(--font-display);
-}
-
 /* přepínač náhody s tlačítkem Jiná náhoda: stálá výška řádku (malé tlačítko má 30 px) */
 .chanceRow {
   display: flex;

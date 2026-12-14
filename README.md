@@ -12,7 +12,12 @@ V [přehledu](https://garon92.github.io/BioLab/#uvod) si můžeš vybrat téma n
 nedočtenou kapitolou. Záložka na kartě nebo u nadpisu přidá kapitolu mezi
 [uložené](https://garon92.github.io/BioLab/#ulozene). Záložky, postup a vzhled si pamatuje tento prohlížeč.
 Klávesami **Ctrl+K** nebo **⌘K** prohledáš kapitoly i slovníček.
-[Koloběh dědičnosti](https://garon92.github.io/BioLab/#prehled) má dál původní adresu.
+Na [mapě dědičnosti](https://garon92.github.io/BioLab/#prehled) projdeš celý koloběh od rodičů k dítěti.
+
+Kapitoly se otevírají po částech. V **Obsahu** si vybereš oddíl, shrnutí nebo kvíz.
+Přes **Ukázky** skočíš přímo k vybranému modelu. Na telefonu obě nabídky otevřeš
+tlačítkem **Obsah kapitoly**. Pokud chceš číst souvisle, zapni **Celá kapitola**.
+Prohlížeč si volbu zapamatuje.
 
 ## Spuštění
 
@@ -37,6 +42,7 @@ Další příkazy:
 | `npm test` | testy genetického jádra (meióza, crossing-over, genetický kód, Punnettův čtverec) a výpočtů v kapitolách |
 | `npm run typecheck` | jen kontrola typů |
 | `npm run test:nav` | kontrola hledání, záložek, pokroku a mobilní nabídky v Chromu (vyžaduje běžící `npm run dev`) |
+| `npm run test:lessons` | kontrola přepínání oddílů, ukázek, návratu na místo, kvízu a slovníčku v Chromu (běžící `npm run dev`) |
 | `npm run sweep` | projde všechny kapitoly na počítači, tabletu, mobilu a v tmavém režimu a nahlásí chyby v konzoli a přetečení (běžící `npm run dev`) |
 | `npm run fuzz` | v každé kapitole proklikne tlačítka a posuvníky a hlídá chyby (běžící `npm run dev`; `-- --mobile` pro telefon) |
 
@@ -50,7 +56,7 @@ takže funguje i v podsložce `/BioLab/`.
 
 ```
 src/
-  App.tsx              rozvržení, rejstřík kapitol, přepínání motivu, routing přes #kapitola
+  App.tsx              rozvržení, pokrok ve čtení, přepínání motivu, routing přes #kapitola
   chapters/<id>/       jednotlivé kapitoly (každá ve vlastní složce)
   components/          sdílené prvky: Figure, StepPlayer, ChromosomeGlyph, BarChart, Term…
   lib/genetics/        model DNA, genetického kódu, chromozomů, meiózy a dědičnosti (+ testy)

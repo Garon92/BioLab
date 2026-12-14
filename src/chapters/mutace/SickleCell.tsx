@@ -2,6 +2,7 @@ import { animate, motion, useInView, useMotionValue, useTransform } from 'framer
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Figure, Legend, Segmented } from '@/components';
 import { useElementSize, useInterval, useRafLoop, useReducedMotionPref } from '@/lib/hooks';
+import { useSectionVisible } from '@/lib/sectionVisibility';
 import { createRng } from '@/lib/random';
 import { rbcPath } from '../bilkoviny/rbc';
 import s from './mutace.module.css';
@@ -187,6 +188,7 @@ const STORIES = {
 } as const;
 
 export function SickleCell() {
+  const visible = useSectionVisible();
   const reduce = useReducedMotionPref();
   const [wrapRef, size] = useElementSize<HTMLDivElement>();
   const narrow = size.width > 0 && size.width < 600;
@@ -196,6 +198,7 @@ export function SickleCell() {
   useInterval(() => setO2((v) => (v === 'hi' ? 'lo' : 'hi')), cycle ? 3200 : null);
 
   const sticky = hb === 'S' && o2 === 'lo';
+  const drift = visible && !reduce && !sticky;
   const free = useMemo(() => freePositions(100), []);
   const fiber = useMemo(() => fiberPositions(), []);
 
@@ -281,8 +284,8 @@ export function SickleCell() {
                   transition={reduce ? { duration: 0 } : { duration: 1.1, ease: 'easeInOut', delay: sticky ? (i % 6) * 0.05 : 0 }}
                 >
                   <motion.g
-                    animate={!reduce && !sticky ? { x: [0, 3, -2, 0], y: [0, -2, 3, 0] } : { x: 0, y: 0 }}
-                    transition={!reduce && !sticky ? { duration: 2.6 + (i % 5) * 0.3, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.3 }}
+                    animate={drift ? { x: [0, 3, -2, 0], y: [0, -2, 3, 0] } : { x: 0, y: 0 }}
+                    transition={drift ? { duration: 2.6 + (i % 5) * 0.3, repeat: Infinity, ease: 'easeInOut' } : { duration: visible ? 0.3 : 0 }}
                   >
                     <HbGlyph sticky={hb === 'S'} oxy={o2 === 'hi'} />
                   </motion.g>

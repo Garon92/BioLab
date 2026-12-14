@@ -2,12 +2,10 @@ import type { ReactNode } from 'react';
 import { Callout, ChapterLink, Icon, Prose, Section, Term, type IconName } from '@/components';
 import { formatPercent } from '@/lib/format';
 import { HEIGHT_HERITABILITY } from './envModel';
-import { Fold } from './Fold';
 import { SeqNipt } from './SeqNipt';
 import { SeqPpv } from './SeqPpv';
 import { SeqReadout } from './SeqReadout';
 import s from './seq.module.css';
-import z from './zapinani.module.css';
 
 /** Oddíl 3: co přečte test DNA (čip, sekvenování, NIPT a screening, testy původu, polygenní skóre, přenašeči, meze testů). */
 export function SectionTests() {
@@ -38,7 +36,7 @@ export function SectionTests() {
 
         <SeqReadout />
 
-        <div className={`${s.calloutGrid} ${s.calloutGrid4}`}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Co test nečetl, o tom nic neřekne">
             <p>
               „Nic jsme nenašli“ platí jen pro místa, která test opravdu četl. Čip z testu původu proto nevyloučí vzácnou dědičnou nemoc a ani
@@ -53,13 +51,13 @@ export function SectionTests() {
               ověřit sekvenováním dřív, než podle něj kdokoli cokoli udělá.
             </p>
           </Callout>
-          <Fold kind="zjednoduseni" title="Úsek DNA je stylizovaný">
+          <Callout kind="zjednoduseni" title="Úsek DNA je stylizovaný">
             <p>
               Úsek DNA je stylizovaný: odpovídal by asi 25 000 bázím (tolik připadá na pět sond čipu), ale exony a čtení jsou v něm několikrát
               větší, než by odpovídalo měřítku, a kreslíme jen asi sedm čtení na místo. Ani „celý genom“ navíc není úplně celý: krátká čtení se
               v dlouhých opakujících se úsecích nedají jednoznačně umístit.
             </p>
-          </Fold>
+          </Callout>
         </div>
 
       </Section>
@@ -83,7 +81,7 @@ export function SectionTests() {
 
         <SeqNipt />
 
-        <div className={z.calloutStack}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="NIPT čte placentu, ne plod">
             <p>
               Asi u 1–2 % těhotenství má část buněk placenty jiné chromozomy než plod – říká se tomu placentární{' '}
@@ -91,13 +89,13 @@ export function SectionTests() {
               naopak. Falešný poplach způsobí také odumřelé dvojče nebo změny v DNA samotné matky.
             </p>
           </Callout>
-          <Fold kind="zjednoduseni" title="Skutečná mozaika dává slabší signál">
+          <Callout kind="zjednoduseni" title="Skutečná mozaika dává slabší signál">
             <p>
               V modelu nese trisomii celá placenta. U skutečné mozaiky ji má jen část buněk, takže je signál slabší. Skutečné testy navíc
               opravují zkreslení při čtení (některé úseky DNA se přečtou snáz než jiné) a některé místo počítání porovnávají varianty matky
               a placenty.
             </p>
-          </Fold>
+          </Callout>
         </div>
 
         <Prose>
@@ -125,7 +123,7 @@ export function SectionTests() {
           <p>Testů DNA se dnes dělá spousta, od testů původu po vyšetření před plánovaným těhotenstvím. Co z nich vyčteš – a co ne:</p>
         </Prose>
 
-        <div className={`${s.calloutGrid} ${s.calloutGrid4}`}>
+        <div className="bl-notes">
           <Callout kind="omyl" title="„Jsem z 23 % Skandinávec“">
             <p>
               Procenta původu nejsou změřený fakt, ale odhad. Firma porovná výsledek tvého čipu s referenčními skupinami lidí, jejichž předkové

@@ -2,18 +2,6 @@
 
 /* ───────── společné ───────── */
 
-.calloutRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: var(--sp-4);
-  align-items: start;
-  min-width: 0;
-}
-
-.calloutRow > * {
-  max-width: none;
-}
-
 .legendRow :global(.bl-legend__swatch) {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent);
 }

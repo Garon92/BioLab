@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { formatPercent } from '@/lib/format';
 import { CHECK } from './check';
@@ -8,17 +9,18 @@ import { InheritancePaths } from './InheritancePaths';
 import { SexDetermination } from './SexDetermination';
 import { ThousandChildren } from './ThousandChildren';
 import { nuclearDnaFromParents } from './sim';
-import s from './oplozeni.module.css';
 
 const SON_FROM_MOM = nuclearDnaFromParents('M').momShare;
 
 export default function Chapter() {
   return (
     <ChapterShell id="oplozeni">
-      <Section title="Cesta k vajíčku a oplození" kicker="Krok za krokem"
+      <Section
+        title="Cesta k vajíčku a oplození"
+        kicker="Krok za krokem"
         intro="Sleduj, co se stane s chromozomy vajíčka a spermie v jednotlivých krocích oplození."
+        feature={<FertilizationPlayer />}
       >
-        <FertilizationPlayer />
         <Prose>
           <p>
             Vajíčko se po ovulaci dostane do <Term id="vejcovod">vejcovodu</Term> a oplodit se dá jen zhruba den. Spermie v těle ženy vydrží déle, až asi pět dní. Vyrazí
@@ -29,7 +31,7 @@ export default function Chapter() {
             chromozomů a teprve v zygotě se obě sady sejdou.
           </p>
         </Prose>
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="23 + 23 = 46">
             <p>
               Vajíčko i spermie jsou <Term id="haploidni">haploidní</Term> – nesou jen jednu sadu, 23 chromozomů. Oplozením vznikne{' '}
@@ -65,7 +67,7 @@ export default function Chapter() {
             chybí, vyvine se ze stejného základu vaječník.
           </p>
         </Prose>
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="omyl" title="Pohlaví dítěte neurčuje matka">
             <p>
               Vajíčko nese vždycky X, takže o tom, jestli bude kluk, nebo holka, rozhodne spermie: s X vznikne dcera, s Y syn. Která spermie to
@@ -95,7 +97,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <BabySimulator />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Od rodičů přesně půlka, od prarodičů jen zhruba čtvrtina">
             <p>
               Každý <Term id="autozom">autozom</Term> dítěte má jednu kopii z vajíčka a jednu ze spermie, takže od mámy i od táty má dítě přesně
@@ -110,7 +112,7 @@ export default function Chapter() {
             </p>
           </Callout>
         </div>
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="O kombinaci rozhoduje hlavně náhoda">
             <p>
               Které vajíčko a která spermie se potkají, je v podstatě náhoda. Spermie dozrávají propojené tenkými můstky a sdílejí si
@@ -118,7 +120,7 @@ export default function Chapter() {
               <Term id="alela">alela</Term> rodiče v dítěti zhruba s pravděpodobností 50 %.
             </p>
           </Callout>
-          <Callout kind="zjednoduseni">
+          <Callout kind="zjednoduseni" title="Jak model rozděluje úseky DNA">
             <p>
               Crossing-overy v modelu padají na chromozom náhodně a rovnoměrně (skutečné mají horká místa a navzájem se odpuzují; tady
               jen dodržují malý odstup). Délky genetických map jsou přibližné, oblasti PAR na X a Y i nové mutace zanedbáváme. Prarodiče
@@ -160,7 +162,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <InheritancePaths />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="zajimavost" title="Syn má od mámy o kousek víc DNA">
             <p>
               Dcera má od obou rodičů přesně stejně. Syn dostane od mámy velký X a od táty mnohem menší Y, takže od mámy má asi{' '}
@@ -196,11 +198,13 @@ export default function Chapter() {
             <ChapterLink to="puvod-mutaci" />.
           </p>
         </Prose>
-        <nav className={s.nextLinks} aria-label="Navazující kapitoly">
-          <ChapterLink to="meioza">Meióza krok za krokem – jak vznikají promíchané chromozomy gamet</ChapterLink>
-          <ChapterLink to="dominance">Dominance a recesivita – které alely z nové kombinace se projeví</ChapterLink>
-          <ChapterLink to="zajimavosti">Zvláštní případy dědičnosti – mtDNA, Y, dvojčata a příbuznost</ChapterLink>
-        </nav>
+        <RelatedChapters
+          chapters={[
+            { id: 'meioza', description: 'Jak vznikají promíchané chromozomy gamet' },
+            { id: 'dominance', description: 'Které alely z nové kombinace se projeví' },
+            { id: 'zajimavosti', description: 'mtDNA, Y, dvojčata a příbuznost' },
+          ]}
+        />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

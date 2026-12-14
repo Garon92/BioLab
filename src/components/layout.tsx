@@ -1,8 +1,9 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { getChapter, getPart, type ChapterId } from '@/content/chapters';
 import { lessonBanner } from '@/content/covers';
-import { ChapterShortcuts } from './ChapterShortcuts';
-import { Icon } from './Icon';
+import { CurrentSection, Reader, Pager } from './Reader';
+import { SectionVisibleContext } from '@/lib/sectionVisibility';
+import { FeatureHeading } from './Figure';
 import { BookmarkButton } from './Bookmarks';
 import { ChapterIdContext, ShellContext, consumeTitleFocus, slugify } from './sectionNav';
 
@@ -10,19 +11,24 @@ import { ChapterIdContext, ShellContext, consumeTitleFocus, slugify } from './se
 export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HTMLHeadingElement> }) {
   const meta = getChapter(id);
   const part = getPart(meta.part);
-  const banner = lessonBanner(id);
+  const banner = id === 'slovnicek' ? undefined : lessonBanner(id);
   return (
     <header className="bl-chapter__head" data-illustrated={!!banner}>
       {banner && <img className="bl-chapter__cover" src={banner} alt="" />}
       {meta.number !== null && <BookmarkButton chapter={meta} />}
-      <p className="bl-eyebrow">
-        {meta.number !== null ? `Kapitola ${String(meta.number).padStart(2, '0')} · ${part.title}` : 'BioLab'}
-      </p>
+      {meta.number !== null && (
+        <p className="bl-eyebrow">
+          <a href="#uvod">Kapitoly</a>
+          <span aria-hidden="true">/</span>
+          {part.title}
+          <span aria-hidden="true">/</span>
+          Kapitola {meta.number}
+        </p>
+      )}
       <h1 id={`${id}-title`} ref={titleRef} tabIndex={-1} data-chapter-title>
         {meta.title}
       </h1>
       <p className="bl-lead">{meta.lead}</p>
-      {meta.number !== null && titleRef && <ChapterShortcuts />}
     </header>
   );
 }
@@ -40,12 +46,15 @@ export function ChapterShell({ id, children }: { id: ChapterId; children: ReactN
 
   // konec článku na obrazovce = kapitola dočtená (značka v postranním panelu)
   const onEnd = shell?.onChapterEnd;
+  const store = shell?.sections;
   useEffect(() => {
     if (!onEnd) return;
     let frame = 0;
     let done = false;
     const check = () => {
       frame = 0;
+      const snapshot = store?.getSnapshot();
+      if (snapshot?.paged && snapshot.sections[snapshot.sections.length - 1]?.key !== snapshot.active) return;
       const el = articleRef.current;
       if (done || !el || window.scrollY <= 0) return;
       if (el.getBoundingClientRect().bottom <= window.innerHeight + 40) {
@@ -62,13 +71,16 @@ export function ChapterShell({ id, children }: { id: ChapterId; children: ReactN
       window.removeEventListener('scroll', onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [id, onEnd]);
+  }, [id, onEnd, store]);
 
   return (
     <ChapterIdContext.Provider value={id}>
       <article className="bl-chapter" aria-labelledby={`${id}-title`} ref={articleRef}>
         <ChapterHead id={id} titleRef={titleRef} />
-        <div className="bl-chapter__body">{children}</div>
+        {store && getChapter(id).number !== null
+          ? <Reader chapter={id} store={store}>{children}</Reader>
+          : <div className="bl-chapter__body">{children}</div>}
+        {id === 'prehled' && <Pager route={id} />}
       </article>
     </ChapterIdContext.Provider>
   );
@@ -85,6 +97,7 @@ export function Section({
   id,
   navTitle,
   hideTitle,
+  feature,
   kind,
   children,
 }: {
@@ -98,12 +111,16 @@ export function Section({
   navTitle?: string;
   /** nadpis jen pro čtečku a obsah kapitoly – když oddíl otevírá obrázek s vlastním názvem */
   hideTitle?: boolean;
+  /** Úvodní ukázka vykreslí nadpis přímo v liště Figure, další panely mají samostatný název. */
+  feature?: ReactNode;
   kind?: 'summary' | 'quiz';
   children?: ReactNode;
 }) {
   const chapterId = useContext(ChapterIdContext);
   const shell = useContext(ShellContext);
   const key = useId();
+  const current = useContext(CurrentSection);
+  const visible = current === null || key === current;
   const ref = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const baseId = id ?? (chapterId ? `${chapterId}--${slugify(title)}` : slugify(title));
@@ -126,25 +143,22 @@ export function Section({
     return store.register({ key, id: domId, title: label, el, heading: headingRef.current });
   }, [store, key, domId, label]);
 
+  const heading = hideTitle ? (
+    <h2 ref={headingRef} tabIndex={-1} className="visually-hidden">{title}</h2>
+  ) : (
+    <div className="bl-section__head">
+      {kicker && !kind && <p className="bl-section__kicker">{kicker}</p>}
+      <h2 ref={headingRef} tabIndex={-1}>{title}</h2>
+      {intro && <p className="bl-lead">{intro}</p>}
+    </div>
+  );
+
   return (
-    <section className="bl-section" id={domId} data-section={baseId} data-kind={kind} ref={ref}>
-      {hideTitle ? (
-        <h2 ref={headingRef} tabIndex={-1} className="visually-hidden">
-          {title}
-        </h2>
-      ) : (
-        <div className="bl-section__head">
-          <span className="bl-section__index" aria-hidden="true">
-            {kind && <Icon name={kind === 'quiz' ? 'quiz' : 'list'} size={23} />}
-          </span>
-          {kicker && <p className="bl-section__kicker">{kicker}</p>}
-          <h2 ref={headingRef} tabIndex={-1}>
-            {title}
-          </h2>
-          {intro && <p className="bl-lead">{intro}</p>}
-        </div>
-      )}
-      {children}
+    <section className="bl-section" id={domId} data-section={baseId} data-kind={kind} data-inactive={!visible || undefined} ref={ref}>
+      <SectionVisibleContext.Provider value={visible}>
+        {feature ? <FeatureHeading.Provider value={heading}>{feature}</FeatureHeading.Provider> : heading}
+        {children}
+      </SectionVisibleContext.Provider>
     </section>
   );
 }

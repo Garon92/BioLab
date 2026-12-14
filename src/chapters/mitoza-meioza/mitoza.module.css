@@ -217,9 +217,3 @@
   color: var(--ink-2);
   min-height: 1.5em;
 }
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-}

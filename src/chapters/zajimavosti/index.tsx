@@ -1,9 +1,9 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { Callout, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { MITOCHONDRIAL_DNA } from '@/lib/genetics/chromosomes';
 import { formatInt } from '@/lib/format';
 // sbalitelný blok sdílíme se sesterskou kapitolou (stejný vzhled jako Callout)
-import { Fold } from '../zapinani-genu/Fold';
 import { CHECK } from './check';
 import { Epigenetics } from './Epigenetics';
 import { IdentityGrid } from './Identity';
@@ -13,7 +13,6 @@ import { MitoFate } from './MitoFate';
 import { Relatedness } from './Relatedness';
 import { Twins } from './Twins';
 import { XInactivation } from './XInactivation';
-import s from './zajimavosti.module.css';
 
 export default function Chapter() {
   return (
@@ -23,8 +22,8 @@ export default function Chapter() {
         navTitle="Mitochondrie a chromozom Y"
         kicker="Dvě zvláštní linie"
         intro="Většina DNA se při každém předání promíchá. Dvě části genomu ale putují rodem skoro beze změny: mitochondriální DNA po matkách a chromozom Y po otcích."
+        feature={<LineageFamily />}
       >
-        <LineageFamily />
         <Prose>
           <p>
             Mitochondrie, buněčné elektrárny, mají vlastní malou kruhovou <Term id="mitochondrialni-dna">DNA</Term>:{' '}
@@ -53,12 +52,12 @@ export default function Chapter() {
             takzvaných <Term id="haploskupina">haploskupin</Term> a sledují, kudy se naši předkové před tisíci i desetitisíci lety stěhovali.
           </p>
         </Callout>
-        <Fold kind="zjednoduseni" title="Výjimky a měřítko animace">
+        <Callout kind="zjednoduseni" title="Výjimky a měřítko animace">
           <p>
             Že otcova mtDNA zmizí, platí téměř vždy – popsáno je jen pár vzácných a sporných výjimek. Velikosti v animaci nejsou v měřítku: vajíčko
             má asi 0,1 mm, hlavička spermie asi 5 µm. Mitochondrií kreslíme jen hrstku.
           </p>
-        </Fold>
+        </Callout>
       </Section>
 
       <Section
@@ -91,13 +90,13 @@ export default function Chapter() {
             nepříznivě, může mít například přenašečka hemofilie mírné příznaky – snáz se jí tvoří modřiny nebo déle krvácí.
           </p>
         </Callout>
-        <Fold kind="zjednoduseni" title="Skutečné skvrny jsou spíš proužky">
+        <Callout kind="zjednoduseni" title="Skutečné skvrny jsou spíš proužky">
           <p>
             Model nechá každou buňku zárodku vyrůst v jednu souvislou skvrnu. Ve skutečnosti se potomci buněk při růstu promíchávají – v kůži
             tvoří proužky (Blaschkovy linie). A umlčení není úplné: {FACTS.xInactivationEscape.text} mu unikne a pracuje i z umlčeného
             chromozomu, mimo jiné většina genů v oblastech <Term id="par">PAR</Term>.
           </p>
-        </Fold>
+        </Callout>
       </Section>
 
       <Section
@@ -190,13 +189,7 @@ export default function Chapter() {
           <li>S každou generací se sdílená DNA s příbuzným v průměru půlí, skutečná čísla kolísají.</li>
           <li>Imprinting a epigenetika ukazují, že nezáleží jen na pořadí bází, ale i na tom, které geny jsou zapnuté a od koho alela přišla.</li>
         </ul>
-        <div className={s.links}>
-          <ChapterLink to="rodokmen" />
-          <ChapterLink to="oplozeni" />
-          <ChapterLink to="meioza" />
-          <ChapterLink to="gamety" />
-          <ChapterLink to="puvod-mutaci" />
-        </div>
+        <RelatedChapters chapters={['rodokmen', 'oplozeni', 'meioza', 'gamety', 'puvod-mutaci']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

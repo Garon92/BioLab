@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
 import { CHECK } from './check';
@@ -30,8 +31,8 @@ export default function Chapter() {
         title="Dvě dělení vedle sebe"
         kicker="Animace"
         intro="Stejná výchozí buňka, stejný první krok – a úplně jiný výsledek. Pusť obě dělení najednou a sleduj, kde se rozejdou."
+        feature={<SideBySide />}
       >
-        <SideBySide />
         <Prose>
           <p>
             <Term id="mitoza">Mitóza</Term> dělá z jedné buňky dvě přesné kopie. Tak roste tělo a obnovují se tkáně: z jediné oplozené buňky
@@ -109,25 +110,18 @@ export default function Chapter() {
       </Section>
 
       <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
-        <Prose>
-          <ul className="bl-recap">
-            <li>Mitóza: jedno dělení, dvě stejné buňky se 46 chromozomy. Tělo díky ní roste a obnovuje se.</li>
-            <li>
-              Meióza: jedna replikace a dvě dělení, buňky s 23 chromozomy – u muže čtyři spermie, u ženy jedno vajíčko a dvě, někdy tři{' '}
-              <Term id="polove-telisko">pólová tělíska</Term>, která zaniknou.
-            </li>
-            <li>Meióza I rozděluje homologní páry, meióza II sesterské chromatidy.</li>
-            <li>
-              Náhodné natočení párů dává u člověka 2²³{NB}={NB}{formatInt(FACTS.assortmentCombinations.value)} kombinací, crossing-over přidává další.
-            </li>
-          </ul>
-          <p className={s.links}>
-            <span>Pokračuj:</span>
-            <ChapterLink to="meioza" />
-            <ChapterLink to="gamety" />
-            <ChapterLink to="chromozomy" />
-          </p>
-        </Prose>
+        <ul className="bl-recap">
+          <li>Mitóza: jedno dělení, dvě stejné buňky se 46 chromozomy. Tělo díky ní roste a obnovuje se.</li>
+          <li>
+            Meióza: jedna replikace a dvě dělení, buňky s 23 chromozomy – u muže čtyři spermie, u ženy jedno vajíčko a dvě, někdy tři{' '}
+            <Term id="polove-telisko">pólová tělíska</Term>, která zaniknou.
+          </li>
+          <li>Meióza I rozděluje homologní páry, meióza II sesterské chromatidy.</li>
+          <li>
+            Náhodné natočení párů dává u člověka 2²³{NB}={NB}{formatInt(FACTS.assortmentCombinations.value)} kombinací, crossing-over přidává další.
+          </li>
+        </ul>
+        <RelatedChapters chapters={['meioza', 'gamety', 'chromozomy']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

@@ -1,4 +1,5 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { Callout, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { chromosome } from '@/lib/genetics/chromosomes';
 import { formatNumber, formatPercent } from '@/lib/format';
@@ -15,10 +16,12 @@ export default function Chapter() {
   const chr1Cm = formatNumber(stretchedCm(chromosome('1')), 1);
   return (
     <ChapterShell id="chromozomy">
-      <Section title="23 párů chromozomů" kicker="Karyogram"
+      <Section
+        title="23 párů chromozomů"
+        kicker="Karyogram"
         intro="Klikni na kterýkoli pár a podívej se, jak je dlouhý, kolik nese genů a které známé geny na něm leží. Přepni si i na muže."
+        feature={<Karyogram />}
       >
-        <Karyogram />
         <Prose>
           <p>
             Každá buňka tvého těla, která má jádro, v něm nese DNA rozdělenou do 46 dlouhých kusů – <Term id="chromozom">chromozomů</Term>.
@@ -31,7 +34,7 @@ export default function Chapter() {
             XX u žen, XY u mužů.
           </p>
         </Prose>
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="Co znamenají proužky a barvy">
           <p>
             Chromozomy kreslíme jako hladké tyčinky, ve stejném měřítku podle skutečné délky jejich DNA. Proužky jsou jen ilustrační – skutečné
             pruhy po obarvení (<Term id="g-pruhy">G-pruhy</Term>) vypadají jinak. Barvy jen ukazují, od koho chromozom pochází.
@@ -109,7 +112,7 @@ export default function Chapter() {
           <p>Klikni na kartičku a graf ukáže, o čem mluví. Zkus i seřazení podle hodnoty.</p>
         </Prose>
         <ChromosomeFacts />
-        <Callout kind="zajimavost">
+        <Callout kind="zajimavost" title="Kolik měří DNA prvního chromozomu">
           <p>
             DNA chromozomu 1 by natažená měřila asi {chr1Cm}&nbsp;cm. Všech 46 chromozomů jedné buňky měří dohromady{' '}
             {nb(FACTS.dnaPerCellMeters.text)} – a vejdou se do jádra o průměru několika tisícin milimetru.
@@ -125,26 +128,19 @@ export default function Chapter() {
             jedna z nich – proto se děti stejných rodičů můžou lišit.
           </p>
         </Callout>
-        <Prose>
-          <ul className="bl-recap">
-            <li>46 chromozomů = 23 párů. V každém páru je jeden chromozom od matky a jeden od otce.</li>
-            <li>Chromozom je jedna molekula DNA. Po replikaci má dvě sesterské chromatidy; tvar X má jen kolem dělení buňky.</li>
-            <li>Gen leží na určitém místě, lokusu. Homologní chromozomy mají stejné geny, ale můžou nést různé alely.</li>
-            <li>Genotyp jsou alely, které máš. Fenotyp je to, jak se projeví.</li>
-          </ul>
-          <p className={s.next}>Kam dál:</p>
-          <ul className={s.nextList}>
-            <li>
-              Jak se páry rozdělí do spermie a vajíčka: <ChapterLink to="meioza" />
-            </li>
-            <li>
-              Proč se jedna alela prosadí a druhá ne: <ChapterLink to="dominance" />
-            </li>
-            <li>
-              Jak se chromozom před dělením zkopíruje: <ChapterLink to="replikace" />
-            </li>
-          </ul>
-        </Prose>
+        <ul className="bl-recap">
+          <li>46 chromozomů = 23 párů. V každém páru je jeden chromozom od matky a jeden od otce.</li>
+          <li>Chromozom je jedna molekula DNA. Po replikaci má dvě sesterské chromatidy; tvar X má jen kolem dělení buňky.</li>
+          <li>Gen leží na určitém místě, lokusu. Homologní chromozomy mají stejné geny, ale můžou nést různé alely.</li>
+          <li>Genotyp jsou alely, které máš. Fenotyp je to, jak se projeví.</li>
+        </ul>
+        <RelatedChapters
+          chapters={[
+            { id: 'meioza', description: 'Jak se páry rozdělí do spermie a vajíčka' },
+            { id: 'dominance', description: 'Proč se jedna alela prosadí a druhá ne' },
+            { id: 'replikace', description: 'Jak se chromozom před dělením zkopíruje' },
+          ]}
+        />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

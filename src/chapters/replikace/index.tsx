@@ -1,4 +1,5 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { Callout, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { formatBp, formatInt } from '@/lib/format';
 import { CHECK } from './check';
@@ -7,15 +8,16 @@ import { ForkFigure } from './ForkFigure';
 import { Generations } from './Generations';
 import { CHR1_BP, FORK_SPEED, GENOME_IDEAL_SECONDS, formatDuration, replicationSeconds } from './logic';
 import { Origins } from './Origins';
-import s from './replikace.module.css';
 
 export default function Chapter() {
   return (
     <ChapterShell id="replikace">
-      <Section title="Replikační vidlička" kicker="Krok za krokem"
+      <Section
+        title="Replikační vidlička"
+        kicker="Krok za krokem"
         intro="Projdi si kroky jeden po druhém, nebo přepni na plynulé přehrávání a sleduj celý proces najednou."
+        feature={<ForkFigure />}
       >
-        <ForkFigure />
         <Prose>
           <p>
             Před každým dělením buňka zkopíruje celou svou DNA – {FACTS.genomeDiploidBp.text}. Postará se o to parta enzymů,
@@ -27,7 +29,7 @@ export default function Chapter() {
             A k T a G k C.
           </p>
         </Prose>
-        <div className={s.calloutPair}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Proč jedno vlákno roste plynule a druhé po kouscích">
             <p>
               <Term id="polymeraza">DNA polymeráza</Term> umí stavět jen jedním směrem, od 5′ ke 3′. Vlákna DNA jsou ale{' '}
@@ -36,7 +38,7 @@ export default function Chapter() {
               <Term id="okazakiho-fragmenty">Okazakiho fragmentech</Term> – to je opožďující se vlákno.
             </p>
           </Callout>
-          <Callout kind="zjednoduseni">
+          <Callout kind="zjednoduseni" title="Co na obrázku chybí">
             <p>
               Ukazujeme jen jednu vidličku; z každého počátku ve skutečnosti vyjedou dvě opačnými směry. Vynecháváme
               topoizomerázu, která uvolňuje pnutí před vidličkou, bílkoviny, které drží rozpletená vlákna od sebe, i svorku,
@@ -81,7 +83,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <ErrorLayers />
-        <div className={s.calloutPair}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Tři pojistky za sebou">
             <p>
               Žádná vrstva sama nestačí. Dohromady dají přesnost zhruba 1 chyba na miliardu bází, takže při zkopírování
@@ -144,9 +146,7 @@ export default function Chapter() {
             těla se na děti nepřenesou; zdědit se dají jen ty, které vzniknou v buňkách, z nichž se stanou spermie a vajíčka.
           </p>
         </Callout>
-        <p className={s.nextLinks}>
-          Pokračuj: <ChapterLink to="mutace" /> · <ChapterLink to="puvod-mutaci" /> · <ChapterLink to="mitoza-meioza" />
-        </p>
+        <RelatedChapters chapters={['mutace', 'puvod-mutaci', 'mitoza-meioza']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

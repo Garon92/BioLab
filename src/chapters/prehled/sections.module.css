@@ -258,23 +258,6 @@
   .chapter, .number { break-inside: avoid; }
 }
 
-.heroNotes {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--sp-4);
-  align-items: start;
-}
-
-.heroNotes > * {
-  max-width: none;
-}
-
-@media (max-width: 900px) {
-  .heroNotes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* ───────── vítej zpět ───────── */
 
 .welcome {

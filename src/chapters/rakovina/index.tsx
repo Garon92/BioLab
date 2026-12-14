@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Stat, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { GasBrake } from './GasBrake';
 import { TwoHit } from './TwoHit';
@@ -11,8 +12,8 @@ export default function Chapter() {
         title="Dva zásahy do jednoho genu"
         kicker="Dvouzásahová hypotéza"
         intro="Retinoblastom je vzácný nádor sítnice malých dětí. Na něm v roce 1971 Alfred Knudson ukázal, proč se sklon k rakovině může dědit."
+        feature={<TwoHit />}
       >
-        <TwoHit />
         <Prose>
           <p>
             Gen RB1 je v buňce jako brzda dělení. Každá buňka ho má ve dvou kopiích – jednu od matky, jednu od otce – a dokud funguje
@@ -45,7 +46,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <GasBrake />
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="Jak se změny v buňce hromadí">
           <p>
             Skutečný nádor obvykle potřebuje několik takových změn v různých genech – často mezi dvěma a osmi. Hromadí se v jedné buněčné
             linii postupně, často desítky let, a proto je rakovina hlavně nemocí vyššího věku.
@@ -98,11 +99,7 @@ export default function Chapter() {
           <li>Kdo zdědí jednu poškozenou brzdu, má ji ve všech buňkách – nádor u něj vzniká snáz a dřív. Dědí se sklon, ne nádor.</li>
           <li>Kouření, UV záření a věk přidávají mutace, a tím zvyšují riziko.</li>
         </ul>
-        <div className={s.links}>
-          <ChapterLink to="mutace" />
-          <ChapterLink to="puvod-mutaci" />
-          <ChapterLink to="zapinani-genu" />
-        </div>
+        <RelatedChapters chapters={['mutace', 'puvod-mutaci', 'zapinani-genu']} />
       </Section>
 
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">

@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { CHECK } from './check';
 import { LineageTree } from './LineageTree';
@@ -8,16 +9,16 @@ import { AneuploidyExplorer } from './AneuploidyExplorer';
 import { MaternalAge } from './MaternalAge';
 import { LifeCycleRecap } from './LifeCycleRecap';
 import { NB, WJ } from './text';
-import s from './puvod.module.css';
-import r from './recap.module.css';
 
 export default function Chapter() {
   return (
     <ChapterShell id="puvod-mutaci">
-      <Section title="Tělo, nebo zárodečná linie" kicker="Rodokmen buněk"
+      <Section
+        title="Tělo, nebo zárodečná linie"
+        kicker="Rodokmen buněk"
         intro="Vyber buňku, stiskni „Vyvolej mutaci“ a sleduj, kam se rozšíří."
+        feature={<LineageTree />}
       >
-        <LineageTree />
         <Prose>
           <p>
             Všech asi 30{NB}bilionů buněk tvého těla pochází z jediné – ze <Term id="zygota">zygoty</Term>. Dělením z ní vznikl obrovský rodokmen. Když
@@ -27,7 +28,7 @@ export default function Chapter() {
             Proto rozhoduje, <strong>kdy</strong> a <strong>kde</strong> mutace vznikne. Dětem se předá jen to, co se dostane do zárodečné linie – do buněk, ze kterých budou spermie nebo vajíčka.
           </p>
         </Prose>
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Čím dřív, tím víc buněk">
             <p>
               Mutace v jedné z prvních buněk zárodku se dostane do kusu každého orgánu – tělo je <Term id="mozaicismus">mozaika</Term> – a často
@@ -57,7 +58,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <DeNovoAge />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Hodiny tikají hlavně otci">
             <p>
               Dítě 40letého otce má v průměru asi o 15{NB}nových mutací víc než dítě 30letého. Riziko, že některá zasáhne důležitý gen, tím roste jen
@@ -87,7 +88,7 @@ export default function Chapter() {
           <p>Přepni, ve kterém dělení se chyba stane, a projdi meiózu krok za krokem. Sleduj malý pár chromozomů.</p>
         </Prose>
         <NondisjunctionLab />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Chyba v meióze I pokazí všechny čtyři gamety, v meióze II jen dvě">
             <p>
               Všimni si i barev. Po chybě v meióze I nese gameta navíc oba různé chromozomy páru (růžový i modrý), po chybě v meióze II dvě
@@ -95,7 +96,7 @@ export default function Chapter() {
               I ve vajíčku.
             </p>
           </Callout>
-          <Callout kind="zjednoduseni">
+          <Callout kind="zjednoduseni" title="Kdy může nastat chyba při dělení">
             <p>
               Ukazujeme jen chyby v meióze. Chromozomy se můžou rozejít špatně i při mitóze po oplození – pak vznikne{' '}
               <Term id="mozaicismus">mozaika</Term>, kdy chromozom navíc má jen část buněk. Chromozomy zygoty kreslíme jako jednu skupinu, ve
@@ -136,7 +137,7 @@ export default function Chapter() {
           </p>
         </Prose>
         <MaternalAge />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="omyl" title="„Downův syndrom se dědí“">
             <p>
               Většinou ne. Asi 95{NB}% případů je volná trisomie 21, která vznikne nově při vzniku vajíčka nebo spermie – rodiče mají chromozomy
@@ -156,12 +157,14 @@ export default function Chapter() {
 
       <Section kind="summary" title="Shrnutí" kicker="Co si odnést" intro="Čtyři místa a chvíle, kdy v DNA vznikají změny – a které z nich můžou přejít na dítě.">
         <LifeCycleRecap />
-        <nav className={r.nextLinks} aria-label="Navazující kapitoly">
-          <ChapterLink to="prehled">Koloběh dědičnosti – DNA z generace na generaci</ChapterLink>
-          <ChapterLink to="replikace">Kopírování DNA – kde se rodí chyby a jak se opravují</ChapterLink>
-          <ChapterLink to="mutace">Typy mutací – co změna udělá s bílkovinou</ChapterLink>
-          <ChapterLink to="gamety">Spermie a vajíčko – proč vajíčko čeká desítky let</ChapterLink>
-        </nav>
+        <RelatedChapters
+          chapters={[
+            { id: 'prehled', description: 'DNA z generace na generaci' },
+            { id: 'replikace', description: 'Kde se rodí chyby a jak se opravují' },
+            { id: 'mutace', description: 'Co změna udělá s bílkovinou' },
+            { id: 'gamety', description: 'Proč vajíčko čeká desítky let' },
+          ]}
+        />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

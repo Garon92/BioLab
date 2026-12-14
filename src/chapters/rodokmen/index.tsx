@@ -1,10 +1,10 @@
-import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { Callout, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { Consanguinity } from './Consanguinity';
 import { PatternGuide } from './PatternGuide';
 import { InheritanceQuiz } from './Quiz';
 import { PedigreeSimulator } from './Simulator';
-import s from './rodokmen.module.css';
 
 export default function Chapter() {
   return (
@@ -13,8 +13,8 @@ export default function Chapter() {
         title="Postav si rodinu přes čtyři generace"
         kicker="Simulátor"
         intro="Rodokmen je mapa rodiny, na které je vidět, kdo vlastnost má. Nech narodit děti, vnoučata a pravnoučata a sleduj, kudy alely putují."
+        feature={<PedigreeSimulator />}
       >
-        <PedigreeSimulator />
         <Prose>
           <p>
             <Term id="rodokmen">Rodokmen</Term> se kreslí standardními značkami: čtverec je muž, kruh žena, vodorovná čára mezi nimi je pár a od
@@ -34,7 +34,7 @@ export default function Chapter() {
             schovávat celé generace.
           </p>
         </Callout>
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="Kdy se dědičná nemoc projeví">
           <p>
             Simulace počítá s tím, že se nemoc projeví u každého s příslušným genotypem, že nevznikají nové mutace a že každý může mít děti.
             Ve skutečnosti se Huntingtonova choroba obvykle projeví až mezi 30. a 50. rokem a muži s cystickou fibrózou bývají bez lékařské pomoci
@@ -113,13 +113,7 @@ export default function Chapter() {
           <li>Recesivní vázaná na X: hlavně muži, přenáší se přes matky přenašečky, nikdy z otce na syna.</li>
           <li>Příbuzní partneři mívají častěji stejné vzácné alely, proto u jejich dětí roste riziko recesivních nemocí.</li>
         </ul>
-        <div className={s.links}>
-          <ChapterLink to="dominance" />
-          <ChapterLink to="krizeni" />
-          <ChapterLink to="chromozomy" />
-          <ChapterLink to="zajimavosti" />
-          <ChapterLink to="mutace" />
-        </div>
+        <RelatedChapters chapters={['dominance', 'krizeni', 'chromozomy', 'zajimavosti', 'mutace']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

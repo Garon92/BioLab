@@ -1,4 +1,5 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { Scissors } from './Scissors';
 import s from './crispr.module.css';
@@ -10,8 +11,8 @@ export default function Chapter() {
         title="Genové nůžky"
         kicker="CRISPR–Cas9"
         intro="Bakterie se tak brání virům: zapamatují si kus jejich DNA a příště ho najdou a přestřihnou. Vědci z toho udělali nástroj, který umí přestřihnout DNA na jediném zvoleném místě."
+        feature={<Scissors />}
       >
-        <Scissors />
         <Prose>
           <p>
             <Term id="crispr">CRISPR–Cas9</Term> má dvě části. Bílkovina Cas9 je nůžky, <Term id="vodici-rna">vodicí RNA</Term> je
@@ -92,11 +93,7 @@ export default function Chapter() {
           <li>První léčba (Casgevy) přestřihne zesilovač genu BCL11A, a tím znovu zapne fetální hemoglobin.</li>
           <li>Úpravy tělních buněk nese jen léčený člověk; úpravy embryí by zdědili potomci a v Evropě jsou zakázané.</li>
         </ul>
-        <div className={s.links}>
-          <ChapterLink to="mutace" />
-          <ChapterLink to="zapinani-genu" />
-          <ChapterLink to="bilkoviny" />
-        </div>
+        <RelatedChapters chapters={['mutace', 'zapinani-genu', 'bilkoviny']} />
       </Section>
 
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">

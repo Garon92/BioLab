@@ -54,7 +54,7 @@ export function GlossarySearch() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'k') return;
-      if (trigger.current?.closest('[inert]')) return;
+      if (document.querySelector('.bl-menu[open]')) return;
       e.preventDefault();
       setOpen(true);
     };
@@ -74,7 +74,7 @@ export function GlossarySearch() {
         onClick={() => setOpen(true)}
       >
         <Icon name="search" size={19} />
-        <span>{LABEL}…</span>
+        <span>Hledat…</span>
         <kbd>{mac ? '⌘ K' : 'Ctrl K'}</kbd>
       </button>
       {open && createPortal(<SearchDialog onClose={() => setOpen(false)} />, document.body)}

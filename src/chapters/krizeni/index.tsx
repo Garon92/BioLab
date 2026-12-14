@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { FACTS } from '@/content/facts';
 import { TRAITS } from '@/lib/genetics/inheritance';
 import { CHECK } from './check';
@@ -7,7 +8,6 @@ import { PunnettBuilder, type CrossState } from './PunnettBuilder';
 import { Births } from './Births';
 import { Fallacy } from './Fallacy';
 import { DihybridSquare, GameteLab, type LinkState } from './Linkage';
-import s from './krizeni.module.css';
 
 export default function Chapter() {
   const [crossState, setCrossState] = useState<CrossState>({ traitId: 'cf', mother: TRAITS.cf.defaultMother, father: TRAITS.cf.defaultFather });
@@ -15,10 +15,12 @@ export default function Chapter() {
 
   return (
     <ChapterShell id="krizeni">
-      <Section title="Punnettův čtverec" kicker="Tabulka všech kombinací"
+      <Section
+        title="Punnettův čtverec"
+        kicker="Tabulka všech kombinací"
         intro="Vyber vlastnost a genotypy rodičů a sleduj, jak se alely sejdou."
+        feature={<PunnettBuilder state={crossState} onChange={setCrossState} />}
       >
-        <PunnettBuilder state={crossState} onChange={setCrossState} />
         <Prose>
           <p>
             Každý rodič má od genu dvě <Term id="alela">alely</Term>, ale do vajíčka nebo spermie dá jen jednu – náhodně jednu
@@ -88,7 +90,7 @@ export default function Chapter() {
             milionu párů bází.
           </p>
         </Callout>
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="S čím počítá animace">
           <p>
             Počítáme se stejnou vzdáleností genů u matky i otce. Ve skutečnosti proběhne při vzniku vajíčka víc crossing-overů
             (asi {FACTS.crossoversFemale.value} na gametu) než při vzniku spermie (asi {FACTS.crossoversMale.value}). Animace
@@ -107,13 +109,7 @@ export default function Chapter() {
           <li>U genů na X se liší synové a dcery: syn dostává svůj jediný X od matky.</li>
           <li>Geny na stejném chromozomu se dědí spolu, dokud je nerozdělí crossing-over.</li>
         </ol>
-        <div className={s.links}>
-          <span className={s.linksLabel}>Navazuje:</span>
-          <ChapterLink to="rodokmen" />
-          <ChapterLink to="dominance" />
-          <ChapterLink to="meioza" />
-          <ChapterLink to="krevni-skupiny" />
-        </div>
+        <RelatedChapters chapters={['rodokmen', 'dominance', 'meioza', 'krevni-skupiny']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

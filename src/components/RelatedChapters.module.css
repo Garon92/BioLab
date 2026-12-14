@@ -1,0 +1,73 @@
+.related { min-width: 0; }
+
+.related h3 {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  margin-bottom: 12px;
+}
+
+.related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.related li {
+  display: grid;
+  flex: 1 1 250px;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Čtyři odkazy držíme po dvojicích, pět rozdělíme na tři a dva. */
+.related ul:has(> li:nth-child(4):last-child) li { flex-basis: max(250px, 40%); }
+.related ul:has(> li:nth-child(5)) li { flex-basis: max(250px, 30%); }
+
+.related a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px 11px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  font-size: .8125rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  transition: border-color var(--dur-1);
+}
+
+.related img {
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.related span {
+  display: grid;
+  gap: 4px;
+}
+
+.related strong {
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+  font-weight: 625;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.related svg { color: var(--ink-3); }
+
+@media (hover: hover) {
+  .related a:hover { border-color: var(--line-strong); }
+  .related a:hover :is(strong, svg) { color: var(--accent-strong); }
+}
+
+@media print {
+  .related li { break-inside: avoid; }
+}

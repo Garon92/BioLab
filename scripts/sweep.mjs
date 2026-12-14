@@ -49,6 +49,8 @@ try {
   for (const id of chapters) {
     for (const mode of modes) {
       const context = await browser.newContext({ ...MODES[mode], deviceScaleFactor: 1 });
+      // Projeď celou kapitolu včetně oddílů, které jsou při čtení po částech skryté.
+      await context.addInitScript(() => localStorage.setItem('biolab.paged', 'false'));
       const page = await context.newPage();
       const errors = [];
       page.on('console', (m) => {

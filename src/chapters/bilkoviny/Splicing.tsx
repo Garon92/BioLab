@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { CSSProperties } from 'react';
 import { Figure, Legend, StepPlayer } from '@/components';
 import { useElementSize, useReducedMotionPref, useStepper } from '@/lib/hooks';
+import { useSectionVisible } from '@/lib/sectionVisibility';
 import { HBB_EXONS, HBB_INTRON_LENGTHS } from '@/lib/genetics/genes';
 import { formatInt } from '@/lib/format';
 import s from './bilkoviny.module.css';
@@ -86,6 +87,7 @@ const ALT_PARTS: { id: string; kind: 'exon' | 'intron'; len: number; label?: str
 
 export function Splicing() {
   const reduce = useReducedMotionPref();
+  const animateArrow = useSectionVisible() && !reduce;
   const [wrapRef, size] = useElementSize<HTMLDivElement>();
   const narrow = size.width > 0 && size.width < 600;
   const W = narrow ? 360 : 760;
@@ -279,8 +281,8 @@ export function Splicing() {
               className={s.exportArrow}
               markerEnd="url(#splice-arrow)"
               initial={false}
-              animate={reduce ? {} : { pathLength: [0, 1] }}
-              transition={reduce ? { duration: 0 } : { duration: 1.2, delay: 0.6, repeat: Infinity, repeatDelay: 0.8 }}
+              animate={animateArrow ? { pathLength: [0, 1] } : { pathLength: 1 }}
+              transition={animateArrow ? { duration: 1.2, delay: 0.6, repeat: Infinity, repeatDelay: 0.8 } : { duration: 0 }}
             />
           </motion.g>
         )}

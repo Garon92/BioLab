@@ -873,29 +873,3 @@
   stroke-width: 2;
   stroke-dasharray: 3 3;
 }
-
-/* ───────── Shrnutí ───────── */
-
-.next {
-  font-family: var(--font-display);
-  font-weight: 650;
-  margin-top: var(--sp-2);
-}
-
-.nextList {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: var(--sp-2);
-  font-family: var(--font-display);
-  font-size: var(--fs-sm);
-  color: var(--ink-2);
-}
-
-.nextList li + li {
-  margin-top: 0;
-}
-
-.nextList :global(.bl-chapter-link) {
-  white-space: normal;
-}

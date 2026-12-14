@@ -33,6 +33,8 @@ const problems = [];
 try {
   for (const id of chapters) {
     const context = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 1000 } });
+    // Projeď celou kapitolu včetně oddílů, které jsou při čtení po částech skryté.
+    await context.addInitScript(() => localStorage.setItem('biolab.paged', 'false'));
     const page = await context.newPage();
     const errors = [];
     page.on('console', (m) => {
@@ -43,7 +45,7 @@ try {
     await page.waitForTimeout(800);
     // ovládací prvky jen v obsahu kapitoly (ne v postranním panelu ani v pageru), bez odkazů
     const targets = page.locator(
-      'main article button:not([disabled]), main article [role="button"], main article [role="radio"], main article [role="switch"], main article [role="tab"], main article input[type="checkbox"]',
+      'main article .bl-chapter__body :is(button:not([disabled], .bl-figure__expand), [role="button"], [role="radio"], [role="switch"], [role="tab"], input[type="checkbox"])',
     );
     const count = Math.min(await targets.count(), MAX_CLICKS);
     let clicked = 0;

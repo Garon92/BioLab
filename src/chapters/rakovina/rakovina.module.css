@@ -234,10 +234,3 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  font-family: var(--font-display);
-}

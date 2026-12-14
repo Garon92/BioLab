@@ -1,11 +1,12 @@
 import { motion, type TargetAndTransition, type Transition } from 'framer-motion';
-import { useMemo, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useContext, useMemo, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { Button, ChapterLink, Figure, StepPlayer } from '@/components';
 import { useElementSize, useReducedMotionPref, useStepper } from '@/lib/hooks';
 import { baseColor, complement, translate } from '@/lib/genetics/dna';
 import { HBB_CDS } from '@/lib/genetics/genes';
 import { rbcPath } from './rbc';
-import { jumpToSection, type SectionKey } from './scroll';
+import { ShellContext } from '@/components/sectionNav';
+import { SECTION_IDS, type SectionKey } from './scroll';
 import s from './bilkoviny.module.css';
 
 type StageId = 'dna' | 'transkripce' | 'mrna' | 'export' | 'translace' | 'bilkovina' | 'funkce' | 'vlastnost';
@@ -255,7 +256,13 @@ export function DogmaOverview() {
   ): { animate: TargetAndTransition; transition: Transition } =>
     animated(id) ? { animate: anim, transition: { repeat: Infinity, ...t } } : { animate: rest, transition: { duration: reduce ? 0 : 0.4 } };
 
-  const go = (key: SectionKey) => jumpToSection(key, reduce);
+  const store = useContext(ShellContext)?.sections;
+  const go = (key: SectionKey) => {
+    const section = store?.getSnapshot().sections.find(s => s.id === SECTION_IDS[key]);
+    if (!section) return;
+    document.querySelector('.bl-viewer[open]')?.dispatchEvent(new Event('cancel', { cancelable: true }));
+    store?.jumpTo(section.key);
+  };
 
   const jump = (key: SectionKey, label: string) => (
     <Button size="sm" variant="ghost" icon="arrowRight" className={s.jumpBtn} onClick={() => go(key)}>

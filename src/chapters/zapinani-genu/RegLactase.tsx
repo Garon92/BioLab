@@ -23,7 +23,7 @@ import {
   type MilkDose,
 } from './regModel';
 import { ActivatorGlyph, MethylMark, hexPath, wiggle } from './RegShapes';
-import { Sources } from './Fold';
+import { Sources } from './Sources';
 import s from './reg.module.css';
 
 const GENOTYPE_LABEL: Readonly<Record<LctGenotype, string>> = { CC: 'C/C', CT: 'C/T', TT: 'T/T' };

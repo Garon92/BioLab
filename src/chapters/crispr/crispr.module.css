@@ -151,13 +151,6 @@
   border-left-color: var(--good);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  font-family: var(--font-display);
-}
-
 .steps {
   display: grid;
   gap: 6px;

@@ -5,6 +5,8 @@ import { chromium } from 'playwright-core';
 
 const base = (process.env.BIOLAB_URL ?? 'http://localhost:5188').replace(/\/$/, '');
 const button = (root, name) => root.getByRole('button', { name, exact: true });
+const heading = (page, name) => page.getByRole('heading', { name, exact: true });
+const trigger = (page) => page.getByRole('button', { name: /Obsah kapitoly/ });
 
 async function focused(page, target) {
   await target.and(page.locator(':focus')).waitFor();
@@ -12,26 +14,43 @@ async function focused(page, target) {
   assert.ok(box && box.y >= 0 && box.y < page.viewportSize().height, 'Začátek cíle je mimo obrazovku');
 }
 
-async function examples(page, shortcuts) {
-  const menu = button(shortcuts, 'Ukázky');
-  const list = shortcuts.getByRole('list');
-  await menu.click();
-  await list.waitFor();
-  assert.equal(await list.getByRole('button').count(), await page.getByRole('figure').count());
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Escape');
-  await list.waitFor({ state: 'hidden' });
-  await focused(page, menu);
+async function outline(page) {
+  const panel = page.getByRole('navigation', { name: 'Obsah kapitoly' });
+  if (!(await panel.isVisible())) await trigger(page).click();
+  await panel.waitFor();
+  return panel;
+}
 
-  await menu.click();
-  await list.getByRole('button', { name: /Postav druhé vlákno/ }).click();
+async function examples(page, mobile) {
+  const panel = page.getByRole('figure', { name: /Dvoušroubovice/ });
+  await panel.waitFor();
+  const menu = await outline(page);
+  const list = menu.getByRole('list', { name: 'Ukázky v kapitole' });
+  const tab = button(menu, 'Ukázky');
+  await tab.click();
+  await list.waitFor();
+  // Seznam zahrnuje i ukázky ze skrytých oddílů.
+  assert.equal(await list.getByRole('button').count(), await page.locator('article .bl-figure').count());
+  await button(menu, 'Obsah').click();
+  await menu.getByRole('list', { name: 'Oddíly kapitoly' }).waitFor();
+  await tab.click();
+  if (mobile) {
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    await menu.waitFor({ state: 'hidden' });
+    await focused(page, trigger(page));
+    await outline(page);
+    await tab.click();
+  }
+
+  await button(list, 'Postav druhé vlákno').click();
   await focused(page, page.getByRole('figure', { name: 'Postav druhé vlákno' }));
-  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  assert.equal(await list.isVisible(), false);
 
   // Název prvního panelu se liší podle dostupnosti WebGL.
-  await menu.click();
-  await list.getByRole('button', { name: /Dvoušroubovice/ }).click();
-  const panel = page.getByRole('figure', { name: /Dvoušroubovice/ });
+  await outline(page);
+  await tab.click();
+  await button(list, /Dvoušroubovice/).click();
   await focused(page, panel);
   const slider = panel.getByRole('slider', { name: 'Rozplést' });
   const expand = button(panel, 'Zvětšit ukázku');
@@ -49,11 +68,70 @@ async function examples(page, shortcuts) {
   assert.equal(await slider.inputValue(), '65');
 }
 
-async function selfCheck(page, shortcuts) {
-  await button(shortcuts, 'Shrnutí').click();
-  await focused(page, page.getByRole('heading', { name: 'Shrnutí', exact: true }));
-  await button(shortcuts, 'Kvíz').click();
-  await focused(page, page.getByRole('heading', { name: 'Ověř si', exact: true }));
+async function reader(page) {
+  const steps = page.getByRole('navigation', { name: 'Postup kapitolou' });
+  const first = heading(page, 'Žebřík stočený do šroubovice');
+  const second = heading(page, 'Z čeho je vlákno');
+  const slider = page.getByRole('slider', { name: 'Rozplést' });
+  const visible = page.locator('section[data-section]:visible');
+  assert.equal(await visible.count(), 1);
+  const note = visible.locator('details.bl-callout').first();
+  await note.locator('summary').press('Enter');
+  await note.locator('.bl-callout__text').waitFor();
+  await button(steps, 'Z čeho je vlákno').click();
+  await focused(page, second);
+  assert.equal(await slider.isVisible(), false);
+  await button(steps, 'Předchozí část').click();
+  await focused(page, first);
+  assert.equal(await slider.inputValue(), '65');
+  assert.ok(await note.locator('.bl-callout__text').isVisible());
+
+  const menu = await outline(page);
+  const whole = menu.getByRole('switch', { name: 'Celá kapitola' });
+  const total = await menu.getByRole('listitem').filter({ hasNotText: 'Začátek kapitoly' }).count();
+  assert.equal(await page.locator('section[data-section]').count(), total);
+  await whole.click();
+  await steps.waitFor({ state: 'hidden' });
+  assert.equal(await visible.count(), total);
+  await outline(page);
+  assert.ok(await whole.isChecked());
+  await whole.click();
+  await steps.waitFor();
+  assert.equal(await visible.count(), 1);
+  assert.equal(await slider.inputValue(), '65');
+
+  // Návrat z odkazu obnoví oddíl i při výchozím zobrazení po částech.
+  await button(await outline(page), 'Shrnutí').click();
+  const summary = heading(page, 'Shrnutí');
+  await focused(page, summary);
+
+  // Po rozbalení všech diagramů zůstane i na telefonu stejný oddíl pod horní lištou.
+  await outline(page);
+  await whole.click();
+  await steps.waitFor({ state: 'hidden' });
+  await focused(page, summary);
+  await page.waitForFunction(() => {
+    const top = document.querySelector('.bl-section[data-kind=summary]').getBoundingClientRect().top;
+    const bar = document.querySelector('.bl-outline__trigger') ?? document.querySelector('.bl-topbar');
+    return Math.abs(top - bar.getBoundingClientRect().bottom - 18) < 3;
+  });
+  await outline(page);
+  await whole.click();
+  await steps.waitFor();
+  await focused(page, summary);
+
+  const related = page.getByRole('navigation', { name: 'Související kapitoly' });
+  await related.getByRole('link', { name: 'Chromozomy, geny a alely' }).click();
+  await page.locator('article #chromozomy-title').waitFor();
+  await page.goBack();
+  await summary.waitFor();
+  assert.equal(await visible.count(), 1);
+  assert.equal(await button(await outline(page), 'Shrnutí').getAttribute('aria-current'), 'true');
+}
+
+async function selfCheck(page) {
+  await button(await outline(page), 'Kvíz').click();
+  await focused(page, heading(page, 'Ověř si'));
 
   const quiz = page.getByRole('region', { name: 'Kvíz' });
   const next = button(quiz, 'Další otázka');
@@ -111,21 +189,20 @@ try {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${base}/#dvousroubovice`);
-    const shortcuts = page.getByRole('navigation', { name: 'Rychlé odkazy v kapitole' });
-    await examples(page, shortcuts);
-    await selfCheck(page, shortcuts);
+    await examples(page, mobile);
+    await reader(page);
+    await selfCheck(page);
     if (mobile) {
-      const contents = page.getByRole('button', { name: /Obsah kapitoly/ });
-      await contents.click();
-      await button(page, 'Začátek kapitoly').click();
+      await button(await outline(page), 'Začátek kapitoly').click();
       await focused(page, page.locator('#dvousroubovice-title'));
-      await contents.click();
-      await button(page.getByRole('list', { name: 'Obsah kapitoly' }), /Z čeho je vlákno/).click();
-      await focused(page, page.getByRole('heading', { name: 'Z čeho je vlákno' }));
+      await heading(page, 'Žebřík stočený do šroubovice').waitFor();
+      await page.waitForFunction(() => window.scrollY === 0);
+      await button(await outline(page), /Z čeho je vlákno/).click();
+      await focused(page, heading(page, 'Z čeho je vlákno'));
     }
     await glossary(page);
     assert.deepEqual(errors, []);
-    console.log(`ok  ${viewport.width} px – ukázky, zvětšení, shrnutí, kvíz, oprava chyb a slovníček`);
+    console.log(`ok  ${viewport.width} px – ukázky, zvětšení, čtení po částech, celá kapitola, návrat, kvíz a slovníček`);
     await page.close();
   }
 } finally {

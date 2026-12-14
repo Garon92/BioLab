@@ -20,7 +20,7 @@ export default function Chapter() {
       <Section title="Od rodičů k dítěti" hideTitle>
         <CycleMap />
 
-        <div className={s.heroNotes}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Napůl a zase celé">
             <p>
               V každé generaci se počet chromozomů nejdřív rozpůlí: v&nbsp;meióze ze 46 zbude 23. Při oplození se spojí dvě

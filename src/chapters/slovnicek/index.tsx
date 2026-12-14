@@ -2,7 +2,6 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { clearGlossaryQuery, GLOSSARY_QUERY_EVENT, peekGlossaryQuery } from '@/lib/glossaryHandoff';
 import { Button, ChapterShell, Icon } from '@/components';
 import { GLOSSARY, type GlossaryEntry } from '@/content/glossary';
-import { chapterCover } from '@/content/covers';
 import { PARTS, getChapter, type PartId } from '@/content/chapters';
 import { countLabel, formatInt } from '@/lib/format';
 import { useReducedMotionPref } from '@/lib/hooks';
@@ -130,20 +129,30 @@ export default function Chapter() {
     return cs.position === 'sticky' ? (parseFloat(cs.top) || 0) + el.offsetHeight : 0;
   };
 
+  // Při otevření mobilní klávesnice ponech pod polem místo na výsledky.
+  const alignSearch = () => {
+    const bar = toolbarRef.current;
+    if (!bar || document.activeElement !== inputRef.current || !window.matchMedia('(pointer: coarse)').matches) return;
+    const offset = bar.getBoundingClientRect().bottom - stuckBottom(bar);
+    if (offset > 1) window.scrollBy(0, offset);
+  };
+
   // Při přepínání zobrazení zachovej právě čtené heslo pod lištou.
   const anchor = useRef<HTMLElement | null>(null);
   const toggleMode = () => {
     const limit = Math.max(stuckBottom(lettersRef.current), stuckBottom(toolbarRef.current));
     const list = listRef.current;
     if (list && list.getBoundingClientRect().top < limit) {
-      anchor.current = Array.from(list.querySelectorAll<HTMLElement>('[data-entry]')).find((el) => el.getBoundingClientRect().bottom > limit) ?? null;
+      const item = Array.from(list.querySelectorAll<HTMLElement>('[data-entry]')).find((el) => el.getBoundingClientRect().bottom > limit + 12);
+      const group = item?.closest('section');
+      anchor.current = group && group.getBoundingClientRect().top >= limit - 8 ? group : item ?? null;
     }
     setRevealed(compact ? null : []);
   };
   useLayoutEffect(() => {
     if (!anchor.current) return;
     const limit = Math.max(stuckBottom(lettersRef.current), stuckBottom(toolbarRef.current));
-    window.scrollBy(0, anchor.current.getBoundingClientRect().top - limit - 8);
+    window.scrollBy(0, anchor.current.getBoundingClientRect().top - limit);
     anchor.current = null;
   }, [compact]);
 
@@ -158,7 +167,7 @@ export default function Chapter() {
   const jump = (letter: string) => {
     const group = groupRefs.current.get(letter);
     if (!group) return;
-    const y = group.getBoundingClientRect().top + window.scrollY - Math.max(stuckBottom(lettersRef.current), stuckBottom(toolbarRef.current)) - 8;
+    const y = group.getBoundingClientRect().top + window.scrollY - Math.max(stuckBottom(lettersRef.current), stuckBottom(toolbarRef.current));
     window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' });
     group.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
   };
@@ -183,7 +192,9 @@ export default function Chapter() {
         if (el.getBoundingClientRect().top > limit) break;
         cur = g.letter;
       }
-      setCurrent(cur);
+      // Poslední krátkou skupinu už nejde posunout až k horní liště.
+      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      setCurrent(atEnd ? groups[groups.length - 1]?.letter ?? null : cur);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -246,9 +257,10 @@ export default function Chapter() {
     lastKey.current = resultsKey;
     const status = statusRef.current;
     if (!status) return;
-    const limit = stuckBottom(toolbarRef.current);
+    const limit = Math.max(stuckBottom(lettersRef.current), stuckBottom(toolbarRef.current));
     const top = status.getBoundingClientRect().top;
     if (top < limit) window.scrollTo({ top: window.scrollY + top - limit - 4, behavior: 'auto' });
+    else alignSearch();
   }, [resultsKey]);
 
   const modeTitle = compact ? 'Ukázat definice' : 'Skrýt definice';
@@ -260,7 +272,7 @@ export default function Chapter() {
   return (
     <ChapterShell id="slovnicek">
       <div className={s.page}>
-        <div className={s.toolbar} ref={toolbarRef}>
+        <div className={s.toolbar} ref={toolbarRef} role="search" aria-label="Slovníček">
           <div className={s.searchRow}>
             <label htmlFor="gl-search" className="visually-hidden">
               Hledat v pojmech
@@ -280,6 +292,7 @@ export default function Chapter() {
               spellCheck={false}
               enterKeyHint="search"
               value={query}
+              onFocus={alignSearch}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
                 // výsledky už jsou vidět: na dotykovém displeji Enter jen schová klávesnici
@@ -322,34 +335,6 @@ export default function Chapter() {
           </button>
         </div>
 
-        <div ref={statusRef} className={s.summary}>
-          <p id="gl-count" className={s.count} aria-live="polite" aria-atomic="true">
-            <strong>{visible.length ? termCount(visible.length) : 'Nic nenalezeno'}</strong>
-            {searching && visible.length > 0 && (
-              <>
-                {' '}pro „{fix?.shown ?? query.trim()}“
-                {fix && <> (pro „{query.trim()}“ chybí přesná shoda)</>}
-              </>
-            )}
-          </p>
-          {partTitle && (
-            <button type="button" className={s.removeTopic} onClick={() => setPart('all')} aria-label={`Zrušit filtr ${partTitle}`}>
-              {partTitle}
-              <Icon name="close" size={15} />
-            </button>
-          )}
-          {compact && visible.length > 0 ? (
-            <p className={s.tip}>Zkus si vybavit význam a pak pojem rozklikni.</p>
-          ) : !searching && !partTitle && (
-            <div className={s.examples}>
-              <span>Zkus třeba</span>
-              {ASK_EXAMPLES.map((q) => (
-                <button key={q} type="button" className={s.askLink} onClick={() => setQuery(q)}>{q}</button>
-              ))}
-            </div>
-          )}
-        </div>
-
         {!searching && (
           <nav ref={lettersRef} className={s.lettersBar} aria-label="Skok na písmeno">
             <button type="button" className={s.pan} disabled={!pan.left} onClick={() => scrollLetters(-1)} aria-label="Předchozí písmena">
@@ -388,6 +373,31 @@ export default function Chapter() {
           </nav>
         )}
 
+        <div ref={statusRef} className={s.summary}>
+          <p id="gl-count" className={s.count} aria-live="polite" aria-atomic="true">
+            {visible.length ? termCount(visible.length) : 'Nic nenalezeno'}
+            {fix && visible.length > 0 && <> pro „{fix.shown}“ (nejbližší shoda)</>}
+            {searching && !fix && <span className={s.printQuery}> pro „{query.trim()}“</span>}
+          </p>
+          {partTitle && (
+            <button type="button" className={s.removeTopic} onClick={() => setPart('all')} aria-label={`Zrušit filtr ${partTitle}`}>
+              <span>{partTitle}</span>
+              <span>Zrušit filtr</span>
+              <Icon name="close" size={15} />
+            </button>
+          )}
+          {compact && visible.length > 0 ? (
+            <p className={s.tip}>Kliknutím na pojem odkryješ definici.</p>
+          ) : !searching && !partTitle && (
+            <div className={s.examples}>
+              <span>Zkus třeba</span>
+              {ASK_EXAMPLES.map((q) => (
+                <button key={q} type="button" className={s.askLink} onClick={() => setQuery(q)}>{q}</button>
+              ))}
+            </div>
+          )}
+        </div>
+
         {visible.length === 0 ? (
           <EmptyState
             query={query.trim()}
@@ -404,9 +414,9 @@ export default function Chapter() {
           <div className={s.list} ref={listRef}>
             {inName.length > 0 && <dl className={s.entries}>{inName.map(renderEntry)}</dl>}
             {inText.length > 0 && (
-              <section className={s.group} aria-labelledby="gl-mentions">
+              <section className={s.mentions} aria-labelledby="gl-mentions">
                 <h2 id="gl-mentions" className={s.mentionsHead}>
-                  Zmínky v popisu <span>{termCount(inText.length)}</span>
+                  Zmínky v popisu
                 </h2>
                 <dl className={s.entries}>{inText.map(renderEntry)}</dl>
               </section>
@@ -424,7 +434,7 @@ export default function Chapter() {
                 }}
               >
                 <h2 id={`gl-letter-${g.letter}`} className={s.groupLetter} tabIndex={-1}>
-                  {g.letter} <span>{termCount(g.items.length)}</span>
+                  {g.letter}
                 </h2>
                 <dl className={s.entries}>{g.items.map(renderEntry)}</dl>
               </section>
@@ -446,50 +456,49 @@ interface EntryProps {
 
 const Entry = memo(function Entry({ e, tokens, compact, open, onToggle }: EntryProps) {
   const chapter = e.chapter ? getChapter(e.chapter) : null;
-  const cover = chapter && chapterCover(chapter.id);
   const aliases = shownAliases(e, tokens);
   const term = <Hl text={e.term} tokens={tokens} />;
   return (
     <div className={s.entry} data-entry={e.id} data-folded={!open}>
       <dt className={s.term}>
         {compact ? (
-          <button type="button" onClick={() => onToggle(e.id)} aria-expanded={open} aria-controls={`gl-def-${e.id}`}>
+          <button
+            type="button"
+            onClick={() => onToggle(e.id)}
+            aria-expanded={open}
+            aria-controls={chapter ? `gl-def-${e.id} gl-ref-${e.id}` : `gl-def-${e.id}`}
+          >
             <span>{term}</span>
             <Icon name="chevronDown" size={19} />
           </button>
         ) : term}
       </dt>
       <dd className={s.def} id={`gl-def-${e.id}`}>
-        <div className={s.copy}>
-          <p><Hl text={e.short} tokens={tokens} /></p>
-          {e.more && <p><Hl text={e.more} tokens={tokens} /></p>}
-          {aliases.length > 0 && (
-            <p className={s.aliases}>
-              <span className={s.related}>Souvisí</span>{' '}
-              {aliases.map((a, i) => (
-                <span key={a}>
-                  {i > 0 && ', '}
-                  <Hl text={a} tokens={tokens} />
-                </span>
-              ))}
-            </p>
-          )}
-        </div>
-        {chapter && (
-          <a className={s.where} href={`#${chapter.id}`}>
-            {cover ? (
-              <img src={cover} width={76} height={56} loading="lazy" alt="" />
-            ) : (
-              <span className={s.map}><Icon name="cycle" size={26} /></span>
-            )}
-            <span className={s.chapterTitle}>
-              <small>{chapter.number !== null ? `Kapitola ${String(chapter.number).padStart(2, '0')}` : 'Mapa'}</small>
-              {chapter.title}
-            </span>
-            <Icon name="arrowRight" size={17} />
-          </a>
+        <p><Hl text={e.short} tokens={tokens} /></p>
+        {e.more && <p><Hl text={e.more} tokens={tokens} /></p>}
+        {aliases.length > 0 && (
+          <p className={s.aliases}>
+            <span className={s.related}>Souvisí</span>{' '}
+            {aliases.map((a, i) => (
+              <span key={a}>
+                {i > 0 && ', '}
+                <Hl text={a} tokens={tokens} />
+              </span>
+            ))}
+          </p>
         )}
       </dd>
+      {chapter && (
+        <dd className={s.reference} id={`gl-ref-${e.id}`}>
+          <a className={s.where} href={`#${chapter.id}`}>
+            <span className="visually-hidden">
+              {chapter.number !== null ? `Kapitola ${chapter.number} – ` : 'Mapa – '}
+            </span>
+            <span>{chapter.title}</span>
+            <Icon name="arrowRight" size={15} />
+          </a>
+        </dd>
+      )}
     </div>
   );
 });
@@ -533,7 +542,7 @@ function EmptyState({
         </div>
       ) : (
         <>
-          <p className={s.emptyText}>Zkus kratší nebo jiné slovo. Diakritiku psát nemusíš.</p>
+          <p>Zkus kratší nebo jiné slovo. Diakritiku psát nemusíš.</p>
           <div className={s.emptyRow}>
             {SUGGESTIONS.map((w) => (
               <Button key={w} size="sm" onClick={() => onSuggest(w)}>

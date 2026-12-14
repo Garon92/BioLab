@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { BookmarkButton, useBookmarks } from '@/components/Bookmarks';
 import { consumeTitleFocus, ReadChaptersContext } from '@/components/sectionNav';
-import { getChapter, NUMBERED, PARTS } from '@/content/chapters';
+import { getChapter, getPart, NUMBERED, PARTS } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
 import { usePersistentState } from '@/lib/hooks';
 import { useProgress } from '../prehled/Continue';
@@ -16,7 +16,6 @@ function Hero() {
     <header className={s.hero}>
       <img className={s.helix} src={dna} alt="" width="2172" height="724" />
       <div className={s.copy}>
-        <p className={s.eyebrow}>Interaktivní průvodce</p>
         <h1 tabIndex={-1} data-chapter-title>Jak se dědí <span>DNA</span></h1>
         <p className={s.lead}>{getChapter('uvod').lead}</p>
         <div className={s.actions}>
@@ -24,10 +23,10 @@ function Hero() {
             {!next ? 'Zopakovat pojmy' : done ? `Pokračovat kapitolou ${next.number}` : 'Začít 1. kapitolu'}
             <Icon name="arrowRight" size={20} strokeWidth={2.2} />
           </a>
-          <a className={s.secondary} href="#prehled">
-            <Icon name="playCircle" size={19} />
-            Koloběh dědičnosti
-          </a>
+          <div className={s.progress}>
+            <span>Přečteno {done} z {NUMBERED.length} kapitol</span>
+            <progress aria-label="Přečtené kapitoly" max={NUMBERED.length} value={done} />
+          </div>
         </div>
       </div>
     </header>
@@ -53,7 +52,7 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
       <div className={s.toolbar}>
         <div className={s.heading}>
           {savedOnly ? <h1 tabIndex={-1} data-chapter-title>Uložené kapitoly</h1> : <h2>Kapitoly</h2>}
-          <span aria-live="polite" className={s.count}>{chapters.length}</span>
+          {(savedOnly || part !== 'all') && <span aria-live="polite" className={s.count}>{chapters.length}</span>}
         </div>
         {!savedOnly && (
           <label className={s.filter}>
@@ -99,9 +98,9 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
                 <div className={s.description}>
                   <span className={s.number}>
                     {read.has(c.id) && <><Icon name="check" size={15} strokeWidth={2.6} /><span className="visually-hidden">Přečteno</span></>}
-                    Kapitola {String(c.number).padStart(2, '0')}
+                    {String(c.number).padStart(2, '0')} <span>·</span> {getPart(c.part).title}
                   </span>
-                  <h3>{c.title}<Icon name="arrowRight" size={19} /></h3>
+                  <h3>{c.title}</h3>
                   <p>{c.summary}</p>
                 </div>
               </a>

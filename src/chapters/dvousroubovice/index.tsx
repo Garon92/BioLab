@@ -1,17 +1,20 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { HelixFigure } from './helix/HelixFigure';
 import { NucleotideSteps } from './NucleotideSteps';
 import { PairingTester } from './PairingTester';
 import { StrandBuilder } from './StrandBuilder';
 import { TwiceStored } from './TwiceStored';
-import s from './dvousroubovice.module.css';
 
 export default function Chapter() {
   return (
     <ChapterShell id="dvousroubovice">
-      <Section title="Žebřík stočený do šroubovice" kicker="3D model">
-        <HelixFigure />
+      <Section
+        title="Žebřík stočený do šroubovice"
+        kicker="3D model"
+        feature={<HelixFigure />}
+      >
         <Prose>
           <p>
             <Term id="dna">DNA</Term> tvoří dvě dlouhá vlákna. Každé má pevnou <Term id="cukr-fosfatova-kostra">kostru z cukru a fosfátu</Term> a z ní trčí{' '}
@@ -23,14 +26,14 @@ export default function Chapter() {
             přitom roztáčí.
           </p>
         </Prose>
-        <div className={s.calloutPair}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Tvar je všude stejný, liší se pořadí">
             <p>
               Šroubovice vypadá v hrubých rysech stejně v genu pro hemoglobin i v jakémkoli jiném. Informaci nese pořadí bází – tak jako
               text nese pořadí písmen, ne tvar papíru.
             </p>
           </Callout>
-          <Callout kind="zjednoduseni">
+          <Callout kind="zjednoduseni" title="Co v modelu nahrazuje atomy">
             <p>
               Atomy nekreslíme: báze jsou destičky (puriny delší, pyrimidiny kratší), cukry pětiboké hranolky a fosfáty
               kuličky. Vlákna nestojí přesně naproti sobě, proto má šroubovice <Term id="zlabky">velký a malý žlábek</Term>. V buňce je DNA navíc
@@ -141,9 +144,7 @@ export default function Chapter() {
             Jedno vlákno určuje druhé – informace je uložená <strong>dvakrát</strong>, a proto ji jde kopírovat i opravovat.
           </li>
         </ul>
-        <p className={s.nextLinks}>
-          Pokračuj: <ChapterLink to="chromozomy" /> · <ChapterLink to="replikace" /> · <ChapterLink to="bilkoviny" />
-        </p>
+        <RelatedChapters chapters={['chromozomy', 'replikace', 'bilkoviny']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

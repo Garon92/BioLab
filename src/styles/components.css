@@ -44,15 +44,36 @@
   overflow-wrap: anywhere;
 }
 
-.bl-figure__title > svg {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent-soft) 76%, transparent);
-  padding: 7px;
-  border-radius: var(--radius);
-  width: 34px;
-  height: 34px;
-  flex: none;
+.bl-figure__bar[data-feature] {
+  align-items: flex-start;
+  padding-block: var(--inset) 0;
+  gap: 14px;
+  border-bottom: none;
 }
+
+.bl-figure__bar[data-feature] .bl-section__head {
+  flex: 1 1 360px;
+  min-width: 0;
+  gap: 7px;
+}
+
+.bl-figure__bar[data-feature] .bl-lead {
+  font-size: .965rem;
+  line-height: 1.55;
+}
+
+.bl-figure__bar[data-feature] .bl-figure__expand {
+  top: var(--inset);
+  transform: none;
+}
+
+.bl-figure__bar[data-feature] + .bl-figure__controls--top {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.bl-figure__bar[data-feature] .bl-figure__actions .bl-btn--sm { min-height: 36px; }
+.bl-figure__bar[data-feature] .bl-figure__actions .bl-btn--icon { width: 36px; }
 
 .bl-figure__actions {
   display: flex;
@@ -106,6 +127,7 @@ html:has(.bl-viewer[open]) { overflow: hidden; }
 }
 
 .bl-viewer .bl-figure { border: 0; }
+.bl-viewer .bl-figure__bar > .bl-section__head { display: none; }
 .bl-viewer .bl-figure__bar { position: sticky; top: 0; z-index: 10; }
 .bl-viewer .bl-figure__expand {
   background: var(--ink);
@@ -164,13 +186,28 @@ html:has(.bl-viewer[open]) { overflow: hidden; }
 @container (max-width: 590px) {
   .bl-figure__bar { padding-right: var(--inset); min-height: 60px; }
   .bl-figure__title { padding-right: 42px; min-height: 36px; font-size: .94rem; }
-  .bl-figure__title > svg { display: none; }
+  .bl-figure__bar[data-feature] .bl-section__head { flex-basis: 100%; }
+  .bl-figure__bar[data-feature] .bl-section__head :is(h2, .bl-section__kicker) { padding-right: 41px; }
+  .bl-figure__bar[data-feature] .bl-lead { font-size: .915rem; }
+  .bl-figure__bar[data-feature] .bl-figure__expand { top: 12px; }
+  .bl-figure__bar[data-feature] .bl-figure__actions .bl-btn--primary:only-child { flex: 1; }
   .bl-figure__actions { width: 100%; }
   .bl-figure__expand { top: 12px; transform: none; }
   .bl-figure__controls { gap: 12px 16px; }
 }
 
 /* ───────── Callout ───────── */
+
+.bl-notes {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+@container (min-width: 770px) {
+  .bl-notes:has(> aside + aside) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bl-notes > details { grid-column: 1 / -1; }
+}
 
 .bl-callout {
   --tone: var(--accent-strong);
@@ -237,7 +274,44 @@ html:has(.bl-viewer[open]) { overflow: hidden; }
   .bl-callout { display: block; position: relative; }
   .bl-callout > .bl-callout__icon { position: absolute; width: 26px; height: 26px; padding: 3px; border-radius: 7px; }
   .bl-callout__body { gap: 10px; }
-  .bl-callout__label { padding: 4px 0 4px 34px; }
+  aside.bl-callout .bl-callout__label { padding: 4px 0 4px 34px; }
+}
+
+/* Vedlejší vysvětlení mají krátký nadpis a stejné ovládání ve všech kapitolách. */
+details.bl-callout {
+  display: block;
+  padding: 0;
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+details.bl-callout > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+details.bl-callout > summary::-webkit-details-marker { display: none; }
+details.bl-callout > summary:hover { background: var(--surface-2); }
+details.bl-callout .bl-callout__body { gap: 2px; }
+details.bl-callout .bl-callout__title { font-size: .965rem; font-weight: 610; }
+details.bl-callout > summary > svg:last-child { color: var(--ink-2); }
+details.bl-callout[open] > summary > svg:last-child { transform: rotate(180deg); }
+details.bl-callout > .bl-callout__text { padding: 0 16px 16px 62px; }
+
+@container (max-width: 590px) {
+  details.bl-callout > summary { padding-inline: 12px; gap: 10px; }
+  details.bl-callout .bl-callout__icon { width: 28px; height: 28px; padding: 4px; }
+  details.bl-callout > .bl-callout__text { padding: 0 14px 14px; }
+}
+
+@media print {
+  details.bl-callout::details-content { content-visibility: visible; }
+  details.bl-callout > summary > svg:last-child { display: none; }
 }
 
 /* ───────── Tlačítka ───────── */

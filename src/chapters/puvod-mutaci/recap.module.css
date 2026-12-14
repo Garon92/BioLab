@@ -370,16 +370,3 @@
   line-height: 1.5;
   color: var(--ink-2);
 }
-
-/* odkazy */
-
-.nextLinks {
-  display: grid;
-  gap: var(--sp-2);
-  max-width: var(--prose-w);
-  font-family: var(--font-display);
-}
-
-.nextLinks a {
-  width: fit-content;
-}

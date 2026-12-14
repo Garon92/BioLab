@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Figure, ORIGIN_COLOR, Segmented } from '@/components';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
+import { useSectionVisible } from '@/lib/sectionVisibility';
 import { MITOCHONDRIAL_DNA, chromosome } from '@/lib/genetics/chromosomes';
 import { formatInt, formatNumber, formatPercent } from '@/lib/format';
 import { nuclearDnaFromParents, type Grandparent } from './sim';
@@ -143,6 +144,7 @@ const GP_SEX: Record<Grandparent, Sex> = { mgm: 'F', mgf: 'M', pgm: 'F', pgf: 'M
 const GP_NAME: Record<Grandparent, string> = { mgm: 'babička', mgf: 'děda', pgm: 'babička', pgf: 'děda' };
 
 export function InheritancePaths() {
+  const visible = useSectionVisible();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const reduced = useReducedMotionPref();
   const [track, setTrack] = useState<Track>('X');
@@ -266,6 +268,7 @@ export function InheritancePaths() {
                     e.colors.map((c, i) => {
                       const dx = (i - (n - 1) / 2) * 4;
                       const on = e.state === 'on';
+                      const flowing = visible && on && !reduced;
                       return (
                         <g key={`${id}-${c}`}>
                           <path d={path(dx)} fill="none" strokeWidth={on ? 3.4 : 2} style={{ stroke: ORIGIN_COLOR[c], opacity: on ? 0.28 : 0.2 }} />
@@ -276,8 +279,8 @@ export function InheritancePaths() {
                             strokeDasharray={on ? '7 6' : '3 5'}
                             strokeLinecap="round"
                             initial={false}
-                            animate={on && !reduced ? { strokeDashoffset: [13, 0] } : { strokeDashoffset: 0 }}
-                            transition={on && !reduced ? { duration: 0.9, repeat: Infinity, ease: 'linear' } : { duration: 0 }}
+                            animate={flowing ? { strokeDashoffset: [13, 0] } : { strokeDashoffset: 0 }}
+                            transition={flowing ? { duration: 0.9, repeat: Infinity, ease: 'linear' } : { duration: 0 }}
                             style={{ stroke: ORIGIN_COLOR[c], opacity: on ? 1 : 0.5 }}
                           />
                         </g>

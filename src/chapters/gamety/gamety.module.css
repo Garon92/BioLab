@@ -26,17 +26,6 @@
   color: var(--ink-3);
 }
 
-.calloutRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: var(--sp-4);
-  align-items: start;
-}
-
-.calloutRow > * {
-  max-width: none;
-}
-
 /* ───────── měřítko ───────── */
 
 .scaleLayout {
@@ -1404,19 +1393,6 @@
 
 .genesisSvg[data-step="4"] .gnEggDots circle {
   fill: var(--origin-mom);
-}
-
-/* ───────── shrnutí ───────── */
-
-.nextLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-  max-width: 72ch;
-}
-
-.nextLinks :global(.bl-chapter-link) {
-  white-space: normal;
 }
 
 .sortMid {

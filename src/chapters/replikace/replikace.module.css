@@ -628,25 +628,3 @@
   font-size: var(--fs-sm);
   color: var(--ink-2);
 }
-
-/* ───────── shrnutí ───────── */
-
-.nextLinks {
-  font-family: var(--font-display);
-  color: var(--ink-2);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-3);
-  align-items: baseline;
-}
-
-.calloutPair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: var(--sp-4);
-  align-items: start;
-}
-
-.calloutPair > * {
-  max-width: none;
-}

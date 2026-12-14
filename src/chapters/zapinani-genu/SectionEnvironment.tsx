@@ -3,10 +3,7 @@ import { formatNumber } from '@/lib/format';
 import { EnvHeight } from './EnvHeight';
 import { EnvPku } from './EnvPku';
 import { EnvPots } from './EnvPots';
-import { Fold } from './Fold';
 import { CZ_HEIGHT, HEIGHT_HERITABILITY, PHE, SCREEN_HOURS } from './envModel';
-import s from './env.module.css';
-import z from './zapinani.module.css';
 
 /** Kolik nemocí hledá novorozenecký screening v ČR (Metodický návod MZ ČR, účinný od 1. 1. 2024). */
 const SCREENED_CONDITIONS = 20;
@@ -71,7 +68,7 @@ export function SectionEnvironment() {
           </p>
         </Prose>
 
-        <div className={z.calloutStack}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Dědičné neznamená neměnné">
             <p>
               Fenylketonurie je dědičná, jak jen něco může být – a přesto o tom, jak dítě dopadne, rozhoduje jídlo. Prostředí je součástí výsledku
@@ -83,7 +80,7 @@ export function SectionEnvironment() {
               nemohou – změnil se hlavně způsob života: víc učení a čtení zblízka, míň času venku.
             </p>
           </Callout>
-          <Fold kind="priklad" title="Jestli se alela projeví, záleží i na prostředí">
+          <Callout collapsible kind="priklad" title="Jestli se alela projeví, záleží i na prostředí">
             <p>
               Podílu nositelů <Term id="alela">alely</Term>, u kterých se vlastnost opravdu projeví, se říká <Term id="penetrance">penetrance</Term>.
               U klasické PKU vidíš extrém: bez diety se těžké poškození mozku objeví téměř u každého dítěte, s dietou od prvních dnů prakticky
@@ -98,7 +95,7 @@ export function SectionEnvironment() {
               Rodokmeny v kapitole <ChapterLink to="rodokmen" /> pro jednoduchost počítají s úplnou penetrancí. Když je neúplná, může nemoc
               v rodokmenu zdánlivě přeskočit generaci – i u dominantní alely, kterou člověk bez potíží nese a předá dál.
             </p>
-          </Fold>
+          </Callout>
         </div>
 
       </Section>
@@ -120,7 +117,7 @@ export function SectionEnvironment() {
 
         <EnvPots />
 
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="Rozdíl mezi skupinami může být celý z prostředí">
             <p>
               Když je půda uvnitř květináčů stejnoměrná, je dědivost v obou vysoká, a přesto rozdíl mezi nimi nemá s geny nic společného.
@@ -168,14 +165,14 @@ export function SectionEnvironment() {
           </p>
         </Prose>
 
-        <Fold kind="zjednoduseni" title="Křivky PKU i semínka jsou jen model">
+        <Callout kind="zjednoduseni" title="Křivky PKU i semínka jsou jen model">
           <p>
             Křivky fenylalaninu i ukazatel vývoje mozku jsou kvalitativní model, ne předpověď pro konkrétní dítě: skutečné hladiny se liší podle
             mutace a dítě od dítěte a některým dětem s mírnější formou PKU pomáhá i lék (sapropterin). Ani včasná dieta není všemocná – i u lidí
             léčených od narození se občas najdou drobné potíže s pozorností nebo plánováním. V modelu semínek se vliv genů a půdy prostě
             sčítá a obě skupiny mají stejnou směs genů. Ve skutečnosti spolu geny a prostředí často souvisejí a ovlivňují se – a i to mění dědivost.
           </p>
-        </Fold>
+        </Callout>
       </Section>
     </>
   );

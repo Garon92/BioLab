@@ -1,19 +1,21 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { Factory } from './Factory';
 import { PhenotypeQuiz } from './PhenotypeQuiz';
 import { Population } from './Population';
 import { Polygenic } from './Polygenic';
 import { MendelStory } from './Mendel';
-import s from './dominance.module.css';
 
 export default function Chapter() {
   return (
     <ChapterShell id="dominance">
-      <Section title="Buněčná továrna" kicker="Dvě kopie, jedna buňka"
+      <Section
+        title="Buněčná továrna"
+        kicker="Dvě kopie, jedna buňka"
         intro="Vyber příklad, nastav obě kopie genu a sleduj, co buňka vyrábí."
+        feature={<Factory />}
       >
-        <Factory />
         <Prose>
           <p>
             Od každého genu máš dvě kopie – jednu od mámy, druhou od táty. Každá může být v jiné verzi, v jiné{' '}
@@ -25,7 +27,7 @@ export default function Chapter() {
             velká a malá písmena. Rozhoduje, co dělá její bílkovina – a kolik jí buňka potřebuje.
           </p>
         </Prose>
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="pointa" title="O dominanci rozhodují bílkoviny, ne písmenka">
             <p>
               Nefunkční alela bývá recesivní: jedna funkční kopie obvykle vyrobí bílkoviny dost (cystická fibróza, skupina 0).
@@ -42,7 +44,7 @@ export default function Chapter() {
             </p>
           </Callout>
         </div>
-        <Callout kind="zjednoduseni">
+        <Callout kind="zjednoduseni" title="Co znamenají symboly bílkovin">
           <p>
             Bílkoviny kreslíme jako jednoduché symboly a jejich počty jsou jen ilustrační. Zralé červené krvinky jádro nemají:
             hemoglobin i enzym pro krevní skupinu vyrábějí jejich předchůdci v kostní dřeni. Enzym genu ABO ve skutečnosti
@@ -88,7 +90,7 @@ export default function Chapter() {
           </p>
         </Callout>
         <Population />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="omyl" title="Dominantní neznamená lepší ani silnější">
             <p>
               Dominantní může být zdravá alela (funkční CFTR) i škodlivá (Huntingtonova choroba). Dominance neříká nic o tom, jestli
@@ -114,7 +116,7 @@ export default function Chapter() {
           <p>Posuň jezdec a sleduj, jak se s přibývajícími geny mění tvar rozdělení výšky v populaci.</p>
         </Prose>
         <Polygenic />
-        <div className={s.calloutRow}>
+        <div className="bl-notes">
           <Callout kind="omyl" title="„Hnědé oči dominují nad modrými“ je zjednodušení">
             <p>
               <Term id="barva-oci">Barvu očí</Term> nejvíc ovlivňuje oblast genů OCA2 a HERC2 na chromozomu 15, přispívá k ní ale řada dalších genů. Odstínů je
@@ -162,13 +164,7 @@ export default function Chapter() {
           <li>Při kodominanci se projeví obě alely vedle sebe, jako u krevní skupiny AB.</li>
           <li>Dominantní neznamená častá ani lepší. A většina vlastností závisí na mnoha genech a prostředí.</li>
         </ol>
-        <div className={s.links}>
-          <span className={s.linksLabel}>Navazuje:</span>
-          <ChapterLink to="krizeni" />
-          <ChapterLink to="rodokmen" />
-          <ChapterLink to="mutace" />
-          <ChapterLink to="krevni-skupiny" />
-        </div>
+        <RelatedChapters chapters={['krizeni', 'rodokmen', 'mutace', 'krevni-skupiny']} />
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />

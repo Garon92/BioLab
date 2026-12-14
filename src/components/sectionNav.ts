@@ -1,4 +1,5 @@
 import { createContext } from 'react';
+import { readStorage, writeStorage } from '@/lib/hooks';
 
 /**
  * Navigace uvnitř kapitoly („Na této stránce“): každý <Section> se sám zapíše do registru,
@@ -19,6 +20,7 @@ export interface SectionEntry {
 
 export interface SectionNavSnapshot {
   sections: readonly SectionEntry[];
+  paged: boolean;
   /** klíč oddílu, který právě čteš; null = ještě nad prvním oddílem */
   active: string | null;
 }
@@ -40,7 +42,9 @@ const byDocumentOrder = (a: SectionEntry, b: SectionEntry) =>
 
 /** Výška lepivé horní lišty včetně prostoru pro výřez displeje. */
 export function topbarHeight(): number {
-  return document.querySelector<HTMLElement>('.bl-topbar')?.offsetHeight ?? 0;
+  const header = document.querySelector<HTMLElement>('.bl-topbar')?.offsetHeight ?? 0;
+  const outline = document.querySelector<HTMLElement>('.bl-outline__trigger')?.offsetHeight ?? 0;
+  return header + outline;
 }
 
 export function prefersReducedMotion(): boolean {
@@ -53,23 +57,35 @@ export function prefersReducedMotion(): boolean {
  * ne celou kapitolu.
  */
 export class SectionNavStore {
-  private snapshot: SectionNavSnapshot = { sections: [], active: null };
+  private snapshot: SectionNavSnapshot;
+  private remembered: string | null;
+  private jumpFrame = 0;
+
+  constructor(private readonly chapter?: string) {
+    const saved = chapter && history.state?.reader?.chapter === chapter ? history.state.reader : null;
+    const paged = !!chapter && (saved?.paged ?? readStorage('biolab.paged', true));
+    this.snapshot = { sections: [], active: null, paged };
+    this.remembered = saved?.id ?? null;
+  }
+
   private listeners = new Set<() => void>();
   private frame = 0;
   private barH = 0;
   private cleanup: (() => void) | null = null;
   /** po kliknutí v obsahu drž vybraný oddíl, dokud čtenář sám neposune stránku */
-  private lock: { key: string; settled: boolean; timer: number } | null = null;
+  private lock: { key: string; settled: boolean; timer: number; anchor?: HTMLElement } | null = null;
 
   register = (entry: SectionEntry): (() => void) => {
     const sections = [...this.snapshot.sections.filter((s) => s.key !== entry.key), entry].sort(byDocumentOrder);
-    this.set({ sections, active: this.snapshot.active });
+    const { paged, active } = this.snapshot;
+    const current = sections.find(s => s.id === this.remembered) ?? sections[0];
+    this.set({ sections, paged, active: paged ? current.key : active });
     this.schedule();
     return () => {
       const rest = this.snapshot.sections.filter((s) => s.key !== entry.key);
       const active = rest.some((s) => s.key === this.snapshot.active) ? this.snapshot.active : null;
       if (this.lock?.key === entry.key) this.releaseLock();
-      this.set({ sections: rest, active });
+      this.set({ ...this.snapshot, sections: rest, active });
       this.schedule();
     };
   };
@@ -85,17 +101,49 @@ export class SectionNavStore {
 
   getSnapshot = (): SectionNavSnapshot => this.snapshot;
 
-  /** Plynule (s omezenými animacemi hned) posune stránku na oddíl a přesune fokus na jeho nadpis. */
-  jumpTo = (key: string): void => {
-    const entry = this.snapshot.sections.find((s) => s.key === key);
+  /** Skryté oddíly necháváme připojené. Nejprve přepneme oddíl, pak změříme novou polohu cíle. */
+  jumpTo = (key: string, panel?: HTMLElement, switchingMode = false): void => {
+    const entry = this.snapshot.sections.find(s => s.key === key);
     if (!entry) return;
-    const y = entry.el.getBoundingClientRect().top + window.scrollY - topbarHeight() - 16;
     this.releaseLock();
-    this.lock = { key, settled: false, timer: window.setTimeout(this.settle, 160) };
-    window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    (entry.heading ?? entry.el).focus({ preventScroll: true });
     this.setActive(key);
+    this.remember(entry);
+    cancelAnimationFrame(this.jumpFrame);
+    this.jumpFrame = requestAnimationFrame(() => {
+      if (!entry.el.isConnected) return;
+      const target = panel ?? entry.el;
+      panel?.closest('details')?.setAttribute('open', '');
+      if (!this.snapshot.paged) {
+        this.lock = { key, settled: false, timer: window.setTimeout(this.settle, 160), anchor: switchingMode ? target : undefined };
+      }
+      this.align(target, switchingMode || this.snapshot.paged || prefersReducedMotion() ? 'instant' : 'smooth');
+      (panel ?? entry.heading ?? entry.el).focus({ preventScroll: true });
+    });
   };
+
+  private align(target: HTMLElement, behavior: ScrollBehavior) {
+    const y = target.getBoundingClientRect().top + window.scrollY - topbarHeight() - 18;
+    window.scrollTo({ top: Math.max(0, y), behavior });
+  }
+
+  setPaged = (paged: boolean) => {
+    const { sections, active } = this.snapshot;
+    const current = sections.find(s => s.key === active) ?? sections[0];
+    if (!current) return;
+    writeStorage('biolab.paged', paged);
+    this.set({ ...this.snapshot, paged, active: current.key });
+    this.jumpTo(current.key, undefined, true);
+  };
+
+  /** Zpět a obnovení potřebují vrátit i oddíl, ne jen souřadnici posunu. */
+  private remember(entry: SectionEntry) {
+    this.remembered = entry.id;
+    if (!this.chapter) return;
+    try {
+      const reader = { chapter: this.chapter, paged: this.snapshot.paged, id: entry.id };
+      history.replaceState({ ...history.state, reader }, '');
+    } catch { /* V soukromém režimu nemusí být historie zapisovatelná. */ }
+  }
 
   private set(next: SectionNavSnapshot) {
     this.snapshot = next;
@@ -103,7 +151,7 @@ export class SectionNavStore {
   }
 
   private setActive(active: string | null) {
-    if (active !== this.snapshot.active) this.set({ sections: this.snapshot.sections, active });
+    if (active !== this.snapshot.active) this.set({ ...this.snapshot, active });
   }
 
   private settle = () => {
@@ -117,14 +165,20 @@ export class SectionNavStore {
   }
 
   private schedule = () => {
-    if (this.frame || this.listeners.size === 0) return;
+    if (this.snapshot.paged || this.frame || this.listeners.size === 0) return;
     this.frame = requestAnimationFrame(this.measure);
   };
 
   private measure = () => {
     this.frame = 0;
+    if (this.snapshot.paged) return;
     const { sections } = this.snapshot;
-    if (this.lock) return this.setActive(this.lock.key);
+    if (this.lock) {
+      // Při rozbalení celé kapitoly se dříve skryté diagramy ještě přeměřují.
+      // Do ustálení výšky držíme čtenáře u jeho nadpisu, ruční posun má přednost.
+      if (this.lock.anchor && !this.lock.settled) this.align(this.lock.anchor, 'instant');
+      return this.setActive(this.lock.key);
+    }
     if (!sections.length) return this.setActive(null);
     // čtecí linka: kousek pod horní lištou; aktivní je poslední oddíl, jehož začátek ji už přejel
     const line = this.barH + Math.min(window.innerHeight * 0.3, 280);
@@ -189,6 +243,7 @@ export class SectionNavStore {
   private detach() {
     this.cleanup?.();
     this.cleanup = null;
+    cancelAnimationFrame(this.jumpFrame);
     if (this.frame) cancelAnimationFrame(this.frame);
     this.frame = 0;
     this.releaseLock();

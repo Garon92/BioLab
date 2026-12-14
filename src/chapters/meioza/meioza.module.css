@@ -451,12 +451,6 @@
   gap: var(--sp-5);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-}
-
 /* závorka a pojem v ní se nerozdělí na dva řádky */
 .nobr {
   white-space: nowrap;
