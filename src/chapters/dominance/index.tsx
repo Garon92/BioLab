@@ -166,7 +166,7 @@ export default function Chapter() {
         </ol>
         <RelatedChapters chapters={['krizeni', 'rodokmen', 'mutace', 'krevni-skupiny']} />
       </Section>
-      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Čtyři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

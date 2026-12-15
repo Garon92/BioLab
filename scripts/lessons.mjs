@@ -152,7 +152,7 @@ async function selfCheck(page) {
   assert.equal(await wrong.getAttribute('aria-pressed'), 'true');
   await next.click();
   await quiz.getByRole('button', { name: /Leží vedle sebe/ }).click();
-  await feedback.getByText('Správné odpovědi 2 ze 3').waitFor();
+  await feedback.getByText('Správné odpovědi: 2 ze 3').waitFor();
   await button(quiz, 'Opravit chyby').click();
   await button(quiz, 'Thymin (T)').click();
   await feedback.getByText('Vše správně! 3 ze 3').waitFor();

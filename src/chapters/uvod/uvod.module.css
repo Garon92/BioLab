@@ -45,7 +45,6 @@
   letter-spacing: -.05em;
 }
 
-.copy h1[tabindex="-1"]:focus-visible { outline: none; }
 .copy h1 span { color: var(--mint); }
 
 .lead {
@@ -382,6 +381,11 @@
   .copy { padding-inline: 16px; }
   .actions { align-items: flex-start; flex-direction: column; }
   .actions a { width: 100%; }
+}
+
+/* iPhone při klepnutí do výběru s písmem pod 16 px přiblíží celou stránku – na dotyku proto 16 px */
+@media (pointer: coarse) {
+  .filter select { font-size: 16px; }
 }
 
 @media print {

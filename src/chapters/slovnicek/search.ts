@@ -171,7 +171,9 @@ export function sameWord(a: string, b: string): boolean {
   if (a === b) return true;
   let cp = 0;
   while (cp < a.length && cp < b.length && a[cp] === b[cp]) cp++;
-  return cp >= 4 && cp >= Math.max(a.length, b.length) - 2;
+  if (cp >= 4 && cp >= Math.max(a.length, b.length) - 2) return true;
+  // krátké slovo s jiným pádem nebo číslem (gen → geny, genů), ne však jiné slovo (gen × genom)
+  return cp >= 3 && cp === Math.min(a.length, b.length) && Math.abs(a.length - b.length) <= 1;
 }
 
 /**

@@ -5,6 +5,7 @@ import { CHAPTERS, DEFAULT_CHAPTER, getChapter, type ChapterId } from '@/content
 import { GLOSSARY } from '@/content/glossary';
 import { countLabel } from '@/lib/format';
 import { handGlossaryQuery } from '@/lib/glossaryHandoff';
+import { watchCzechTypography } from '@/lib/typography';
 import { Icon } from './Icon';
 import s from './GlossarySearch.module.css';
 
@@ -47,7 +48,6 @@ export function searchLibrary(query: string) {
 }
 
 export function GlossarySearch() {
-  const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -65,7 +65,6 @@ export function GlossarySearch() {
   return (
     <>
       <button
-        ref={trigger}
         type="button"
         className={s.trigger}
         aria-label={LABEL}
@@ -82,6 +81,8 @@ export function GlossarySearch() {
   );
 }
 
+const fixNote = (shown: string) => `Nic přesně neodpovídá, ukazuji „${shown}“.`;
+
 function SearchDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLDivElement>(null);
@@ -91,6 +92,9 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   const phrase = query.trim().replace(/[?!]+$/, '');
   const { chapters, terms, count, suggestion } = useMemo(() => searchLibrary(phrase), [phrase]);
   const size = chapters.length + terms.length;
+
+  // okno je přes portál mimo .bl-app, kde pevné mezery hlídá App – doplníme je tu samostatně
+  useEffect(() => watchCzechTypography(dialog.current!), []);
 
   useLayoutEffect(() => {
     const el = dialog.current!;
@@ -121,7 +125,15 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   }
 
   function onKey(e: ReactKeyboardEvent<HTMLInputElement>) {
-    if (!size || e.nativeEvent.isComposing) return;
+    if (e.nativeEvent.isComposing) return;
+    // na dotykovém displeji Enter („Hledat“ na klávesnici) jen schová klávesnici, ať jsou vidět všechny
+    // výsledky – nechceme rovnou otevřít první z nich, který čtenář ještě ani neviděl
+    if (e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches) {
+      e.preventDefault();
+      e.currentTarget.blur();
+      return;
+    }
+    if (!size) return;
     if (e.key === 'Enter') {
       e.preventDefault();
       document.getElementById(`${id}-${active}`)?.click();
@@ -147,6 +159,13 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
       className={s.dialog}
       aria-label={LABEL}
       onClose={onClose}
+      onCancel={(e) => {
+        // Esc s napsaným dotazem jen vymaže pole; zavře až další Esc
+        if (!query) return;
+        e.preventDefault();
+        setQuery('');
+        setActive(0);
+      }}
       onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
     >
       <div className={s.field}>
@@ -177,8 +196,10 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
         </button>
       </div>
       <span className="visually-hidden" role="status">
+        {suggestion && `${fixNote(suggestion)} `}
         {countLabel(chapters.length, 'kapitola', 'kapitoly', 'kapitol')}, {countLabel(count, 'pojem', 'pojmy', 'pojmů')}
       </span>
+      {suggestion && <p className={s.hint} aria-hidden="true">{fixNote(suggestion)}</p>}
       <div ref={list} id={id} role="listbox" aria-label="Výsledky hledání" className={s.list}>
         {chapters.length > 0 && (
           <div role="group" aria-label="Kapitoly">
@@ -197,7 +218,6 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
         {terms.length > 0 && (
           <div role="group" aria-label="Pojmy">
             <p className={s.label} aria-hidden="true">Pojmy</p>
-            {suggestion && <p className={s.hint}>Ve slovníčku hledám „{suggestion}“.</p>}
             {terms.map((entry, i) => (
               <button
                 type="button"
@@ -215,14 +235,14 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         )}
-        {!size && <p className={s.empty}>Nic se nenašlo. Zkus kratší dotaz nebo jiné slovo.</p>}
       </div>
+      {!size && <p className={s.empty}>Nic se nenašlo. Zkus kratší dotaz nebo jiné slovo.</p>}
       <div className={s.footer}>
         <button type="button" onClick={() => navigate('slovnicek', count ? phrase : '')}>
           {count ? `Výsledky ve slovníčku (${count})` : 'Otevřít slovníček'}
           <Icon name="arrowRight" size={16} />
         </button>
-        <span aria-hidden="true">↑ ↓ Výběr · Enter Otevřít · Esc Zavřít</span>
+        <span aria-hidden="true">↑ ↓ Výběr · Enter Otevřít · Esc {query ? 'Vymazat' : 'Zavřít'}</span>
       </div>
     </dialog>
   );

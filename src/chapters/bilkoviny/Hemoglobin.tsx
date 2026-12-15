@@ -35,6 +35,12 @@ const SUBUNITS = [
 /** v jakém pořadí se kyslík váže (jen pro obrázek) */
 const BIND_ORDER = [1, 0, 3, 2];
 
+const STORIES = {
+  plice: 'V plicích je kyslíku hodně. Hemoglobin se nasytí skoro úplně – všechna čtyři místa obsadí O₂.',
+  tkane: 'V tkáních je kyslíku méně. Hemoglobin část kyslíku pustí a buňky si ho vezmou.',
+  sval: 'Ve svalu při námaze kyslík rychle ubývá. Hemoglobin pustí většinu toho, co nese – právě tam, kde je potřeba nejvíc.',
+} as const;
+
 export function HemoglobinO2() {
   const reduce = useReducedMotionPref();
   const [wrapRef, size] = useElementSize<HTMLDivElement>();
@@ -58,12 +64,7 @@ export function HemoglobinO2() {
   }, [narrow]);
 
   const place = p >= 10 ? 'plice' : p >= 4 ? 'tkane' : 'sval';
-  const story =
-    place === 'plice'
-      ? 'V plicích je kyslíku hodně. Hemoglobin se nasytí skoro úplně – všechna čtyři místa obsadí O₂.'
-      : place === 'tkane'
-        ? 'V tkáních je kyslíku méně. Hemoglobin část kyslíku pustí a buňky si ho vezmou.'
-        : 'Ve svalu při námaze kyslík rychle ubývá. Hemoglobin pustí většinu toho, co nese – právě tam, kde je potřeba nejvíc.';
+  const story = STORIES[place];
 
   const tr = reduce ? { duration: 0 } : { type: 'spring' as const, stiffness: 420, damping: 22 };
 
@@ -179,9 +180,17 @@ export function HemoglobinO2() {
             </g>
           </svg>
         </div>
-        <p className={s.storyLine} aria-live="polite">
-          {story}
-        </p>
+        {/* všechny tři popisky v jedné buňce mřížky: výšku drží nejdelší, tlačítka pod obrázkem neposkočí */}
+        <div className={s.storyBox}>
+          {Object.values(STORIES).map((t) => (
+            <p key={t} className={s.storyLine} data-ghost aria-hidden="true">
+              {t}
+            </p>
+          ))}
+          <p className={s.storyLine} aria-live="polite">
+            {story}
+          </p>
+        </div>
       </div>
     </Figure>
   );

@@ -1051,7 +1051,20 @@
   font-size: var(--fs-sm);
   color: var(--ink-2);
   max-width: var(--prose-w);
-  min-height: 3em;
+}
+
+/* popisky všech míst na sobě: výšku určuje nejdelší (nezávisle na písmu a šířce), vidět je jen aktuální */
+.storyBox {
+  display: grid;
+}
+
+.storyBox > .storyLine {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.storyLine[data-ghost] {
+  visibility: hidden;
 }
 
 /* ───────── kaskáda od genu k vlastnosti ───────── */
@@ -1232,7 +1245,7 @@ li.level + li.level {
 @media (max-width: 1100px) {
   .codeSticky {
     position: sticky;
-    top: 0;
+    top: var(--sticky-top);
     z-index: 3;
     display: flex;
     align-items: center;
@@ -1245,12 +1258,6 @@ li.level + li.level {
     box-shadow: var(--shadow-1);
     font-family: var(--font-display);
     font-size: var(--fs-sm);
-  }
-}
-
-@media (max-width: 960px) {
-  .codeSticky {
-    top: calc(env(safe-area-inset-top, 0px) + var(--topbar-h));
   }
 }
 

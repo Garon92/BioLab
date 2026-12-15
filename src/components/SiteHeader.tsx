@@ -6,7 +6,8 @@ import { GlossarySearch } from './GlossarySearch';
 import { Icon } from './Icon';
 import { ThemePicker, type ThemePref } from './ThemePicker';
 import { prefersReducedMotion } from './sectionNav';
-import logo from '@/assets/logo.svg';
+// ?inline: logo je přímo v kódu (data-URI), takže ho má i jednosouborová verze BioLab.html
+import logo from '@/assets/logo.svg?inline';
 
 const links = [
   { id: 'uvod', label: 'Kapitoly', icon: 'grid' },

@@ -166,14 +166,14 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
                 <strong data-state={correct ? 'right' : 'wrong'}>
                   {correct ? 'Správně!' : 'Ne tak docela.'}
                 </strong>{' '}
-                {!correct && <span className="visually-hidden">Správná odpověď je {item.options[item.correct]}. </span>}
+                {!correct && <span className="visually-hidden">Správná odpověď: {item.options[item.correct]}. </span>}
                 {item.explain}
               </div>
             )}
             {complete && (
               <p className={s.score}>
                 <Icon name={right === total ? 'spark' : 'list'} size={19} />
-                {right === total ? 'Vše správně!' : 'Správné odpovědi'} {right} {fromNum(total)}
+                {right === total ? 'Vše správně!' : 'Správné odpovědi:'} {right} {fromNum(total)}
               </p>
             )}
           </div>

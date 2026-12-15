@@ -35,7 +35,7 @@
 @media (max-width: 1100px) and (min-height: 600px) {
   .stage {
     position: sticky;
-    top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+    top: var(--sticky-top);
     z-index: 2;
     padding-block: var(--sp-2);
     background: var(--surface);

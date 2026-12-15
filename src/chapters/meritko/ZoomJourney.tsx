@@ -409,31 +409,10 @@ export function ZoomJourney() {
 
         <div className={s.zoomPanel}>
           <div aria-live="polite" className={s.zoomText}>
-            <div key={level} className={s.zoomTextInner}>
-              <p className={s.zoomKicker}>
-                Úroveň {level + 1} z {LEVELS.length}
-                <span className={s.progress} aria-hidden="true">
-                  {LEVELS.map((lv, i) => <span key={lv.name} data-reached={i <= level} />)}
-                </span>
-              </p>
-              <h3 className={s.zoomTitle}>{L.name}</h3>
-              <p className={s.zoomSize}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M2 16.5 16.5 2 22 7.5 7.5 22zM6 12.5l2 2m1.5-5.5 3 3m.5-6.5 2 2" />
-                </svg>
-                {L.size}
-              </p>
-              <p className={s.zoomFact}>{L.fact}</p>
-              {L.hint && (
-                <p className={s.zoomHint}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="10.5" cy="10.5" r="7.5" />
-                    <path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6" />
-                  </svg>
-                  {L.hint}
-                </p>
-              )}
-            </div>
+            {/* popisy všech úrovní leží v jedné buňce mřížky: blok má výšku nejdelšího z nich,
+                takže tlačítka a řádek úrovní pod ním při přepnutí úrovně neposkočí */}
+            {LEVELS.map((_, i) => (i === level ? null : <LevelText key={i} i={i} ghost />))}
+            <LevelText key={`on-${level}`} i={level} />
           </div>
           <dl className={s.zoomStats}>
             <div>
@@ -449,15 +428,9 @@ export function ZoomJourney() {
             <Button icon="arrowLeft" onClick={prev} disabled={z <= 1e-4}>
               Oddálit
             </Button>
-            {z >= LAST_LEVEL - 1e-4 ? (
-              <Button variant="primary" icon="restart" onClick={() => go(0)}>
-                Na začátek
-              </Button>
-            ) : (
-              <Button variant="primary" onClick={next}>
-                Přiblížit <Icon name="arrowRight" size={16} />
-              </Button>
-            )}
+            <Button variant="primary" onClick={next} disabled={z >= LAST_LEVEL - 1e-4}>
+              Přiblížit <Icon name="arrowRight" size={16} />
+            </Button>
           </div>
         </div>
 
@@ -477,6 +450,38 @@ export function ZoomJourney() {
 }
 
 /** Místo čísla během skoku mimo měřítko – stejně jako štítek „skok mimo měřítko“ v obrázku. */
+/** Popis jedné úrovně; `ghost` = neviditelná kopie, která jen drží výšku bloku. */
+function LevelText({ i, ghost }: { i: number; ghost?: boolean }) {
+  const L = LEVELS[i];
+  return (
+    <div className={s.zoomTextInner} data-ghost={ghost || undefined} aria-hidden={ghost || undefined}>
+      <p className={s.zoomKicker}>
+        Úroveň {i + 1} z {LEVELS.length}
+        <span className={s.progress} aria-hidden="true">
+          {LEVELS.map((lv, k) => <span key={lv.name} data-reached={k <= i} />)}
+        </span>
+      </p>
+      <h3 className={s.zoomTitle}>{L.name}</h3>
+      <p className={s.zoomSize}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2 16.5 16.5 2 22 7.5 7.5 22zM6 12.5l2 2m1.5-5.5 3 3m.5-6.5 2 2" />
+        </svg>
+        {L.size}
+      </p>
+      <p className={s.zoomFact}>{L.fact}</p>
+      {L.hint && (
+        <p className={s.zoomHint}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.5" />
+            <path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6" />
+          </svg>
+          {L.hint}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function JumpValue() {
   return <span className={s.jumpValue}>skok</span>;
 }

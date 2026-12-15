@@ -99,15 +99,19 @@
   color: var(--ink-2);
 }
 
-.bl-figure__expand:hover {
-  background: var(--surface-2);
-  color: var(--accent-strong);
+@media (hover: hover) {
+  .bl-figure__expand:hover {
+    background: var(--surface-2);
+    color: var(--accent-strong);
+  }
 }
 
 html:has(.bl-viewer[open]) { overflow: hidden; }
 
+/* Okno drží horní okraj na místě: kdyby bylo vystředěné, s každou změnou výšky obsahu
+   (rozbalený text, nová generace v rodokmenu) by se posunulo celé i s tlačítkem pod prstem. */
 .bl-viewer {
-  margin: auto;
+  margin: 3dvh auto auto;
   padding: 0;
   border: 0;
   background: var(--surface);
@@ -136,7 +140,7 @@ html:has(.bl-viewer[open]) { overflow: hidden; }
 }
 
 @media (max-width: 680px) {
-  .bl-viewer { width: 100%; max-height: 100dvh; border-radius: 0; }
+  .bl-viewer { width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
   .bl-viewer .bl-figure__bar {
     padding-top: calc(12px + env(safe-area-inset-top, 0px));
     border-radius: 0;
@@ -296,7 +300,9 @@ details.bl-callout > summary {
   cursor: pointer;
 }
 details.bl-callout > summary::-webkit-details-marker { display: none; }
-details.bl-callout > summary:hover { background: var(--surface-2); }
+@media (hover: hover) {
+  details.bl-callout > summary:hover { background: var(--surface-2); }
+}
 details.bl-callout .bl-callout__body { gap: 2px; }
 details.bl-callout .bl-callout__title { font-size: .965rem; font-weight: 610; }
 details.bl-callout > summary > svg:last-child { color: var(--ink-2); }
@@ -743,7 +749,9 @@ details.bl-callout > .bl-callout__text { padding: 0 16px 16px 62px; }
   inset: -5px -2px;
 }
 
-.bl-player__dot:hover { border-color: var(--accent); }
+@media (hover: hover) {
+  .bl-player__dot:hover { border-color: var(--accent); }
+}
 
 .bl-player__dot[data-state="done"] {
   background: var(--accent-soft);

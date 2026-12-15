@@ -299,7 +299,9 @@ h2[tabindex="-1"]:focus-visible {
   background: var(--accent);
 }
 
-.bl-global a:hover { color: var(--accent); }
+@media (hover: hover) {
+  .bl-global a:hover { color: var(--accent); }
+}
 
 .bl-saved-count {
   display: inline-grid;
@@ -339,7 +341,7 @@ html:has(.bl-menu[open]) { overflow: hidden; }
 
 .bl-menu__body {
   min-height: 100%;
-  padding: env(safe-area-inset-top, 0px) 16px max(24px, env(safe-area-inset-bottom, 0px));
+  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
 
 .bl-menu__head {
@@ -400,7 +402,7 @@ html:has(.bl-menu[open]) { overflow: hidden; }
 .bl-topics a span { font-size: .8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 860px) {
-  :root { --topbar-h: 62px; }
+  :root { --topbar-h: 62px; --sticky-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px)); }
   .bl-topbar__inner { gap: 5px; }
   .bl-menu-toggle { margin-left: -8px; }
   .bl-brand { font-size: 1.4rem; gap: 6px; }
@@ -536,7 +538,9 @@ html:has(.bl-menu[open]) { overflow: hidden; }
 }
 
 .bl-eyebrow a { color: inherit; text-decoration: none; }
-.bl-eyebrow a:hover { text-decoration: underline; }
+@media (hover: hover) {
+  .bl-eyebrow a:hover { text-decoration: underline; }
+}
 .bl-eyebrow span { opacity: .58; }
 
 .bl-section__kicker,
@@ -597,7 +601,6 @@ html:has(.bl-menu[open]) { overflow: hidden; }
     color: inherit;
   }
 
-  .bl-chapter__head h1:focus-visible { outline: none; }
 
   .bl-chapter__head[data-illustrated="true"] > .bl-eyebrow { color: #73f5d2; }
   .bl-chapter__head[data-illustrated="true"] > .bl-lead { color: #d3e6e9; }
@@ -614,9 +617,16 @@ html:has(.bl-menu[open]) { overflow: hidden; }
     backdrop-filter: blur(10px);
   }
 
-  .bl-chapter__head .bl-bookmark:is(:hover, [aria-pressed=true]) {
+  .bl-chapter__head .bl-bookmark[aria-pressed=true] {
     background: #73f5d2;
     color: #033436;
+  }
+  /* najetí myší vypadá jako uloženo – na dotyku by po odebrání záložky ulpělo */
+  @media (hover: hover) {
+    .bl-chapter__head .bl-bookmark:hover {
+      background: #73f5d2;
+      color: #033436;
+    }
   }
 
   @container (max-width: 780px) {

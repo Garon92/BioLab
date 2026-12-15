@@ -376,7 +376,7 @@ export default function Chapter() {
         <div ref={statusRef} className={s.summary}>
           <p id="gl-count" className={s.count} aria-live="polite" aria-atomic="true">
             {visible.length ? termCount(visible.length) : 'Nic nenalezeno'}
-            {fix && visible.length > 0 && <> pro „{fix.shown}“ (nejbližší shoda)</>}
+            {fix && visible.length > 0 && <> pro „{fix.shown}“ (na „{query.trim()}“ nic přesně neodpovídá)</>}
             {searching && !fix && <span className={s.printQuery}> pro „{query.trim()}“</span>}
           </p>
           {partTitle && (

@@ -217,7 +217,10 @@ html:has(.dialog[open]) {
 }
 
 .hint {
-  padding: 0 12px 8px;
+  flex: none;
+  margin: 0;
+  padding: 10px 20px 0;
+  font-size: var(--fs-sm);
 }
 
 .empty {
@@ -247,8 +250,10 @@ html:has(.dialog[open]) {
   font-weight: 600;
 }
 
-.footer button:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .footer button:hover {
+    text-decoration: underline;
+  }
 }
 
 @media (max-width: 600px), (max-height: 520px) {

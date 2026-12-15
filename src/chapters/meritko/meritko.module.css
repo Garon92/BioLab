@@ -101,13 +101,17 @@
   transition: opacity var(--dur-1);
 }
 
-.focusClickable:hover .focusHalo {
-  opacity: .5;
+@media (hover: hover) {
+  .focusClickable:hover .focusHalo {
+    opacity: .5;
+  }
 }
 
-.focusClickable:hover .focusBox {
-  stroke-width: 3px;
-  fill: #96ffed1c;
+@media (hover: hover) {
+  .focusClickable:hover .focusBox {
+    stroke-width: 3px;
+    fill: #96ffed1c;
+  }
 }
 
 .focusBtn {
@@ -132,7 +136,18 @@
 }
 
 .zoomText {
+  display: grid;
   min-width: 0;
+}
+
+/* popisy všech úrovní na sobě v jedné buňce: výšku určuje nejdelší, vidět je jen aktuální */
+.zoomText > * {
+  grid-area: 1 / 1;
+}
+
+.zoomText > [data-ghost] {
+  visibility: hidden;
+  animation: none;
 }
 
 .zoomTextInner {

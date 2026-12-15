@@ -112,6 +112,8 @@ describe('související slova pod pojmem', () => {
     expect(shownAliases(byId('homozygot'))).toEqual([]);
     expect(shownAliases(byId('par-bazi'))).toEqual(['Mb', 'kb']);
     expect(shownAliases(byId('chromatida'))).toEqual(['sesterské chromatidy']);
+    // tvary krátkého slova (gen → geny, genů) nejsou „související“ pojmy
+    expect(shownAliases(byId('gen'))).toEqual([]);
     expect(shownAliases(byId('downuv-syndrom'))).toEqual([]);
     expect(shownAliases(byId('spojovaci-dna'))).toEqual(['linker DNA', 'spojovací úsek']);
   });

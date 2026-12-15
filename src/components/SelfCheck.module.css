@@ -136,7 +136,9 @@
 
 .option {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  /* třetí sloupec pro značku ✓/✗ je tu vždy: text má před odpovědí i po ní stejnou šířku,
+     takže se po klepnutí nezalomí jinak a volby pod ním neposkočí */
+  grid-template-columns: auto minmax(0, 1fr) 19px;
   align-items: center;
   min-height: 56px;
   column-gap: 12px;
@@ -151,7 +153,6 @@
   transition: background var(--dur-1), border-color var(--dur-1);
 }
 
-.option:not([data-state]) { grid-template-columns: auto minmax(0, 1fr); }
 
 .letter,
 .mark {

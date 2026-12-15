@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useRef, useState } from 'react';
 import { Button, ChromosomeGlyph, Figure, Icon, Pill, Segmented } from '@/components';
-import { useReducedMotionPref } from '@/lib/hooks';
+import { useKeepInPlace, useReducedMotionPref } from '@/lib/hooks';
 import { createRng, randomSeed } from '@/lib/random';
 import { solid } from '@/lib/genetics/meiosis';
 import { chromosome } from '@/lib/genetics/chromosomes';
@@ -100,10 +100,31 @@ function VerdictSlot({ texts, children }: { texts: readonly string[]; children: 
   );
 }
 
+type QuizTrait = ReturnType<typeof quizTrait>;
+
+/** „A = enzym A · O = nefunkční enzym“ pro alely od matky a od otce (Y = otec dal chromozom Y). */
+function alleleLine(trait: QuizTrait, traitId: QuizTraitId, mom: string, dad: string): string {
+  const names = [mom, dad]
+    .filter((a) => a !== 'Y')
+    .map((a) => `${alleleSymbol(trait, a)} = ${QUIZ_ALLELE_NAME[traitId][a] ?? a}`)
+    .filter((v, i, arr) => arr.indexOf(v) === i)
+    .join(' · ');
+  return dad === 'Y' ? `${names} · Y = chromozom Y (tento gen nemá)` : names;
+}
+
+/** Všechny podoby popisku pro danou vlastnost – drží výšku nejdelší z nich. */
+function alleleLines(trait: QuizTrait, traitId: QuizTraitId): string[] {
+  const alleles = Object.keys(QUIZ_ALLELE_NAME[traitId]);
+  const dads = trait.mode === 'x-linked' ? [...alleles, 'Y'] : alleles;
+  return [...new Set(alleles.flatMap((m) => dads.map((d) => alleleLine(trait, traitId, m, d))))];
+}
+
 export function PhenotypeQuiz() {
   const reduced = useReducedMotionPref();
   const rng = useRef(createRng(2024));
   const [traitId, setTraitId] = useState<QuizTraitId>('abo');
+  // nový genotyp má jinak dlouhé popisky nad tlačítky – „Další genotyp“ / „Vynulovat skóre“ zůstanou pod prstem
+  const keep = useKeepInPlace();
   const [q, setQ] = useState<QuizQuestion>(() => makeQuestion(rng.current, 'abo'));
   const [zyg, setZyg] = useState<Zygosity | null>(null);
   const [pheno, setPheno] = useState<string | null>(null);
@@ -180,14 +201,16 @@ export function PhenotypeQuiz() {
                   </span>
                 </div>
               </div>
-              <p className={s.quizAlleleNames}>
-                {[q.mom, q.dad]
-                  .filter((a) => a !== 'Y')
-                  .map((a) => `${alleleSymbol(trait, a)} = ${QUIZ_ALLELE_NAME[q.traitId][a] ?? a}`)
-                  .filter((v, i, arr) => arr.indexOf(v) === i)
-                  .join(' · ')}
-                {q.dad === 'Y' && ' · Y = chromozom Y (tento gen nemá)'}
-              </p>
+              {/* popisek alel má podle genotypu jeden nebo dva řádky: všechny možné podoby leží v jedné buňce,
+                  takže otázky a tlačítka pod ním při dalším genotypu neposkočí */}
+              <div className={s.quizNamesBox}>
+                {alleleLines(trait, q.traitId).map((line) => (
+                  <p key={line} className={s.quizAlleleNames} data-ghost aria-hidden="true">
+                    {line}
+                  </p>
+                ))}
+                <p className={s.quizAlleleNames}>{alleleLine(trait, q.traitId, q.mom, q.dad)}</p>
+              </div>
             </motion.div>
           </AnimatePresence>
 
@@ -220,12 +243,12 @@ export function PhenotypeQuiz() {
               </div>
               <VerdictSlot texts={whyTexts}>{pheno && <Verdict ok={pheno === q.phenotype.id}>{why}</Verdict>}</VerdictSlot>
             </div>
-            <div className={s.quizFoot}>
-              {done && (
-                <span className={s.quizResult}>
-                  Fenotyp: <Pill tone={STATUS_TONE[q.phenotype.status]}>{q.phenotype.labelCs}</Pill>
-                </span>
-              )}
+            <div className={s.quizFoot} onClickCapture={(e) => keep((e.target as Element).closest('button'))}>
+              {/* výsledek drží místo i před odpovědí (neviditelný): po vynulování nebo další otázce
+                  patička nezmění výšku a tlačítka pod prstem neposkočí */}
+              <span className={s.quizResult} data-off={!done || undefined} aria-hidden={!done || undefined}>
+                Fenotyp: <Pill tone={STATUS_TONE[q.phenotype.status]}>{q.phenotype.labelCs}</Pill>
+              </span>
               <Button reserve={['Další genotyp', 'Jiný genotyp']} variant={done ? 'primary' : 'secondary'} icon="shuffle" onClick={() => next()}>
                 {done ? 'Další genotyp' : 'Jiný genotyp'}
               </Button>

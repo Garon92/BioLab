@@ -107,7 +107,9 @@
   border-top: 1px solid var(--line);
 }
 
-.bl-outline__list button:hover { color: var(--ink); background: var(--surface-2); }
+@media (hover: hover) {
+  .bl-outline__list button:hover { color: var(--ink); background: var(--surface-2); }
+}
 .bl-outline__list button[aria-current] {
   color: var(--accent-strong);
   font-weight: 635;
@@ -154,7 +156,9 @@
 
 .bl-step svg { flex: none; }
 .bl-step__back { padding: 6px 0; background: transparent; color: var(--ink-2); }
-.bl-step__back:hover { color: var(--accent); }
+@media (hover: hover) {
+  .bl-step__back:hover { color: var(--accent); }
+}
 .bl-step__next {
   margin-left: auto;
   background: var(--accent);
@@ -163,10 +167,18 @@
   max-width: 70%;
   line-height: 1.35;
 }
-.bl-step__next:hover { background: var(--accent-strong); }
+@media (hover: hover) {
+  .bl-step__next:hover { background: var(--accent-strong); }
+}
 
 @media screen and (max-width: 960px) {
-  .bl-reader { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .bl-reader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    --outline-h: 50px;
+    /* lepivé prvky kapitol (lišta kodonu, scény) se zastaví až pod lištou obsahu, ne schované za ní */
+    --sticky-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + var(--outline-h));
+  }
   .bl-outline {
     top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
     background: var(--bg);
@@ -180,7 +192,7 @@
     background: transparent;
     border: 0;
     padding: 0;
-    height: 50px;
+    height: var(--outline-h);
     color: var(--ink);
     font-size: .91rem;
     font-weight: 630;

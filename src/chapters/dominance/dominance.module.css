@@ -588,6 +588,22 @@
   margin-right: auto;
 }
 
+.quizNamesBox {
+  display: grid;
+}
+
+.quizNamesBox > .quizAlleleNames {
+  grid-area: 1 / 1;
+}
+
+.quizAlleleNames[data-ghost] {
+  visibility: hidden;
+}
+
+.quizResult[data-off] {
+  visibility: hidden;
+}
+
 .score {
   font-family: var(--font-display);
   font-size: var(--fs-xs);

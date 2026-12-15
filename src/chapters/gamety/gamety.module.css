@@ -47,7 +47,7 @@
 @media (max-width: 900px) and (min-height: 640px) {
   .scaleMain {
     position: sticky;
-    top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+    top: var(--sticky-top);
     z-index: 2;
     padding-bottom: var(--sp-2);
     background: var(--surface);
@@ -592,7 +592,7 @@
   /* jeden sloupec: zygota zůstane při procházení řádků nahoře (menší), ať je vidět, co se v ní zvýraznilo */
   .ledgerArt {
     position: sticky;
-    top: calc(var(--topbar-h, 0px) + env(safe-area-inset-top, 0px));
+    top: var(--sticky-top);
     z-index: 2;
     max-width: none;
     justify-self: stretch;

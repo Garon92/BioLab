@@ -28,7 +28,7 @@ export function BookmarkButton({ chapter }: { chapter: ChapterMeta }) {
     <button
       type="button"
       className="bl-bookmark"
-      aria-label={label + ' – ' + chapter.title}
+      aria-label={'Uložit kapitolu – ' + chapter.title}
       aria-pressed={marked}
       title={label}
       onClick={() => toggle(chapter.id)}

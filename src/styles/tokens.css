@@ -11,7 +11,7 @@
   --ink: #142333;
   --ink-2: #445564;
   /* nejsvětlejší text: aspoň 4,5 : 1 i na tónovaných podkladech (surface-3, accent-soft) */
-  --ink-3: #586b79;
+  --ink-3: #566977;
 
   /* — akcent (petrolejová) — */
   --accent: #00796b;
@@ -127,6 +127,8 @@
   --radius-lg: 16px;
 
   --topbar-h: 72px;
+  /* kde se lepivé prvky kapitol zastaví: pod hlavičkou (v čtečce na úzkém displeji ještě pod lištou obsahu) */
+  --sticky-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
   --content-w: 1160px;
   --prose-w: 72ch;
 

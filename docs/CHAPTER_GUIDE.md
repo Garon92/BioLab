@@ -21,6 +21,9 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   `src/App.tsx`, `src/main.tsx`, `index.html`, konfigurace, `package.json`. Když něco sdíleného
   potřebuješ upravit, udělej si lokální verzi ve své složce a v závěrečné zprávě to uveď.
 - Žádné nové npm balíčky, žádné externí zdroje (obrázky, fonty, API) – všechno kreslí kód.
+  Výjimky už jsou ve sdíleném základu: obálky kapitol (`src/assets/chapters`, `src/content/covers.ts`),
+  fotka postavy v Měřítku a písma z balíčků `@fontsource-variable/*` (bez Google Fonts). Další obrázky
+  a balíčky jen po dohodě.
 - Vstupní bod: `src/chapters/<id>/index.tsx` s `export default function …()`, obsah zabalený
   do `<ChapterShell id="<id>">`. Nadpis a úvodní odstavec bere ChapterShell z registru
   `src/content/chapters.ts` – neopakuj je.
@@ -201,6 +204,10 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   šířku nejdelšího. Když se po klepnutí nutně mění obsah nad tlačítkem (akordeon, sdílený stav s
   obrázkem výš), zavolej před změnou stavu `keep(e.currentTarget)` z `useKeepInPlace()` – stránka se
   dorovná a prvek zůstane pod prstem (StepPlayer to dělá sám).
+  Ukázka jde zvětšit do okna (`.bl-viewer`): okno drží horní okraj, na telefonu zabírá celou obrazovku –
+  ovládání tam musí stát stejně pevně jako na stránce.
+  Lepivý prvek kapitoly (lišta nad tabulkou, scéna nad kartami) má `top: var(--sticky-top)`: v čtečce
+  na úzkém displeji je pod hlavičkou ještě lepivá lišta „Obsah kapitoly“ a `--sticky-top` s ní počítá.
   Kontrola: na šířce 390 px klepni na každou volbu – prvek pod prstem musí zůstat na místě.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.
@@ -236,7 +243,7 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
   – kreslí `<g>` do tvého `<svg>`; `chromatids` = 1 nebo 2 chromatidy (pole úseků s původem);
   `loci` = `{ pos, alleles: [alela na chromatidě 1, alela na chromatidě 2] }`.
 - `CellShape({ cx, cy, rx, ry, nucleus?, spindle?: 'vertical'|'horizontal', label?, dashed? })`
-- `SelfCheck({ questions: { q, options, correct, explain }[] })` – „Ověř si“ na konci kapitoly: tři otázky
+- `SelfCheck({ questions: { q, options, correct, explain }[] })` – „Ověř si“ na konci kapitoly: tři až čtyři otázky
   v `src/chapters/<id>/check.ts`, v oddílu `<Section kind="quiz" title="Ověř si">` za Shrnutím.
   Možnosti se na obrazovce stále stejně zamíchají (`checkOrder.ts`), takže je piš v libovolném pořadí;
   `correct` je index v zápisu. Pořadí plyne z textu otázky; test hlídá, aby správná odpověď nestála
