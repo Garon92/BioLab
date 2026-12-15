@@ -205,9 +205,13 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   obrázkem výš), zavolej před změnou stavu `keep(e.currentTarget)` z `useKeepInPlace()` – stránka se
   dorovná a prvek zůstane pod prstem (StepPlayer to dělá sám).
   Ukázka jde zvětšit do okna (`.bl-viewer`): okno drží horní okraj, na telefonu zabírá celou obrazovku –
-  ovládání tam musí stát stejně pevně jako na stránce.
+  ovládání tam musí stát stejně pevně jako na stránce. U horního okraje okna ale není kam posouvat,
+  takže `keep` sbalení obsahu nad prstem nevyrovná: akordeon ať otevírá popis jen pod klepnutým řádkem
+  a ostatní nezavírá, a co přibude až po klepnutí (značka ✓/✗ u volby, odznak u řádku), má místo
+  vyhrazené předem (prázdné nebo neviditelné).
   Lepivý prvek kapitoly (lišta nad tabulkou, scéna nad kartami) má `top: var(--sticky-top)`: v čtečce
   na úzkém displeji je pod hlavičkou ještě lepivá lišta „Obsah kapitoly“ a `--sticky-top` s ní počítá.
+  Ve zvětšeném okně nastaví `--sticky-top` sama ukázka podle výšky lišty okna.
   Kontrola: na šířce 390 px klepni na každou volbu – prvek pod prstem musí zůstat na místě.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.

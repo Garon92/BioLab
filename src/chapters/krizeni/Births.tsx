@@ -365,11 +365,13 @@ export function Births({ state, onPreset }: { state: CrossState; onPreset: (s: C
                         <span className={s.familyHits}>
                           {formatInt(st.hits)}× {keyLabel}
                         </span>
-                        {st.matches && (
-                          <span className={s.familyMatch} title="Složení přesně podle poměru ze čtverce">
-                            <Icon name="check" size={14} /> přesně podle čtverce
-                          </span>
-                        )}
+                        {/* odznak drží místo v každém řádku (kde rodina poměru neodpovídá, je neviditelný): řádky mají
+                            stejnou výšku, takže tlačítka pod seznamem se po nových rodinách neposunou */}
+                        <span className={s.familyMatch} data-off={!st.matches || undefined} aria-hidden={!st.matches || undefined}
+                          title={st.matches ? 'Složení přesně podle poměru ze čtverce' : undefined}>
+                          <Icon name="check" size={14} />
+                          <span className={s.familyMatchText}>přesně podle čtverce</span>
+                        </span>
                       </motion.li>
                     );
                   })}
@@ -394,6 +396,9 @@ export function Births({ state, onPreset }: { state: CrossState; onPreset: (s: C
               <span className={s.chartTitle}>Podíl rodin podle počtu dětí s fenotypem „{keyLabel}“</span>
               <BarChart data={famChart} ariaLabel="Podíl rodin podle počtu dětí s klíčovým fenotypem" height={190} max={1} format={pct} axisFormat={pct} />
               <p className={s.resultSentence}>
+                <span className={s.matchKey} aria-hidden="true">
+                  <Icon name="check" size={12} />
+                </span>{' '}
                 Přesně podle poměru ze čtverce dopadlo <strong>{formatInt(famMatch)}</strong> z {formatInt(famTotal)} rodin
                 {famTotal ? ` (${pctText(famMatch / famTotal)})` : ''}. Teoreticky jen {pctText(exact)} – malé rodiny se od
                 poměru odchylují běžně.

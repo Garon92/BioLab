@@ -525,6 +525,37 @@
   opacity: 0.5;
 }
 
+.quizOptsBox {
+  display: grid;
+}
+
+.quizOptsBox > .quizOpts {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.quizOpts[data-ghost] {
+  visibility: hidden;
+}
+
+.optMark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+/* před odpovědí prázdné kolečko jako u výběru jedné možnosti – drží místo pro ✓/✗ */
+.optMark:empty::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.45;
+}
+
 .verdict {
   display: flex;
   align-items: flex-start;
@@ -601,6 +632,19 @@
 }
 
 .quizResult[data-off] {
+  visibility: hidden;
+}
+
+.quizResultPill {
+  display: inline-grid;
+  justify-items: start;
+}
+
+.quizResultPill > * {
+  grid-area: 1 / 1;
+}
+
+.quizResultPill > [data-ghost] {
   visibility: hidden;
 }
 

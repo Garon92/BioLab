@@ -453,7 +453,9 @@
 }
 
 .familyName {
-  min-width: 82px;
+  /* šířka pro „Rodina 99 999“ a stejně široké číslice: všechny řádky se zalomí stejně */
+  min-width: 86px;
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-display);
   font-size: var(--fs-xs);
   font-weight: 650;
@@ -466,6 +468,7 @@
 }
 
 .familyHits {
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-display);
   font-size: var(--fs-xs);
   color: var(--ink);
@@ -482,6 +485,38 @@
   font-family: var(--font-display);
   font-size: var(--fs-2xs);
   font-weight: 650;
+}
+
+.familyMatch[data-off] {
+  visibility: hidden;
+}
+
+/* ✓ před větou pod grafem vysvětluje, co znamená odznak u rodin */
+.matchKey {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 18px;
+  vertical-align: -3px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  /* na telefonu jen ✓ (význam vysvětluje věta pod grafem): odznak se vejde do řádku s dětmi */
+  .familyMatch {
+    padding: 1px 5px;
+  }
+
+  .familyMatchText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* ───────── Hráčský omyl ───────── */

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button, ChromosomeGlyph, Figure, Icon, Pill, Segmented } from '@/components';
 import { useKeepInPlace, useReducedMotionPref } from '@/lib/hooks';
 import { createRng, randomSeed } from '@/lib/random';
@@ -16,6 +16,7 @@ import {
   explain,
   explainVariants,
   makeQuestion,
+  phenotypeOptions,
   questionKey,
   quizTrait,
   zygosityExplain,
@@ -101,6 +102,22 @@ function VerdictSlot({ texts, children }: { texts: readonly string[]; children: 
 }
 
 type QuizTrait = ReturnType<typeof quizTrait>;
+type OptState = 'right' | 'wrong' | 'idle';
+
+/**
+ * Volba v kvízu. Místo pro ✓/✗ je vyhrazené vždy (před odpovědí v něm je prázdné kolečko), takže se tlačítko
+ * po odpovědi nerozšíří, volby se nezalomí jinak a klepnutá zůstane pod prstem.
+ */
+function OptButton({ state, disabled, onClick, tabIndex, children }: { state?: OptState; disabled?: boolean; onClick?: () => void; tabIndex?: number; children: ReactNode }) {
+  return (
+    <Button size="sm" className={s.optBtn} data-state={state} disabled={disabled} onClick={onClick} tabIndex={tabIndex}>
+      <span className={s.optMark} aria-hidden="true">
+        {state === 'right' ? <Icon name="check" size={14} /> : state === 'wrong' ? <Icon name="close" size={14} /> : null}
+      </span>
+      {children}
+    </Button>
+  );
+}
 
 /** „A = enzym A · O = nefunkční enzym“ pro alely od matky a od otce (Y = otec dal chromozom Y). */
 function alleleLine(trait: QuizTrait, traitId: QuizTraitId, mom: string, dad: string): string {
@@ -131,6 +148,14 @@ export function PhenotypeQuiz() {
   const [score, setScore] = useState({ right: 0, total: 0 });
   const [round, setRound] = useState(0);
   const trait = quizTrait(q.traitId);
+  // všechny sady možností otázky na fenotyp pro tuto vlastnost (u genu na X se liší podle pohlaví)
+  const phenoVariants = useMemo(() => {
+    const t = quizTrait(q.traitId);
+    const sets = [phenotypeOptions(t, 'F'), phenotypeOptions(t, 'M')];
+    const key = (o: typeof sets[number]) => o.map((p) => p.labelCs).join('|');
+    return sets.filter((o, i) => sets.findIndex((x) => key(x) === key(o)) === i);
+  }, [q.traitId]);
+  const phenoLabels = useMemo(() => [...new Set(phenoVariants.flat().map((p) => p.labelCs))], [phenoVariants]);
 
   const next = (t: QuizTraitId = traitId) => {
     const nq = makeQuestion(rng.current, t, questionKey(q));
@@ -221,9 +246,9 @@ export function PhenotypeQuiz() {
                 {q.zygosityOptions.map((z) => {
                   const state = zyg === null ? undefined : z === q.zygosity ? 'right' : z === zyg ? 'wrong' : 'idle';
                   return (
-                    <Button key={z} size="sm" className={s.optBtn} data-state={state} disabled={zyg !== null && state === 'idle'} onClick={() => answerZyg(z)} icon={state === 'right' ? 'check' : state === 'wrong' ? 'close' : undefined}>
+                    <OptButton key={z} state={state} disabled={zyg !== null && state === 'idle'} onClick={() => answerZyg(z)}>
                       {ZYGOSITY_LABEL[z]}
-                    </Button>
+                    </OptButton>
                   );
                 })}
               </div>
@@ -231,15 +256,28 @@ export function PhenotypeQuiz() {
             </div>
             <div className={s.quizQ}>
               <span className={s.quizQTitle}>2. Jaký bude fenotyp?</span>
-              <div className={s.quizOpts}>
-                {q.options.map((p) => {
-                  const state = pheno === null ? undefined : p.id === q.phenotype.id ? 'right' : p.id === pheno ? 'wrong' : 'idle';
-                  return (
-                    <Button key={p.id} size="sm" className={s.optBtn} data-state={state} disabled={pheno !== null && state === 'idle'} onClick={() => answerPheno(p.id)} icon={state === 'right' ? 'check' : state === 'wrong' ? 'close' : undefined}>
-                      {p.labelCs}
-                    </Button>
-                  );
-                })}
+              {/* možnosti se u genu na X liší podle pohlaví (barvoslepý / barvoslepá, přenašečka): všechny sady leží
+                  v jedné buňce, blok drží výšku té delší a další genotyp nic pod ním neposune */}
+              <div className={s.quizOptsBox}>
+                {phenoVariants.map((opts) => (
+                  <div key={opts.map((p) => p.labelCs).join('|')} className={s.quizOpts} data-ghost aria-hidden="true">
+                    {opts.map((p) => (
+                      <OptButton key={p.id} tabIndex={-1}>
+                        {p.labelCs}
+                      </OptButton>
+                    ))}
+                  </div>
+                ))}
+                <div className={s.quizOpts}>
+                  {q.options.map((p) => {
+                    const state = pheno === null ? undefined : p.id === q.phenotype.id ? 'right' : p.id === pheno ? 'wrong' : 'idle';
+                    return (
+                      <OptButton key={p.id} state={state} disabled={pheno !== null && state === 'idle'} onClick={() => answerPheno(p.id)}>
+                        {p.labelCs}
+                      </OptButton>
+                    );
+                  })}
+                </div>
               </div>
               <VerdictSlot texts={whyTexts}>{pheno && <Verdict ok={pheno === q.phenotype.id}>{why}</Verdict>}</VerdictSlot>
             </div>
@@ -247,7 +285,16 @@ export function PhenotypeQuiz() {
               {/* výsledek drží místo i před odpovědí (neviditelný): po vynulování nebo další otázce
                   patička nezmění výšku a tlačítka pod prstem neposkočí */}
               <span className={s.quizResult} data-off={!done || undefined} aria-hidden={!done || undefined}>
-                Fenotyp: <Pill tone={STATUS_TONE[q.phenotype.status]}>{q.phenotype.labelCs}</Pill>
+                Fenotyp:{' '}
+                {/* štítek drží šířku nejdelšího fenotypu vlastnosti, takže se patička zalomí pokaždé stejně */}
+                <span className={s.quizResultPill}>
+                  {phenoLabels.map((l) => (
+                    <span key={l} data-ghost aria-hidden="true">
+                      <Pill>{l}</Pill>
+                    </span>
+                  ))}
+                  <Pill tone={STATUS_TONE[q.phenotype.status]}>{q.phenotype.labelCs}</Pill>
+                </span>
               </span>
               <Button reserve={['Další genotyp', 'Jiný genotyp']} variant={done ? 'primary' : 'secondary'} icon="shuffle" onClick={() => next()}>
                 {done ? 'Další genotyp' : 'Jiný genotyp'}

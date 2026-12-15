@@ -1,7 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ChapterLink, Figure, Legend, Term } from '@/components';
 import { FACTS } from '@/content/facts';
-import { useKeepInPlace } from '@/lib/hooks';
 import { createRng } from '@/lib/random';
 import s from './gamety.module.css';
 
@@ -248,8 +247,17 @@ function Zygote({ focus }: { focus: RowId }) {
 
 export function ZygoteLedger() {
   const [focus, setFocus] = useState<RowId>('dna');
-  // otevřený popis nad klepnutým řádkem se sbalí – řádek ale zůstane pod prstem
-  const keep = useKeepInPlace();
+  // popis se otevře jen pod klepnutým řádkem a ostatní zůstanou, jak jsou: nad prstem se nic nesbalí,
+  // takže řádek neuskočí ani ve zvětšeném okně, kde u horního okraje už není kam posouvat
+  const [open, setOpen] = useState<ReadonlySet<RowId>>(() => new Set<RowId>(['dna']));
+  const tap = (id: RowId) => {
+    const next = new Set(open);
+    // klepnutí na vybraný řádek popis zavře nebo znovu otevře, jiný řádek se vybere a otevře
+    if (id === focus && next.has(id)) next.delete(id);
+    else next.add(id);
+    setFocus(id);
+    setOpen(next);
+  };
   return (
     <Figure
       title="Co dítě dostane od spermie a co od vajíčka"
@@ -270,12 +278,10 @@ export function ZygoteLedger() {
         <div className={s.ledgerRows} role="list">
           {ROWS.map((r) => {
             const on = r.id === focus;
+            const expanded = open.has(r.id);
             return (
               <div key={r.id} role="listitem" className={s.ledgerItem}>
-                <button type="button" className={s.ledgerRow} aria-pressed={on} aria-expanded={on} onClick={(e) => {
-                    keep(e.currentTarget);
-                    setFocus(r.id);
-                  }}>
+                <button type="button" className={s.ledgerRow} aria-pressed={on} aria-expanded={expanded} onClick={() => tap(r.id)}>
                   <span className={s.ledgerTitle}>{r.title}</span>
                   <span className={s.ledgerBar} aria-hidden="true">
                     <span className={s.ledgerSperm} style={{ width: `${r.sperm * 100}%` }} />
@@ -290,7 +296,7 @@ export function ZygoteLedger() {
                     </span>
                   </span>
                 </button>
-                {on && <p className={s.ledgerText}>{r.text}</p>}
+                {expanded && <p className={s.ledgerText}>{r.text}</p>}
               </div>
             );
           })}

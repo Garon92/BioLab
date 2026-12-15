@@ -57,10 +57,22 @@ export function Figure({
     const slot = figure.parentElement!;
     slot.style.height = figure.offsetHeight + 'px';
     dialog.append(figure);
+    // lepivé prvky ukázky (lišta kodonu, scéna) se v okně zastaví hned pod jeho lištou – ta je podle ukázky
+    // různě vysoká a na nízkém displeji se nelepí vůbec, proto se měří, ne odhaduje
+    const bar = figure.querySelector<HTMLElement>('.bl-figure__bar')!;
+    const syncSticky = () =>
+      dialog.style.setProperty('--sticky-top', getComputedStyle(bar).position === 'sticky' ? `${bar.offsetHeight}px` : '0px');
+    syncSticky();
+    const resize = new ResizeObserver(syncSticky);
+    resize.observe(bar);
+    window.addEventListener('resize', syncSticky);
     dialog.showModal();
     toggle.current?.focus({ preventScroll: true });
     dialog.scrollTop = 0;
     return () => {
+      resize.disconnect();
+      window.removeEventListener('resize', syncSticky);
+      dialog.style.removeProperty('--sticky-top');
       dialog.close();
       slot.insertBefore(figure, dialog);
       slot.style.removeProperty('height');

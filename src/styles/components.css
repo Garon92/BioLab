@@ -121,7 +121,7 @@ html:has(.bl-viewer[open]) { overflow: hidden; }
   max-width: 100vw;
   max-height: 94dvh;
   overscroll-behavior: contain;
-  scroll-padding-top: 85px;
+  scroll-padding-top: calc(var(--sticky-top) + 24px);
   box-shadow: 0 28px 90px #00121e6e;
 }
 
