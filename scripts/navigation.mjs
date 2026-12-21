@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-/** Navigace v čistém profilu Chrome. Vyžaduje npm run dev nebo BIOLAB_URL. */
+/** Navigace v čistém profilu prohlížeče. Vyžaduje npm run dev nebo BIOLAB_URL. */
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { base, launch, numbered } from './lib/browser.mjs';
 
-const base = (process.env.BIOLAB_URL ?? 'http://localhost:5188').replace(/\/$/, '');
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launch();
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce', colorScheme: 'light' });
   page.setDefaultTimeout(10000);
@@ -30,7 +29,7 @@ try {
 
   await page.goto(`${base}/`);
   await bookmarks.first().waitFor();
-  assert.equal(await bookmarks.count(), 20);
+  assert.equal(await bookmarks.count(), numbered);
   await page.getByLabel('Filtrovat podle tématu').selectOption('dna');
   assert.equal(await bookmarks.count(), 3);
   await page.locator('main a[href="#chromozomy"]').click();

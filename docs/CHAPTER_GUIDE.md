@@ -1,6 +1,6 @@
 # BioLab – pravidla pro stavbu kapitol
 
-BioLab je interaktivní webový průvodce dědičností DNA u lidí (React 18 + TypeScript + Vite 6,
+BioLab je interaktivní webový průvodce dědičností DNA u lidí (React 18 + TypeScript + Vite 8,
 animace framer-motion 11, 3D jen tam, kde opravdu pomůže, přes three 0.170). Tento dokument
 platí pro každého, kdo píše kapitolu.
 
@@ -21,7 +21,8 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   `src/App.tsx`, `src/main.tsx`, `index.html`, konfigurace, `package.json`. Když něco sdíleného
   potřebuješ upravit, udělej si lokální verzi ve své složce a v závěrečné zprávě to uveď.
 - Žádné nové npm balíčky, žádné externí zdroje (obrázky, fonty, API) – všechno kreslí kód.
-  Výjimky už jsou ve sdíleném základu: obálky kapitol (`src/assets/chapters`, `src/content/covers.ts`),
+  Výjimky už jsou ve sdíleném základu: obálky kapitol (`src/assets/chapters`, `src/content/covers.ts`,
+  některé vykresluje `scripts/covers`),
   fotka postavy v Měřítku a písma z balíčků `@fontsource-variable/*` (bez Google Fonts). Další obrázky
   a balíčky jen po dohodě.
 - Vstupní bod: `src/chapters/<id>/index.tsx` s `export default function …()`, obsah zabalený
@@ -212,7 +213,8 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
   Lepivý prvek kapitoly (lišta nad tabulkou, scéna nad kartami) má `top: var(--sticky-top)`: v čtečce
   na úzkém displeji je pod hlavičkou ještě lepivá lišta „Obsah kapitoly“ a `--sticky-top` s ní počítá.
   Ve zvětšeném okně nastaví `--sticky-top` sama ukázka podle výšky lišty okna.
-  Kontrola: na šířce 390 px klepni na každou volbu – prvek pod prstem musí zůstat na místě.
+  Kontrola: `node scripts/jumps.mjs <id>` a `node scripts/jumps.mjs <id> --zoom` klepnou na každý prvek
+  na šířce 390 px a vypíšou, co se pohnulo. Totéž běží na GitHubu před každým nasazením.
 - Nepoužívej `alert/confirm/prompt`, `window.open`; localStorage jen přes `readStorage` /
   `writeStorage` / `usePersistentState`.
 
@@ -255,6 +257,7 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
   Špatné možnosti mají být běžné omyly, stejně konkrétní a podobně dlouhé jako správná odpověď –
   jinak se dá trefit „nejdelší, nejpodrobnější možnost“ (i to hlídá test). Vysvětlení platí pro
   správnou i špatnou odpověď.
+- `Sources({ children })` – rozbalovací „Zdroje a čísla v modelu“ do popisku panelu (`caption`).
 - `Icon({ name })` – play, pause, next, prev, restart, shuffle, dice, plus, minus, check, close,
   menu, info, warning, bulb, spark, approx, flask, sun, moon, monitor, eye, eyeOff, search,
   arrowRight, arrowLeft, arrowUp, arrowDown, chevronRight, chevronDown

@@ -21,7 +21,7 @@ Prohlížeč si volbu zapamatuje.
 
 ## Spuštění
 
-Potřebuješ Node.js 18 nebo novější.
+Potřebuješ Node.js 22.12 nebo novější.
 
 ```bash
 npm install
@@ -41,15 +41,21 @@ Další příkazy:
 | `npm run build:single` | celá aplikace v jednom HTML souboru (`dist-single/BioLab.html`), který jde otevřít i bez serveru |
 | `npm test` | testy genetického jádra (meióza, crossing-over, genetický kód, Punnettův čtverec) a výpočtů v kapitolách |
 | `npm run typecheck` | jen kontrola typů |
-| `npm run test:nav` | kontrola hledání, záložek, pokroku a mobilní nabídky v Chromu (vyžaduje běžící `npm run dev`) |
-| `npm run test:lessons` | kontrola přepínání oddílů, ukázek, návratu na místo, kvízu a slovníčku v Chromu (běžící `npm run dev`) |
-| `npm run sweep` | projde všechny kapitoly na počítači, tabletu, mobilu a v tmavém režimu a nahlásí chyby v konzoli a přetečení (běžící `npm run dev`) |
-| `npm run fuzz` | v každé kapitole proklikne tlačítka a posuvníky a hlídá chyby (běžící `npm run dev`; `-- --mobile` pro telefon) |
+| `npm run check` | všechny kontroly v prohlížeči najednou nad složkou `dist/` (nejdřív `npm run build`); `-- --browser webkit` je pustí v jádru Safari, `-- poskakovani` jen jednu |
+| `npm run test:nav` | hledání, záložky, pokrok a mobilní nabídka |
+| `npm run test:lessons` | přepínání oddílů, ukázky, návrat na místo, kvíz a slovníček |
+| `npm run sweep` | projde všechny kapitoly na počítači, tabletu, mobilu a v tmavém režimu a nahlásí chyby v konzoli a přetečení |
+| `npm run jumps` | klepne na každé tlačítko a změří, jestli zůstalo pod prstem; `-- --zoom` totéž ve zvětšeném okně |
+| `npm run fuzz` | v každé kapitole proklikne tlačítka a posuvníky a hlídá chyby (`-- --mobile` pro telefon) |
+
+Posledních pět příkazů potřebuje běžící `npm run dev`, nebo adresu v `BIOLAB_URL`. V jádru Safari je pustí
+proměnná `BIOLAB_BROWSER=webkit` (jednou předtím `npx playwright-core install webkit`).
 
 ## Nasazení
 
 Každý push do větve `main` spustí GitHub Actions (`.github/workflows/deploy.yml`): testy, build
-a nasazení složky `dist/` na GitHub Pages. Aplikace používá relativní cesty a směrování přes `#kapitola`,
+a kontroly v prohlížeči v Chromu i v jádru Safari. Teprve když všechno projde, nasadí se složka `dist/`
+na GitHub Pages. Když něco neprojde, na webu zůstane předchozí verze. Aplikace používá relativní cesty a směrování přes `#kapitola`,
 takže funguje i v podsložce `/BioLab/`.
 
 ## Struktura
@@ -64,7 +70,9 @@ src/
   lib/typography.ts    česká typografie (pevné mezery za předložkami, u čísel a jednotek) pro celý text
   styles/              designové tokeny (světlý a tmavý motiv) a základní styly
 docs/CHAPTER_GUIDE.md  pravidla pro psaní kapitol
+scripts/check.mjs      kontroly v prohlížeči (navigace, lekce, průchod kapitol, poskakování ovládání)
 scripts/shot.mjs       snímky obrazovky přes headless Chrome (pro kontrolu vzhledu)
+scripts/covers/        scény, ze kterých se vykreslují obrázky některých kapitol
 ```
 
 Simulace (crossing-over, gamety, děti, rodokmeny) běží nad skutečnými údaji: délky lidských

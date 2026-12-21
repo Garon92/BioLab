@@ -2,7 +2,7 @@
 /**
  * Klikací test: v každé kapitole postupně klikne na tlačítka, přepínače a volby v obsahu stránky
  * a posuvníky nastaví na krajní hodnoty. Hlásí chyby a varování z konzole, které při tom vzniknou.
- * Vývojový server musí běžet na http://localhost:5188 (npm run dev).
+ * Aplikace musí běžet na http://localhost:5188 (npm run dev) nebo na adrese v BIOLAB_URL.
  *
  * Použití:
  *   node scripts/fuzz.mjs                  všechny kapitoly
@@ -10,37 +10,21 @@
  *   node scripts/fuzz.mjs --mobile         na šířce telefonu
  * Na konci vypíše JSON se souhrnem; při chybě skončí kódem 1.
  */
-import { readFileSync } from 'node:fs';
-import { chromium } from 'playwright-core';
+import { base, collectErrors, jobs, launch, pickPages, pool, wholeChapter } from './lib/browser.mjs';
 
 const args = process.argv.slice(2);
 const mobile = args.includes('--mobile');
-const picked = args.filter((a) => !a.startsWith('--')).flatMap((a) => a.split(',').filter(Boolean));
-const base = process.env.BIOLAB_URL ?? 'http://localhost:5188';
-const registry = readFileSync(new URL('../src/content/chapters.ts', import.meta.url), 'utf8');
-const all = [...registry.matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m) => m[1]);
-const chapters = picked.length ? picked : all;
-const unknown = chapters.filter((id) => !all.includes(id));
-if (unknown.length) {
-  console.error(`Neznámé kapitoly: ${unknown.join(', ')}`);
-  process.exit(2);
-}
+const chapters = pickPages(args.filter((a) => !a.startsWith('--')).flatMap((a) => a.split(',').filter(Boolean)));
 const MAX_CLICKS = 160;
-const ignore = (text, url) => /fonts\.(googleapis|gstatic)\.com/.test(url ?? '') || /You have Reduced Motion enabled/.test(text);
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launch();
 const problems = [];
 try {
-  for (const id of chapters) {
-    const context = await browser.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 1000 } });
-    // Projeď celou kapitolu včetně oddílů, které jsou při čtení po částech skryté.
-    await context.addInitScript(() => localStorage.setItem('biolab.paged', 'false'));
+  await pool(chapters, jobs, async (id) => {
+    const context = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 1000 } });
+    await context.addInitScript(wholeChapter);
     const page = await context.newPage();
-    const errors = [];
-    page.on('console', (m) => {
-      if ((m.type() === 'error' || m.type() === 'warning') && !ignore(m.text(), m.location()?.url)) errors.push(`[${m.type()}] ${m.text()}`.slice(0, 300));
-    });
-    page.on('pageerror', (e) => errors.push(`[pageerror] ${e.message}`.slice(0, 300)));
+    const errors = collectErrors(page);
     await page.goto(`${base}/#${id}`, { waitUntil: 'load', timeout: 30000 });
     await page.waitForTimeout(800);
     // ovládací prvky jen v obsahu kapitoly (ne v postranním panelu ani v pageru), bez odkazů
@@ -81,12 +65,12 @@ try {
       }
     }
     await page.waitForTimeout(1500);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = (await page.evaluate(() => document.documentElement.scrollWidth)) - page.viewportSize().width;
     const ok = errors.length === 0 && overflow <= 1;
     if (!ok) problems.push({ id, overflow: overflow > 1 ? overflow : 0, errors: [...new Set(errors)].slice(0, 8) });
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${id}: ${clicked} kliknutí, ${nRanges} posuvníků${errors.length ? `, ${errors.length} chyb` : ''}${overflow > 1 ? `, přetečení ${overflow}px` : ''}`);
     await context.close();
-  }
+  });
 } finally {
   await browser.close();
 }

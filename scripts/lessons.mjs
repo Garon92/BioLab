@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-/** Průchod kapitolou a slovníčkem v Chrome. Vyžaduje npm run dev nebo BIOLAB_URL. */
+/** Průchod kapitolou a slovníčkem na počítači i telefonu. Vyžaduje npm run dev nebo BIOLAB_URL. */
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+import { base, launch } from './lib/browser.mjs';
 
-const base = (process.env.BIOLAB_URL ?? 'http://localhost:5188').replace(/\/$/, '');
 const button = (root, name) => root.getByRole('button', { name, exact: true });
 const heading = (page, name) => page.getByRole('heading', { name, exact: true });
 const trigger = (page) => page.getByRole('button', { name: /Obsah kapitoly/ });
@@ -14,9 +13,20 @@ async function focused(page, target) {
   assert.ok(box && box.y >= 0 && box.y < page.viewportSize().height, 'Začátek cíle je mimo obrazovku');
 }
 
+/**
+ * Klepne tam, kde prvek právě je. click() by si lepivou lištu obsahu nejdřív sám doroloval,
+ * posunul by tím čtenáře do jiného oddílu a test by selhával podle toho, jak rychle běží.
+ */
+async function tap(page, target) {
+  await target.waitFor();
+  const { x, y, width, height } = await target.boundingBox();
+  const pointer = page.viewportSize().width < 600 ? page.touchscreen.tap.bind(page.touchscreen) : page.mouse.click.bind(page.mouse);
+  await pointer(x + width / 2, y + height / 2);
+}
+
 async function outline(page) {
   const panel = page.getByRole('navigation', { name: 'Obsah kapitoly' });
-  if (!(await panel.isVisible())) await trigger(page).click();
+  if (!(await panel.isVisible())) await tap(page, trigger(page));
   await panel.waitFor();
   return panel;
 }
@@ -90,24 +100,24 @@ async function reader(page) {
   const whole = menu.getByRole('switch', { name: 'Celá kapitola' });
   const total = await menu.getByRole('listitem').filter({ hasNotText: 'Začátek kapitoly' }).count();
   assert.equal(await page.locator('section[data-section]').count(), total);
-  await whole.click();
+  await tap(page, whole);
   await steps.waitFor({ state: 'hidden' });
   assert.equal(await visible.count(), total);
   await outline(page);
   assert.ok(await whole.isChecked());
-  await whole.click();
+  await tap(page, whole);
   await steps.waitFor();
   assert.equal(await visible.count(), 1);
   assert.equal(await slider.inputValue(), '65');
 
   // Návrat z odkazu obnoví oddíl i při výchozím zobrazení po částech.
-  await button(await outline(page), 'Shrnutí').click();
+  await tap(page, button(await outline(page), 'Shrnutí'));
   const summary = heading(page, 'Shrnutí');
   await focused(page, summary);
 
   // Po rozbalení všech diagramů zůstane i na telefonu stejný oddíl pod horní lištou.
   await outline(page);
-  await whole.click();
+  await tap(page, whole);
   await steps.waitFor({ state: 'hidden' });
   await focused(page, summary);
   await page.waitForFunction(() => {
@@ -116,7 +126,7 @@ async function reader(page) {
     return Math.abs(top - bar.getBoundingClientRect().bottom - 18) < 3;
   });
   await outline(page);
-  await whole.click();
+  await tap(page, whole);
   await steps.waitFor();
   await focused(page, summary);
 
@@ -178,7 +188,7 @@ async function glossary(page) {
   await definition.waitFor();
 }
 
-const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const browser = await launch();
 try {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const mobile = viewport.width < 600;
