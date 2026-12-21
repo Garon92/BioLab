@@ -12,3 +12,4 @@ export { ChromosomeGlyph, ORIGIN_COLOR, ORIGIN_LABEL, originColor, type Locus, t
 export { CellShape } from './Cell';
 export { Icon, type IconName } from './Icon';
 export { SelfCheck, type CheckQuestion } from './SelfCheck';
+export { Sources } from './Sources';

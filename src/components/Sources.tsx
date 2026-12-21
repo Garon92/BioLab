@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import s from './zapinani.module.css';
+import s from './Sources.module.css';
 
 /**
  * Zdroje v popisku panelu: krátká věta zůstane vidět, citace a čísla modelu se rozbalí na kliknutí.

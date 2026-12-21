@@ -74,7 +74,7 @@ export default function Chapter() {
           <p>
             Nositelka varianty nemusí onemocnět. Může ale chodit na častější prohlídky nebo zvážit preventivní operaci – a o variantě říct
             příbuzným: její sourozenci i děti ji mohli zdědit s pravděpodobností 1/2. Test se dělá po genetickém poradenství (víc v kapitole{' '}
-            <ChapterLink to="zapinani-genu" />
+            <ChapterLink to="testy-dna" />
             ).
           </p>
         </Callout>
@@ -99,7 +99,7 @@ export default function Chapter() {
           <li>Kdo zdědí jednu poškozenou brzdu, má ji ve všech buňkách – nádor u něj vzniká snáz a dřív. Dědí se sklon, ne nádor.</li>
           <li>Kouření, UV záření a věk přidávají mutace, a tím zvyšují riziko.</li>
         </ul>
-        <RelatedChapters chapters={['mutace', 'puvod-mutaci', 'zapinani-genu']} />
+        <RelatedChapters chapters={['mutace', 'puvod-mutaci', 'testy-dna']} />
       </Section>
 
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">

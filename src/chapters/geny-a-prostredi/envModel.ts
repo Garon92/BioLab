@@ -1,5 +1,5 @@
 /**
- * Čistá logika oddílu „Geny a prostředí“ (bez Reactu, testy v envModel.test.ts):
+ * Čistá logika kapitoly bez Reactu (testy v envModel.test.ts):
  *  1. fenylketonurie – kvalitativní model hladiny fenylalaninu v krvi a vývoje mozku,
  *  2. Lewontinova semínka ve dvou květináčích – dědivost uvnitř skupin a rozdíl mezi nimi,
  *  3. průměrná výška v Česku podle roku narození (NCD-RisC, eLife 2016).
@@ -478,10 +478,3 @@ export function heightAt(series: readonly HeightPoint[], year: number): HeightPo
   const mix = (a: number, b: number) => a + (b - a) * t;
   return { year: y, mean: mix(p0.mean, p1.mean), lo: mix(p0.lo, p1.lo), hi: mix(p0.hi, p1.hi) };
 }
-
-/**
- * Dědivost výšky dospělých v dobře živených populacích – kolem 0,8:
- * dvojčata v 8 zemích: muži 0,87–0,93, ženy 0,68–0,84 (Silventoinen a kol., Twin Res 2003);
- * sourozenci podle sdílené DNA 0,80 (Visscher a kol., PLoS Genet 2006).
- */
-export const HEIGHT_HERITABILITY = 0.8;

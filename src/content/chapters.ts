@@ -33,6 +33,8 @@ export type ChapterId =
   | 'rakovina'
   | 'zajimavosti'
   | 'zapinani-genu'
+  | 'geny-a-prostredi'
+  | 'testy-dna'
   | 'populace'
   | 'crispr'
   | 'krevni-skupiny'
@@ -59,7 +61,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     number: null,
     part: 'uvod',
     title: 'Přehled',
-    lead: 'Co máš po mámě a co po tátovi? Prozkoumej dědičnost ve 20 kapitolách s animacemi a pokusy.',
+    lead: 'Co máš po mámě a co po tátovi? Prozkoumej dědičnost ve 22 kapitolách s animacemi a pokusy.',
     summary: 'Jak se dědí DNA',
     load: () => import('../chapters/uvod'),
   },
@@ -229,14 +231,32 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     id: 'zapinani-genu',
     number: 17,
     part: 'navic',
-    title: 'Zapínání genů, prostředí a testy DNA',
-    lead: 'Každá tvoje buňka nese stejnou DNA, a přesto jaterní buňka dělá něco úplně jiného než neuron. Podívej se, jak buňka geny zapíná a vypíná, proč o vlastnostech rozhodují geny spolu s prostředím a co doopravdy přečte test DNA.',
-    summary: 'Jak se geny zapínají, geny a prostředí, dědivost a co umí testy DNA.',
+    title: 'Zapínání genů',
+    lead: 'Každá tvoje buňka nese stejnou DNA, a přesto jaterní buňka dělá něco úplně jiného než neuron. Podívej se, jak buňka geny zapíná a vypíná a jak jediné písmeno daleko od genu rozhodne, jestli strávíš mléko i v dospělosti.',
+    summary: 'Vypínače v DNA: proč má každá buňka stejné geny, a přesto jinou práci.',
     load: () => import('../chapters/zapinani-genu'),
   },
   {
-    id: 'populace',
+    id: 'geny-a-prostredi',
     number: 18,
+    part: 'navic',
+    title: 'Geny a prostředí',
+    lead: 'Gen je recept, ale co z něj vznikne, záleží i na tom, v jakých podmínkách tělo roste. Podívej se na nemoc z genů, kterou léčí jídlo, a na to, proč Češi za sto let tolik vyrostli, i když se jejich geny skoro nezměnily.',
+    summary: 'Nemoc, kterou léčí jídlo, dvojí půda pro stejná semínka a co znamená dědivost.',
+    load: () => import('../chapters/geny-a-prostredi'),
+  },
+  {
+    id: 'testy-dna',
+    number: 19,
+    part: 'navic',
+    title: 'Co přečte test DNA',
+    lead: 'Test původu z internetu, test z krve těhotné ženy, přečtení celého genomu: každý se na DNA ptá jinak. Vyzkoušej, co který najde, co mu unikne a nakolik se dá na výsledek spolehnout.',
+    summary: 'Čip, sekvenování, NIPT a testy původu: co najdou a co jim unikne.',
+    load: () => import('../chapters/testy-dna'),
+  },
+  {
+    id: 'populace',
+    number: 20,
     part: 'navic',
     title: 'Jak se alely šíří populací',
     lead: 'Proč se recesivní nemoc drží v populaci, i když nemocní mají méně dětí? Jak se rozšířilo trávení mléka? Podívej se, jak se četnost alel mění náhodou i výběrem, a spočítej, kolik lidí je přenašečem.',
@@ -245,7 +265,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
   },
   {
     id: 'crispr',
-    number: 19,
+    number: 21,
     part: 'navic',
     title: 'Úpravy genů a CRISPR',
     lead: 'Genové nůžky umějí přestřihnout DNA na jediném zvoleném místě z miliard. Vyzkoušej je na genu pro hemoglobin a podívej se, kde dnes léčí a kde končí to, co je dovolené.',
@@ -254,7 +274,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
   },
   {
     id: 'krevni-skupiny',
-    number: 20,
+    number: 22,
     part: 'navic',
     title: 'Krevní skupiny a transfuze',
     lead: 'Proč nejde dát krev komukoli? Na krvinkách jsou zděděné značky a v plazmě protilátky. Vyzkoušej, kdo může darovat komu, a podívej se, proč je Rh faktor důležitý v těhotenství.',

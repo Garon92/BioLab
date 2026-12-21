@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
-import { Button, Figure, Pill, Segmented, Slider } from '@/components';
+import { Button, Figure, Pill, Segmented, Slider, Sources } from '@/components';
 import { formatInt, formatPercent, plural } from '@/lib/format';
 import { useElementSize, useReducedMotionPref } from '@/lib/hooks';
 import {
@@ -23,7 +23,6 @@ import {
   type MilkDose,
 } from './regModel';
 import { ActivatorGlyph, MethylMark, hexPath, wiggle } from './RegShapes';
-import { Sources } from './Sources';
 import s from './reg.module.css';
 
 const GENOTYPE_LABEL: Readonly<Record<LctGenotype, string>> = { CC: 'C/C', CT: 'C/T', TT: 'T/T' };

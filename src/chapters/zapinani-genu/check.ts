@@ -9,21 +9,17 @@ export const CHECK: readonly CheckQuestion[] = [
       'Gen se sám nezapne. Rozhodují o tom bílkoviny na promotoru a zesilovačích a to, jestli je chromatin otevřený. Pořadí bází se přitom nemění.',
   },
   {
-    q: 'Dítě s fenylketonurií dodržuje od prvních dnů dietu. Jak se vyvíjí?',
-    options: ['Normálně jako vrstevníci', 'Stejně jako bez diety – geny nejdou obejít', 'Dieta gen opraví a nemoc zmizí'],
+    q: 'Varianta, díky které lidé tráví mléko i v dospělosti, neleží v genu pro laktázu. Co tedy dělá?',
+    options: ['Drží gen zapnutý, protože leží v jeho zesilovači', 'Mění tvar enzymu, takže mléčný cukr štěpí rychleji', 'Přidá do DNA druhou kopii genu pro laktázu'],
     correct: 0,
     explain:
-      'Vadný gen PAH zůstává, ale dieta s málem fenylalaninu udrží jeho hladinu v bezpečném pásmu. Dědičné tedy neznamená neměnné – o výsledku rozhoduje i prostředí.',
+      'Písmeno T v zesilovači 13 910 bází před genem LCT vytvoří lepší místo pro aktivátor. Enzym zůstává stejný, jen ho střevo vyrábí celý život.',
   },
   {
-    q: 'Dědivost výšky je asi 80 %. Co to znamená?',
-    options: [
-      '80 % tvé výšky máš z genů a zbylých 20 % z jídla a pohybu',
-      'V dané skupině a prostředí jde asi 80 % rozdílů ve výšce na vrub rozdílům v genech',
-      'Výška je z 80 % daná, takže strava ani nemoci na ni nemají vliv',
-    ],
+    q: 'Buňka úsek DNA s genem pevně zabalí. Co to s genem udělá?',
+    options: ['Z DNA zmizí a dceřiné buňky ho nezdědí', 'Zůstane v DNA, ale nepřepisuje se', 'Přepisuje se rychleji, protože je celý pohromadě'],
     correct: 1,
     explain:
-      'Dědivost popisuje rozdíly mezi lidmi v určité skupině a prostředí, ne jednoho člověka. A přesto Češi za sto let vyrostli o víc než 10 cm díky lepší stravě a zdraví.',
+      'Na pevně zabalenou DNA si aktivátory ani polymeráza nemají kam sednout, takže gen mlčí. Pořadí bází se nezmění a po rozbalení se gen může znovu zapnout.',
   },
 ];

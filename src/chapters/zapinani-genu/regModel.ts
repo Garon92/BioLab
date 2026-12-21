@@ -1,5 +1,5 @@
 /**
- * Oddíl 1 „Jak se gen zapíná“ – čistá logika obou panelů:
+ * Čistá logika obou panelů kapitoly:
  *  1. genový vypínač (chromatin, aktivátor na zesilovači, represor, smyčka DNA, RNA polymerázy),
  *  2. laktáza (genotyp −13910 C/T × věk → aktivita laktázy → trávení hrnku mléka).
  * Bez Reactu, ať jde otestovat (regModel.test.ts).

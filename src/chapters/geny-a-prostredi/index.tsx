@@ -1,9 +1,12 @@
-import { Callout, ChapterLink, Prose, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
+import { FACTS } from '@/content/facts';
 import { formatNumber } from '@/lib/format';
+import { CHECK } from './check';
 import { EnvHeight } from './EnvHeight';
 import { EnvPku } from './EnvPku';
 import { EnvPots } from './EnvPots';
-import { CZ_HEIGHT, HEIGHT_HERITABILITY, PHE, SCREEN_HOURS } from './envModel';
+import { CZ_HEIGHT, PHE, SCREEN_HOURS } from './envModel';
 
 /** Kolik nemocí hledá novorozenecký screening v ČR (Metodický návod MZ ČR, účinný od 1. 1. 2024). */
 const SCREENED_CONDITIONS = 20;
@@ -23,22 +26,21 @@ const NB = '\u00a0';
 
 const gain = (series: typeof CZ_HEIGHT.men) => series[series.length - 1].mean - series[0].mean;
 
-/** Oddíl 2: geny a prostředí, dědivost (heritabilita). */
-export function SectionEnvironment() {
+export default function Chapter() {
   const menGain = formatNumber(gain(CZ_HEIGHT.men), 0);
   const womenGain = formatNumber(gain(CZ_HEIGHT.women), 0);
   return (
-    <>
+    <ChapterShell id="geny-a-prostredi">
       <Section
-        title="Geny a prostředí"
-        kicker="Příroda i výchova"
-        intro="Gen je recept, ale co z něj vznikne, záleží i na tom, v jakých podmínkách tělo roste: co jí, čím onemocní, kolik času tráví venku. Na třech příkladech uvidíš, jak se vliv genů a prostředí dá – a nedá – rozplést."
+        title="Nemoc z genů, kterou léčí jídlo"
+        kicker="Fenylketonurie"
+        navTitle="Nemoc, kterou léčí jídlo"
+        intro="Způsobí ji vada jediného genu, a přesto o zdraví dítěte rozhoduje to, co jí."
+        feature={<EnvPku />}
       >
         <Prose>
-          <h3>Nemoc z genů, kterou léčí jídlo</h3>
           <p>
-            U mléka rozhodoval o potížích genotyp spolu s tím, kolik ho vypiješ. Ještě výrazněji to uvidíš u nemoci, kterou způsobuje vada
-            jediného genu. <Term id="fenylketonurie">Fenylketonurie</Term> (PKU) je <Term id="recesivni">recesivní</Term>{' '}
+            <Term id="fenylketonurie">Fenylketonurie</Term> (PKU) je <Term id="recesivni">recesivní</Term>{' '}
             porucha genu PAH na chromozomu 12. Podle něj vyrábějí játra enzym, který přebytečný fenylalanin – jednu z{NB}
             <Term id="aminokyselina">aminokyselin</Term> v bílkovinách jídla – mění na jinou aminokyselinu, tyrozin. Jedna funkční kopie genu
             stačí, takový člověk je zdravý <Term id="prenasec">přenašeč</Term>. Kdo nemá funkční ani jednu, fenylalanin nestačí odbourávat. Hromadí
@@ -50,8 +52,6 @@ export function SectionEnvironment() {
             prvních šest let.
           </p>
         </Prose>
-
-        <EnvPku />
 
         <Prose>
           <p>
@@ -147,7 +147,7 @@ export function SectionEnvironment() {
             <ChapterLink to="zajimavosti" />.
           </p>
           <p>
-            Pro výšku dospělých vychází dědivost v dobře živených populacích kolem {formatNumber(HEIGHT_HERITABILITY, 1)} – ve studii dvojčat
+            Pro výšku dospělých vychází dědivost v dobře živených populacích kolem {formatNumber(FACTS.heightHeritability.value, 1)} – ve studii dvojčat
             z osmi zemí u mužů 0,87–0,93, u žen 0,68–0,84. Výška tak patří k nejdědivějším vlastnostem člověka. Jak z mnoha genů najednou
             vznikne plynulá „zvonová“ křivka výšek, uvidíš v kapitole <ChapterLink to="dominance" />. A teď se podívej, co se s výškou stalo
             za jediné století.
@@ -174,6 +174,33 @@ export function SectionEnvironment() {
           </p>
         </Callout>
       </Section>
-    </>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
+          <li>
+            Dědičné neznamená neměnné. Dítě s fenylketonurií se s dietou od prvních dnů vyvíjí normálně – proto se PKU hledá u všech
+            novorozenců.
+          </li>
+          <li>
+            Dědivost říká, jaká část rozdílů mezi lidmi v jedné skupině a v jednom prostředí jde na vrub genům. O jednom člověku nic neříká.
+          </li>
+          <li>
+            Neříká nic ani o tom, proč se liší dvě skupiny. Rozdíl mezi nimi může být celý z prostředí, i když je vlastnost uvnitř obou velmi
+            dědivá.
+          </li>
+          <li>{`Výška to ukazuje na skutečných lidech: patří k nejdědivějším vlastnostem, a přesto Češi za sto let vyrostli o ${menGain}–${womenGain} cm.`}</li>
+        </ul>
+        <RelatedChapters
+          chapters={[
+            { id: 'dominance', description: 'Proč jsou přenašeči recesivní nemoci zdraví a jak z mnoha genů vznikne zvonová křivka výšek.' },
+            { id: 'zajimavosti', description: 'Jednovaječná a dvojvaječná dvojčata, na kterých se dědivost měří.' },
+            { id: 'testy-dna', description: 'Co o tvém riziku řekne test a co ne.' },
+            { id: 'zapinani-genu', description: 'Jak buňka geny zapíná a vypíná – i podle toho, co se děje kolem ní.' },
+          ]}
+        />
+      </Section>
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
+      </Section>
+    </ChapterShell>
   );
 }

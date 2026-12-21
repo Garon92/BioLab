@@ -1,8 +1,6 @@
-/* Zapínání genů, prostředí a testy DNA – společné styly kapitoly (oddíly mají vlastní moduly) */
-
 .sourcesSummary:focus-visible { border-radius: 999px; }
 
-/* Zdroje v popisku panelu (Sources) */
+/* Rozbalovací zdroje (Sources) */
 .sources {
   margin-top: var(--sp-2);
 }

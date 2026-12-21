@@ -1,20 +1,22 @@
 import type { ReactNode } from 'react';
-import { Callout, ChapterLink, Icon, Prose, Section, Term, type IconName } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Icon, Prose, Section, SelfCheck, Term, type IconName } from '@/components';
+import { RelatedChapters } from '@/components/RelatedChapters';
+import { FACTS } from '@/content/facts';
 import { formatPercent } from '@/lib/format';
-import { HEIGHT_HERITABILITY } from './envModel';
+import { CHECK } from './check';
 import { SeqNipt } from './SeqNipt';
 import { SeqPpv } from './SeqPpv';
 import { SeqReadout } from './SeqReadout';
 import s from './seq.module.css';
 
-/** Oddíl 3: co přečte test DNA (čip, sekvenování, NIPT a screening, testy původu, polygenní skóre, přenašeči, meze testů). */
-export function SectionTests() {
+export default function Chapter() {
   return (
-    <>
+    <ChapterShell id="testy-dna">
       <Section
-        title="Co přečte test DNA"
-        kicker="Čip, sekvenování, NIPT"
-        intro="Variantu −13910 u genu pro laktázu, vadný gen PAH i tisíce drobných vlivů na výšku – to všechno se dá hledat v DNA. Žádný test ale nečte „všechno“. Každý se na DNA ptá jinak – a co nehledá, to nenajde."
+        title="Čip, exom, nebo celý genom"
+        kicker="Co test opravdu čte"
+        intro="Žádný test nečte „všechno“. Každý se na DNA ptá jinak – a co nehledá, to nenajde."
+        feature={<SeqReadout />}
       >
         <Prose>
           <p>
@@ -33,8 +35,6 @@ export function SectionTests() {
             vůbec bývají, ukazuje kapitola <ChapterLink to="mutace" />.
           </p>
         </Prose>
-
-        <SeqReadout />
 
         <div className="bl-notes">
           <Callout kind="pointa" title="Co test nečetl, o tom nic neřekne">
@@ -137,7 +137,7 @@ export function SectionTests() {
             <p>
               <Term id="polygenni-skore">Polygenní skóre</Term> sečte drobné vlivy tisíců variant, které přečte čip. Pro výšku jich je přes
               12 000. U lidí evropského původu vysvětlí asi 40 % rozdílů ve výšce, u jiných populací jen 10–20 % (Yengo a kol., 2022).
-              {` Dědivost výšky je přitom kolem ${formatPercent(HEIGHT_HERITABILITY)}, takže i u Evropanů skóre zachytí jen zhruba polovinu vlivu genů.`} Ve velkých skupinách skóre oddělí víc a méně ohrožené. Jednomu člověku dá jen hrubý odhad: vysoké skóre neznamená nemoc
+              {` Dědivost výšky je přitom kolem ${formatPercent(FACTS.heightHeritability.value)}, takže i u Evropanů skóre zachytí jen zhruba polovinu vlivu genů.`} Ve velkých skupinách skóre oddělí víc a méně ohrožené. Jednomu člověku dá jen hrubý odhad: vysoké skóre neznamená nemoc
               a nízké ji nevylučuje.
             </p>
           </Callout>
@@ -166,7 +166,36 @@ export function SectionTests() {
           </ul>
         </div>
       </Section>
-    </>
+      <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
+        <ul className="bl-recap">
+          <li>
+            Test najde jen to, co čte. Čip se ptá na statisíce předem vybraných míst, exom čte exony ({FACTS.codingFraction.text}), celý genom
+            skoro všechno. „Nic jsme nenašli“ platí jen pro přečtená místa.
+          </li>
+          <li>
+            Screening novorozenců i NIPT v těhotenství jen vytipují riziko, diagnózu neurčí. NIPT navíc čte placentu, ne plod, a kolik jeho
+            pozitivních výsledků je pravdivých, záleží i na věku matky.
+          </li>
+          <li>
+            Procenta původu a polygenní skóre jsou odhady podle srovnávacích skupin. Jiná firma nebo jiná skupina dá jiná čísla.
+          </li>
+          <li>
+            Tvoje DNA vypovídá i o příbuzných. Když může mít výsledek vážný dopad, patří k testu genetické poradenství.
+          </li>
+        </ul>
+        <RelatedChapters
+          chapters={[
+            { id: 'mutace', description: 'Jaké změny v DNA vůbec bývají a co dělají s bílkovinou.' },
+            { id: 'puvod-mutaci', description: 'Proč trisomie 21 přibývá s věkem matky.' },
+            { id: 'geny-a-prostredi', description: 'Proč ani přesně přečtený gen neurčí, jak člověk dopadne.' },
+            { id: 'zajimavosti', description: 'Kolik DNA sdílíš s příbuznými a co prozradí mtDNA a chromozom Y.' },
+          ]}
+        />
+      </Section>
+      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
+        <SelfCheck questions={CHECK} />
+      </Section>
+    </ChapterShell>
   );
 }
 
@@ -174,7 +203,7 @@ const LIMITS: readonly { icon: IconName; title: string; text: ReactNode }[] = [
   {
     icon: 'info',
     title: 'Riziko není diagnóza',
-    text: 'Většina variant riziko jen trochu zvýší nebo sníží. I u dědičných nemocí záleží na penetranci a na prostředí, jako u fenylketonurie.',
+    text: 'Většina variant riziko jen trochu zvýší nebo sníží. I u dědičných nemocí záleží na penetranci a na prostředí, jako u fenylketonurie (kapitola Geny a prostředí).',
   },
   {
     icon: 'eye',

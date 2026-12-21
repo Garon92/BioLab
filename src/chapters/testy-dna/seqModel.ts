@@ -1,5 +1,5 @@
 /**
- * Oddíl 3 „Co přečte test DNA“ – čistá logika bez Reactu (testy v seqModel.test.ts).
+ * Čistá logika kapitoly bez Reactu (testy v seqModel.test.ts).
  *
  * 1. Čip, exom, celý genom: stylizovaný úsek genomu se čtyřmi změnami, co který test přečte,
  *    simulace krátkých čtení a pokrytí.

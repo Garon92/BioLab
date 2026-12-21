@@ -89,6 +89,7 @@ export const FACTS = {
   polarBodies: fact(2, 'dvě, někdy tři (když se rozdělí i první)', 'oogeneze'),
   siblingSharing: fact(0.5, 'v průměru 50 %, rozpětí zhruba 37–62 %', 'Visscher a kol., PLoS Genet 2006: 0,374–0,617, průměr 0,498, SD 0,036'),
   xInactivationEscape: fact(0.15, 'asi 15 % genů na X', 'geny unikající inaktivaci X (Carrel a Willard, Nature 2005)'),
+  heightHeritability: fact(0.8, 'asi 80 %', 'výška dospělých v dobře živených populacích; dvojčata z osmi zemí: muži 0,87–0,93, ženy 0,68–0,84 (Silventoinen a kol., Twin Res 2003); sourozenci podle sdílené DNA 0,80 (Visscher a kol. 2006)'),
   mzTwinRate: fact(0.0035, 'asi 3–4 z 1 000 porodů', 'jednovaječná dvojčata, celosvětově poměrně stálé'),
 } as const;
 
