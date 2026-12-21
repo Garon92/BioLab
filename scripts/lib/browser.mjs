@@ -72,6 +72,8 @@ export function collectErrors(page) {
   page.on('console', (m) => {
     if (m.type() !== 'error' && m.type() !== 'warning') return;
     if (/You have Reduced Motion enabled/.test(m.text())) return;
+    // stroj bez grafické karty (GitHub) u 3D scén hlásí poznámku ovladače o výkonu – s aplikací nesouvisí
+    if (/GL Driver Message .*GPU stall due to ReadPixels/.test(m.text())) return;
     errors.push(`[${m.type()}] ${m.text()}`.slice(0, 300));
   });
   page.on('pageerror', (e) => errors.push(`[pageerror] ${e.message}`.slice(0, 300)));

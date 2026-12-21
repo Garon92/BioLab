@@ -57,6 +57,8 @@ async function probe({ root, limit, tolerance }) {
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
   };
+  // tlačítka nakreslená v SVG (role="button") metodu click() nemají
+  const press = (el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
   const actions = (el) => {
     if (el instanceof HTMLSelectElement) {
       const values = [...el.options].filter((o) => !o.disabled).map((o) => o.value);
@@ -67,7 +69,7 @@ async function probe({ root, limit, tolerance }) {
       const at = (share) => String(Number(el.min) + (Number(el.max) - Number(el.min)) * share);
       return [at(1), at(0), at(0.5)].map((v) => () => setValue(el, v));
     }
-    return [() => el.click(), () => el.click()];
+    return [() => press(el), () => press(el)];
   };
   const label = (el) =>
     (el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.textContent || el.id || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 44);
