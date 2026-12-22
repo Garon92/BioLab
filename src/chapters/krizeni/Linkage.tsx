@@ -45,15 +45,21 @@ function LinkControls({ st, onChange, idPrefix }: { st: LinkState; onChange: (s:
   const keep = useKeepInPlace();
   return (
     <>
-      <Segmented
-        label="Kde geny leží"
-        value={st.mode}
-        onChange={(m) => onChange({ ...st, mode: m })}
-        options={[
-          { value: 'free', label: 'Různé chromozomy' },
-          { value: 'linked', label: 'Stejný chromozom' },
-        ]}
-      />
+      {/* volba je společná s druhým obrázkem: věta s výsledkem v tom horním se zkrátí, volba přesto zůstane pod prstem */}
+      <div
+        onClickCapture={(e) => (e.target as Element).closest('[role="radio"]') && keep(e.currentTarget)}
+        onKeyDownCapture={(e) => (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && keep(e.currentTarget)}
+      >
+        <Segmented
+          label="Kde geny leží"
+          value={st.mode}
+          onChange={(m) => onChange({ ...st, mode: m })}
+          options={[
+            { value: 'free', label: 'Různé chromozomy' },
+            { value: 'linked', label: 'Stejný chromozom' },
+          ]}
+        />
+      </div>
       {/* posuvník i poznámka leží na stejném místě (skrytý je neviditelný): výška se při přepnutí nemění,
           takže volba ani obrázky pod ní neuskočí */}
       <div className={s.linkDetail} onInputCapture={(e) => keep(e.target as Element)}>

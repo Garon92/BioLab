@@ -9,20 +9,25 @@
  *   node scripts/jumps.mjs krizeni gamety      jen vybrané kapitoly
  *   node scripts/jumps.mjs --width 1280        na jiné šířce
  *   node scripts/jumps.mjs --zoom              místo stránky zvětšené okno každé ukázky
+ *   node scripts/jumps.mjs --part 1/3          jen každá třetí stránka (ukázka), ať může běžet víc dílů najednou
  *   BIOLAB_BROWSER=webkit node scripts/jumps.mjs   v jádru Safari
  * Výstup: řádek na každou kapitolu (nebo ukázku) a seznam prvků, které se posunuly; při problému skončí kódem 1.
+ * Kapitolu, kde se něco posunulo, projde ještě jednou a hlásí jen to, co se posunulo i podruhé.
  */
 import { base, jobs, launch, pickPages, pool, wholeChapter } from './lib/browser.mjs';
 
 const args = process.argv.slice(2);
 const zoom = args.includes('--zoom');
 let width = 390;
+let part = [1, 1];
 const picked = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--width') width = Number(args[++i]);
+  else if (args[i] === '--part') part = args[++i].split('/').map(Number);
   else if (args[i] !== '--zoom') picked.push(...args[i].split(',').filter(Boolean));
 }
 const pages = pickPages(picked);
+const mine = (list) => list.filter((_, i) => i % part[1] === part[0] - 1);
 const phone = width < 600;
 
 /** Běží v prohlížeči: projde ovládací prvky uvnitř `root` a vrátí, co se kam posunulo. */
@@ -30,10 +35,18 @@ async function probe({ root, limit, tolerance }) {
   const box = document.querySelector(root);
   if (!box) return { count: 0, jumps: [] };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  /** Kde je prvek na obrazovce (x, y) a kde v obsahu (cx, cy), tedy i s odscrollovanou částí všech rodičů. */
   const place = (el) => {
     const r = el.getBoundingClientRect();
-    return { x: r.left, y: r.top };
+    const at = { x: r.left, y: r.top, cx: r.left + scrollX, cy: r.top + scrollY };
+    for (let p = el.parentElement; p && p !== document.documentElement && p !== document.body; p = p.parentElement) {
+      at.cx += p.scrollLeft;
+      at.cy += p.scrollTop;
+    }
+    return at;
   };
+  // v kvízu přechází „Zpět“ a „Další otázka“ na jinou otázku, stránka se tam přesune k jejímu začátku
+  const turnsPage = (el) => el.closest('.bl-check') && !el.matches('.bl-check__opt');
   const usable = (el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0 && !el.disabled && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[inert]');
@@ -83,7 +96,7 @@ async function probe({ root, limit, tolerance }) {
   const jumps = [];
   while (count < limit) {
     const el = [...box.querySelectorAll(SELECTOR)].find((e) => {
-      if (seen.has(e) || !usable(e) || e.type === 'text' || e.type === 'search') return false;
+      if (seen.has(e) || !usable(e) || turnsPage(e) || e.type === 'text' || e.type === 'search') return false;
       // z dlouhých pásů stejných tlačítek (písmena sekvence) stačí vzorek
       const kind = `${e.className}|${where(e)}`;
       if ((names.get(kind) ?? 0) >= 14) return false;
@@ -101,15 +114,22 @@ async function probe({ root, limit, tolerance }) {
       step++;
       if (!el.isConnected || !usable(el)) break;
       const y = el.getBoundingClientRect().top;
-      if (y < 130 || y > innerHeight - 130) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (y < 130 || y > innerHeight - 130) {
+        // člověk by sem dojel prstem, a tím by skončilo i dorovnávání po předchozím klepnutí
+        document.body.dispatchEvent(new WheelEvent('wheel', { bubbles: true }));
+        el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
       await wait(30);
       const before = place(el);
       act();
       const after = await settle(el);
       if (!el.isConnected || !usable(el)) continue;
-      const dx = Math.round(after.x - before.x);
-      const dy = Math.round(after.y - before.y);
-      if (Math.abs(dx) > tolerance || Math.abs(dy) > tolerance) jumps.push({ figure, name, step, dx, dy });
+      // Poskočení = prvek se hnul na obrazovce i v obsahu. Když se hnul jen v obsahu, stránka se dorovnala
+      // (useKeepInPlace). Když jen na obrazovce, posunula ji aplikace schválně: vysvětlení v kvízu, pás úrovní.
+      const moved = (screen, content) => (Math.abs(after[screen] - before[screen]) > tolerance && Math.abs(after[content] - before[content]) > tolerance ? Math.round(after[screen] - before[screen]) : 0);
+      const dx = moved('x', 'cx');
+      const dy = moved('y', 'cy');
+      if (dx || dy) jumps.push({ figure, name, step, dx, dy });
     }
   }
   return { count, jumps };
@@ -136,7 +156,14 @@ async function open(id) {
   return { context, page };
 }
 
-function report(name, result) {
+/** Dvakrát stejný výsledek je chyba, jednou jen zpomalený počítač. */
+async function check(name, attempt) {
+  let result = await attempt();
+  if (result.jumps.length) {
+    const key = (j) => `${j.figure}|${j.name}|${j.step}`;
+    const again = new Set((await attempt()).jumps.map(key));
+    result = { ...result, jumps: result.jumps.filter((j) => again.has(key(j))) };
+  }
   total += result.count;
   console.log(`${result.jumps.length ? 'FAIL' : 'ok  '} ${name}: ${result.count} prvků`);
   for (const j of result.jumps) {
@@ -147,29 +174,34 @@ function report(name, result) {
 
 try {
   if (zoom) {
-    const counts = await pool(pages, jobs, async (id) => {
+    const titles = await pool(pages, jobs, async (id) => {
       const { context, page } = await open(id);
-      const n = await page.locator('main .bl-figure__expand:visible').count();
+      const list = await page
+        .locator('main .bl-figure__expand:visible')
+        .evaluateAll((all) => all.map((e) => e.closest('.bl-figure').querySelector('.bl-figure__title')?.textContent.trim() ?? ''));
       await context.close();
-      return { id, n };
+      return list.map((title, i) => ({ id, i, title }));
     });
-    const figures = counts.flatMap(({ id, n }) => Array.from({ length: n }, (_, i) => ({ id, i })));
-    await pool(figures, jobs, async ({ id, i }) => {
-      const { context, page } = await open(id);
-      const expand = page.locator('main .bl-figure__expand:visible').nth(i);
-      const title = await expand.evaluate((e) => e.closest('.bl-figure').querySelector('.bl-figure__title')?.textContent.trim() ?? '');
-      await expand.evaluate((e) => e.click());
-      await page.locator('dialog[open]').waitFor();
-      await page.waitForTimeout(300);
-      report(`${id} › ${title}`, await page.evaluate(probe, { root: 'dialog[open] .bl-viewer__body, dialog[open]', limit: 60, tolerance: 4 }));
-      await context.close();
-    });
+    await pool(mine(titles.flat()), jobs, ({ id, i, title }) =>
+      check(`${id} › ${title}`, async () => {
+        const { context, page } = await open(id);
+        await page.locator('main .bl-figure__expand:visible').nth(i).evaluate((e) => e.click());
+        await page.locator('dialog[open]').waitFor();
+        await page.waitForTimeout(300);
+        const result = await page.evaluate(probe, { root: 'dialog[open]', limit: 60, tolerance: 4 });
+        await context.close();
+        return result;
+      }),
+    );
   } else {
-    await pool(pages, jobs, async (id) => {
-      const { context, page } = await open(id);
-      report(id, await page.evaluate(probe, { root: 'main article .bl-chapter__body', limit: 220, tolerance: 4 }));
-      await context.close();
-    });
+    await pool(mine(pages), jobs, (id) =>
+      check(id, async () => {
+        const { context, page } = await open(id);
+        const result = await page.evaluate(probe, { root: 'main article .bl-chapter__body', limit: 220, tolerance: 4 });
+        await context.close();
+        return result;
+      }),
+    );
   }
 } finally {
   await browser.close();

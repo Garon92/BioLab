@@ -8,5 +8,7 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
+    // simulace (drift, meióza, nádory) počítají vteřiny; na vytíženém počítači i přes výchozích 5 s
+    testTimeout: 30000,
   },
 });

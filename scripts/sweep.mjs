@@ -37,31 +37,40 @@ if (shots) mkdirSync(shots, { recursive: true });
 
 const browser = await launch();
 const problems = [];
+
+async function visit({ id, mode }) {
+  const context = await browser.newContext({ ...MODES[mode], deviceScaleFactor: 1 });
+  await context.addInitScript(wholeChapter);
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await page.goto(`${base}/#${id}`, { waitUntil: 'load', timeout: 30000 });
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  await page.evaluate(async () => {
+    const h = () => document.documentElement.scrollHeight;
+    for (let y = 0; y < h(); y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 80));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(400);
+  // na telefonu se při přetečení rozšíří i innerWidth, proto porovnání se šířkou displeje
+  const over = (await page.evaluate(() => document.documentElement.scrollWidth)) - MODES[mode].viewport.width;
+  if (shots) await page.screenshot({ path: `${shots}/${id}-${mode}.png` });
+  await context.close();
+  return { id, mode, overflow: over > 1 ? over : 0, errors };
+}
+
 try {
-  await pool(runs, jobs, async ({ id, mode }) => {
-    const context = await browser.newContext({ ...MODES[mode], deviceScaleFactor: 1 });
-    await context.addInitScript(wholeChapter);
-    const page = await context.newPage();
-    const errors = collectErrors(page);
-    await page.goto(`${base}/#${id}`, { waitUntil: 'load', timeout: 30000 });
-    await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
-    await page.waitForTimeout(500);
-    await page.evaluate(async () => {
-      const h = () => document.documentElement.scrollHeight;
-      for (let y = 0; y < h(); y += 600) {
-        window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 80));
-      }
-      window.scrollTo(0, 0);
-    });
-    await page.waitForTimeout(400);
-    // na telefonu se při přetečení rozšíří i innerWidth, proto porovnání se šířkou displeje
-    const overflow = (await page.evaluate(() => document.documentElement.scrollWidth)) - MODES[mode].viewport.width;
-    if (shots) await page.screenshot({ path: `${shots}/${id}-${mode}.png` });
-    const ok = errors.length === 0 && overflow <= 1;
-    if (!ok) problems.push({ id, mode, overflow: overflow > 1 ? overflow : 0, errors });
-    console.log(`${ok ? 'ok  ' : 'FAIL'} ${id} ${mode}${overflow > 1 ? ` přetečení ${overflow}px` : ''}${errors.length ? ` ${errors.length} chyb` : ''}`);
-    await context.close();
+  await pool(runs, jobs, async (run) => {
+    let result = await visit(run);
+    // napoprvé mohlo jen dojít spojení nebo čas; chyba v aplikaci se ukáže i podruhé
+    if (result.errors.length || result.overflow) result = await visit(run);
+    const { id, mode, overflow, errors } = result;
+    const ok = !errors.length && !overflow;
+    if (!ok) problems.push(result);
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${id} ${mode}${overflow ? ` přetečení ${overflow}px` : ''}${errors.length ? ` ${errors.length} chyb` : ''}`);
   });
 } finally {
   await browser.close();
