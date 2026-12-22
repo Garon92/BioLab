@@ -247,6 +247,9 @@
 .glossary div a { font-size: .9rem; color: var(--accent-strong); min-height: 36px; }
 .glossary a { text-decoration: none; font-weight: 600; }
 
+.author { margin: 18px 0 0; color: var(--ink-2); font-size: .9rem; }
+.author a { display: inline-block; padding: 4px 0; color: var(--accent-strong); }
+
 @media (hover: hover) {
   .chapter:hover, .number:hover { border-color: var(--accent); box-shadow: var(--shadow-2); }
   .chapter:hover strong, .switcher [aria-pressed="false"]:hover { color: var(--accent-strong); }

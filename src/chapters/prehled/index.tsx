@@ -59,6 +59,9 @@ export default function Chapter() {
             ))}
           </div>
         </aside>
+        <p className={s.author}>
+          Od stejného autora: <a href="https://garon.cz/">další weby, hry a&nbsp;atlasy na garon.cz</a>
+        </p>
       </Section>
     </ChapterShell>
   );

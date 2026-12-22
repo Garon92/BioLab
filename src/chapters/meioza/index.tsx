@@ -138,6 +138,11 @@ export default function Chapter() {
           <li>Meióza I rozděluje homologní chromozomy, meióza II sesterské chromatidy.</li>
         </ul>
         <RelatedChapters chapters={['gamety', 'oplozeni', 'krizeni']} />
+        <p className={s.ants}>
+          U&nbsp;mravenců to chodí jinak: samec se vyvine z&nbsp;neoplozeného vajíčka a&nbsp;má jen jednu sadu chromozomů. Víc
+          o&nbsp;tom je na mravenci.info:{' '}
+          <a href="https://mravenci.info/zivot-kolonie/genetika-pribuznost-a-konflikt/">Genetika mravenčí kolonie</a>
+        </p>
       </Section>
       <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
         <SelfCheck questions={CHECK} />
