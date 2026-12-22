@@ -43,6 +43,7 @@ const REFS = {
   casgevyDeti: { label: 'Healio: Casgevy od 2 let, červenec 2026', url: 'https://www.healio.com/news/hematology-oncology/20260702/fda-expands-casgevy-approval-to-children-2-years-and-older-with-sickle-cell-disease' },
   kj: { label: 'Dětská nemocnice ve Filadelfii: rok po léčbě', url: 'https://www.chop.edu/news/one-year-anniversary-worlds-first-personalized-crispr-gene-therapy-child-rare-genetic-disease' },
   lonvo: { label: 'Intellia: žádost o schválení, září 2026', url: 'https://www.globenewswire.com/news-release/2026/09/08/3357599/0/en/intellia-therapeutics-announces-fda-acceptance-of-biologics-license-application-with-priority-review-for-lonvoguran-ziclumeran-lonvo-z-for-hereditary-angioedema-hae.html' },
+  prekalikrein: { label: 'MedlinePlus: vrozený nedostatek prekalikreinu', url: 'https://medlineplus.gov/genetics/condition/prekallikrein-deficiency/' },
   vypocet: { label: 'Výpočet z jiných čísel v aplikaci' },
   ucebnice: { label: 'Běžná učebnicová hodnota' },
 } as const satisfies Record<string, { label: string; url?: string }>;
@@ -147,6 +148,7 @@ const EXTRA: Partial<Record<ChapterId, readonly (readonly [text: string, ref: Re
     ['Casgevy v USA od dvou let', 'casgevyDeti'],
     ['Lék na míru pro KJ', 'kj'],
     ['Lonvo-z: výsledky a žádost o schválení', 'lonvo'],
+    ['Lidé, kterým bílkovina z genu KLKB1 od narození chybí', 'prekalikrein'],
   ],
 };
 

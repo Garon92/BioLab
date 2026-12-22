@@ -53,7 +53,7 @@ const THERAPIES: Readonly<Record<TherapyId, Therapy>> = {
     status: 'v USA čeká na schválení',
     steps: [
       { title: 'Otoky bez varování', text: 'Lidem s dědičným angioedémem náhle otéká kůže, břicho a někdy i hrdlo. Podílí se na tom bílkovina, kterou vyrábějí játra.' },
-      { title: 'Gen, který se dá vypnout', text: 'Bez té bílkoviny se dá zdravě žít. Její gen KLKB1 proto stačí vyřadit: Cas9 ho přestřihne a buňka ho slepí s chybou.' },
+      { title: 'Gen, který se dá vypnout', text: 'Bez té bílkoviny bývají lidé zdraví. Její gen KLKB1 proto stačí vyřadit: Cas9 ho přestřihne a buňka ho slepí s chybou.' },
       { title: 'Jediná infuze', text: 'Tukové kapénky donesou do jater návod na Cas9. Stačí jedna dávka, protože změna v buňkách zůstane.' },
       { title: 'Výsledek', text: 'Léčení měli ve studii o 87 % méně záchvatů než lidé s placebem. Americký úřad má rozhodnout do 10. března 2027.' },
     ],
