@@ -386,7 +386,7 @@ export function RegSwitch() {
 
             {/* kam míří hotová mRNA */}
             <motion.text
-              x={narrow ? g.W - 4 : g.W - 70}
+              x={narrow ? g.W - 54 : g.W - 70}
               y={narrow ? 14 : 22}
               textAnchor="end"
               fontSize={fs - 1}

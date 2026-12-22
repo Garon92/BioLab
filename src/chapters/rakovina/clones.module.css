@@ -1,0 +1,234 @@
+/* Klony ve tkáni a mutace z kouření */
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: var(--sp-5);
+}
+
+.risk {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.risk strong {
+  color: var(--ink);
+}
+
+.scene,
+.side {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.tissue {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.cells[data-level='0'],
+.swatch[data-level='0'],
+.bar [data-level='0'] {
+  --level: var(--surface-3);
+}
+
+.cells[data-level='1'],
+.swatch[data-level='1'],
+.bar [data-level='1'] {
+  --level: color-mix(in srgb, var(--warn) 48%, var(--surface));
+}
+
+.cells[data-level='2'],
+.swatch[data-level='2'],
+.bar [data-level='2'] {
+  --level: var(--warn);
+}
+
+.cells[data-level='3'],
+.swatch[data-level='3'],
+.bar [data-level='3'] {
+  --level: var(--bad);
+}
+
+.cells {
+  fill: var(--level);
+}
+
+/* druhá změna je poznat i bez barvy: tečka uvnitř buňky */
+.core {
+  fill: var(--surface);
+}
+
+.mark circle {
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
+.mark text {
+  fill: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.heading {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.shares,
+.story {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.shares li,
+.story li {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.shares strong,
+.story strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--level);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.swatch[data-level='2'] {
+  background: radial-gradient(circle, var(--surface) 0 2px, var(--level) 2.4px);
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--level);
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.story [data-off] .badge {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-3);
+}
+
+.story [data-off] strong {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+/* texty leží na sobě, ať se panel při přehrávání nemění */
+.texts {
+  display: grid;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.texts p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.texts p[data-off] {
+  visibility: hidden;
+}
+
+/* ───────── kouření ───────── */
+
+.dose {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--sp-4) var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dose li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 2px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.dose svg {
+  display: block;
+  width: 100%;
+  max-width: 128px;
+  height: auto;
+}
+
+.doseCell {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.doseDots {
+  fill: var(--bad);
+}
+
+.dose strong {
+  font-size: var(--fs-md);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}

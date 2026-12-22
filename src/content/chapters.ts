@@ -215,7 +215,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     part: 'mutace',
     title: 'Mutace a rakovina',
     lead: 'Rakovina je nemoc genů, a přesto se většinou nedědí. Podívej se, jak z jedné buňky po několika mutacích vyroste nádor, proč se někomu sklon k rakovině dědí a co s tím mají společného kouření a slunce.',
-    summary: 'Dva zásahy do jednoho genu, plyn a brzdy buňky, dědičná predispozice a mutace z prostředí.',
+    summary: 'Dva zásahy do jednoho genu, plyn a brzdy buňky, klony, které přerostou ostatní, dědičná predispozice a mutace z kouření.',
     load: () => import('../chapters/rakovina'),
   },
   {

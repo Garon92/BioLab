@@ -1398,6 +1398,13 @@ const ENTRIES: GlossaryEntry[] = [
     aliases: ['tumor supresor', 'supresorový gen'],
   },
   {
+    id: 'ridici-mutace',
+    term: 'Řídicí mutace',
+    short: 'Mutace, díky které se buňka prosadí proti sousedům: přidá jí plyn, nebo ubere brzdu. Nádor jich obvykle potřebuje několik, ostatní mutace se v něm jen vezou.',
+    chapter: 'rakovina',
+    aliases: ['driver mutace', 'driver', 'řídící mutace'],
+  },
+  {
     id: 'dvouzasahova-hypoteza',
     term: 'Dvouzásahová hypotéza',
     short: 'Nádor z nádorového supresoru vznikne, až mutace zasáhnou obě jeho kopie v jedné buňce. Kdo jednu poškozenou kopii zdědí, potřebuje jen jeden zásah navíc (Knudson 1971).',

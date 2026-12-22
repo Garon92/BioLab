@@ -22,4 +22,11 @@ export const CHECK: readonly CheckQuestion[] = [
     explain:
       'Ve všech jejích buňkách už je jedna kopie brzdy vyřazená a stačí jeden zásah navíc. Riziko rakoviny prsu do 80 let je asi 70 % proti zhruba 13 % u ostatních žen.',
   },
+  {
+    q: 'Ve zdravém jícnu padesátníka najdou vědci skupiny buněk s mutací v genu spojeném s rakovinou. Co to znamená?',
+    options: ['Začíná mu rakovina jícnu a musí se hned léčit', 'Je to běžné a nádor z nich vyroste jen vzácně', 'Mutaci zdědil a má ji ve všech buňkách těla'],
+    correct: 1,
+    explain:
+      'Takové klony jsou ve středním věku běžné. Nádor by z nich mohl vzniknout, až kdyby v jednom klonu přibyly další změny.',
+  },
 ];

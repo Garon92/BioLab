@@ -1,7 +1,9 @@
 import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Stat, Term } from '@/components';
 import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
+import { CloneGrowth } from './CloneGrowth';
 import { GasBrake } from './GasBrake';
+import { SmokeDose } from './SmokeDose';
 import { TwoHit } from './TwoHit';
 import s from './rakovina.module.css';
 
@@ -46,10 +48,36 @@ export default function Chapter() {
           </p>
         </Prose>
         <GasBrake />
-        <Callout kind="zjednoduseni" title="Jak se změny v buňce hromadí">
+      </Section>
+
+      <Section
+        title="Jak klon buněk přeroste ostatní"
+        kicker="Klony a čas"
+        intro="Než vznikne nádor, musí se v jedné buněčné linii sejít několik změn. Trvá to desítky let a většinou k tomu vůbec nedojde."
+      >
+        <Prose>
           <p>
-            Skutečný nádor obvykle potřebuje několik takových změn v různých genech – často mezi dvěma a osmi. Hromadí se v jedné buněčné
-            linii postupně, často desítky let, a proto je rakovina hlavně nemocí vyššího věku.
+            Tkáň se celý život obnovuje: staré buňky odumírají a volná místa zaplní potomci jejich sousedů. Když některá buňka dostane
+            mutaci, která jí přidá plyn nebo ubere brzdu (<Term id="ridici-mutace">řídicí mutace</Term>), její potomci zaplňují místa
+            častěji než ostatní. Vyroste z nich{' '}
+            <Term id="klon">klon</Term>, tedy skupina buněk se stejnou změnou.
+          </p>
+          <p>
+            Čím je klon větší, tím spíš v něm některá buňka dostane další změnu. Přehraj si jeden život a sleduj čísla v obrázku: ukazují,
+            kde vznikla první, druhá a třetí změna. Pak zkus kouření, zděděnou variantu nebo jiného člověka.
+          </p>
+        </Prose>
+        <CloneGrowth />
+        <Callout kind="zajimavost" title="Klony má v těle skoro každý">
+          <p>
+            Ve středním věku tvoří víc než polovinu zdravého jícnu buňky se změnou v některém genu spojeném s rakovinou. Nádor z nich
+            přitom vyroste jen vzácně (Martincorena a kol., 2018).
+          </p>
+        </Callout>
+        <Callout kind="zjednoduseni" title="Kolik změn je potřeba">
+          <p>
+            Náš model potřebuje tři. Skutečný nádor obvykle potřebuje několik změn v různých genech, často mezi dvěma a osmi. Hromadí se
+            desítky let, a proto je rakovina hlavně nemocí vyššího věku.
           </p>
         </Callout>
       </Section>
@@ -83,18 +111,26 @@ export default function Chapter() {
       <Section title="Mutace z prostředí" kicker="Kouření, slunce, věk" intro="Každý zásah do DNA zvyšuje šanci, že některá buňka nasbírá nebezpečnou kombinaci.">
         <Prose>
           <p>
-            Mutace vznikají i bez vnějších vlivů – při každém kopírování DNA (<ChapterLink to="replikace" />
-            ). Některé látky a záření jich ale přidávají mnohem víc. Kouření stojí asi za 80–90 % úmrtí na rakovinu plic. UV záření ze
-            slunce a ze solárií poškozuje DNA v kůži (<ChapterLink to="mutace" />
-            ). Čím déle člověk žije a čím víc zásahů jeho buňky dostanou, tím větší je šance, že se v jedné z nich sejde plyn i chybějící
-            brzdy.
+            Mutace vznikají i bez vnějších vlivů, při každém kopírování DNA (<ChapterLink to="replikace" />
+            ). Některé látky a záření jich ale přidávají mnohem víc. UV záření ze slunce a ze solárií poškozuje DNA v kůži (
+            <ChapterLink to="mutace" />
+            ). Kouření stojí asi za 80–90 % úmrtí na rakovinu plic a mutace přidává i v orgánech, kam se kouř nedostane. Nastav, kolik
+            cigaret denně a jak dlouho.
           </p>
         </Prose>
+        <SmokeDose />
+        <Callout kind="pointa" title="Přestat má smysl i po letech">
+          <p>
+            Mutace, které už vznikly, nezmizí. U bývalých kuřáků ale v průduškách přibývají buňky, které poškození unikly: mají jich asi
+            čtyřikrát víc než lidé, kteří kouří dál (Yoshida a kol., 2020).
+          </p>
+        </Callout>
       </Section>
 
       <Section kind="summary" title="Shrnutí" kicker="Co si odnést">
         <ul className="bl-recap">
           <li>Rakovina je nemoc genů jedné buněčné linie: mutace se v ní hromadí během života.</li>
+          <li>Klony buněk s jednou změnou má skoro každý. Nádor vznikne, až když se jich v jednom klonu sejde víc.</li>
           <li>Onkogen (plyn) stačí změnit v jedné kopii, nádorový supresor (brzda) musí ztratit obě.</li>
           <li>Kdo zdědí jednu poškozenou brzdu, má ji ve všech buňkách – nádor u něj vzniká snáz a dřív. Dědí se sklon, ne nádor.</li>
           <li>Kouření, UV záření a věk přidávají mutace, a tím zvyšují riziko.</li>
@@ -102,7 +138,7 @@ export default function Chapter() {
         <RelatedChapters chapters={['mutace', 'puvod-mutaci', 'testy-dna']} />
       </Section>
 
-      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Čtyři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>
