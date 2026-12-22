@@ -108,10 +108,12 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
     vždy s textem nebo ikonou, nikdy jen barvou. Barevný **text** (štítek, popisek, ikona u textu)
     piš přes `--good-text`, `--warn-text`, `--bad-text` – výplně jsou pro text na `-soft` pozadí
     málo kontrastní. Totéž původ: text „od matky / od otce“ přes `--origin-mom-text`,
-    `--origin-dad-text`. Malý text potřebuje kontrast aspoň 4,5 : 1 v obou motivech.
+    `--origin-dad-text`. Malý text potřebuje kontrast aspoň 4,5 : 1 v obou motivech; písmena bází
+    a alel na jejich barvě hlídá `src/styles/tokens.test.ts`.
   - **UI akcent**: `--accent` (tlačítka, výběr, stisknutý stav). Plochy `--bg`, `--surface`,
     `--surface-2`, `--surface-3`; linky `--line`, `--line-strong`; písmo `--ink`, `--ink-2`,
-    `--ink-3`; zvýraznění `--highlight`.
+    `--ink-3`; zvýraznění `--highlight` (podklad pod text v `--highlight-ink`; tenká čárka nebo obrys
+    z něj v tmavém motivu zmizí, tam dej `--ink`, `--warn` nebo obrys z `--highlight-ink`).
   - **Fokus z klávesnice**: `--focus-ring` (modrá / ve tmavém motivu azurová) – schválně jiný
     odstín než akcent, aby „vybrané“ (akcent) a „s fokusem“ (`--focus-ring`) nevypadaly stejně.
     HTML prvky ho dostanou samy (`:focus-visible`); u vlastních SVG prvků kresli fokus přes
@@ -184,7 +186,7 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
 - `Reader` sestaví obsah z oddílů a seznam ukázek z panelů `Figure`. Dlouhý název oddílu zkrať
   pro navigaci přes `navTitle`. Výchozí režim ukazuje jeden oddíl, přepínač **Celá kapitola**
   odhalí všechny. Pro přesun z kódu použij `sections.jumpTo` ze `ShellContext`, aby se cílový
-  oddíl také zobrazil. Hash zůstává `#<kapitola>`.
+  oddíl také zobrazil. Adresa zůstává u kapitoly.
 - Velikost cílů pro prst: tlačítka a přepínače aspoň ~40 px na výšku, nebo aspoň neviditelně
   zvětšená plocha pro klepnutí (jako tečky kroků v StepPlayeru). Sdílené `Button` a `Segmented`
   ji na dotykových displejích mají samy (`@media (pointer: coarse)`, vzhled se nemění); vlastní

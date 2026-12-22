@@ -1379,11 +1379,11 @@
 }
 
 .gnBadgeSp {
-  fill: var(--origin-dad);
+  fill: var(--origin-dad-text);
 }
 
 .gnBadgeEg {
-  fill: var(--origin-mom);
+  fill: var(--origin-mom-text);
 }
 
 /* v závěrečném kroku zvýraznit zásoby – zůstaly v jediné buňce */

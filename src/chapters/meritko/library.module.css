@@ -96,8 +96,8 @@
   width: 9px;
   height: 22px;
   margin-left: -4.5px;
-  background: var(--highlight);
-  border: 1px solid var(--highlight-ink);
+  /* --highlight je podklad pod text: jako tenká značka by v obou režimech splynula s pozadím */
+  background: var(--warn);
   border-radius: 2px 2px 0 0;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
   animation: markIn 420ms var(--ease-out) both;
@@ -121,7 +121,7 @@
   position: absolute;
   inset: -2px;
   border-radius: 4px;
-  box-shadow: 0 0 0 2px var(--highlight);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--warn);
   pointer-events: none;
 }
 

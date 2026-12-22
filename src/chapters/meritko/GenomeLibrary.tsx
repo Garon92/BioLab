@@ -168,7 +168,7 @@ export function GenomeLibrary() {
           items={[
             { label: '23 svazků od mámy', color: 'var(--origin-mom)' },
             { label: '23 svazků od táty', color: 'var(--origin-dad)' },
-            { label: 'otevřený recept (gen, který buňka právě čte)', color: 'var(--highlight)' },
+            { label: 'otevřený recept (gen, který buňka právě čte)', color: 'var(--warn)' },
             ...(male
               ? []
               : [{ label: 'umlčené X', color: 'repeating-linear-gradient(135deg, var(--origin-dad) 0 2px, transparent 2px 4px)' }]),

@@ -130,7 +130,8 @@ export function Relatedness() {
       y: pos.y,
       sex: p.sex,
       fill: r > 0 ? 'var(--accent)' : null,
-      fillOpacity: p.id === 'ty' ? 1 : 0.14 + 0.86 * Math.min(1, r / 0.5),
+      // do 25 % zůstane výplň slabá, aby na ní bylo číslo čitelné i v tmavém režimu
+      fillOpacity: strongFill ? 1 : 0.14 + 1.24 * r,
       ring: p.id === selected ? 'var(--accent)' : null,
       dashedRing: vias.includes(p.id) && p.id !== selected ? 'var(--ink-2)' : null,
       strong: p.id === 'ty' || pathIds.has(p.id),
@@ -221,7 +222,7 @@ export function Relatedness() {
         <PedLegend
           items={[
             { sex: 'U', fill: 'var(--accent)', label: 'Ty' },
-            { sex: 'M', fill: 'var(--accent)', fillOpacity: 0.57, label: 'číslo = očekávaná sdílená DNA v %' },
+            { sex: 'M', fill: 'var(--accent)', fillOpacity: 0.45, label: 'číslo = očekávaná sdílená DNA v %' },
             { sex: 'F', label: 'přiženění: 0\u00a0%' },
             { sex: 'M', ring: 'var(--accent)', label: 'vybraný příbuzný' },
           ]}

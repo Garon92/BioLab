@@ -91,7 +91,8 @@
 }
 
 .guideBase[data-miss] {
-  fill: var(--bad);
+  /* na barevném pruhu by samotná --bad v tmavém režimu splývala */
+  fill: color-mix(in srgb, var(--bad-text) 75%, var(--ink));
   text-decoration: line-through;
 }
 

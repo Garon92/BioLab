@@ -429,7 +429,7 @@ export function MutationLab() {
                   );
                 })}
               </span>
-              <span className={s.colRna}>neúplný kodon</span>
+              <span className={`${s.colRna} ${s.colRest}`}>neúplný kodon</span>
             </div>
           )}
           {!showAll && full.codons.length > limit && (

@@ -318,7 +318,7 @@ function OutcomeCard({ kind, count, total, active }: { kind: Kind; count: number
           {kind === 'Y' && (
             <g>
               <line x1={51} y1={6 + yLen * SRY_POS} x2={60} y2={6 + yLen * SRY_POS} strokeWidth={1.2} style={{ stroke: 'var(--ink)' }} />
-              <rect x={37.5} y={6 + yLen * SRY_POS - 1.2} width={13} height={2.4} style={{ fill: 'var(--highlight)' }} />
+              <rect x={37.5} y={6 + yLen * SRY_POS - 1.2} width={13} height={2.4} style={{ fill: 'var(--ink)' }} />
               <text x={62} y={6 + yLen * SRY_POS + 4} fontSize={10.5} style={{ fill: 'var(--ink)', fontWeight: 700, fontFamily: 'var(--font-mono)' }}>
                 SRY
               </text>

@@ -229,6 +229,8 @@
 .col {
   display: grid;
   justify-items: center;
+  /* sloupec s řádkem „bylo Glu“ je vyšší, báze v ostatních přesto zůstanou v jedné rovině */
+  align-content: start;
   gap: 3px;
   padding: 2px 2px 4px;
   border-radius: 8px;
@@ -323,15 +325,66 @@
   }
 }
 
-/* na telefonu větší báze (lépe se do nich trefí prst); na 375+ px se vejdou 4 kodony vedle sebe */
+/* prst potřebuje větší báze než myš */
+@media (pointer: coarse) {
+  .base {
+    width: 32px;
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
+/* na telefonu tři kodony vedle sebe přes celou šířku; mRNA a aminokyselina stojí na jednom řádku,
+   ať sekvence není kvůli větším bázím moc dlouhá */
 @media (max-width: 520px) {
   .seq {
-    gap: var(--sp-2) 3px;
-    font-size: 0.875rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-2);
   }
 
   .col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 3px 6px;
     padding: 2px 0 3px;
+  }
+
+  .colNum,
+  .colBases,
+  .colWas {
+    grid-column: 1 / -1;
+  }
+
+  .colBases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-self: stretch;
+  }
+
+  .colRna {
+    justify-self: end;
+  }
+
+  .colAa {
+    justify-self: start;
+  }
+
+  .colRest {
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .base {
+    width: auto;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .more {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }
 
