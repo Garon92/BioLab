@@ -1,0 +1,155 @@
+/* Cesta jedné alely přes tři generace */
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+  gap: var(--sp-5);
+}
+
+.scene {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.body {
+  fill: var(--surface-3);
+  stroke: var(--ink-3);
+  stroke-width: 1.2;
+}
+
+.name {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.trait,
+.note {
+  fill: var(--ink-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.bead circle {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+
+.bead text {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.bead[data-tracked] circle {
+  fill: var(--accent);
+  stroke: var(--surface);
+}
+
+.bead[data-tracked] .halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.bead[data-tracked] text {
+  fill: var(--accent-ink);
+}
+
+.cell {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+}
+
+.cell[data-on] {
+  stroke: var(--ink-2);
+  stroke-width: 2;
+}
+
+.tail {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cut {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 4;
+}
+
+.centromere {
+  fill: var(--ink-2);
+}
+
+.stack {
+  display: grid;
+}
+
+.stack > span {
+  grid-area: 1 / 1;
+}
+
+.stack > [data-off] {
+  visibility: hidden;
+}
+
+.stack b {
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+/* Tlačítko drží u levého okraje, text a tečky vpravo mohou růst, aniž by ho posunuly. */
+.tally {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+.tally > div {
+  display: grid;
+  gap: 5px;
+}
+
+.tally strong {
+  color: var(--ink);
+}
+
+.dots {
+  display: flex;
+  gap: 3px;
+  min-height: 9px;
+}
+
+.dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+}
+
+.dots [data-ok] {
+  background: var(--accent);
+  box-shadow: none;
+}

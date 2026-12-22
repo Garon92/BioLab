@@ -1,8 +1,9 @@
-import { Callout, ChapterShell, Section, Term } from '@/components';
+import { Callout, ChapterLink, ChapterShell, Prose, Section, Term } from '@/components';
 import { Icon } from '@/components/Icon';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
 import { handGlossaryQuery } from '@/lib/glossaryHandoff';
+import { AlleleTrip } from './AlleleTrip';
 import { WelcomeBack } from './Continue';
 import { CycleMap } from './CycleMap';
 import { Ideas } from './Ideas';
@@ -37,6 +38,19 @@ export default function Chapter() {
             </p>
           </Callout>
         </div>
+      </Section>
+
+      <Section
+        title="Sleduj jednu alelu"
+        intro="Mapa ukazuje celý koloběh. Tady v něm sleduješ jedinou alelu: kudy projde, kde ji může zastavit náhoda a jestli se na vnoučeti projeví."
+      >
+        <AlleleTrip />
+        <Prose>
+          <p>
+            Výměnu konců a rozdělení chromozomů krok za krokem ukazuje kapitola <ChapterLink to="meioza" />. Proč se některá alela schová
+            a projeví se až o generaci později, vysvětluje <ChapterLink to="dominance" />.
+          </p>
+        </Prose>
       </Section>
 
       <Section title="Čtyři hlavní myšlenky">
