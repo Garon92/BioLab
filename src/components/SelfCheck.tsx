@@ -1,6 +1,7 @@
 import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { isChapterId } from '@/content/chapters';
+import { getChapter, isChapterId, type ChapterId } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
+import { questionId, readQuiz, saveAnswer } from '@/lib/quizMemory';
 import { optionOrder } from './checkOrder';
 import { Button } from './controls';
 import { Icon } from './Icon';
@@ -14,20 +15,39 @@ export interface CheckQuestion {
   correct: number;
   /** vysvětlení, které se ukáže po odpovědi (správné i špatné) */
   explain: ReactNode;
+  /** při opakování na úvodní stránce: ze které kapitoly otázka je */
+  from?: ChapterId;
 }
 
 const fromNum = (n: number) => ([2, 3, 4, 7].includes(n) ? `ze ${n}` : `z ${n}`);
+
+/** Poslední odpovědi z minula. Otázky k opakování začínají vždycky prázdné. */
+function remembered(questions: readonly CheckQuestion[], chapter: string | null): (number | null)[] {
+  const saved = chapter && isChapterId(chapter) ? readQuiz()[chapter] : undefined;
+  return questions.map((item) => {
+    const a = item.from ? undefined : saved?.[questionId(item.q, item.options)]?.a;
+    return a !== undefined && a in item.options ? a : null;
+  });
+}
 
 /** Odpovědi ukládáme pod původními indexy. Zamíchané pořadí mění jen zobrazení. */
 export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }) {
   const id = useId();
   const chapter = useContext(ChapterIdContext);
-  const cover = chapter && isChapterId(chapter) ? chapterCover(chapter) : null;
   const orders = useMemo(() => questions.map((item) => optionOrder(item.q, item.options)), [questions]);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
-  const [current, setCurrent] = useState(0);
-  const [cursor, setCursor] = useState(0);
+  const [answers, setAnswers] = useState(() => remembered(questions, chapter));
+  // vracející se čtenář začne u otázky bez odpovědi, jinak u první chyby
+  const [current, setCurrent] = useState(() => {
+    const open = answers.indexOf(null);
+    return open >= 0 ? open : Math.max(0, answers.findIndex((a, i) => a !== questions[i].correct));
+  });
+  const [cursor, setCursor] = useState(() => {
+    const a = answers[current] ?? null;
+    return a === null ? 0 : orders[current].indexOf(a);
+  });
   const [review, setReview] = useState(false);
+  /** odpovědi jsou ještě z minulé návštěvy */
+  const [fromLastTime, setFromLastTime] = useState(() => answers.some((a) => a !== null));
   const title = useRef<HTMLHeadingElement>(null);
   const footer = useRef<HTMLDivElement>(null);
   const reveal = useRef<'question' | 'feedback' | null>(null);
@@ -61,6 +81,7 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
   function retry(onlyMissed: boolean) {
     const next = answers.map((a, i) => (onlyMissed && a === questions[i].correct ? a : null));
     setAnswers(next);
+    setFromLastTime(false);
     setReview(onlyMissed);
     setCurrent(next.indexOf(null));
     setCursor(0);
@@ -72,6 +93,10 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
     reveal.current = 'feedback';
     setCursor(orders[current].indexOf(k));
     setAnswers(answers.map((a, i) => (i === current ? k : a)));
+    setFromLastTime(false);
+    const { q, options, correct, from } = questions[current];
+    const home = from ?? chapter;
+    if (home && isChapterId(home)) saveAnswer(home, questionId(q, options), { a: k, ok: k === correct });
   }
 
   // Klávesnice: šipky jen přesouvají fokus. Odpověď potvrdí Enter nebo mezerník.
@@ -96,6 +121,8 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
   const selected = answers[current];
   const answered = selected !== null;
   const correct = selected === item.correct;
+  const home = item.from ?? chapter;
+  const cover = home && isChapterId(home) ? chapterCover(home) : null;
 
   return (
     <div className={`bl-check ${s.quiz}`}>
@@ -129,7 +156,7 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
 
         <div className={s.body}>
           <p className={s.hint} id={`${id}-hint`}>
-            {answered ? 'Tvoje odpověď' : 'Vyber jednu odpověď'}
+            {!answered ? 'Vyber jednu odpověď' : fromLastTime ? 'Tvoje odpověď z minula' : 'Tvoje odpověď'}
             {!answered && <span className="visually-hidden"> Mezi možnostmi se pohybuješ šipkami, Enter odpověď vybere.</span>}
           </p>
           <div key={current} className={s.options} role="group" aria-labelledby={`${id}-q`} aria-describedby={`${id}-hint`}>
@@ -168,6 +195,12 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
                 </strong>{' '}
                 {!correct && <span className="visually-hidden">Správná odpověď: {item.options[item.correct]}. </span>}
                 {item.explain}
+                {item.from && (
+                  <>
+                    {' '}
+                    Víc v&nbsp;kapitole <a href={`#${item.from}`}>{getChapter(item.from).title}</a>.
+                  </>
+                )}
               </div>
             )}
             {complete && (

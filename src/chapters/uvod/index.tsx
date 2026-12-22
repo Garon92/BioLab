@@ -7,6 +7,7 @@ import { chapterCover } from '@/content/covers';
 import { usePersistentState } from '@/lib/hooks';
 import { useProgress } from '../prehled/Continue';
 import dna from '@/assets/dna.webp';
+import { Review } from './Review';
 import s from './uvod.module.css';
 
 function Hero() {
@@ -49,6 +50,7 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
   return (
     <article ref={root} className={s.library}>
       {!savedOnly && <Hero />}
+      {!savedOnly && <Review />}
       <div className={s.toolbar}>
         <div className={s.heading}>
           {savedOnly ? <h1 tabIndex={-1} data-chapter-title>Uložené kapitoly</h1> : <h2>Kapitoly</h2>}

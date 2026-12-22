@@ -257,6 +257,8 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
   Špatné možnosti mají být běžné omyly, stejně konkrétní a podobně dlouhé jako správná odpověď –
   jinak se dá trefit „nejdelší, nejpodrobnější možnost“ (i to hlídá test). Vysvětlení platí pro
   správnou i špatnou odpověď.
+  Odpovědi se ukládají v prohlížeči čtenáře (`lib/quizMemory.ts`) a úvodní stránka nabídne ty špatné
+  k zopakování. Otázka se pozná podle svého textu a možností: přepsaná se bere jako nová, bez odpovědi.
 - `Sources({ children })` – rozbalovací „Zdroje a čísla v modelu“ do popisku panelu (`caption`).
 - `Icon({ name })` – play, pause, next, prev, restart, shuffle, dice, plus, minus, check, close,
   menu, info, warning, bulb, spark, approx, flask, sun, moon, monitor, eye, eyeOff, search,

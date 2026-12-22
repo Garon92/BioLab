@@ -110,7 +110,7 @@
   gap: 12px;
 }
 
-.hero + .toolbar { margin-top: 36px; }
+.hero ~ .toolbar { margin-top: 36px; }
 
 .heading {
   display: flex;
@@ -343,7 +343,7 @@
   .gallery { gap: 16px; }
   .gallery[data-view="grid"] { grid-template-columns: minmax(0, 1fr); }
   .toolbar { gap: 8px; margin-bottom: 14px; }
-  .hero + .toolbar { margin-top: 26px; }
+  .hero ~ .toolbar { margin-top: 26px; }
   .heading { gap: 7px; }
   .heading :is(h1, h2) { font-size: 1.3rem; }
   .filter select { font-size: .8125rem; padding-left: 10px; padding-right: 28px; }

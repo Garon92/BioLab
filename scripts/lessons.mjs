@@ -171,6 +171,25 @@ async function selfCheck(page) {
   assert.equal(await quiz.getByRole('button', { name: /bez odpovědi/ }).count(), 3);
 }
 
+/** Odpovědi zůstanou v prohlížeči a úvodní stránka nabídne chyby k zopakování. */
+async function quizMemory(page) {
+  const quiz = page.getByRole('region', { name: 'Kvíz' });
+  await button(await outline(page), 'Kvíz').click();
+  await quiz.getByRole('button', { name: /Guanin/ }).click();
+  await page.goto(`${base}/#uvod`);
+  const review = page.getByRole('region', { name: 'Zopakuj si, co minule nešlo' });
+  await review.getByText('1 otázka: Dvoušroubovice').waitFor();
+  await button(review, 'Zopakovat').click();
+  await button(review, 'Thymin (T)').click();
+  await review.getByText('Vše správně! 1 z 1').waitFor();
+  await button(review, 'Hotovo').click();
+  await review.waitFor({ state: 'detached' });
+  await page.goto(`${base}/#dvousroubovice`);
+  await page.locator('#dvousroubovice-title').waitFor();
+  await button(await outline(page), 'Kvíz').click();
+  await quiz.getByText('Vše správně! 3 ze 3').waitFor();
+}
+
 async function glossary(page) {
   await page.goto(`${base}/#slovnicek`);
   await page.getByRole('searchbox', { name: 'Hledat v pojmech' }).fill('dvousroubovice');
@@ -210,9 +229,10 @@ try {
       await button(await outline(page), /Z čeho je vlákno/).click();
       await focused(page, heading(page, 'Z čeho je vlákno'));
     }
+    await quizMemory(page);
     await glossary(page);
     assert.deepEqual(errors, []);
-    console.log(`ok  ${viewport.width} px – ukázky, zvětšení, čtení po částech, celá kapitola, návrat, kvíz a slovníček`);
+    console.log(`ok  ${viewport.width} px – ukázky, zvětšení, čtení po částech, celá kapitola, návrat, kvíz, jeho paměť a slovníček`);
     await page.close();
   }
 } finally {
