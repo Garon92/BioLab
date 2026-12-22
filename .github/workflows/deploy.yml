@@ -45,7 +45,7 @@ jobs:
         browser: [chrome, webkit]
         # poskakování klepe na každý prvek ve všech kapitolách, proto běží po dílech najednou
         checks:
-          - navigace lekce
+          - navigace lekce offline
           - pruchod
           - poskakovani:1/3
           - poskakovani:2/3

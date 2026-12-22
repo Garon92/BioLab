@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { BookmarkProvider } from './components/Bookmarks';
 import { focusOnPress } from './lib/focusOnPress';
+import { setUpOffline } from './lib/offline';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/jetbrains-mono';
@@ -12,6 +13,7 @@ import './styles/components.css';
 import './styles/reader.css';
 
 focusOnPress();
+setUpOffline(new URL('./', location.href).pathname);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

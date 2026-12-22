@@ -46,10 +46,20 @@ function webkitPath() {
   return found;
 }
 
-export function launch() {
-  if (engine === 'webkit') return webkit.launch({ headless: true, executablePath: webkitPath() });
-  if (engine === 'chrome') return chromium.launch({ channel: 'chrome', headless: true });
-  throw new Error(`Neznámý prohlížeč ${engine}, umím chrome a webkit.`);
+/**
+ * Spustí prohlížeč. Offline kopii (service worker) stránky ve výchozím stavu neukládají: každá kontrola začíná
+ * v čistém profilu a stahovala by celou aplikaci znovu. Zapne ji volba { serviceWorkers: 'allow' }.
+ */
+export async function launch() {
+  if (engine !== 'webkit' && engine !== 'chrome') throw new Error(`Neznámý prohlížeč ${engine}, umím chrome a webkit.`);
+  const browser = await (engine === 'webkit'
+    ? webkit.launch({ headless: true, executablePath: webkitPath() })
+    : chromium.launch({ channel: 'chrome', headless: true }));
+  for (const open of ['newContext', 'newPage']) {
+    const original = browser[open].bind(browser);
+    browser[open] = (options) => original({ serviceWorkers: 'block', ...options });
+  }
+  return browser;
 }
 
 /** Zpracuje položky souběžně, nejvýš `limit` najednou. Výsledky vrátí v původním pořadí. */
@@ -72,6 +82,8 @@ export function collectErrors(page) {
   page.on('console', (m) => {
     if (m.type() !== 'error' && m.type() !== 'warning') return;
     if (/You have Reduced Motion enabled/.test(m.text())) return;
+    // Playwright takhle hlásí, že offline kopii zakázal (viz launch)
+    if (/Service Worker registration blocked by Playwright/.test(m.text())) return;
     // stroj bez grafické karty (GitHub) u 3D scén hlásí poznámku ovladače o výkonu – s aplikací nesouvisí
     if (/GL Driver Message .*GPU stall due to ReadPixels/.test(m.text())) return;
     errors.push(`[${m.type()}] ${m.text()}`.slice(0, 300));

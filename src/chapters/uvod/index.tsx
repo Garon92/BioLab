@@ -7,6 +7,7 @@ import { chapterCover } from '@/content/covers';
 import { usePersistentState } from '@/lib/hooks';
 import { useProgress } from '../prehled/Continue';
 import dna from '@/assets/dna.webp';
+import { Offline } from './Offline';
 import { Review } from './Review';
 import s from './uvod.module.css';
 
@@ -118,6 +119,7 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
           <a className="bl-btn bl-btn--primary" href="#uvod">Prohlédnout kapitoly <Icon name="arrowRight" /></a>
         </div>
       )}
+      {!savedOnly && <Offline />}
     </article>
   );
 }

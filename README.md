@@ -37,7 +37,7 @@ Další příkazy:
 
 | Příkaz | Co dělá |
 | --- | --- |
-| `npm run build` | kontrola typů a produkční build do `dist/` |
+| `npm run build` | kontrola typů a produkční build do `dist/` včetně `sw.js`, který aplikaci uloží do zařízení čtenáře, takže funguje i bez internetu |
 | `npm run build:single` | celá aplikace v jednom HTML souboru (`dist-single/BioLab.html`), který jde otevřít i bez serveru |
 | `npm test` | testy genetického jádra (meióza, crossing-over, genetický kód, Punnettův čtverec) a výpočtů v kapitolách |
 | `npm run typecheck` | jen kontrola typů |
@@ -70,7 +70,8 @@ src/
   lib/typography.ts    česká typografie (pevné mezery za předložkami, u čísel a jednotek) pro celý text
   styles/              designové tokeny (světlý a tmavý motiv) a základní styly
 docs/CHAPTER_GUIDE.md  pravidla pro psaní kapitol
-scripts/check.mjs      kontroly v prohlížeči (navigace, lekce, průchod kapitol, poskakování ovládání)
+scripts/build/         dokončení buildu: offline kopie aplikace (service worker)
+scripts/check.mjs      kontroly v prohlížeči (navigace, lekce, čtení bez internetu, průchod kapitol, poskakování ovládání)
 scripts/shot.mjs       snímky obrazovky přes headless Chrome (pro kontrolu vzhledu)
 scripts/covers/        scény, ze kterých se vykreslují obrázky některých kapitol
 ```

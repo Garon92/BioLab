@@ -18,6 +18,7 @@ import { preview } from 'vite';
 const CHECKS = {
   navigace: ['scripts/navigation.mjs'],
   lekce: ['scripts/lessons.mjs'],
+  offline: ['scripts/offline.mjs'],
   pruchod: ['scripts/sweep.mjs'],
   poskakovani: ['scripts/jumps.mjs'],
   'poskakovani-pocitac': ['scripts/jumps.mjs', '--width', '1280'],
@@ -31,7 +32,7 @@ for (let i = 0; i < args.length; i++) {
   if (args[i] === '--browser') browser = args[++i];
   else picked.push(...args[i].split(',').filter(Boolean));
 }
-const REPEAT = ['navigace', 'lekce'];
+const REPEAT = ['navigace', 'lekce', 'offline'];
 const kind = (name) => name.split(':')[0];
 const unknown = picked.filter((name) => !(kind(name) in CHECKS));
 if (unknown.length) {

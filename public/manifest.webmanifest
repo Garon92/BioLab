@@ -1,0 +1,17 @@
+{
+  "name": "BioLab – jak se dědí DNA",
+  "short_name": "BioLab",
+  "description": "Interaktivní průvodce dědičností DNA u lidí. Funguje i bez internetu.",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#001f28",
+  "theme_color": "#ffffff",
+  "categories": ["education", "science"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
