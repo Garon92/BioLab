@@ -25,8 +25,11 @@ try {
   await assert.rejects(fetch(base), 'Server měl být vypnutý');
 
   const errors = collectErrors(page);
-  page.on('requestfailed', (request) => errors.push(`nestaženo: ${request.url().replace(base, '')}`));
-  await page.reload();
+  page.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? '';
+    // přechod na další stránku smí přerušit obrázky, které se ještě načítaly
+    if (!/abort|cancel/i.test(reason)) errors.push(`nestaženo: ${request.url().replace(base, '')} (${reason})`);
+  });
   for (const id of allPages) {
     await page.goto(pageUrl(id, base));
     await page.locator(`main [data-chapter-title]`).waitFor();

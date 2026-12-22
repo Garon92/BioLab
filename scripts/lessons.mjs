@@ -6,6 +6,8 @@ import { launch, pageUrl } from './lib/browser.mjs';
 const button = (root, name) => root.getByRole('button', { name, exact: true });
 const heading = (page, name) => page.getByRole('heading', { name, exact: true });
 const trigger = (page) => page.getByRole('button', { name: /Obsah kapitoly/ });
+// Safari na Macu Tabem tlačítka přeskakuje, dostane se na ně Option+Tab
+const TAB = process.platform === 'darwin' && process.env.BIOLAB_BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab';
 
 async function focused(page, target) {
   await target.and(page.locator(':focus')).waitFor();
@@ -26,6 +28,8 @@ async function tap(page, target) {
 
 async function outline(page) {
   const panel = page.getByRole('navigation', { name: 'Obsah kapitoly' });
+  // Po načtení stránky se nadpis ukáže dřív než obsah (na počítači panel, na telefonu tlačítko).
+  await panel.or(trigger(page)).first().waitFor();
   if (!(await panel.isVisible())) await tap(page, trigger(page));
   await panel.waitFor();
   return panel;
@@ -45,7 +49,7 @@ async function examples(page, mobile) {
   await menu.getByRole('list', { name: 'Oddíly kapitoly' }).waitFor();
   await tab.click();
   if (mobile) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(TAB);
     await page.keyboard.press('Escape');
     await menu.waitFor({ state: 'hidden' });
     await focused(page, trigger(page));
