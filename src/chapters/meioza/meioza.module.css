@@ -455,3 +455,7 @@
 .nobr {
   white-space: nowrap;
 }
+
+/* odkaz na sesterský web pod souvisejícími kapitolami */
+.ants { margin: 16px 0 0; color: var(--ink-2); font-size: .925rem; text-wrap: pretty; }
+.ants a { display: inline-block; padding: 4px 0; color: var(--accent-strong); }
