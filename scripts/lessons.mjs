@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Průchod kapitolou a slovníčkem na počítači i telefonu. Vyžaduje npm run dev nebo BIOLAB_URL. */
 import assert from 'node:assert/strict';
-import { base, launch } from './lib/browser.mjs';
+import { launch, pageUrl } from './lib/browser.mjs';
 
 const button = (root, name) => root.getByRole('button', { name, exact: true });
 const heading = (page, name) => page.getByRole('heading', { name, exact: true });
@@ -176,7 +176,7 @@ async function quizMemory(page) {
   const quiz = page.getByRole('region', { name: 'Kvíz' });
   await button(await outline(page), 'Kvíz').click();
   await quiz.getByRole('button', { name: /Guanin/ }).click();
-  await page.goto(`${base}/#uvod`);
+  await page.goto(pageUrl('uvod'));
   const review = page.getByRole('region', { name: 'Zopakuj si, co minule nešlo' });
   await review.getByText('1 otázka: Dvoušroubovice').waitFor();
   await button(review, 'Zopakovat').click();
@@ -184,14 +184,14 @@ async function quizMemory(page) {
   await review.getByText('Vše správně! 1 z 1').waitFor();
   await button(review, 'Hotovo').click();
   await review.waitFor({ state: 'detached' });
-  await page.goto(`${base}/#dvousroubovice`);
+  await page.goto(pageUrl('dvousroubovice'));
   await page.locator('#dvousroubovice-title').waitFor();
   await button(await outline(page), 'Kvíz').click();
   await quiz.getByText('Vše správně! 3 ze 3').waitFor();
 }
 
 async function glossary(page) {
-  await page.goto(`${base}/#slovnicek`);
+  await page.goto(pageUrl('slovnicek'));
   await page.getByRole('searchbox', { name: 'Hledat v pojmech' }).fill('dvousroubovice');
   const definition = page.locator('#gl-def-dvousroubovice');
   await definition.waitFor();
@@ -217,7 +217,7 @@ try {
     page.setDefaultTimeout(15000);
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`${base}/#dvousroubovice`);
+    await page.goto(pageUrl('dvousroubovice'));
     await examples(page, mobile);
     await reader(page);
     await selfCheck(page);

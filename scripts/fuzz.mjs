@@ -10,7 +10,7 @@
  *   node scripts/fuzz.mjs --mobile         na šířce telefonu
  * Na konci vypíše JSON se souhrnem; při chybě skončí kódem 1.
  */
-import { base, collectErrors, jobs, launch, pickPages, pool, wholeChapter } from './lib/browser.mjs';
+import { collectErrors, jobs, launch, pageUrl, pickPages, pool, wholeChapter } from './lib/browser.mjs';
 
 const args = process.argv.slice(2);
 const mobile = args.includes('--mobile');
@@ -25,7 +25,7 @@ try {
     await context.addInitScript(wholeChapter);
     const page = await context.newPage();
     const errors = collectErrors(page);
-    await page.goto(`${base}/#${id}`, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(pageUrl(id), { waitUntil: 'load', timeout: 30000 });
     await page.waitForTimeout(800);
     // ovládací prvky jen v obsahu kapitoly (ne v postranním panelu ani v pageru), bez odkazů
     const targets = page.locator(

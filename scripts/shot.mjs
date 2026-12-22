@@ -81,6 +81,7 @@ if (!opts.out) {
   process.exit(2);
 }
 const base = opts.base ?? process.env.BIOLAB_URL ?? 'http://localhost:5188';
+// starý tvar s # umí aplikace pořád a funguje i u ukázky komponent (#komponenty)
 const url = `${base}/${opts.hash ? `#${opts.hash}` : ''}`;
 const ROLES = ['button', 'link', 'radio', 'switch', 'checkbox', 'tab', 'option', 'menuitem'];
 const isFontUrl = (u) => /fonts\.(googleapis|gstatic)\.com/.test(u ?? '');

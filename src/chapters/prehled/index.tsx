@@ -3,6 +3,7 @@ import { Icon } from '@/components/Icon';
 import { FACTS } from '@/content/facts';
 import { formatInt } from '@/lib/format';
 import { handGlossaryQuery } from '@/lib/glossaryHandoff';
+import { chapterHref } from '@/lib/route';
 import { AlleleTrip } from './AlleleTrip';
 import { WelcomeBack } from './Continue';
 import { CycleMap } from './CycleMap';
@@ -64,10 +65,10 @@ export default function Chapter() {
       <Section title="Kudy dál">
         <ReadingMap />
         <aside className={s.glossary}>
-          <h3><Icon name="book" size={20} /> <a href="#slovnicek">Zeptej se slovníčku</a></h3>
+          <h3><Icon name="book" size={20} /> <a href={chapterHref('slovnicek')}>Zeptej se slovníčku</a></h3>
           <div>
             {ASK.map((q) => (
-              <a key={q} href="#slovnicek" onClick={() => handGlossaryQuery(q)}>
+              <a key={q} href={chapterHref('slovnicek')} onClick={() => handGlossaryQuery(q)}>
                 {q[0].toUpperCase()}{q.slice(1)}? <Icon name="arrowRight" size={15} />
               </a>
             ))}

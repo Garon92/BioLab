@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { getChapter, type ChapterId } from '@/content/chapters';
 import { chapterCover, lessonBanner } from '@/content/covers';
+import { chapterHref } from '@/lib/route';
 import { Icon } from './Icon';
 import s from './RelatedChapters.module.css';
 
@@ -16,7 +17,7 @@ export function RelatedChapters({ chapters }: { chapters: readonly RelatedChapte
           const { id, description } = typeof item === 'string' ? { id: item, description: undefined } : item;
           return (
             <li key={id}>
-              <a href={`#${id}`}>
+              <a href={chapterHref(id)}>
                 <img src={chapterCover(id) ?? lessonBanner(id)} alt="" width="50" height="46" loading="lazy" />
                 <span>
                   <strong>{getChapter(id).title}</strong>

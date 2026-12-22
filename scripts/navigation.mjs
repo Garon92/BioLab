@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Navigace v čistém profilu prohlížeče. Vyžaduje npm run dev nebo BIOLAB_URL. */
 import assert from 'node:assert/strict';
-import { base, launch, numbered } from './lib/browser.mjs';
+import { base, launch, numbered, pageUrl } from './lib/browser.mjs';
 
 const browser = await launch();
 try {
@@ -22,7 +22,7 @@ try {
     await page.waitForFunction(() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
   };
   const chapter = async (id) => {
-    await page.waitForURL(`**/#${id}`);
+    await page.waitForURL(pageUrl(id));
     await page.locator(`article #${id}-title`).waitFor();
     await page.getByRole('dialog').waitFor({ state: 'hidden' });
   };
@@ -32,7 +32,7 @@ try {
   assert.equal(await bookmarks.count(), numbered);
   await page.getByLabel('Filtrovat podle tématu').selectOption('dna');
   assert.equal(await bookmarks.count(), 3);
-  await page.locator('main a[href="#chromozomy"]').click();
+  await page.locator('main a[href$="/chromozomy/"]').click();
   await chapter('chromozomy');
   // Dočíst první oddíl nestačí k označení celé kapitoly.
   await scrollToEnd();
@@ -48,12 +48,12 @@ try {
   await button('Vzhled').click();
   await button('Tmavý').click();
   await nav.getByRole('link', { name: /Uložené 1/ }).click();
-  await page.waitForURL('**/#ulozene');
+  await page.waitForURL(pageUrl('ulozene'));
   await page.reload();
   await bookmarks.first().waitFor();
   assert.equal(await bookmarks.count(), 1);
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-  await page.locator('main a[href="#meritko"]').click();
+  await page.locator('main a[href$="/meritko/"]').click();
   await chapter('meritko');
   const whole = page.getByRole('switch', { name: 'Celá kapitola' });
   assert.equal(await whole.isChecked(), false);
@@ -64,7 +64,7 @@ try {
   assert.equal(await progress.getAttribute('value'), '1');
   await page.reload();
   assert.equal(await progress.getAttribute('value'), '1');
-  await page.locator('main header a[href="#dvousroubovice"]').waitFor();
+  await page.locator('main header a[href$="/dvousroubovice/"]').waitFor();
   console.log('ok  Přehled, filtr, zobrazení, záložka, vzhled a pokrok po obnovení');
 
   await page.keyboard.press('ControlOrMeta+k');
@@ -91,11 +91,40 @@ try {
   await chapter('meritko');
   assert.equal(await menu.getAttribute('aria-expanded'), 'false');
   await menu.click();
-  await topics.locator('details[open] [href="#meritko"][aria-current="page"]').waitFor();
+  await topics.locator('details[open] [href$="/meritko/"][aria-current="page"]').waitFor();
   await button('Zavřít menu').click();
   await drawer.waitFor({ state: 'hidden' });
   assert.deepEqual(errors, []);
   console.log('ok  Mapa dědičnosti a mobilní nabídka');
+
+  // Staré odkazy s # dostanou novou adresu, i s překlepem ve velikosti písmen.
+  await page.goto(`${base}/#CRISPR`);
+  await chapter('crispr');
+  assert.equal(await page.title(), 'Úpravy genů a CRISPR · BioLab');
+  await page.evaluate(() => {
+    window.sameDocument = true;
+    location.hash = 'rodokmen';
+  });
+  await chapter('rodokmen');
+  await page.goBack();
+  await chapter('crispr');
+  await page.goForward();
+  await chapter('rodokmen');
+  // Odkaz mezi kapitolami stránku nenačítá znovu, obnovení stránky ano.
+  await page.locator('.bl-brand').click();
+  await page.waitForURL(pageUrl('uvod'));
+  assert.equal(await page.evaluate(() => window.sameDocument), true);
+  assert.equal(await page.title(), 'BioLab – jak se dědí DNA');
+  await page.goBack();
+  await chapter('rodokmen');
+  await page.reload();
+  await chapter('rodokmen');
+  assert.equal(await page.evaluate(() => window.sameDocument), undefined);
+  await page.goto(`${base}/#neznama`);
+  await page.waitForURL(pageUrl('uvod'));
+  await bookmarks.first().waitFor();
+  assert.deepEqual(errors, []);
+  console.log('ok  Adresy kapitol, staré odkazy, Zpět, Vpřed a obnovení');
 } finally {
   await browser.close();
 }

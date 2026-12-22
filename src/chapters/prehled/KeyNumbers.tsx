@@ -3,6 +3,7 @@ import { getChapter, type ChapterId } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
 import { FACTS } from '@/content/facts';
 import { formatInt, formatNumber } from '@/lib/format';
+import { chapterHref } from '@/lib/route';
 import s from './sections.module.css';
 
 interface KeyNumber {
@@ -56,7 +57,7 @@ export function KeyNumbers() {
       <ul className={s.numbers}>
         {NUMBERS.map((n) => (
           <li key={n.label}>
-            <a className={s.number} href={`#${n.link}`}>
+            <a className={s.number} href={chapterHref(n.link)}>
               {n.link === 'chromozomy' && <img src={chapterCover(n.link)} alt="" loading="lazy" />}
               <span className={s.numberValue}>
                 {n.value}

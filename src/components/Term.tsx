@@ -5,6 +5,7 @@ import { getChapter, type ChapterId } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
 import { nbsp } from '@/lib/format';
 import { handGlossaryQuery } from '@/lib/glossaryHandoff';
+import { chapterHref, currentChapter } from '@/lib/route';
 import { Icon } from './Icon';
 import s from './Term.module.css';
 
@@ -143,7 +144,7 @@ export function Term({ id, children }: { id: string; children?: ReactNode }) {
   }
 
   // Z vlastní kapitoly vede odkaz na heslo ve slovníčku.
-  const here = typeof window !== 'undefined' ? window.location.hash.slice(1).split('--')[0] : '';
+  const here = typeof window !== 'undefined' ? currentChapter() : '';
   const chapter = entry.chapter && entry.chapter !== here ? getChapter(entry.chapter) : null;
   const cover = chapter && chapterCover(chapter.id);
   const toggle = () => (pinned ? dismiss() : show(true));
@@ -238,7 +239,7 @@ export function Term({ id, children }: { id: string; children?: ReactNode }) {
 export function ChapterLink({ to, children }: { to: ChapterId; children?: ReactNode }) {
   const meta = getChapter(to);
   return (
-    <a className="bl-chapter-link" href={`#${to}`}>
+    <a className="bl-chapter-link" href={chapterHref(to)}>
       {children ?? meta.title}
     </a>
   );

@@ -1,6 +1,7 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { getChapter, getPart, type ChapterId } from '@/content/chapters';
 import { lessonBanner } from '@/content/covers';
+import { chapterHref } from '@/lib/route';
 import { ChapterSources } from './ChapterSources';
 import { CurrentSection, Reader, Pager } from './Reader';
 import { SectionVisibleContext } from '@/lib/sectionVisibility';
@@ -19,7 +20,7 @@ export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HT
       {meta.number !== null && <BookmarkButton chapter={meta} />}
       {meta.number !== null && (
         <p className="bl-eyebrow">
-          <a href="#uvod">Kapitoly</a>
+          <a href={chapterHref('uvod')}>Kapitoly</a>
           <span aria-hidden="true">/</span>
           {part.title}
           <span aria-hidden="true">/</span>

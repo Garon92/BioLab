@@ -5,6 +5,7 @@ import { consumeTitleFocus, ReadChaptersContext } from '@/components/sectionNav'
 import { getChapter, getPart, NUMBERED, PARTS } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
 import { usePersistentState } from '@/lib/hooks';
+import { chapterHref } from '@/lib/route';
 import { useProgress } from '../prehled/Continue';
 import dna from '@/assets/dna.webp';
 import { Offline } from './Offline';
@@ -21,7 +22,7 @@ function Hero() {
         <h1 tabIndex={-1} data-chapter-title>Jak se dědí <span>DNA</span></h1>
         <p className={s.lead}>{getChapter('uvod').lead}</p>
         <div className={s.actions}>
-          <a className={s.primary} href={`#${target.id}`} title={target.title}>
+          <a className={s.primary} href={chapterHref(target.id)} title={target.title}>
             {!next ? 'Zopakovat pojmy' : done ? `Pokračovat kapitolou ${next.number}` : 'Začít 1. kapitolu'}
             <Icon name="arrowRight" size={20} strokeWidth={2.2} />
           </a>
@@ -94,7 +95,7 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
         <ul className={s.gallery} data-view={view}>
           {chapters.map((c) => (
             <li className={s.card} key={c.id}>
-              <a href={`#${c.id}`} className={s.link}>
+              <a href={chapterHref(c.id)} className={s.link}>
                 <span className={s.art}>
                   <img src={chapterCover(c.id)} alt="" loading="lazy" width="612" height="247" />
                 </span>
@@ -116,7 +117,7 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
           <Icon name="bookmark" size={36} />
           <h2>Zatím tu nemáš žádné kapitoly</h2>
           <p>Ulož si kapitolu pomocí záložky v pravém horním rohu karty nebo u názvu kapitoly.</p>
-          <a className="bl-btn bl-btn--primary" href="#uvod">Prohlédnout kapitoly <Icon name="arrowRight" /></a>
+          <a className="bl-btn bl-btn--primary" href={chapterHref('uvod')}>Prohlédnout kapitoly <Icon name="arrowRight" /></a>
         </div>
       )}
       {!savedOnly && <Offline />}

@@ -3,6 +3,7 @@ import { Icon } from '@/components/Icon';
 import { ReadChaptersContext } from '@/components/sectionNav';
 import { NUMBERED, PARTS, getChapter, type ChapterId, type ChapterMeta } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
+import { chapterHref } from '@/lib/route';
 import s from './sections.module.css';
 
 const QUICK_PATH: readonly ChapterId[] = ['meritko', 'chromozomy', 'meioza', 'oplozeni', 'dominance', 'puvod-mutaci'];
@@ -18,7 +19,7 @@ function ChapterLinks({ chapters }: { chapters: readonly ChapterMeta[] }) {
     <ol className={s.chapters}>
       {chapters.map((chapter) => (
         <li key={chapter.id}>
-          <a href={`#${chapter.id}`} className={s.chapter}>
+          <a href={chapterHref(chapter.id)} className={s.chapter}>
             <img src={chapterCover(chapter.id)} alt="" loading="lazy" width="112" height="90" />
             <span className={s.description}>
               <span className={s.kicker}>

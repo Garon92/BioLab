@@ -13,13 +13,14 @@ import {
   type ReactNode,
 } from 'react';
 import { DEFAULT_CHAPTER, getChapter, isChapterId, type ChapterId } from './content/chapters';
+import { SITE_URL, pagePath, pageTitle } from './content/pages';
 import { Icon } from './components/Icon';
 import { SiteHeader } from './components/SiteHeader';
 import type { ThemePref } from './components/ThemePicker';
 import { ChapterHead } from './components/layout';
 import { ReadChaptersContext, SectionNavStore, ShellContext, requestTitleFocus } from './components/sectionNav';
 import { readStorage, writeStorage } from './lib/hooks';
-import { chapterIdFromHash } from './lib/route';
+import { currentPage, followChapterLinks, onNavigation, tidyAddress } from './lib/route';
 import { enterHistoryEntry, settleScroll, trackScrollPositions } from './lib/scrollMemory';
 import { watchCzechTypography } from './lib/typography';
 
@@ -39,37 +40,33 @@ const Showcase = import.meta.env.DEV ? lazy(() => import('./dev/Showcase')) : nu
 
 type Route = ChapterId | 'komponenty';
 
-function readHash(): string {
-  return chapterIdFromHash(window.location.hash);
-}
-
 function useRoute(): Route {
-  const [hash, setHash] = useState(readHash);
+  const [page, setPage] = useState(currentPage);
+  const showcase = Showcase !== null && page === 'komponenty';
   useEffect(() => {
     // Zpět/Vpřed vrací na místo, kde čtenář v kapitole byl (viz lib/scrollMemory)
     const untrack = trackScrollPositions();
-    const onChange = () => {
+    const stopLinks = followChapterLinks();
+    const stopRoute = onNavigation(() => {
       // nová kapitola převezme fokus na svůj nadpis (při prvním načtení stránky ne)
       requestTitleFocus();
       enterHistoryEntry();
-      setHash(readHash());
-    };
-    window.addEventListener('hashchange', onChange);
+      const next = currentPage();
+      setPage(next);
+      // starý odkaz #kapitola dostane novou adresu i tehdy, když vede na právě otevřenou kapitolu
+      if (next !== 'komponenty') tidyAddress();
+    });
     return () => {
       untrack();
-      window.removeEventListener('hashchange', onChange);
+      stopLinks();
+      stopRoute();
     };
   }, []);
-  // adresu srovnej do tvaru #kapitola (neznámou kapitolu z adresy smaž) – bez nového záznamu v historii
   useEffect(() => {
-    if (Showcase && hash === 'komponenty') return;
-    const canonical = isChapterId(hash) ? `#${hash}` : '';
-    if (window.location.hash !== canonical && !(canonical === '' && window.location.hash === '')) {
-      history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}${canonical}`);
-    }
-  }, [hash]);
-  if (Showcase && hash === 'komponenty') return 'komponenty';
-  return isChapterId(hash) ? hash : DEFAULT_CHAPTER;
+    if (!showcase) tidyAddress();
+  }, [showcase]);
+  if (showcase) return 'komponenty';
+  return isChapterId(page) ? page : DEFAULT_CHAPTER;
 }
 
 function useThemePref(): [ThemePref, (p: ThemePref) => void] {
@@ -199,13 +196,17 @@ export default function App() {
   ), [route]);
   const appRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
-  const title = route === 'komponenty' ? 'Ukázka komponent' : getChapter(route).title;
 
   useEffect(() => {
-    document.title = `${title} · BioLab`;
+    if (route !== 'komponenty') {
+      document.title = pageTitle(route);
+      // sdílení z prohlížeče bere adresu odsud, bez toho by posílalo stránku, na které čtenář začal
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (canonical) canonical.href = SITE_URL + pagePath(route);
+    }
     // nová kapitola začne nahoře, po Zpět se vrátí tam, kde čtenář skončil
     return settleScroll();
-  }, [route, title]);
+  }, [route]);
 
   // jednopísmenné předložky, čísla s jednotkami a rozsahy se nezalomí na konci řádku
   useEffect(() => (appRef.current ? watchCzechTypography(appRef.current) : undefined), []);

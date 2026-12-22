@@ -1,10 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { correctTypos, rankByMatch, searchTokens } from '@/chapters/slovnicek/search';
-import { CHAPTERS, DEFAULT_CHAPTER, getChapter, type ChapterId } from '@/content/chapters';
+import { CHAPTERS, getChapter, type ChapterId } from '@/content/chapters';
 import { GLOSSARY } from '@/content/glossary';
 import { countLabel } from '@/lib/format';
 import { handGlossaryQuery } from '@/lib/glossaryHandoff';
+import { currentChapter, onNavigation, openChapter } from '@/lib/route';
 import { watchCzechTypography } from '@/lib/typography';
 import { Icon } from './Icon';
 import s from './GlossarySearch.module.css';
@@ -105,21 +106,21 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
     const fit = () => el.style.setProperty('--viewport', `${viewport?.height ?? window.innerHeight}px`);
     fit();
     viewport?.addEventListener('resize', fit);
-    window.addEventListener('hashchange', close);
+    const stop = onNavigation(close);
     return () => {
       viewport?.removeEventListener('resize', fit);
-      window.removeEventListener('hashchange', close);
+      stop();
     };
   }, []);
 
   function navigate(target: ChapterId, text = '') {
     dialog.current?.close();
     if (target === 'slovnicek') handGlossaryQuery(text);
-    if ((location.hash || `#${DEFAULT_CHAPTER}`) !== `#${target}`) {
-      location.hash = target;
+    if (currentChapter() !== target) {
+      openChapter(target);
       return;
     }
-    // Na stejné kapitole se hashchange nevyvolá, vrátíme se k nadpisu sami.
+    // Na stejné kapitole se adresa nezmění, vrátíme se k nadpisu sami.
     window.scrollTo(0, 0);
     document.querySelector<HTMLElement>('main [data-chapter-title]')?.focus({ preventScroll: true });
   }

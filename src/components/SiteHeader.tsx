@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { getChapter, NUMBERED, PARTS, type ChapterId } from '@/content/chapters';
 import { useMediaQuery } from '@/lib/hooks';
+import { chapterHref } from '@/lib/route';
 import { useBookmarks } from './Bookmarks';
 import { GlossarySearch } from './GlossarySearch';
 import { Icon } from './Icon';
@@ -44,7 +45,7 @@ export function SiteHeader({ route, pref, onChange }: {
   const nav = (
     <nav className="bl-global" aria-label="Hlavní navigace">
       {links.map(({ id, label, icon }) => (
-        <a key={id} href={`#${id}`} onClick={(e) => navigate(e, id)}
+        <a key={id} href={chapterHref(id)} onClick={(e) => navigate(e, id)}
           aria-current={route === id ? 'page' : chapter && id === 'uvod' ? 'true' : undefined}>
           <Icon name={icon} size={18} />
           {label}
@@ -67,7 +68,7 @@ export function SiteHeader({ route, pref, onChange }: {
             <Icon name="menu" size={23} />
           </button>
         )}
-        <a href="#uvod" className="bl-brand" onClick={(e) => navigate(e, 'uvod')}>
+        <a href={chapterHref('uvod')} className="bl-brand" onClick={(e) => navigate(e, 'uvod')}>
           <img src={logo} alt="" width="34" height="34" />
           <span>Bio<em>Lab</em></span>
         </a>
@@ -92,7 +93,7 @@ export function SiteHeader({ route, pref, onChange }: {
                 <details key={part.id} open={chapter?.part === part.id}>
                   <summary>{part.title}<Icon name="chevronDown" size={16} /></summary>
                   {NUMBERED.filter(c => c.part === part.id).map(c => (
-                    <a href={`#${c.id}`} aria-current={route === c.id ? 'page' : undefined}
+                    <a href={chapterHref(c.id)} aria-current={route === c.id ? 'page' : undefined}
                       key={c.id} onClick={(e) => navigate(e, c.id)}>
                       <span>{String(c.number).padStart(2, '0')}</span>{c.title}
                     </a>

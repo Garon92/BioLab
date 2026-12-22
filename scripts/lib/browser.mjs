@@ -19,6 +19,9 @@ const registry = readFileSync(new URL('../../src/content/chapters.ts', import.me
 /** Všechny stránky v registru, i ty bez čísla (úvod, uložené, mapa, slovníček). */
 export const allPages = [...registry.matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m) => m[1]);
 
+/** Adresa stránky kapitoly, stejná jako na webu: úvod leží v kořeni. */
+export const pageUrl = (id, root = base) => (id === 'uvod' ? `${root}/` : `${root}/${id}/`);
+
 /** Počet číslovaných kapitol, tedy karet na úvodní stránce. */
 export const numbered = [...registry.matchAll(/^\s+number: \d+,$/gm)].length;
 

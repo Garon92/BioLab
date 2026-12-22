@@ -13,7 +13,7 @@
  * Výstup: řádek na každý běh a na konci JSON se souhrnem; při problému skončí kódem 1.
  */
 import { mkdirSync } from 'node:fs';
-import { base, collectErrors, jobs, launch, pickPages, pool, wholeChapter } from './lib/browser.mjs';
+import { collectErrors, jobs, launch, pageUrl, pickPages, pool, wholeChapter } from './lib/browser.mjs';
 
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true };
 const MODES = {
@@ -43,7 +43,7 @@ async function visit({ id, mode }) {
   await context.addInitScript(wholeChapter);
   const page = await context.newPage();
   const errors = collectErrors(page);
-  await page.goto(`${base}/#${id}`, { waitUntil: 'load', timeout: 30000 });
+  await page.goto(pageUrl(id), { waitUntil: 'load', timeout: 30000 });
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(500);
   await page.evaluate(async () => {

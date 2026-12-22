@@ -8,11 +8,11 @@ test DNA, jak se alely šíří celou populací, jak fungují genové nůžky CR
 
 Aplikace běží na **https://garon92.github.io/BioLab/**.
 
-V [přehledu](https://garon92.github.io/BioLab/#uvod) si můžeš vybrat téma nebo pokračovat první
+V [přehledu](https://garon92.github.io/BioLab/) si můžeš vybrat téma nebo pokračovat první
 nedočtenou kapitolou. Záložka na kartě nebo u nadpisu přidá kapitolu mezi
-[uložené](https://garon92.github.io/BioLab/#ulozene). Záložky, postup a vzhled si pamatuje tento prohlížeč.
+[uložené](https://garon92.github.io/BioLab/ulozene/). Záložky, postup a vzhled si pamatuje tento prohlížeč.
 Klávesami **Ctrl+K** nebo **⌘K** prohledáš kapitoly i slovníček.
-Na [mapě dědičnosti](https://garon92.github.io/BioLab/#prehled) projdeš celý koloběh od rodičů k dítěti.
+Na [mapě dědičnosti](https://garon92.github.io/BioLab/prehled/) projdeš celý koloběh od rodičů k dítěti.
 
 Kapitoly se otevírají po částech. V **Obsahu** si vybereš oddíl, shrnutí nebo kvíz.
 Přes **Ukázky** skočíš přímo k vybranému modelu. Na telefonu obě nabídky otevřeš
@@ -37,7 +37,7 @@ Další příkazy:
 
 | Příkaz | Co dělá |
 | --- | --- |
-| `npm run build` | kontrola typů a produkční build do `dist/` včetně `sw.js`, který aplikaci uloží do zařízení čtenáře, takže funguje i bez internetu |
+| `npm run build` | kontrola typů a produkční build do `dist/`: stránka pro každou kapitolu s vlastním náhledem odkazu a `sw.js`, díky kterému aplikace funguje i bez internetu |
 | `npm run build:single` | celá aplikace v jednom HTML souboru (`dist-single/BioLab.html`), který jde otevřít i bez serveru |
 | `npm test` | testy genetického jádra (meióza, crossing-over, genetický kód, Punnettův čtverec) a výpočtů v kapitolách |
 | `npm run typecheck` | jen kontrola typů |
@@ -55,14 +55,18 @@ proměnná `BIOLAB_BROWSER=webkit` (jednou předtím `npx playwright-core instal
 
 Každý push do větve `main` spustí GitHub Actions (`.github/workflows/deploy.yml`): testy, build
 a kontroly v prohlížeči v Chromu i v jádru Safari. Teprve když všechno projde, nasadí se složka `dist/`
-na GitHub Pages. Když něco neprojde, na webu zůstane předchozí verze. Aplikace používá relativní cesty a směrování přes `#kapitola`,
-takže funguje i v podsložce `/BioLab/`.
+na GitHub Pages. Když něco neprojde, na webu zůstane předchozí verze.
+
+Každá kapitola má vlastní adresu (třeba [/BioLab/crispr/](https://garon92.github.io/BioLab/crispr/)) s vlastním titulkem
+a náhledem odkazu. Starší odkazy ve tvaru `#crispr` fungují dál. Cesty k souborům jsou relativní, takže aplikace
+běží i v jiné podsložce; veřejná adresa pro náhledy a mapu webu je v `src/content/pages.ts`.
 
 ## Struktura
 
 ```
 src/
-  App.tsx              rozvržení, pokrok ve čtení, přepínání motivu, routing přes #kapitola
+  App.tsx              rozvržení, pokrok ve čtení, přepínání motivu
+  lib/route.ts         adresy kapitol (/BioLab/crispr/, v jednosouborové verzi #crispr) a přechody mezi nimi
   chapters/<id>/       jednotlivé kapitoly (každá ve vlastní složce)
   components/          sdílené prvky: Figure, StepPlayer, ChromosomeGlyph, BarChart, Term…
   lib/genetics/        model DNA, genetického kódu, chromozomů, meiózy a dědičnosti (+ testy)
@@ -70,7 +74,8 @@ src/
   lib/typography.ts    česká typografie (pevné mezery za předložkami, u čísel a jednotek) pro celý text
   styles/              designové tokeny (světlý a tmavý motiv) a základní styly
 docs/CHAPTER_GUIDE.md  pravidla pro psaní kapitol
-scripts/build/         dokončení buildu: offline kopie aplikace (service worker)
+scripts/build/         dokončení buildu: stránka pro každou kapitolu, mapa webu a offline kopie aplikace (service worker)
+scripts/og/            obrázky pro náhled odkazu (render.mjs) a ikony na plochu (icons.mjs)
 scripts/check.mjs      kontroly v prohlížeči (navigace, lekce, čtení bez internetu, průchod kapitol, poskakování ovládání)
 scripts/shot.mjs       snímky obrazovky přes headless Chrome (pro kontrolu vzhledu)
 scripts/covers/        scény, ze kterých se vykreslují obrázky některých kapitol

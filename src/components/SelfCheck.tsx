@@ -2,6 +2,7 @@ import { useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useStat
 import { getChapter, isChapterId, type ChapterId } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
 import { questionId, readQuiz, saveAnswer } from '@/lib/quizMemory';
+import { chapterHref } from '@/lib/route';
 import { optionOrder } from './checkOrder';
 import { Button } from './controls';
 import { Icon } from './Icon';
@@ -198,7 +199,7 @@ export function SelfCheck({ questions }: { questions: readonly CheckQuestion[] }
                 {item.from && (
                   <>
                     {' '}
-                    Víc v&nbsp;kapitole <a href={`#${item.from}`}>{getChapter(item.from).title}</a>.
+                    Víc v&nbsp;kapitole <a href={chapterHref(item.from)}>{getChapter(item.from).title}</a>.
                   </>
                 )}
               </div>

@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
-import { allPages, collectErrors, launch, wholeChapter } from './lib/browser.mjs';
+import { allPages, collectErrors, launch, pageUrl, wholeChapter } from './lib/browser.mjs';
 
 const server = await preview({ logLevel: 'error', preview: { port: 0, strictPort: false } });
 const base = `http://localhost:${server.httpServer.address().port}`;
@@ -28,13 +28,13 @@ try {
   page.on('requestfailed', (request) => errors.push(`nestaženo: ${request.url().replace(base, '')}`));
   await page.reload();
   for (const id of allPages) {
-    await page.goto(`${base}/#${id}`);
+    await page.goto(pageUrl(id, base));
     await page.locator(`main [data-chapter-title]`).waitFor();
     await page.locator('.bl-chapter--loading').waitFor({ state: 'detached' });
     assert.equal(await page.getByText('Kapitolu se nepodařilo stáhnout').count(), 0, id);
   }
   // obrázky a česká písma jsou uložené taky
-  await page.goto(`${base}/#uvod`);
+  await page.goto(pageUrl('uvod', base));
   await page.locator('main li img').first().waitFor();
   // karty mimo obrazovku by se jinak načetly až po doscrollování
   await page.evaluate(() => document.querySelectorAll('main img').forEach((img) => (img.loading = 'eager')));

@@ -2,6 +2,7 @@ import { createContext, useEffect, useLayoutEffect, useRef, useState, useSyncExt
 import { getChapter, neighbours, type ChapterId } from '@/content/chapters';
 import { lessonBanner } from '@/content/covers';
 import { useMediaQuery } from '@/lib/hooks';
+import { chapterHref } from '@/lib/route';
 import { ChapterSources } from './ChapterSources';
 import { Icon } from './Icon';
 import { Switch } from './controls';
@@ -159,7 +160,7 @@ export function Pager({ route }: { route: ChapterId }) {
   return (
     <nav className="bl-pager" aria-label="Předchozí a další kapitola">
       {prev && (
-        <a className="bl-pager__link bl-pager__link--prev" href={`#${prev.id}`}>
+        <a className="bl-pager__link bl-pager__link--prev" href={chapterHref(prev.id)}>
           <span className="bl-pager__dir">
             <Icon name="arrowLeft" size={14} />
             Předchozí{prev.number !== null ? ` · kapitola ${prev.number}` : ''}
@@ -168,7 +169,7 @@ export function Pager({ route }: { route: ChapterId }) {
         </a>
       )}
       {next && (
-        <a className="bl-pager__link bl-pager__link--next" href={`#${next.id}`}>
+        <a className="bl-pager__link bl-pager__link--next" href={chapterHref(next.id)}>
           {lessonBanner(next.id) && <img className="bl-pager__cover" loading="lazy" src={lessonBanner(next.id)} alt="" />}
           <span className="bl-pager__dir">
             Další{next.number !== null ? ` · kapitola ${next.number}` : ''}

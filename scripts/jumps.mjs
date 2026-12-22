@@ -14,7 +14,7 @@
  * Výstup: řádek na každou kapitolu (nebo ukázku) a seznam prvků, které se posunuly; při problému skončí kódem 1.
  * Kapitolu, kde se něco posunulo, projde ještě jednou a hlásí jen to, co se posunulo i podruhé.
  */
-import { base, jobs, launch, pickPages, pool, wholeChapter } from './lib/browser.mjs';
+import { jobs, launch, pageUrl, pickPages, pool, wholeChapter } from './lib/browser.mjs';
 
 const args = process.argv.slice(2);
 const zoom = args.includes('--zoom');
@@ -160,7 +160,7 @@ async function open(id) {
   });
   await context.addInitScript(wholeChapter);
   const page = await context.newPage();
-  await page.goto(`${base}/#${id}`, { waitUntil: 'load', timeout: 30000 });
+  await page.goto(pageUrl(id), { waitUntil: 'load', timeout: 30000 });
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   // Safari při změně výšky nad prvkem polohu stránky samo nedorovná, Chrome ano – ať je vidět i tam
   await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });

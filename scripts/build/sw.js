@@ -68,7 +68,12 @@ async function page(request) {
     return await Promise.race([network, slow]);
   } catch {
     const { origin, pathname } = new URL(request.url);
-    return (await saved(origin + pathname)) ?? (await saved(ROOT)) ?? network;
+    const url = origin + pathname;
+    const hit = await saved(url);
+    if (hit) return hit;
+    // adresa bez lomítka na konci nebo neznámá stránka: přesměruje stejně jako web
+    for (const other of [`${url}/`, ROOT]) if (await saved(other)) return Response.redirect(other);
+    return network;
   }
 }
 

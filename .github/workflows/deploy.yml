@@ -61,9 +61,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # stahování občas uvázne: po čtyřech minutách ho zkusí znovu
       - name: Nainstalovat jádro Safari
         if: matrix.browser == 'webkit'
-        run: npx playwright-core install --with-deps webkit
+        timeout-minutes: 10
+        run: timeout 240 npx playwright-core install --with-deps webkit || npx playwright-core install --with-deps webkit
       - uses: actions/download-artifact@v8
         with:
           name: dist

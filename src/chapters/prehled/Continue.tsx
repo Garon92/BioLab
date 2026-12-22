@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { ReadChaptersContext } from '@/components/sectionNav';
 import { NUMBERED, type ChapterMeta } from '@/content/chapters';
 import { plural } from '@/lib/format';
+import { chapterHref } from '@/lib/route';
 import s from './sections.module.css';
 
 /** Kolik číslovaných kapitol je dočtených a která je první nedočtená (v pořadí čtení). */
@@ -21,11 +22,11 @@ export function WelcomeBack() {
         Přečteno {done} z {total} {plural(total, 'kapitoly', 'kapitol', 'kapitol')}.
       </span>
       {next ? (
-        <a href={`#${next.id}`} className={s.welcomeLink}>
+        <a href={chapterHref(next.id)} className={s.welcomeLink}>
           Pokračovat: {next.number}. {next.title} →
         </a>
       ) : (
-        <a href="#slovnicek" className={s.welcomeLink}>
+        <a href={chapterHref('slovnicek')} className={s.welcomeLink}>
           Máš přečteno všechno – zopakuj si pojmy ve slovníčku →
         </a>
       )}

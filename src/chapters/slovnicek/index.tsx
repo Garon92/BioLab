@@ -5,6 +5,7 @@ import { GLOSSARY, type GlossaryEntry } from '@/content/glossary';
 import { PARTS, getChapter, type PartId } from '@/content/chapters';
 import { countLabel, formatInt } from '@/lib/format';
 import { useReducedMotionPref } from '@/lib/hooks';
+import { chapterHref } from '@/lib/route';
 import { correctTypos, groupByLetter, matches, rankByMatch, searchTokens, shownAliases, splitHighlights } from './search';
 import s from './slovnicek.module.css';
 
@@ -490,7 +491,7 @@ const Entry = memo(function Entry({ e, tokens, compact, open, onToggle }: EntryP
       </dd>
       {chapter && (
         <dd className={s.reference} id={`gl-ref-${e.id}`}>
-          <a className={s.where} href={`#${chapter.id}`}>
+          <a className={s.where} href={chapterHref(chapter.id)}>
             <span className="visually-hidden">
               {chapter.number !== null ? `Kapitola ${chapter.number} – ` : 'Mapa – '}
             </span>

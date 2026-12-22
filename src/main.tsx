@@ -4,6 +4,7 @@ import App from './App';
 import { BookmarkProvider } from './components/Bookmarks';
 import { focusOnPress } from './lib/focusOnPress';
 import { setUpOffline } from './lib/offline';
+import { ROOT } from './lib/route';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/jetbrains-mono';
@@ -13,7 +14,7 @@ import './styles/components.css';
 import './styles/reader.css';
 
 focusOnPress();
-setUpOffline(new URL('./', location.href).pathname);
+setUpOffline(ROOT);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
