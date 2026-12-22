@@ -1,0 +1,89 @@
+/* Komu se úprava předá */
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  gap: var(--sp-5);
+}
+
+.body {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.cell {
+  fill: var(--surface-3);
+  stroke: transparent;
+  stroke-width: 1.4;
+}
+
+/* krev a zárodečné buňky (a embryo s dětmi) mají obrys, ať jsou poznat i bez barvy */
+.cell[data-special] {
+  stroke: var(--ink-3);
+}
+
+.cell[data-on] {
+  fill: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell {
+    transition: fill 0.35s ease-out;
+  }
+}
+
+.leader {
+  stroke: var(--ink-3);
+}
+
+.label {
+  fill: var(--ink-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.children {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 360px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.child {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.stories {
+  display: grid;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.stories p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.stories p[data-off] {
+  visibility: hidden;
+}

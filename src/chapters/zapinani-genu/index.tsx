@@ -152,7 +152,7 @@ export default function Chapter() {
             { id: 'bilkoviny', description: 'Jak RNA polymeráza přepíše gen do mRNA a jak podle ní vznikne bílkovina.' },
             { id: 'geny-a-prostredi', description: 'Proč ani správně zapnutý gen o výsledku nerozhoduje sám.' },
             { id: 'zajimavosti', description: 'Epigenetika a imprinting: geny, u kterých záleží na tom, od kterého rodiče jsou.' },
-            { id: 'crispr', description: 'Jak genové nůžky vypnou zesilovač a tím vyléčí srpkovitou anémii.' },
+            { id: 'crispr', description: 'Jak genové nůžky vypnou zesilovač a tím léčí srpkovitou anémii.' },
           ]}
         />
       </Section>

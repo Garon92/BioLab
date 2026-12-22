@@ -21,4 +21,15 @@ export const CHECK: readonly CheckQuestion[] = [
     explain:
       'Změna v embryu je ve všech jeho buňkách včetně budoucích spermií nebo vajíček, takže přejde na další generace. Proto je v Česku a ve většině Evropy zakázaná.',
   },
+  {
+    q: 'V embryu se upraví jen jedna ze čtyř buněk. Zdědí změnu jeho děti?',
+    options: [
+      'Ano, embryo si změnu rozkopíruje do všech svých buněk',
+      'Ne, čtvrtina buněk na předání potomkům nestačí',
+      'Jen když z upravené buňky vzniknou i vajíčka nebo spermie',
+    ],
+    correct: 2,
+    explain:
+      'Tělo bude mozaika: část buněk změnu nese, část ne. K dětem vede cesta jen přes vajíčka a spermie, a ty můžou vzniknout z upravené i z neupravené buňky. Předem se to nepozná.',
+  },
 ];

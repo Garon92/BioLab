@@ -2,6 +2,7 @@ import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } f
 import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { Scissors } from './Scissors';
+import { WhoInherits } from './WhoInherits';
 import s from './crispr.module.css';
 
 export default function Chapter() {
@@ -59,18 +60,13 @@ export default function Chapter() {
         kicker="Tělo, nebo potomci"
         intro="Rozhoduje, které buňky se upraví. Úpravu tělních buněk nese jen léčený člověk, úpravu embrya i všichni jeho potomci."
       >
-        <div className={s.compare}>
-          <div className={s.compareCol}>
-            <p className={s.compareTitle}>Úprava tělních buněk</p>
-            <p>Upraví se třeba krvetvorné buňky jednoho pacienta. Změna zůstane v něm a na děti nepřejde. Takhle funguje Casgevy.</p>
-          </div>
-          <div className={s.compareCol} data-strong>
-            <p className={s.compareTitle}>
-              <Term id="zarodecna-uprava">Úprava zárodečné linie</Term>
-            </p>
-            <p>Upraví se embryo, vajíčko nebo spermie. Změna je ve všech buňkách budoucího člověka a zdědí ji i jeho děti.</p>
-          </div>
-        </div>
+        <Prose>
+          <p>
+            Úprava tělních buněk, třeba krvetvorných, zůstane v jednom člověku. <Term id="zarodecna-uprava">Úprava zárodečné linie</Term>, tedy
+            embrya, vajíčka nebo spermie, přejde i na potomky. Vyber, které buňky se upraví, a sleduj, kdo změnu ponese.
+          </p>
+        </Prose>
+        <WhoInherits />
         <Callout kind="omyl" title="„Upravené děti už se rodí“">
           <p>
             V roce 2018 oznámil čínský vědec Che Ťien-kchuej (He Jiankui) narození dvojčat, kterým jako embryím upravil gen CCR5. Vědecký svět to
@@ -96,7 +92,7 @@ export default function Chapter() {
         <RelatedChapters chapters={['mutace', 'zapinani-genu', 'bilkoviny']} />
       </Section>
 
-      <Section kind="quiz" title="Ověř si" kicker="Tři otázky na závěr">
+      <Section kind="quiz" title="Ověř si" kicker="Čtyři otázky na závěr">
         <SelfCheck questions={CHECK} />
       </Section>
     </ChapterShell>

@@ -203,7 +203,13 @@ const LIMITS: readonly { icon: IconName; title: string; text: ReactNode }[] = [
   {
     icon: 'info',
     title: 'Riziko není diagnóza',
-    text: 'Většina variant riziko jen trochu zvýší nebo sníží. I u dědičných nemocí záleží na penetranci a na prostředí, jako u fenylketonurie (kapitola Geny a prostředí).',
+    text: (
+      <>
+        Většina variant riziko jen trochu zvýší nebo sníží. I u dědičných nemocí záleží na <Term id="penetrance">penetranci</Term> a na
+        prostředí, jako u fenylketonurie (<ChapterLink to="geny-a-prostredi" />
+        ).
+      </>
+    ),
   },
   {
     icon: 'eye',
