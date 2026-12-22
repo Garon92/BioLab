@@ -1,6 +1,7 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { getChapter, getPart, type ChapterId } from '@/content/chapters';
 import { lessonBanner } from '@/content/covers';
+import { ChapterSources } from './ChapterSources';
 import { CurrentSection, Reader, Pager } from './Reader';
 import { SectionVisibleContext } from '@/lib/sectionVisibility';
 import { FeatureHeading } from './Figure';
@@ -80,6 +81,7 @@ export function ChapterShell({ id, children }: { id: ChapterId; children: ReactN
         {store && getChapter(id).number !== null
           ? <Reader chapter={id} store={store}>{children}</Reader>
           : <div className="bl-chapter__body">{children}</div>}
+        {id === 'prehled' && <ChapterSources id={id} />}
         {id === 'prehled' && <Pager route={id} />}
       </article>
     </ChapterIdContext.Provider>

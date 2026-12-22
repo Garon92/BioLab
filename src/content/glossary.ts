@@ -1428,6 +1428,13 @@ const ENTRIES: GlossaryEntry[] = [
     aliases: ['CRISPR', 'Cas9', 'genové nůžky', 'Casgevy', 'úprava genů', 'genová terapie'],
   },
   {
+    id: 'editor-bazi',
+    term: 'Editor bází',
+    short: 'Upravený Cas9, který DNA nepřestřihne, jen v ní vymění jedno písmeno za jiné, třeba A za G. V roce 2025 z něj vznikl první lék na míru jednomu dítěti.',
+    chapter: 'crispr',
+    aliases: ['base editing', 'base editor', 'lék na míru', 'tukové kapénky', 'lipidové nanočástice', 'KJ'],
+  },
+  {
     id: 'vodici-rna',
     term: 'Vodicí RNA',
     short: 'Krátká RNA (asi 20 písmen), která zavede Cas9 na místo v DNA s doplňkovým pořadím bází – jako adresa.',

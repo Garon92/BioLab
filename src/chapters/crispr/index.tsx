@@ -2,8 +2,8 @@ import { Callout, ChapterLink, ChapterShell, Prose, Section, SelfCheck, Term } f
 import { RelatedChapters } from '@/components/RelatedChapters';
 import { CHECK } from './check';
 import { Scissors } from './Scissors';
+import { Therapies } from './Therapies';
 import { WhoInherits } from './WhoInherits';
-import s from './crispr.module.css';
 
 export default function Chapter() {
   return (
@@ -37,20 +37,25 @@ export default function Chapter() {
 
       <Section
         title="Léčba, která už funguje"
-        kicker="Casgevy"
-        intro="Koncem roku 2023 schválili v Británii a v USA první lék založený na CRISPR. Léčí srpkovitou anémii a β-talasémii."
+        kicker="Od Casgevy k úpravám přímo v těle"
+        intro="Koncem roku 2023 schválili v Británii a v USA první lék založený na CRISPR, v únoru 2024 i v Evropské unii. Jmenuje se Casgevy a léčí srpkovitou anémii a β-talasémii."
       >
         <Prose>
-          <p>Casgevy mutaci v genu HBB neopravuje. Místo toho znovu zapne fetální hemoglobin, který tělo vyrábí před narozením:</p>
-          <ol className={s.steps}>
-            <li>Pacientovi odeberou krvetvorné kmenové buňky.</li>
-            <li>V laboratoři v nich Cas9 přestřihne zesilovač genu BCL11A, který po narození fetální hemoglobin vypíná.</li>
-            <li>Pacient dostane chemoterapii, která uvolní místo v kostní dřeni, a pak své upravené buňky zpět.</li>
-            <li>Nové krvinky vyrábějí fetální hemoglobin a ten zastoupí ten pokažený.</li>
-          </ol>
           <p>
-            Stříhá se tedy jen zesilovač, který gen BCL11A zapíná v krvetvorných buňkách, ne samotný gen – o zesilovačích víc v kapitole <ChapterLink to="zapinani-genu" />. Léčba je náročná
-            a velmi drahá, pro mnoho nemocných je to ale první šance na život bez krizí.
+            U Casgevy se buňky upravují mimo tělo. Novější léčby posílají nástroj rovnou do jater a jedna z nich vznikla pro jediné dítě.
+            Vyber si léčbu a projdi ji krok za krokem.
+          </p>
+        </Prose>
+        <Therapies />
+        <Prose>
+          <p>
+            Casgevy mutaci neopravuje, jen znovu zapne fetální hemoglobin. Proč k tomu stačí přestřihnout zesilovač a ne samotný gen, vysvětluje
+            kapitola <ChapterLink to="zapinani-genu" />. Léčba je náročná a velmi drahá, pro mnoho nemocných je to ale první šance na život
+            bez krizí. V USA ji od července 2026 smějí dostat už děti od dvou let, v Evropské unii ji schválili pro pacienty od 12 let.
+          </p>
+          <p>
+            Nástroj, který dostal KJ, se jmenuje <Term id="editor-bazi">editor bází</Term>. Většina vzácných nemocí má mnoho různých mutací,
+            a tak se teď hledá způsob, jak podobné léky na míru připravovat a schvalovat rychleji.
           </p>
         </Prose>
       </Section>
@@ -87,6 +92,7 @@ export default function Chapter() {
           <li>CRISPR–Cas9 přestřihne DNA tam, kde vodicí RNA najde svých 20 písmen vedle signálu PAM.</li>
           <li>Buňka střih většinou jen slepí s malou chybou a gen tím vyřadí. Přesná oprava podle předlohy je vzácnější.</li>
           <li>První léčba (Casgevy) přestřihne zesilovač genu BCL11A, a tím znovu zapne fetální hemoglobin.</li>
+          <li>Casgevy upravuje buňky v laboratoři. Novější léčby posílají nástroj v tukových kapénkách rovnou do jater.</li>
           <li>Úpravy tělních buněk nese jen léčený člověk; úpravy embryí by zdědili potomci a v Evropě jsou zakázané.</li>
         </ul>
         <RelatedChapters chapters={['mutace', 'zapinani-genu', 'bilkoviny']} />

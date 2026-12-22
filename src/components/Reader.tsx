@@ -2,6 +2,7 @@ import { createContext, useEffect, useLayoutEffect, useRef, useState, useSyncExt
 import { getChapter, neighbours, type ChapterId } from '@/content/chapters';
 import { lessonBanner } from '@/content/covers';
 import { useMediaQuery } from '@/lib/hooks';
+import { ChapterSources } from './ChapterSources';
 import { Icon } from './Icon';
 import { Switch } from './controls';
 import { useDisclosure } from './useDisclosure';
@@ -145,6 +146,7 @@ export function Reader({ store, chapter, children }: { store: SectionNavStore; c
           <div className="bl-chapter__body" data-paged={paged}>{children}</div>
         </CurrentSection.Provider>
         {paged && <SectionPager store={store} />}
+        {(!paged || end) && <ChapterSources id={chapter} />}
         {(!paged || end) && <Pager route={chapter} />}
       </div>
     </div>
