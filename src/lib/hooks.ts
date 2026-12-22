@@ -236,12 +236,11 @@ export function useKeepInPlace(): (el: Element | null) => void {
     const events = ['wheel', 'touchmove', 'keydown'] as const;
     for (const ev of events) window.addEventListener(ev, cancel, { passive: true });
     const tick = () => {
-      if (stop || token !== keepToken || performance.now() > end) {
-        for (const ev of events) window.removeEventListener(ev, cancel);
-        return;
-      }
-      fix();
-      requestAnimationFrame(tick);
+      const live = !stop && token === keepToken;
+      // i když první snímek přijde až po limitu (vytížený telefon), jednou se ještě dorovná
+      if (live) fix();
+      if (live && performance.now() < end) requestAnimationFrame(tick);
+      else for (const ev of events) window.removeEventListener(ev, cancel);
     };
     requestAnimationFrame(tick);
   });

@@ -31,7 +31,7 @@ const mine = (list) => list.filter((_, i) => i % part[1] === part[0] - 1);
 const phone = width < 600;
 
 /** Běží v prohlížeči: projde ovládací prvky uvnitř `root` a vrátí, co se kam posunulo. */
-async function probe({ root, limit, tolerance }) {
+async function probe({ root, limit, tolerance, explain }) {
   const box = document.querySelector(root);
   if (!box) return { count: 0, jumps: [] };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -45,8 +45,8 @@ async function probe({ root, limit, tolerance }) {
     }
     return at;
   };
-  // v kvízu přechází „Zpět“ a „Další otázka“ na jinou otázku, stránka se tam přesune k jejímu začátku
-  const turnsPage = (el) => el.closest('.bl-check') && !el.matches('.bl-check__opt');
+  // tohle stránku přesouvá schválně: skok na písmeno ve slovníčku, „Zpět“ a „Další otázka“ v kvízu
+  const turnsPage = (el) => el.closest('nav') || (el.closest('.bl-check') && !el.matches('.bl-check__opt'));
   const usable = (el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0 && !el.disabled && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[inert]');
@@ -88,6 +88,17 @@ async function probe({ root, limit, tolerance }) {
     (el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.textContent || el.id || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 44);
   const where = (el) => el.closest('.bl-figure')?.querySelector('.bl-figure__title')?.textContent.trim().slice(0, 36) ?? '';
 
+  // Při druhém průchodu se u posunu vypíše i příčina: bloky nad prvkem, které změnily výšku (jen ty nejvnitřnější).
+  const heights = () => new Map([...document.querySelectorAll('main *, dialog[open] *')].filter((e) => e instanceof HTMLElement).map((e) => [e, e.getBoundingClientRect().height]));
+  const causes = (el, old) => {
+    const now = heights();
+    const changed = (e) => Math.abs((now.get(e) ?? 0) - (old.get(e) ?? 0)) > 2;
+    return [...new Set([...old.keys(), ...now.keys()])]
+      .filter((e) => changed(e) && !e.contains(el) && !(e.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) && ![...e.children].some(changed))
+      .slice(0, 4)
+      .map((e) => `<${e.tagName.toLowerCase()} class="${e.className}"> ${Math.round(old.get(e) ?? 0)}→${Math.round(now.get(e) ?? 0)} px: ${e.textContent.trim().replace(/\s+/g, ' ').slice(0, 90)}`);
+  };
+
   const SELECTOR =
     ':is(button:not(.bl-figure__expand, .bl-term), [role="button"], [role="radio"], [role="switch"], [role="tab"], input:not([type="hidden"]), select)';
   const seen = new WeakSet();
@@ -121,6 +132,7 @@ async function probe({ root, limit, tolerance }) {
       }
       await wait(30);
       const before = place(el);
+      const old = explain && heights();
       act();
       const after = await settle(el);
       if (!el.isConnected || !usable(el)) continue;
@@ -129,7 +141,7 @@ async function probe({ root, limit, tolerance }) {
       const moved = (screen, content) => (Math.abs(after[screen] - before[screen]) > tolerance && Math.abs(after[content] - before[content]) > tolerance ? Math.round(after[screen] - before[screen]) : 0);
       const dx = moved('x', 'cx');
       const dy = moved('y', 'cy');
-      if (dx || dy) jumps.push({ figure, name, step, dx, dy });
+      if (dx || dy) jumps.push({ figure, name, step, dx, dy, why: old ? causes(el, old) : [] });
     }
   }
   return { count, jumps };
@@ -158,17 +170,19 @@ async function open(id) {
 
 /** Dvakrát stejný výsledek je chyba, jednou jen zpomalený počítač. */
 async function check(name, attempt) {
-  let result = await attempt();
+  let result = await attempt(false);
   if (result.jumps.length) {
     const key = (j) => `${j.figure}|${j.name}|${j.step}`;
-    const again = new Set((await attempt()).jumps.map(key));
-    result = { ...result, jumps: result.jumps.filter((j) => again.has(key(j))) };
+    const first = new Set(result.jumps.map(key));
+    const again = await attempt(true);
+    result = { ...again, jumps: again.jumps.filter((j) => first.has(key(j))) };
   }
   total += result.count;
   console.log(`${result.jumps.length ? 'FAIL' : 'ok  '} ${name}: ${result.count} prvků`);
   for (const j of result.jumps) {
     problems.push({ page: name, ...j });
     console.log(`       ${j.figure ? `„${j.figure}“ → ` : ''}${j.name}: ${j.dx}/${j.dy} px (${j.step}. klepnutí)`);
+    for (const w of j.why) console.log(`         změnilo výšku: ${w}`);
   }
 }
 
@@ -183,21 +197,21 @@ try {
       return list.map((title, i) => ({ id, i, title }));
     });
     await pool(mine(titles.flat()), jobs, ({ id, i, title }) =>
-      check(`${id} › ${title}`, async () => {
+      check(`${id} › ${title}`, async (explain) => {
         const { context, page } = await open(id);
         await page.locator('main .bl-figure__expand:visible').nth(i).evaluate((e) => e.click());
         await page.locator('dialog[open]').waitFor();
         await page.waitForTimeout(300);
-        const result = await page.evaluate(probe, { root: 'dialog[open]', limit: 60, tolerance: 4 });
+        const result = await page.evaluate(probe, { root: 'dialog[open]', limit: 60, tolerance: 4, explain });
         await context.close();
         return result;
       }),
     );
   } else {
     await pool(mine(pages), jobs, (id) =>
-      check(id, async () => {
+      check(id, async (explain) => {
         const { context, page } = await open(id);
-        const result = await page.evaluate(probe, { root: 'main article .bl-chapter__body', limit: 220, tolerance: 4 });
+        const result = await page.evaluate(probe, { root: 'main article .bl-chapter__body', limit: 220, tolerance: 4, explain });
         await context.close();
         return result;
       }),

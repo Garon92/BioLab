@@ -892,6 +892,18 @@
   color: var(--ink-2);
 }
 
+.codeDescStack {
+  display: grid;
+}
+
+.codeDescStack > .codeDesc {
+  grid-area: 1 / 1;
+}
+
+.codeDesc[data-off] {
+  visibility: hidden;
+}
+
 .codeDesc {
   font-size: var(--fs-sm);
   color: var(--ink-2);

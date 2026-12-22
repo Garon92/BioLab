@@ -88,7 +88,14 @@ function CodonInfo({ codon, onChoose }: { codon: string; onChoose?: (c: string) 
           {codon === START_CODON && ' · START'}
         </span>
       )}
-      <p className={s.codeDesc}>{describeCodon(codon)}</p>
+      {/* popisy všech kodonů téže aminokyseliny v jedné buňce: odkazy na ně leží hned pod popisem a nesmí uskočit */}
+      <div className={s.codeDescStack}>
+        {[...new Set(synonyms.map(describeCodon))].map((text) => (
+          <p key={text} className={s.codeDesc} data-off={text !== describeCodon(codon) || undefined} aria-hidden={text !== describeCodon(codon) || undefined}>
+            {text}
+          </p>
+        ))}
+      </div>
       <div className={s.codeSyn}>
         <span className={s.codeSynLabel}>
           {isStop ? 'Stop kodony:' : `${aa.code3} kóduje ${countLabel(synonyms.length, 'kodon', 'kodony', 'kodonů')}:`}
