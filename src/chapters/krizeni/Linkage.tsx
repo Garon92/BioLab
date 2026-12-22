@@ -366,9 +366,15 @@ export function GameteLab({ st, onChange }: { st: LinkState; onChange: (s: LinkS
               note: isRecombinant(hp) ? 'rekombinantní' : 'rodičovská',
             }))}
           />
-          <p className={s.resultSentence}>
-            Rekombinantních gamet (Ab, aB): <strong>{formatInt(rec)}</strong> z {formatInt(n)}
-            {n ? ` (${pctText(rec / n)})` : ''}. Čekali bychom {pctText(r, r < 0.1 && r > 0 ? 1 : 0)}.
+          {/* delší podoba věty drží místo, ať se po vynulování nebo změně vazby neposune druhý obrázek pod ní */}
+          <p className={`${s.resultSentence} ${s.resultStack}`}>
+            <span>
+              Rekombinantních gamet (Ab, aB): <strong>{formatInt(rec)}</strong> z&nbsp;{formatInt(n)}
+              {n ? ` (${pctText(rec / n)})` : ''}. Čekali bychom {pctText(r, r < 0.1 && r > 0 ? 1 : 0)}.
+            </span>
+            <span aria-hidden="true">
+              Rekombinantních gamet (Ab, aB): <strong>{formatInt(9999)}</strong> z&nbsp;{formatInt(9999)} ({pctText(0.5)}). Čekali bychom {pctText(0.095, 1)}.
+            </span>
           </p>
         </div>
       </div>
