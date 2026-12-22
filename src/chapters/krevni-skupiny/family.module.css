@@ -1,0 +1,241 @@
+/* Po kom mám krevní skupinu */
+
+.people {
+  display: grid;
+  flex: 1;
+  gap: 12px 20px;
+}
+
+.person {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: start;
+  gap: 6px 8px;
+}
+
+.personName {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* širší panel: jméno vedle přepínačů, tři řádky pod sebou */
+@container (min-width: 440px) {
+  .people {
+    gap: 8px;
+  }
+
+  .person {
+    grid-template-columns: minmax(3em, auto) auto auto;
+  }
+
+  .personName {
+    grid-column: auto;
+  }
+}
+
+/* na počítači tři lidé vedle sebe */
+@container (min-width: 800px) {
+  .people {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+  }
+
+  .people .person {
+    grid-template-columns: auto auto;
+  }
+
+  .people .personName {
+    grid-column: 1 / -1;
+  }
+
+  .people :global(.bl-seg__opt) {
+    padding-inline: 9px;
+  }
+}
+
+.genes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: var(--sp-5);
+}
+
+.gene {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.geneHead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.geneHead span {
+  margin-left: 4px;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.tree {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.stories {
+  display: grid;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.stories p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.stories p[data-off] {
+  visibility: hidden;
+}
+
+.options {
+  display: grid;
+  gap: 6px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left / 0 100% var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.option[aria-checked="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.option b {
+  font-family: var(--font-mono);
+}
+
+.option b[data-who="mom"] {
+  color: var(--origin-mom-text);
+}
+
+.option b[data-who="dad"] {
+  color: var(--origin-dad-text);
+}
+
+.share {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.clash {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.clash p {
+  margin: 0;
+}
+
+.clash svg {
+  margin-right: 2px;
+  vertical-align: -3px;
+  color: var(--warn-text);
+}
+
+.odds dl {
+  display: grid;
+  gap: 8px;
+  margin: var(--sp-3) 0 0;
+}
+
+.odd {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.odd dt {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.odd dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.6em;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.track {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition: width 0.45s ease-out;
+  }
+
+  .option {
+    transition: background-size 0.45s ease-out;
+  }
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.odd[data-none] :is(dt, .value) {
+  color: var(--ink-3);
+}
+
+.sum {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--fs-sm);
+}

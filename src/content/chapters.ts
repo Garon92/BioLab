@@ -277,8 +277,8 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     number: 22,
     part: 'navic',
     title: 'Krevní skupiny a transfuze',
-    lead: 'Proč nejde dát krev komukoli? Na krvinkách jsou zděděné značky a v plazmě protilátky. Vyzkoušej, kdo může darovat komu, a podívej se, proč je Rh faktor důležitý v těhotenství.',
-    summary: 'Značky na krvinkách, protilátky, transfuze a Rh faktor v těhotenství.',
+    lead: 'Proč nejde dát krev komukoli? Na krvinkách jsou zděděné značky a v plazmě protilátky. Vyzkoušej, kdo může darovat komu, zjisti, po kom máš svou skupinu, a podívej se, proč je Rh faktor důležitý v těhotenství.',
+    summary: 'Kdo může darovat komu, po kom máš krevní skupinu a proč záleží na Rh faktoru.',
     load: () => import('../chapters/krevni-skupiny'),
   },
   {

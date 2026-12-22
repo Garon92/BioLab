@@ -14,6 +14,17 @@ export const CHECK: readonly CheckQuestion[] = [
     explain: 'Krvinky 0− nenesou značky A, B ani D, takže na ně nikdo nemá protilátky ze systémů AB0 a Rh. AB+ je naopak univerzální příjemce krvinek.',
   },
   {
+    q: 'Máma má skupinu A, táta B a jejich dítě 0. Jak je to možné?',
+    options: [
+      'Alely A a B se u dítěte navzájem zrušily, takže nezbyla žádná značka',
+      'Oba rodiče nesou i alelu 0 a dítě ji dostalo od obou',
+      'Dítě má skupinu po prarodičích, jedna generace se přeskočila',
+    ],
+    correct: 1,
+    explain:
+      'Alela 0 není vedle A ani B poznat, a tak ji rodiče nesou skrytě. Když ji předají oba, má dítě dvě alely 0, a tedy skupinu 0. Alely A a B se nikdy neruší: kdo zdědí obě, má skupinu AB.',
+  },
+  {
     q: 'Proč dostávají Rh− těhotné ženy injekci anti-D?',
     options: [
       'Aby si nevytvořily protilátky, které by napadly Rh+ krvinky příštího dítěte',
