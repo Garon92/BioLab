@@ -141,6 +141,9 @@ h2[tabindex="-1"]:focus {
   outline: none;
 }
 
+/* po klepnutí myší nebo prstem (viz lib/focusOnPress.ts); u polí na psaní obrys zůstává */
+:root[data-pointer] :focus-visible:not(input, select, textarea) { outline: none; }
+
 h1[tabindex="-1"]:focus-visible,
 h2[tabindex="-1"]:focus-visible {
   outline: 2px solid var(--focus-ring);

@@ -6,6 +6,10 @@ const PRESSABLE = 'button, summary, [role="button"], input:is([type="checkbox"],
  * hledání nebo zvětšená ukázka nemají kam fokus vrátit. Srovnáme to pro celou aplikaci na jednom místě.
  */
 export function focusOnPress() {
+  // fokus ze skriptu by prohlížeč obtáhl jako z klávesnice; obrys po klepnutí proto schová base.css, dokud nepřijde klávesa
+  const root = document.documentElement;
+  document.addEventListener('pointerdown', () => { root.dataset.pointer = ''; }, true);
+  document.addEventListener('keydown', () => { delete root.dataset.pointer; }, true);
   document.addEventListener(
     'mousedown',
     (e) => {

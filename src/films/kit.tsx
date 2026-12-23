@@ -41,10 +41,15 @@ export function S({ i, at, wait, children }: { i: number; at: string; wait?: num
 /**
  * Umístění a jednorázový pohyb při příchodu na scénu.
  * cls: f-pop (vyskočí), f-rise (vyjede zdola), f-fade, f-draw (čára se nakreslí), f-bob, f-pulse, f-spin (dokola)
+ * from: odkud na své místo přijede [dx, dy], ms: jak dlouho mu to trvá
  */
-export function P({ x = 0, y = 0, s = 1, r = 0, d = 0, cls, children }: {
-  x?: number; y?: number; s?: number; r?: number; d?: number; cls?: string; children: ReactNode;
+export function P({ x = 0, y = 0, s = 1, r = 0, d = 0, cls, from, ms, children }: {
+  x?: number; y?: number; s?: number; r?: number; d?: number; cls?: string; from?: readonly [number, number]; ms?: number; children: ReactNode;
 }) {
+  if (from) {
+    const start = { ...delay(d), '--fx': `${from[0]}px`, '--fy': `${from[1]}px`, animationDuration: ms && `${ms}ms` } as CSSProperties;
+    return <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}><g className="f-from" style={start}>{children}</g></g>;
+  }
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
       {cls ? <g className={cls} style={delay(d)}>{children}</g> : children}
@@ -58,7 +63,7 @@ export const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 export function T({ x = 0, y = 0, s = 15, c = 'var(--ink)', b, a = 'middle', children }: {
   x?: number; y?: number; s?: number; c?: string; b?: boolean; a?: 'start' | 'middle' | 'end'; children: ReactNode;
 }) {
-  return <text x={x} y={y} fontSize={s} fill={c} fontWeight={b ? 720 : 570} textAnchor={a}>{children}</text>;
+  return <text x={x} y={y} textAnchor={a} style={{ fontSize: s, fill: c, fontWeight: b ? 720 : 570 }}>{children}</text>;
 }
 
 /** Popisek na barevném podkladu, čitelný i přes obrázek. */
@@ -69,7 +74,7 @@ export function Tag({ x = 0, y = 0, s = 14, c = 'var(--ink)', ink = 'var(--surfa
   return (
     <g transform={`translate(${x} ${y})`}>
       <rect x={-w / 2} y={-s * 0.86} width={w} height={s * 1.72} rx={s * 0.86} fill={c} />
-      <text y={s * 0.35} fontSize={s} fill={ink} fontWeight={680} textAnchor="middle">{children}</text>
+      <text y={s * 0.35} textAnchor="middle" style={{ fontSize: s, fill: ink, fontWeight: 680 }}>{children}</text>
     </g>
   );
 }
@@ -255,7 +260,7 @@ export function B({ b, x = 0, y = 0, s = 26, ghost }: { b: Letter; x?: number; y
   return (
     <g transform={`translate(${x} ${y})`} opacity={ghost ? 0.25 : undefined}>
       <rect className="f-c" x={-s / 2} y={-s / 2} width={s} height={s} rx={s * 0.24} fill={baseColor(b)} />
-      <text y={s * 0.235} fontSize={s * 0.66} fontWeight={760} textAnchor="middle" fill={`var(--base-${VAR[b]}-ink)`}>{b}</text>
+      <text y={s * 0.235} textAnchor="middle" style={{ fontSize: s * 0.66, fontWeight: 760, fill: `var(--base-${VAR[b]}-ink)` }}>{b}</text>
     </g>
   );
 }
