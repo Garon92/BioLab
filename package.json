@@ -18,6 +18,7 @@
     "check": "node scripts/check.mjs",
     "test:nav": "node scripts/navigation.mjs",
     "test:lessons": "node scripts/lessons.mjs",
+    "films": "node scripts/films.mjs",
     "sweep": "node scripts/sweep.mjs",
     "jumps": "node scripts/jumps.mjs",
     "fuzz": "node scripts/fuzz.mjs"

@@ -126,7 +126,7 @@ const film: FilmDef = {
   scenes: [
     { say: 'Gen je recept na bílkovinu.', terms: [['gen', 'gen'], ['bilkovina', 'bílkovina']], covers: [1], see: 'z-genu-bilkovina-z-bilkoviny-vlastnost' },
     { say: 'Buňka si recept v jádře opíše.', terms: [['transkripce', 'přepis'], ['mrna', 'mRNA']], covers: [1], see: 'prepis-z-dna-do-mrna' },
-    { say: 'Z opisu vystřihne zbytečné části a pošle ho ven.', terms: [['exon-intron', 'introny']], covers: [1], see: 'prepis-z-dna-do-mrna' },
+    { say: 'Část opisu vystřihne a zbytek pošle ven z jádra.', terms: [['exon-intron', 'introny']], covers: [1], see: 'prepis-z-dna-do-mrna' },
     { say: 'Ribozom čte po třech písmenech. Každá trojice je jeden dílek.', terms: [['kodon', 'kodon'], ['aminokyselina', 'aminokyselina']], covers: [2], see: 'preklad-ribozom-cte-po-trojicich' },
     { say: 'Hotový řetízek se složí a jde do práce.', terms: [['hemoglobin', 'hemoglobin']], covers: [5], see: 'od-bilkoviny-k-vlastnosti' },
     { say: 'Když se změní jedno písmeno, někdy se nestane nic.', act: 'Změnit písmeno', terms: [['geneticky-kod', 'genetický kód']], covers: [3], see: 'geneticky-kod' },

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * BioLab bez internetu: jednou načte úvodní stránku, vypne server a projde všechny kapitoly, které předtím
- * nikdo neotevřel. Vyžaduje hotový build (dist/), server si spouští vlastní.
+ * BioLab bez internetu: jednou načte úvodní stránku, vypne server a projde filmy i texty všech kapitol, které
+ * předtím nikdo neotevřel. Vyžaduje hotový build (dist/), server si spouští vlastní.
  */
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
-import { allPages, collectErrors, launch, pageUrl, wholeChapter } from './lib/browser.mjs';
+import { allPages, collectErrors, filmPages, launch, pageUrl, textUrl, wholeChapter } from './lib/browser.mjs';
 
 const server = await preview({ logLevel: 'error', preview: { port: 0, strictPort: false } });
 const base = `http://localhost:${server.httpServer.address().port}`;
@@ -30,8 +30,12 @@ try {
     // přechod na další stránku smí přerušit obrázky, které se ještě načítaly
     if (!/abort|cancel/i.test(reason)) errors.push(`nestaženo: ${request.url().replace(base, '')} (${reason})`);
   });
-  for (const id of allPages) {
+  for (const id of filmPages) {
     await page.goto(pageUrl(id, base));
+    await page.locator('.bl-film__stage').waitFor();
+  }
+  for (const id of allPages) {
+    await page.goto(textUrl(id, base));
     await page.locator(`main [data-chapter-title]`).waitFor();
     await page.locator('.bl-chapter--loading').waitFor({ state: 'detached' });
     assert.equal(await page.getByText('Kapitolu se nepodařilo stáhnout').count(), 0, id);
@@ -44,7 +48,7 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('main img')].every((img) => img.complete && img.naturalWidth > 0));
   assert.ok(await page.evaluate(async () => (await document.fonts.load('16px "Inter Variable"', 'ěščřž')).length > 0), 'Chybí písmo');
   assert.deepEqual(errors, []);
-  console.log(`ok  ${allPages.length} stránek se otevřelo s vypnutým serverem`);
+  console.log(`ok  ${filmPages.length} filmů a ${allPages.length} stránek se otevřelo s vypnutým serverem`);
 } finally {
   await browser.close();
 }

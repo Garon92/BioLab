@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Průchod kapitolou a slovníčkem na počítači i telefonu. Vyžaduje npm run dev nebo BIOLAB_URL. */
 import assert from 'node:assert/strict';
-import { launch, pageUrl } from './lib/browser.mjs';
+import { launch, pageUrl, textUrl } from './lib/browser.mjs';
 
 const button = (root, name) => root.getByRole('button', { name, exact: true });
 const heading = (page, name) => page.getByRole('heading', { name, exact: true });
@@ -188,7 +188,7 @@ async function quizMemory(page) {
   await review.getByText('Vše správně! 1 z 1').waitFor();
   await button(review, 'Hotovo').click();
   await review.waitFor({ state: 'detached' });
-  await page.goto(pageUrl('dvousroubovice'));
+  await page.goto(textUrl('dvousroubovice'));
   await page.locator('#dvousroubovice-title').waitFor();
   await button(await outline(page), 'Kvíz').click();
   await quiz.getByText('Vše správně! 3 ze 3').waitFor();
@@ -221,7 +221,7 @@ try {
     page.setDefaultTimeout(15000);
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(pageUrl('dvousroubovice'));
+    await page.goto(textUrl('dvousroubovice'));
     await examples(page, mobile);
     await reader(page);
     await selfCheck(page);

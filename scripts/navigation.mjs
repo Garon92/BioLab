@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Navigace v čistém profilu prohlížeče. Vyžaduje npm run dev nebo BIOLAB_URL. */
 import assert from 'node:assert/strict';
-import { base, launch, numbered, pageUrl } from './lib/browser.mjs';
+import { base, launch, numbered, pageUrl, textUrl } from './lib/browser.mjs';
 
 const browser = await launch();
 try {
@@ -15,14 +15,17 @@ try {
   const drawer = page.getByRole('dialog', { name: 'Menu' });
   const topics = drawer.getByRole('navigation', { name: 'Kapitoly podle témat' });
   const bookmarks = page.locator('main .bl-bookmark');
-  const progress = page.getByRole('progressbar', { name: 'Přečtené kapitoly' });
+  const progress = page.getByRole('progressbar', { name: 'Hotové kapitoly' });
   const search = page.getByRole('combobox', { name: 'Hledat kapitoly a pojmy' });
   const scrollToEnd = async () => {
     await page.keyboard.press('End');
     await page.waitForFunction(() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
   };
-  const chapter = async (id) => {
-    await page.waitForURL(pageUrl(id));
+  /** Právě ukázaný obraz filmu: „Obraz 3 z 7“ */
+  const picture = () => page.locator('.bl-film__bars [aria-current]').getAttribute('aria-label');
+  const showing = (label) => page.locator('.bl-film__bars').getByRole('button', { name: label }).and(page.locator('[aria-current]')).waitFor();
+  const chapter = async (id, text = false) => {
+    await page.waitForURL(text ? textUrl(id) : pageUrl(id));
     await page.locator(`article #${id}-title`).waitFor();
     await page.getByRole('dialog').waitFor({ state: 'hidden' });
   };
@@ -34,9 +37,24 @@ try {
   assert.equal(await bookmarks.count(), 3);
   await page.locator('main a[href$="/chromozomy/"]').click();
   await chapter('chromozomy');
-  // Dočíst první oddíl nestačí k označení celé kapitoly.
+  // Karta film rovnou pustí. Rozkoukaný film ani první oddíl textu kapitolu za hotovou neoznačí.
+  await button('Pauza').click();
+  await showing(/^Obraz 1 /);
+  await button('Další obraz').click();
+  await showing(/^Obraz 2 /);
+  const link = await page.getByRole('link', { name: 'Chci vědět víc' }).getAttribute('href');
+  await page.getByRole('link', { name: 'Chci vědět víc' }).click();
+  await page.waitForURL(new URL(link, page.url()).href);
+  await page.locator('section[data-section]:visible').waitFor();
   await scrollToEnd();
+  // Zpět i odkaz „Film“ vrátí na stejný obraz
   await page.goBack();
+  await showing(/^Obraz 2 /);
+  await page.goForward();
+  await page.locator('.bl-outline__film').click();
+  await showing(/^Obraz 2 /);
+  await nav.getByRole('link', { name: 'Kapitoly', exact: true }).click();
+  await page.getByLabel('Filtrovat podle tématu').selectOption('dna');
   await bookmarks.first().waitFor();
   assert.equal(await bookmarks.count(), 3);
   assert.equal(await progress.getAttribute('value'), '0');
@@ -55,6 +73,9 @@ try {
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   await page.locator('main a[href$="/meritko/"]').click();
   await chapter('meritko');
+  // celý text dočtený do konce se počítá stejně jako dokoukaný film
+  await page.goto(textUrl('meritko'));
+  await chapter('meritko', true);
   const whole = page.getByRole('switch', { name: 'Celá kapitola' });
   assert.equal(await whole.isChecked(), false);
   await whole.check();
@@ -64,8 +85,23 @@ try {
   assert.equal(await progress.getAttribute('value'), '1');
   await page.reload();
   assert.equal(await progress.getAttribute('value'), '1');
-  await page.locator('main header a[href$="/dvousroubovice/"]').waitFor();
-  console.log('ok  Přehled, filtr, zobrazení, záložka, vzhled a pokrok po obnovení');
+  await page.locator('main header').getByRole('link', { name: 'Pustit 2. film' }).click();
+  await chapter('dvousroubovice');
+  await button('Pauza').click();
+  // klepnutí na obraz jde dál, šipky oběma směry, na konci čeká další film
+  await page.locator('.bl-film__stage').click();
+  await showing(/^Obraz 2 /);
+  await page.keyboard.press('ArrowRight');
+  await showing(/^Obraz 3 /);
+  await page.keyboard.press('ArrowLeft');
+  await showing(/^Obraz 2 /);
+  const total = Number((await picture()).split(' ').pop());
+  for (let i = 2; i <= total; i++) await page.keyboard.press('ArrowRight');
+  await page.locator('.bl-film__next').click();
+  await chapter('chromozomy');
+  await nav.getByRole('link', { name: 'Kapitoly', exact: true }).click();
+  assert.equal(await progress.getAttribute('value'), '2');
+  console.log('ok  Přehled, filtr, zobrazení, záložka, vzhled, film, text a pokrok po obnovení');
 
   await page.keyboard.press('ControlOrMeta+k');
   await search.fill('rodokmen');
@@ -120,11 +156,30 @@ try {
   await page.reload();
   await chapter('rodokmen');
   assert.equal(await page.evaluate(() => window.sameDocument), undefined);
+  // Text kapitoly má vlastní adresu a přežije obnovení stránky.
+  await page.goto(`${pageUrl('meioza')}?text=tovarna-na-gamety`);
+  await page.locator('section[data-section="meioza--tovarna-na-gamety"]:visible').waitFor();
+  await page.reload();
+  await page.locator('section[data-section="meioza--tovarna-na-gamety"]:visible').waitFor();
   await page.goto(`${base}/#neznama`);
   await page.waitForURL(pageUrl('uvod'));
   await bookmarks.first().waitFor();
   assert.deepEqual(errors, []);
   console.log('ok  Adresy kapitol, staré odkazy, Zpět, Vpřed a obnovení');
+
+  // Přehrávání: hodiny stránky jdou rychleji, takže film doběhne hned a po něm začne další.
+  const player = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 664 } });
+  player.setDefaultTimeout(10000);
+  await player.clock.install();
+  await player.goto(`${base}/`);
+  await player.getByRole('link', { name: 'Všechny za sebou' }).click();
+  await player.waitForURL(pageUrl('meritko'));
+  await player.locator('.bl-film__stage').waitFor();
+  const film = async () => new URL(player.url()).pathname.split('/').at(-2);
+  for (let step = 0; step < 40 && (await film()) === 'meritko'; step++) await player.clock.runFor(1500);
+  await player.waitForURL(pageUrl('dvousroubovice'));
+  await player.getByRole('button', { name: 'Pauza', exact: true }).waitFor();
+  console.log('ok  Filmy se přehrají jeden za druhým');
 } finally {
   await browser.close();
 }

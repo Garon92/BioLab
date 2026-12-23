@@ -8,13 +8,19 @@ test DNA, jak se alely šíří celou populací, jak fungují genové nůžky CR
 
 Aplikace běží na **https://garon92.github.io/BioLab/**.
 
-V [přehledu](https://garon92.github.io/BioLab/) si můžeš vybrat téma nebo pokračovat první
-nedočtenou kapitolou. Záložka na kartě nebo u nadpisu přidá kapitolu mezi
+Každá kapitola se otevře jako krátký film: pohyblivý obraz, jedna věta a často něco na vyzkoušení. Klepnutí na obraz
+jde dál, **▶** film pustí. Kde prohlížeč umí česky, přečte věty nahlas. Všech 22 filmů má dohromady 14 minut a na
+[úvodní stránce](https://garon92.github.io/BioLab/) jdou pustit za sebou. Celý koloběh od rodičů k dítěti
+ukáže [film o koloběhu dědičnosti](https://garon92.github.io/BioLab/prehled/) za půl minuty.
+
+Podrobnosti, ukázky k ovládání, shrnutí a kvíz jsou za tlačítkem **Chci vědět víc**. Otevře kapitolu
+u oddílu, který patří k právě ukázanému obrazu, a tlačítko **Film** vrátí zpátky.
+
+Záložka na kartě nebo u nadpisu přidá kapitolu mezi
 [uložené](https://garon92.github.io/BioLab/ulozene/). Záložky, postup a vzhled si pamatuje tento prohlížeč.
 Klávesami **Ctrl+K** nebo **⌘K** prohledáš kapitoly i slovníček.
-Na [mapě dědičnosti](https://garon92.github.io/BioLab/prehled/) projdeš celý koloběh od rodičů k dítěti.
 
-Kapitoly se otevírají po částech. V **Obsahu** si vybereš oddíl, shrnutí nebo kvíz.
+Text kapitoly se otevírá po částech. V **Obsahu** si vybereš oddíl, shrnutí nebo kvíz.
 Přes **Ukázky** skočíš přímo k vybranému modelu. Na telefonu obě nabídky otevřeš
 tlačítkem **Obsah kapitoly**. Pokud chceš číst souvisle, zapni **Celá kapitola**.
 Prohlížeč si volbu zapamatuje.
@@ -44,11 +50,12 @@ Další příkazy:
 | `npm run check` | všechny kontroly v prohlížeči najednou nad složkou `dist/` (nejdřív `npm run build`); `-- --browser webkit` je pustí v jádru Safari, `-- poskakovani` jen jednu |
 | `npm run test:nav` | hledání, záložky, pokrok a mobilní nabídka |
 | `npm run test:lessons` | přepínání oddílů, ukázky, návrat na místo, kvíz a slovníček |
+| `npm run films` | projde každý obraz všech filmů na telefonu (i malém a naležato) a na počítači: jestli se vejdou na obrazovku, ovládání stojí a popisky se nepřekrývají |
 | `npm run sweep` | projde všechny kapitoly na počítači, tabletu, mobilu a v tmavém režimu a nahlásí chyby v konzoli a přetečení |
 | `npm run jumps` | klepne na každé tlačítko a změří, jestli zůstalo pod prstem; `-- --zoom` totéž ve zvětšeném okně |
 | `npm run fuzz` | v každé kapitole proklikne tlačítka a posuvníky a hlídá chyby (`-- --mobile` pro telefon) |
 
-Posledních pět příkazů potřebuje běžící `npm run dev`, nebo adresu v `BIOLAB_URL`. V jádru Safari je pustí
+Posledních šest příkazů potřebuje běžící `npm run dev`, nebo adresu v `BIOLAB_URL`. V jádru Safari je pustí
 proměnná `BIOLAB_BROWSER=webkit` (jednou předtím `npx playwright-core install webkit`).
 
 ## Nasazení
@@ -67,7 +74,8 @@ běží i v jiné podsložce; veřejná adresa pro náhledy a mapu webu je v `sr
 src/
   App.tsx              rozvržení, pokrok ve čtení, přepínání motivu
   lib/route.ts         adresy kapitol (/BioLab/crispr/, v jednosouborové verzi #crispr) a přechody mezi nimi
-  chapters/<id>/       jednotlivé kapitoly (každá ve vlastní složce)
+  films/               filmy kapitol: <id>.film.tsx má věty a jeviště, kit.tsx postavy, buňky a chromozomy pro kreslení
+  chapters/<id>/       texty kapitol s ukázkami (každá ve vlastní složce)
   components/          sdílené prvky: Figure, StepPlayer, ChromosomeGlyph, BarChart, Term…
   lib/genetics/        model DNA, genetického kódu, chromozomů, meiózy a dědičnosti (+ testy)
   content/             registr kapitol, slovníček pojmů, ověřená čísla se zdroji
@@ -76,7 +84,7 @@ src/
 docs/CHAPTER_GUIDE.md  pravidla pro psaní kapitol
 scripts/build/         dokončení buildu: stránka pro každou kapitolu, mapa webu a offline kopie aplikace (service worker)
 scripts/og/            obrázky pro náhled odkazu (render.mjs) a ikony na plochu (icons.mjs)
-scripts/check.mjs      kontroly v prohlížeči (navigace, lekce, čtení bez internetu, průchod kapitol, poskakování ovládání)
+scripts/check.mjs      kontroly v prohlížeči (navigace, lekce, filmy, čtení bez internetu, průchod kapitol, poskakování ovládání)
 scripts/shot.mjs       snímky obrazovky přes headless Chrome (pro kontrolu vzhledu)
 scripts/covers/        scény, ze kterých se vykreslují obrázky některých kapitol
 ```

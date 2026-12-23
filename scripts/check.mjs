@@ -8,7 +8,7 @@
  *   node scripts/check.mjs --browser webkit        v jádru Safari
  *   node scripts/check.mjs navigace poskakovani    jen vybrané
  *   node scripts/check.mjs poskakovani:1/3         první díl ze tří, ať může běžet víc dílů najednou
- * Co neprojde, zopakuje se ještě jednou: pomalý počítač nemá shodit nasazení, chyba v aplikaci ano. Průchod
+ * Co neprojde, zopakuje se ještě jednou: pomalý počítač nemá shodit nasazení, chyba v aplikaci ano. Filmy, průchod
  * a poskakování si opakují samy jen tu kapitolu, která neprošla.
  */
 import { spawn } from 'node:child_process';
@@ -18,6 +18,7 @@ import { preview } from 'vite';
 const CHECKS = {
   navigace: ['scripts/navigation.mjs'],
   lekce: ['scripts/lessons.mjs'],
+  filmy: ['scripts/films.mjs'],
   offline: ['scripts/offline.mjs'],
   pruchod: ['scripts/sweep.mjs'],
   poskakovani: ['scripts/jumps.mjs'],

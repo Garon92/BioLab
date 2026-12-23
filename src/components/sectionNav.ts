@@ -61,14 +61,14 @@ export class SectionNavStore {
   private remembered: string | null;
   private jumpFrame = 0;
 
-  /** oddíl z adresy (?text=…), na který se má po vykreslení jednou skočit */
+  /** id oddílu z adresy (?text=…), na který se má po vykreslení jednou skočit */
   private wanted: string | null = null;
 
-  constructor(private readonly chapter?: string, section?: string | null) {
+  constructor(private readonly chapter?: string, wanted: string | null = null) {
     const saved = chapter && history.state?.reader?.chapter === chapter ? history.state.reader : null;
     const paged = !!chapter && (saved?.paged ?? readStorage('biolab.paged', true));
     this.snapshot = { sections: [], active: null, paged };
-    if (!saved && chapter && section) this.wanted = `${chapter}--${section}`;
+    if (!saved) this.wanted = wanted;
     this.remembered = saved?.id ?? this.wanted;
   }
 
@@ -85,10 +85,7 @@ export class SectionNavStore {
     const current = sections.find(s => s.id === this.remembered) ?? sections[0];
     this.set({ sections, paged, active: paged ? current.key : active });
     this.schedule();
-    if (entry.id === this.wanted) {
-      this.wanted = null;
-      this.jumpTo(entry.key, undefined, true);
-    }
+    if (entry.id === this.wanted) this.jumpTo(entry.key, undefined, true);
     return () => {
       const rest = this.snapshot.sections.filter((s) => s.key !== entry.key);
       const active = rest.some((s) => s.key === this.snapshot.active) ? this.snapshot.active : null;
@@ -119,6 +116,7 @@ export class SectionNavStore {
     cancelAnimationFrame(this.jumpFrame);
     this.jumpFrame = requestAnimationFrame(() => {
       if (!entry.el.isConnected) return;
+      this.wanted = null;
       const target = panel ?? entry.el;
       panel?.closest('details')?.setAttribute('open', '');
       if (!this.snapshot.paged) {

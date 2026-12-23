@@ -159,6 +159,12 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
       <div className="bl-film__screen" onPointerDown={press} onPointerUp={release} onPointerCancel={() => { from.current = null; }}
         data-end={i === last || undefined}>
         <svg className="bl-film__stage" viewBox="0 0 400 300" aria-hidden="true">{stage}</svg>
+        {voice && (
+          <button type="button" className="bl-film__loud" aria-label="Číst nahlas" title="Číst nahlas" aria-pressed={loud}
+            onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={() => setLoud(!loud)}>
+            <Icon name="volume" size={19} />
+          </button>
+        )}
         <div className="bl-film__terms">
           {scene?.terms?.map(([id, label]) => (
             <span key={id} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}><Term id={id}>{label}</Term></span>
@@ -185,34 +191,34 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
       </div>
       <p className="visually-hidden" aria-live="polite">{say}</p>
 
-      <div className="bl-film__act">
-        {scenes.map((s, k) => s.act && (
-          <Button key={k} icon="flask" data-on={k === i || undefined} tabIndex={k === i ? undefined : -1} aria-hidden={k !== i || undefined}
+      <div className="bl-film__bar">
+        <div className="bl-film__act">
+          {scenes.map((s, k) => s.act && (
+            <Button key={k} icon="flask" data-on={k === i || undefined} tabIndex={k === i ? undefined : -1} aria-hidden={k !== i || undefined}
+              onClick={() => {
+                setPlaying(false);
+                carry = null;
+                setTaps((all) => all.map((n, at) => (at === k ? n + 1 : n)));
+              }}>
+              {s.act}
+            </Button>
+          ))}
+        </div>
+        <div className="bl-film__controls">
+          <Button iconOnly icon="arrowLeft" aria-label="Předchozí obraz" disabled={i === 0} onClick={() => go(i - 1)} />
+          <Button className="bl-film__play" variant="primary" icon={playing ? 'pause' : i === last ? 'restart' : 'play'} reserve={['Přehrát', 'Pauza', 'Znovu']}
             onClick={() => {
-              setPlaying(false);
-              carry = null;
-              setTaps((all) => all.map((n, at) => (at === k ? n + 1 : n)));
+              if (playing) return go(i);
+              if (i === last) {
+                setI(0);
+                setTaps(scenes.map(() => 0));
+              }
+              setPlaying(true);
             }}>
-            {s.act}
+            {playing ? 'Pauza' : i === last ? 'Znovu' : 'Přehrát'}
           </Button>
-        ))}
-      </div>
-
-      <div className="bl-film__controls">
-        <Button iconOnly icon="arrowLeft" aria-label="Předchozí obraz" disabled={i === 0} onClick={() => go(i - 1)} />
-        <Button variant="primary" icon={playing ? 'pause' : 'play'} reserve={['Přehrát', 'Pauza', 'Znovu']}
-          onClick={() => {
-            if (playing) return go(i);
-            if (i === last) {
-              setI(0);
-              setTaps(scenes.map(() => 0));
-            }
-            setPlaying(true);
-          }}>
-          {playing ? 'Pauza' : i === last ? 'Znovu' : 'Přehrát'}
-        </Button>
-        <Button iconOnly icon="arrowRight" aria-label="Další obraz" disabled={i === last} onClick={() => go(i + 1)} />
-        <Button icon="volume" pressed={loud} onClick={() => setLoud(!loud)} data-hidden={!voice || undefined}>Nahlas</Button>
+          <Button iconOnly icon="arrowRight" aria-label="Další obraz" disabled={i === last} onClick={() => go(i + 1)} />
+        </div>
         <a className="bl-btn bl-film__more" href={chapterHref(meta.id, scene?.see ?? '')} onClick={() => { paused = { chapter: meta.id, i, seed, taps }; }}
           onPointerEnter={() => void meta.load().catch(() => {})} onFocus={() => void meta.load().catch(() => {})}>
           Chci vědět víc<Icon name="arrowDown" size={17} />

@@ -27,17 +27,19 @@ export function FilmPage({ id }: { id: ChapterId }) {
   const nextFilm = next && hasFilm(next.id) ? next : null;
   return (
     <article className="bl-chapter bl-chapter--film" aria-labelledby={`${id}-title`}>
-      <header className="bl-film-head">
-        <p className="bl-eyebrow">{meta.number === null ? getPart(meta.part).title : `Kapitola ${meta.number}`}</p>
-        <h1 id={`${id}-title`} ref={title} tabIndex={-1} data-chapter-title>{meta.title}</h1>
-        {meta.number !== null && <BookmarkButton chapter={meta} />}
-      </header>
-      {film
-        ? <Film meta={meta} film={film} next={nextFilm} onEnd={() => {
-            shell?.onChapterEnd(id);
-            if (nextFilm) void loadFilm(nextFilm.id).catch(() => {});
-          }} />
-        : <div className="bl-film bl-film--empty bl-chapter--loading" role="status"><span className="visually-hidden">Načítám film…</span></div>}
+      <div className="bl-film-page">
+        <header className="bl-film-head">
+          <p className="bl-eyebrow">{meta.number === null ? getPart(meta.part).title : `Kapitola ${meta.number}`}</p>
+          <h1 id={`${id}-title`} ref={title} tabIndex={-1} data-chapter-title>{meta.title}</h1>
+          {meta.number !== null && <BookmarkButton chapter={meta} />}
+        </header>
+        {film
+          ? <Film meta={meta} film={film} next={nextFilm} onEnd={() => {
+              shell?.onChapterEnd(id);
+              if (nextFilm) void loadFilm(nextFilm.id).catch(() => {});
+            }} />
+          : <div className="bl-film bl-film--empty bl-chapter--loading" role="status"><span className="visually-hidden">Načítám film…</span></div>}
+      </div>
       <Pager route={id} />
     </article>
   );

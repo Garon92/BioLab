@@ -10,7 +10,6 @@ import { ReadingFrame } from './ReadingFrame';
 import { Splicing } from './Splicing';
 import { Transcription } from './Transcription';
 import { Translation } from './Translation';
-import { SECTION_IDS } from './scroll';
 import { nb } from './aa';
 import s from './bilkoviny.module.css';
 
@@ -18,7 +17,6 @@ export default function Chapter() {
   return (
     <ChapterShell id="bilkoviny">
       <Section
-        id={SECTION_IDS.dogma}
         kicker="Celkový obraz"
         title="Z genu bílkovina, z bílkoviny vlastnost"
         intro="Celou cestu budeme sledovat na jednom skutečném genu: HBB, návodu na β-globin – součást hemoglobinu v červených krvinkách."
@@ -39,7 +37,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section id={SECTION_IDS.prepis} kicker="Krok 1 · v jádře" title="Přepis: z DNA do mRNA">
+      <Section kicker="Krok 1 · v jádře" title="Přepis: z DNA do mRNA">
         <Prose>
           <p>
             <Term id="rna">RNA</Term> je příbuzná DNA, ale má jedno vlákno, jiný cukr (ribózu) a místo thyminu (T) uracil (U). Enzym{' '}
@@ -67,7 +65,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section id={SECTION_IDS.preklad} kicker="Krok 2 · na ribozomu" title="Překlad: ribozom čte po trojicích">
+      <Section kicker="Krok 2 · na ribozomu" title="Překlad: ribozom čte po trojicích">
         <Prose>
           <p>
             <Term id="ribozom">Ribozom</Term> jede po mRNA a čte ji po trojicích bází – <Term id="kodon">kodonech</Term>. Ke každému kodonu přinese{' '}
@@ -101,7 +99,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section id={SECTION_IDS.kod} kicker="Slovník překladu" title="Genetický kód">
+      <Section kicker="Slovník překladu" title="Genetický kód">
         <Prose>
           <p>
             Čtyři báze ve trojicích dávají 4 × 4 × 4 = 64 kodonů. Aminokyselin je ale jen 20, a tak většina z nich má kodonů víc – leucin šest,
@@ -121,7 +119,7 @@ export default function Chapter() {
         </Callout>
       </Section>
 
-      <Section id={SECTION_IDS.vlastnost} kicker="Krok 3 · v těle" title="Od bílkoviny k vlastnosti">
+      <Section kicker="Krok 3 · v těle" title="Od bílkoviny k vlastnosti">
         <Prose>
           <p>
             Hotový řetězec aminokyselin se sbalí do přesného tvaru a ten určuje, co bílkovina umí. Bílkoviny jsou enzymy, které štěpí a skládají

@@ -196,7 +196,7 @@ export default function App() {
   const [read, setRead] = useState<Set<string>>(() => new Set(readStorage<string[]>('biolab.visited', [])));
   const [attempt, setAttempt] = useState(0);
   const store = useMemo(() => new SectionNavStore(
-    route !== 'komponenty' && getChapter(route).number !== null ? route : undefined, text,
+    route !== 'komponenty' && getChapter(route).number !== null ? route : undefined, text && `${route}--${text}`,
   ), [route, text]);
   const appRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);

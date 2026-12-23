@@ -4,15 +4,16 @@
  * Vývojový server musí běžet na http://localhost:5188 (npm run dev).
  *
  * Použití:
- *   node scripts/shot.mjs --hash meioza --out x.png
- *   node scripts/shot.mjs --hash meioza --out x.png --dark --mobile --full
- *   node scripts/shot.mjs --hash meioza --out x.png --click "Další krok" --click "Další krok" --wait 600
- *   node scripts/shot.mjs --hash meioza --out x.png --within "figure >> nth=1" --nth 1 --click "Zamíchat"
- *   node scripts/shot.mjs --hash meioza --out x.png --fill "Věk otce=45" --selector "figure >> nth=2"
- *   node scripts/shot.mjs --hash meioza --out x.png --eval "window.scrollTo(0, 1200)"
+ *   node scripts/shot.mjs --hash meioza --text --out x.png
+ *   node scripts/shot.mjs --hash meioza --text --out x.png --dark --mobile --full
+ *   node scripts/shot.mjs --hash meioza --text --out x.png --click "Další krok" --click "Další krok" --wait 600
+ *   node scripts/shot.mjs --hash meioza --text --out x.png --within "figure >> nth=1" --nth 1 --click "Zamíchat"
+ *   node scripts/shot.mjs --hash meioza --text --out x.png --fill "Věk otce=45" --selector "figure >> nth=2"
+ *   node scripts/shot.mjs --hash meioza --text --out x.png --eval "window.scrollTo(0, 1200)"
  *
  * Volby (akce se provádějí v pořadí, v jakém jsou zadané):
- *   --hash <id>          kapitola (bez #)
+ *   --hash <id>          kapitola (bez #); otevře se její film
+ *   --text               místo filmu celý text kapitoly s ukázkami
  *   --out <cesta>        kam uložit PNG (povinné)
  *   --width/--height     velikost okna (výchozí 1440×1000)
  *   --mobile             390×844
@@ -46,6 +47,7 @@ for (let i = 0; i < args.length; i++) {
   const a = args[i];
   const next = () => args[++i];
   if (a === '--hash') opts.hash = next();
+  else if (a === '--text') opts.text = true;
   else if (a === '--out') opts.out = next();
   else if (a === '--width') opts.width = Number(next());
   else if (a === '--height') opts.height = Number(next());
@@ -82,7 +84,7 @@ if (!opts.out) {
 }
 const base = opts.base ?? process.env.BIOLAB_URL ?? 'http://localhost:5188';
 // starý tvar s # umí aplikace pořád a funguje i u ukázky komponent (#komponenty)
-const url = `${base}/${opts.hash ? `#${opts.hash}` : ''}`;
+const url = `${base}/${opts.text ? `${opts.hash}/?text` : opts.hash ? `#${opts.hash}` : ''}`;
 const ROLES = ['button', 'link', 'radio', 'switch', 'checkbox', 'tab', 'option', 'menuitem'];
 const isFontUrl = (u) => /fonts\.(googleapis|gstatic)\.com/.test(u ?? '');
 

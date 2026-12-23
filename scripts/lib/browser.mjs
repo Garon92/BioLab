@@ -22,6 +22,12 @@ export const allPages = [...registry.matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m
 /** Adresa stránky kapitoly, stejná jako na webu: úvod leží v kořeni. */
 export const pageUrl = (id, root = base) => (id === 'uvod' ? `${root}/` : `${root}/${id}/`);
 
+/** Stránky, které se otevřou filmem: mapa dědičnosti a číslované kapitoly. */
+export const filmPages = allPages.filter((id) => existsSync(new URL(`../../src/films/${id}.film.tsx`, import.meta.url)));
+
+/** Celý text kapitoly s ukázkami. Stránky bez filmu jinou podobu nemají. */
+export const textUrl = (id, root = base) => pageUrl(id, root) + (filmPages.includes(id) ? '?text' : '');
+
 /** Počet číslovaných kapitol, tedy karet na úvodní stránce. */
 export const numbered = [...registry.matchAll(/^\s+number: \d+,$/gm)].length;
 

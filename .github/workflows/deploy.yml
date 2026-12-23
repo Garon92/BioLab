@@ -46,6 +46,7 @@ jobs:
         # poskakování klepe na každý prvek ve všech kapitolách, proto běží po dílech najednou
         checks:
           - navigace lekce offline
+          - filmy
           - pruchod
           - poskakovani:1/3
           - poskakovani:2/3

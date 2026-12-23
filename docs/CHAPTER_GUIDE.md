@@ -11,8 +11,30 @@ funguje: chromozomy a šroubovice, co jde do vajíčka a do spermie, jak se spoj
 mutace, co je dominance a recesivita – a všechno, co s tím souvisí. Statický text mu nestačí:
 pointy se mají „rozsvítit“ díky animaci a vlastnímu zkoušení.
 
-Každá kapitola proto stojí na **interaktivních panelech**, které jdou ovládat (krokovat,
-přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
+Každá kapitola se proto otevře jako **film** (viz níž). Za tlačítkem „Chci vědět víc“ je její text, který stojí na
+**interaktivních panelech**: jdou ovládat (krokovat, přehrát, měnit parametry, klikat) a věty kolem jsou jen
+krátký doprovod.
+
+## Film kapitoly (`src/films/<id>.film.tsx`)
+
+Film je první, co čtenář uvidí, a pro mnohé i jediné. Musí stačit sám: kdo ho dokouká, zná každý bod Shrnutí.
+
+- **6 až 8 obrazů, u každého jedna věta** (nejvýš 14 slov a 72 znaků, končí tečkou nebo otazníkem). Věta je mluvená,
+  bez odborných slov; odborný název dostane štítek z `terms: [[id ze slovníčku, text štítku]]`.
+- `covers` říká, které body Shrnutí obraz ukazuje (od 1). Když bod přidáš nebo zrušíš, uprav i film.
+- `see` je oddíl kapitoly s podrobnostmi: konec jeho id za `<id>--`. Po přejmenování oddílu ho změň taky.
+- `act` je tlačítko, kterým jde s obrazem něco udělat („Další dítě“, „Změnit jídlo“). Aspoň jedno v každém filmu.
+  Kolikrát ho čtenář stiskl, dostane jeviště v `taps[i]`. Náhodu ber z `createRng(seed + …)`, ne z `Math.random()`.
+- Jeviště má `viewBox="0 0 400 300"`. Horních 34 jednotek nech volných pro štítky pojmů. Písmo popisků aspoň 13,
+  popisky co nejkratší a jen tam, kde bez nich obraz nedává smysl.
+- Kresli ze stavebnice `kit.tsx`: `A` (věc, která se mezi obrazy přesouvá), `S` (co patří jen do některých obrazů),
+  `P` (co přijde s animací `f-pop`, `f-rise`, `f-draw`…), `Person`, `Cell`, `Rod`, `Xrod`, `Helix`, `Strand`, `Sperm`…
+  Barvy jsou všude stejné: `MOM` růžová od mámy, `DAD` modrá od táty, `MGF` a `PGM` prarodiče.
+- Pohyb má něco říkat (co odkud kam jde, co se změnilo). Bez animací (`prefers-reduced-motion`) musí být vidět výsledek.
+- Obraz, věta i ovládání se vejdou na jednu obrazovku telefonu a mezi obrazy ani po klepnutí na pokus se nic neposune.
+
+Hlídá to `src/films/films.test.ts` a `node scripts/films.mjs <id>`. Úvodní stránka uvádí celkovou délku filmů; když se
+změní, test napíše, jaká má být.
 
 ## Vlastnictví souborů
 
@@ -228,8 +250,8 @@ přehrát, měnit parametry, klikat), a text je jen krátký doprovod.
 Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#komponenty`).
 
 - `ChapterShell({ id })`, `Section({ title, kicker?, intro?, id?, navTitle?, feature?, kind? })`, `Prose`, `Split({ variant: 'default'|'even'|'reverse' })`
-  – `Section` dostane id sám z názvu (`meioza--meioticka-laborator`, stabilní a jedinečné);
-  vlastní `id` zadávej jen tehdy, když na oddíl skáčeš z kódu. `navTitle` = kratší název do obsahu.
+  – `Section` dostane id sám z názvu (`meioza--meioticka-laborator`, stabilní a jedinečné) a vedou na něj
+  i filmy (`see`); vlastní `id` proto nezadávej. `navTitle` = kratší název do obsahu.
 - `Figure({ title, actions?, controls?, controlsPosition?: 'top'|'bottom', legend?, caption?, flush?, scroll? })` – rámeček panelu;
   `controlsPosition="top"` dá ovládání hned pod hlavičku nad scénu (když nastavení určuje, co scéna ukáže)
 - `Callout({ kind: 'pointa'|'omyl'|'zajimavost'|'zjednoduseni'|'priklad', title?, collapsible? })`
@@ -301,13 +323,13 @@ Ukázky použití všech komponent jsou v `src/dev/Showcase.tsx` (stránka `#kom
    a nespouštěj `npm run build`.
 3. Screenshoty (headless Chrome): ukládej do `.shots/<id>/` v projektu.
    ```
-   node scripts/shot.mjs --hash <id> --out .shots/<id>/desktop.png --full
-   node scripts/shot.mjs --hash <id> --out .shots/<id>/mobile.png --mobile --full
-   node scripts/shot.mjs --hash <id> --out .shots/<id>/dark.png --dark --full
-   node scripts/shot.mjs --hash <id> --out .shots/<id>/krok3.png --click "Další krok" --click "Další krok" --selector "figure >> nth=0"
-   node scripts/shot.mjs --hash <id> --out .shots/<id>/f2.png --within "figure >> nth=1" --nth 1 --click "Zamíchat" --fill "Věk otce=45" --selector "figure >> nth=1"
+   node scripts/shot.mjs --hash <id> --text --out .shots/<id>/desktop.png --full
+   node scripts/shot.mjs --hash <id> --text --out .shots/<id>/mobile.png --mobile --full
+   node scripts/shot.mjs --hash <id> --text --out .shots/<id>/dark.png --dark --full
+   node scripts/shot.mjs --hash <id> --text --out .shots/<id>/krok3.png --click "Další krok" --click "Další krok" --selector "figure >> nth=0"
+   node scripts/shot.mjs --hash <id> --text --out .shots/<id>/f2.png --within "figure >> nth=1" --nth 1 --click "Zamíchat" --fill "Věk otce=45" --selector "figure >> nth=1"
    ```
-   Další volby: `--reduced` (omezené animace), `--hover`, `--press`, `--eval "<js>"`,
+   Bez `--text` vyfotí film kapitoly. Další volby: `--reduced` (omezené animace), `--hover`, `--press`, `--eval "<js>"`,
    `--within page` (zpět na celou stránku), `--dpr 2` (ostřejší detail), `--no-webgl` (záložní
    2D místo 3D). Při `--selector` se na mobilu skryje lepivá horní lišta. Popis je v hlavičce
    `scripts/shot.mjs`.

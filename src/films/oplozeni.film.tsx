@@ -88,7 +88,7 @@ function Stage({ i, taps, seed }: StageProps) {
 
 const film: FilmDef = {
   scenes: [
-    { say: 'Milionům spermií stojí v cestě vajíčko. Dovnitř se dostane jedna.', terms: [['oplozeni', 'oplození']], see: 'cesta-k-vajicku-a-oplozeni' },
+    { say: 'Na cestu vyrazí miliony spermií. Do vajíčka se dostane jediná.', terms: [['oplozeni', 'oplození']], see: 'cesta-k-vajicku-a-oplozeni' },
     { say: 'Spojí se dvě poloviny. Vznikla první buňka nového člověka.', terms: [['zygota', 'zygota']], covers: [1], see: 'cesta-k-vajicku-a-oplozeni' },
     { say: 'Kluk, nebo holka? To rozhodne spermie.', act: 'Další dítě', terms: [['pohlavni-chromozomy', 'X a Y'], ['sry', 'gen SRY']], covers: [2], see: 'kluk-nebo-holka' },
     { say: 'Půlku DNA máš od mámy a půlku od táty.', covers: [3], see: 'co-dite-dostane-od-koho' },
