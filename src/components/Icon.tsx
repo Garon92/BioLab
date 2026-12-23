@@ -1,6 +1,7 @@
 import type { SVGProps } from 'react';
 
 const PATHS = {
+  volume: <path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />,
   expand: <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />,
   quiz: (
     <>

@@ -17,10 +17,12 @@ import { SITE_URL, pagePath, pageTitle } from './content/pages';
 import { Icon } from './components/Icon';
 import { SiteHeader } from './components/SiteHeader';
 import type { ThemePref } from './components/ThemePicker';
+import { FilmPage } from './components/FilmPage';
 import { ChapterHead } from './components/layout';
 import { ReadChaptersContext, SectionNavStore, ShellContext, requestTitleFocus } from './components/sectionNav';
 import { readStorage, writeStorage } from './lib/hooks';
-import { currentPage, followChapterLinks, onNavigation, tidyAddress } from './lib/route';
+import { hasFilm } from './films';
+import { currentPage, currentText, followChapterLinks, onNavigation, tidyAddress } from './lib/route';
 import { enterHistoryEntry, settleScroll, trackScrollPositions } from './lib/scrollMemory';
 import { watchCzechTypography } from './lib/typography';
 
@@ -40,8 +42,9 @@ const Showcase = import.meta.env.DEV ? lazy(() => import('./dev/Showcase')) : nu
 
 type Route = ChapterId | 'komponenty';
 
-function useRoute(): Route {
-  const [page, setPage] = useState(currentPage);
+/** Otevřená stránka; text = null znamená film kapitoly (viz chapterHref). */
+function useRoute(): { route: Route; text: string | null } {
+  const [{ page, text }, setAt] = useState(() => ({ page: currentPage(), text: currentText() }));
   const showcase = Showcase !== null && page === 'komponenty';
   useEffect(() => {
     // Zpět/Vpřed vrací na místo, kde čtenář v kapitole byl (viz lib/scrollMemory)
@@ -52,7 +55,7 @@ function useRoute(): Route {
       requestTitleFocus();
       enterHistoryEntry();
       const next = currentPage();
-      setPage(next);
+      setAt({ page: next, text: currentText() });
       // starý odkaz #kapitola dostane novou adresu i tehdy, když vede na právě otevřenou kapitolu
       if (next !== 'komponenty') tidyAddress();
     });
@@ -65,8 +68,8 @@ function useRoute(): Route {
   useEffect(() => {
     if (!showcase) tidyAddress();
   }, [showcase]);
-  if (showcase) return 'komponenty';
-  return isChapterId(page) ? page : DEFAULT_CHAPTER;
+  if (showcase) return { route: 'komponenty', text };
+  return { route: isChapterId(page) ? page : DEFAULT_CHAPTER, text };
 }
 
 function useThemePref(): [ThemePref, (p: ThemePref) => void] {
@@ -187,13 +190,14 @@ function ChapterLoading({ id }: { id: Route }) {
 }
 
 export default function App() {
-  const route = useRoute();
+  const { route, text } = useRoute();
+  const film = route !== 'komponenty' && text === null && hasFilm(route) ? route : null;
   const [pref, setPref] = useThemePref();
   const [read, setRead] = useState<Set<string>>(() => new Set(readStorage<string[]>('biolab.visited', [])));
   const [attempt, setAttempt] = useState(0);
   const store = useMemo(() => new SectionNavStore(
-    route !== 'komponenty' && getChapter(route).number !== null ? route : undefined,
-  ), [route]);
+    route !== 'komponenty' && getChapter(route).number !== null ? route : undefined, text,
+  ), [route, text]);
   const appRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
 
@@ -206,7 +210,7 @@ export default function App() {
     }
     // nová kapitola začne nahoře, po Zpět se vrátí tam, kde čtenář skončil
     return settleScroll();
-  }, [route]);
+  }, [route, text]);
 
   // jednopísmenné předložky, čísla s jednotkami a rozsahy se nezalomí na konci řádku
   useEffect(() => (appRef.current ? watchCzechTypography(appRef.current) : undefined), []);
@@ -233,16 +237,18 @@ export default function App() {
   const content = useMemo(
     () => (
       <ChapterErrorBoundary
-        key={`${route}:${attempt}`}
+        key={`${route}:${film ? 'film' : 'text'}:${attempt}`}
         onRetry={retry}
         head={route !== 'komponenty' ? <ChapterHead id={route} /> : undefined}
       >
-        <Suspense fallback={<ChapterLoading id={route} />}>
-          <Current />
-        </Suspense>
+        {film ? <FilmPage id={film} /> : (
+          <Suspense fallback={<ChapterLoading id={route} />}>
+            <Current />
+          </Suspense>
+        )}
       </ChapterErrorBoundary>
     ),
-    [route, attempt, retry, Current],
+    [route, film, attempt, retry, Current],
   );
 
   return (

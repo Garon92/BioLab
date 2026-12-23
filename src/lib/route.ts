@@ -36,7 +36,18 @@ export function siteRoot(pathname: string): string {
 /** Kořen se během čtení nemění, mění se jen kapitola za ním. */
 export const ROOT = typeof window === 'undefined' ? '/' : siteRoot(window.location.pathname);
 
-export const chapterHref = (id: ChapterId): string => (PAGES ? ROOT + pagePath(id) : `#${id}`);
+/**
+ * Kapitola se otevře filmem. Celý text s pokusy má stejnou adresu s `?text`, konkrétní oddíl `?text=tovarna-na-gamety`.
+ * text: null = film, '' = celá kapitola od začátku, jinak konec id oddílu za `kapitola--`.
+ */
+export const chapterHref = (id: ChapterId, text: string | null = null): string =>
+  (PAGES ? ROOT + pagePath(id) : `#${id}`) + (text === null ? '' : text ? `?text=${text}` : '?text');
+
+const textIn = (query: string): string | null => new URLSearchParams(query).get('text');
+
+/** Co z kapitoly je otevřené: null = film, jinak text (viz chapterHref). */
+export const currentText = (): string | null =>
+  textIn(PAGES ? window.location.search : (window.location.hash.split('?')[1] ?? ''));
 
 /** Co je v adrese za stránku. Starý odkaz s # má přednost; neznámá stránka se vrátí tak, jak je. */
 export function currentPage(): string {
@@ -55,19 +66,19 @@ export function currentChapter(): ChapterId {
 export function tidyAddress(): void {
   const { pathname, search, hash } = window.location;
   const id = currentChapter();
-  const wanted = PAGES ? chapterHref(id) + search : `${pathname}${search}${isChapterId(chapterIdFromHash(hash)) ? `#${id}` : ''}`;
+  const wanted = PAGES ? chapterHref(id) + search : `${pathname}${search}${isChapterId(chapterIdFromHash(hash)) ? chapterHref(id, currentText()) : ''}`;
   if (pathname + search + hash !== wanted) history.replaceState(history.state, '', wanted);
 }
 
 const listeners = new Set<() => void>();
 
 /** Otevře kapitolu stejně jako klepnutí na odkaz. */
-export function openChapter(id: ChapterId): void {
+export function openChapter(id: ChapterId, text: string | null = null): void {
   if (!PAGES) {
-    window.location.hash = id;
+    window.location.hash = chapterHref(id, text);
     return;
   }
-  history.pushState(null, '', chapterHref(id));
+  history.pushState(null, '', chapterHref(id, text));
   listeners.forEach((notify) => notify());
 }
 
@@ -96,8 +107,9 @@ export function followChapterLinks(): () => void {
     if (page && !isChapterId(page)) return;
     e.preventDefault();
     const id = page && isChapterId(page) ? page : DEFAULT_CHAPTER;
-    if (id === currentChapter()) window.scrollTo(0, 0);
-    else openChapter(id);
+    const text = textIn(link.search);
+    if (id === currentChapter() && text === currentText()) window.scrollTo(0, 0);
+    else openChapter(id, text);
   };
   document.addEventListener('click', onClick);
   return () => document.removeEventListener('click', onClick);
