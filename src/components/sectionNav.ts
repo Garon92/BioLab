@@ -114,8 +114,16 @@ export class SectionNavStore {
     this.setActive(key);
     this.remember(entry);
     cancelAnimationFrame(this.jumpFrame);
-    this.jumpFrame = requestAnimationFrame(() => {
+    let waits = 30;
+    const land = () => {
       if (!entry.el.isConnected) return;
+      // Čerstvě otevřená kapitola má na chvíli zobrazené všechny oddíly (v Safari celý první snímek).
+      // Poloha sedí, až když se ostatní schovají.
+      const { paged, sections } = this.snapshot;
+      if (paged && waits-- > 0 && sections.some(s => s.el.hasAttribute('data-inactive') === (s.key === key))) {
+        this.jumpFrame = requestAnimationFrame(land);
+        return;
+      }
       this.wanted = null;
       const target = panel ?? entry.el;
       panel?.closest('details')?.setAttribute('open', '');
@@ -124,7 +132,8 @@ export class SectionNavStore {
       }
       this.align(target, switchingMode || this.snapshot.paged || prefersReducedMotion() ? 'instant' : 'smooth');
       (panel ?? entry.heading ?? entry.el).focus({ preventScroll: true });
-    });
+    };
+    this.jumpFrame = requestAnimationFrame(land);
   };
 
   private align(target: HTMLElement, behavior: ScrollBehavior) {

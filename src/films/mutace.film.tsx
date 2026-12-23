@@ -22,7 +22,7 @@ function Words({ text, y, hit, d = 0, stop }: { text: string; y: number; hit?: n
 
 const TYPOS = [
   { text: 'LESŽRESÝR', hit: 0, note: 'jiný smysl' },
-  { text: 'PESŽRESYR', hit: 7, note: 'skoro stejné' },
+  { text: 'PESŽRESYR', hit: 7, note: 'skoro stejné', fine: true },
   { text: 'PESŽRE', hit: undefined, stop: true, note: 'konec moc brzy' },
 ];
 const SHIFTS = [{ text: 'PAESŽRESÝR', hit: 1, note: 'A navíc' }, { text: 'PSŽRESÝR', hit: undefined, note: 'E vypadlo' }];
@@ -52,7 +52,7 @@ function Stage({ i, taps }: StageProps) {
       </S>
       <S i={i} at="1">
         <Words text="PESŽRESÝR" y={92} /><Arrow from={[200, 136]} to={[200, 160]} w={5} />
-        <g key={taps[1]}><Words text={typo.text} y={196} hit={typo.hit} stop={typo.stop} d={200} /><P x={200} y={264} cls="f-pop" d={800}><Tag s={15} c={BAD} ink="var(--surface)">{typo.note}</Tag></P></g>
+        <g key={taps[1]}><Words text={typo.text} y={196} hit={typo.hit} stop={typo.stop} d={200} /><P x={200} y={264} cls="f-pop" d={800}><Tag s={15} c={typo.fine ? 'var(--good)' : BAD} ink="var(--surface)">{typo.note}</Tag></P></g>
       </S>
       <S i={i} at="2">
         <Words text="PESŽRESÝR" y={92} /><Arrow from={[200, 136]} to={[200, 160]} w={5} />

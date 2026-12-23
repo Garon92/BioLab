@@ -271,6 +271,6 @@
 
 /* na papír jde film jako seznam vět */
 @media print {
-  .bl-film__bars, .bl-film__bar, .bl-film__say, .bl-film__terms { display: none; }
+  .bl-film__bars, .bl-film__bar, .bl-film__say, .bl-film__terms, .bl-film__loud, .bl-chapter__film { display: none; }
   .bl-film__script { position: static !important; width: auto !important; height: auto !important; clip: auto !important; clip-path: none !important; overflow: visible !important; white-space: normal !important; }
 }

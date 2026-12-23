@@ -114,11 +114,13 @@ async function watch(id, mode) {
     const top = document.getElementById(s)?.getBoundingClientRect().top;
     return top > 0 && top < Math.max(200, innerHeight / 3);
   }, target, { timeout: 8000 }).catch(() => problems.push(`oddíl ${target} není po „Chci vědět víc“ nahoře na obrazovce`));
-  // a z textu zpátky na stejný obraz
-  await page.locator('.bl-outline__film, .bl-chapter__film').first().click();
-  const last = page.getByRole('button', { name: `Obraz ${links.length} z ${links.length}` });
-  await last.waitFor();
-  if (!(await last.getAttribute('aria-current')) && id !== 'prehled') problems.push('odkaz „Film“ v textu nevede na obraz, kde čtenář skončil');
+  // z lišty s obsahem zpátky na stejný obraz (mapa dědičnosti obsah nemá)
+  if (id !== 'prehled') {
+    await page.locator('.bl-outline__film').click();
+    const last = page.getByRole('button', { name: `Obraz ${links.length} z ${links.length}` });
+    await last.waitFor();
+    if (!(await last.getAttribute('aria-current'))) problems.push('odkaz „Film“ v textu nevede na obraz, kde čtenář skončil');
+  }
   await context.close();
   return [...problems, ...new Set(errors)];
 }

@@ -55,11 +55,8 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
   const [seed] = useState(() => saved?.seed ?? randomSeed());
   const [i, setI] = useState(() => Math.min(saved?.i ?? 0, last));
   const [taps, setTaps] = useState<number[]>(() => saved?.taps ?? scenes.map(() => 0));
-  const [playing, setPlaying] = useState(() => {
-    const go = carry !== null && !saved;
-    if (carry === 'once') carry = null;
-    return go;
-  });
+  const [playing, setPlaying] = useState(() => carry !== null && !saved);
+  useEffect(() => { if (carry === 'once') carry = null; }, []);
   const [loud, setLoud] = usePersistentState('biolab.loud', false);
   const voice = useCzechVoice();
   const scene = scenes[i];
@@ -79,9 +76,9 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
   }, [last]);
 
   const openNext = useCallback((keepPlaying: boolean) => {
-    if (!next) return;
-    if (keepPlaying && carry === null) carry = 'once';
-    openChapter(next.id);
+    if (!next) carry = null;
+    else if (keepPlaying && carry === null) carry = 'once';
+    openChapter(next?.id ?? 'uvod');
   }, [next]);
 
   const finish = useRef(onEnd);
@@ -97,7 +94,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
       if (i < last) setI(i + 1);
       else {
         setPlaying(false);
-        if (carry === 'all') openNext(true);
+        if (carry === 'all' && next) openNext(true);
       }
     };
     const speaking = loud && voice && i < last;
@@ -118,7 +115,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
     }
     if (playing) timer = window.setTimeout(forward, i < last ? sceneMs(say) : 2600);
     return () => window.clearTimeout(timer);
-  }, [i, last, loud, openNext, playing, say, voice]);
+  }, [i, last, loud, next, openNext, playing, say, voice]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -170,16 +167,16 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
             <span key={id} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}><Term id={id}>{label}</Term></span>
           ))}
         </div>
-        {i === last && next && (
-          <a className="bl-film__next" href={chapterHref(next.id)} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}
+        {i === last && (
+          <a className="bl-film__next" href={chapterHref(next?.id ?? 'uvod')} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}
             onClick={(e) => {
               if (newTab(e)) return;
               e.preventDefault();
               openNext(playing);
             }}>
-            {chapterCover(next.id) && <img src={chapterCover(next.id)} alt="" width="612" height="247" />}
-            <span>Další film</span>
-            <strong>{next.title}<Icon name="arrowRight" size={20} strokeWidth={2.4} /></strong>
+            {next && chapterCover(next.id) && <img src={chapterCover(next.id)} alt="" width="612" height="247" />}
+            <span>{next ? 'Další film' : 'Tohle byl poslední film'}</span>
+            <strong>{next?.title ?? 'Zpátky na kapitoly'}<Icon name="arrowRight" size={20} strokeWidth={2.4} /></strong>
           </a>
         )}
       </div>
