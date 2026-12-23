@@ -620,6 +620,24 @@ html:has(.bl-menu[open]) { overflow: hidden; }
     backdrop-filter: blur(10px);
   }
 
+  .bl-chapter__film {
+    position: absolute;
+    z-index: 1;
+    top: 16px;
+    right: 66px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px 0 12px;
+    border-radius: 99px;
+    background: #73f5d2;
+    color: #033436;
+    font-size: .92rem;
+    font-weight: 660;
+    text-decoration: none;
+  }
+
   .bl-chapter__head .bl-bookmark[aria-pressed=true] {
     background: #73f5d2;
     color: #033436;
@@ -656,6 +674,7 @@ html:has(.bl-menu[open]) { overflow: hidden; }
     }
 
     .bl-chapter__head .bl-bookmark { top: 10px; right: 10px; }
+    .bl-chapter__film { top: 10px; right: 58px; }
     .bl-chapter__head[data-illustrated="true"] > .bl-lead { font-size: .925rem; }
     .bl-chapter__head .bl-eyebrow { font-size: .78rem; }
     .bl-eyebrow a, .bl-eyebrow span:first-of-type { display: none; }

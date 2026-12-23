@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { BookmarkButton, useBookmarks } from '@/components/Bookmarks';
+import { playAllFilms, playFilm } from '@/components/Film';
 import { consumeTitleFocus, ReadChaptersContext } from '@/components/sectionNav';
 import { getChapter, getPart, NUMBERED, PARTS } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
@@ -13,8 +14,12 @@ import { Review } from './Review';
 import s from './uvod.module.css';
 
 function Hero() {
+  const read = useContext(ReadChaptersContext);
   const { done, next } = useProgress();
-  const target = next ?? getChapter('slovnicek');
+  const upcoming = next ?? NUMBERED[0];
+  // napoprvé celý koloběh v kostce, potom kapitoly po řadě
+  const intro = done === 0 && !read.has('prehled');
+  const target = intro ? getChapter('prehled') : upcoming;
   return (
     <header className={s.hero}>
       <img className={s.helix} src={dna} alt="" width="2172" height="724" />
@@ -22,13 +27,15 @@ function Hero() {
         <h1 tabIndex={-1} data-chapter-title>Jak se dědí <span>DNA</span></h1>
         <p className={s.lead}>{getChapter('uvod').lead}</p>
         <div className={s.actions}>
-          <a className={s.primary} href={chapterHref(target.id)} title={target.title}>
-            {!next ? 'Zopakovat pojmy' : done ? `Pokračovat kapitolou ${next.number}` : 'Začít 1. kapitolu'}
-            <Icon name="arrowRight" size={20} strokeWidth={2.2} />
+          <a className={s.primary} href={chapterHref(target.id)} title={target.title} onClick={playFilm}>
+            <Icon name="play" size={20} />{intro ? 'Dědičnost za půl minuty' : `Pustit ${target.number}. film`}
+          </a>
+          <a className={s.secondary} href={chapterHref(upcoming.id)} onClick={playAllFilms}>
+            {done && next ? 'Zbylé za sebou' : 'Všechny za sebou'}
           </a>
           <div className={s.progress}>
-            <span>Přečteno {done} z {NUMBERED.length} kapitol</span>
-            <progress aria-label="Přečtené kapitoly" max={NUMBERED.length} value={done} />
+            <span>Hotovo {done} z {NUMBERED.length}</span>
+            <progress aria-label="Hotové kapitoly" max={NUMBERED.length} value={done} />
           </div>
         </div>
       </div>
@@ -95,17 +102,18 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
         <ul className={s.gallery} data-view={view}>
           {chapters.map((c) => (
             <li className={s.card} key={c.id}>
-              <a href={chapterHref(c.id)} className={s.link}>
+              <a href={chapterHref(c.id)} className={s.link} onClick={playFilm}>
                 <span className={s.art}>
                   <img src={chapterCover(c.id)} alt="" loading="lazy" width="612" height="247" />
+                  <span className={s.play} data-done={read.has(c.id) || undefined}>
+                    <Icon name={read.has(c.id) ? 'check' : 'play'} size={20} strokeWidth={2.6} />
+                    {read.has(c.id) && <span className="visually-hidden">Hotovo</span>}
+                  </span>
                 </span>
                 <div className={s.description}>
-                  <span className={s.number}>
-                    {read.has(c.id) && <><Icon name="check" size={15} strokeWidth={2.6} /><span className="visually-hidden">Přečteno</span></>}
-                    {String(c.number).padStart(2, '0')} <span>·</span> {getPart(c.part).title}
-                  </span>
+                  <span className={s.number}>{c.number} <span>· {getPart(c.part).title}</span></span>
                   <h3>{c.title}</h3>
-                  <p>{c.summary}</p>
+                  {view === 'list' && <p>{c.summary}</p>}
                 </div>
               </a>
               <BookmarkButton chapter={c} />

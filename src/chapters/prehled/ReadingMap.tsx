@@ -24,7 +24,7 @@ function ChapterLinks({ chapters }: { chapters: readonly ChapterMeta[] }) {
             <span className={s.description}>
               <span className={s.kicker}>
                 {read.has(chapter.id) && (
-                  <><Icon name="check" size={14} strokeWidth={2.6} /><span className="visually-hidden">Přečteno</span></>
+                  <><Icon name="check" size={14} strokeWidth={2.6} /><span className="visually-hidden">Hotovo</span></>
                 )}
                 Kapitola {String(chapter.number).padStart(2, '0')}
               </span>

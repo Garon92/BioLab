@@ -98,7 +98,7 @@ const film: FilmDef = {
     { say: 'Ve velké se náhody vyrovnají.', terms: [['geneticky-drift', 'genetický drift']], covers: [1], see: 'nahoda-v-male-populaci' },
     { say: 'Verze, se kterou přežije víc dětí, se šíří.', act: 'O 50 generací dál', terms: [['prirozeny-vyber', 'přírodní výběr']], covers: [2], see: 'vyhodna-alela-se-siri' },
     { say: 'Když pomáhá už jedna kopie, jde to rychle. Jinak skoro vůbec.', covers: [3], see: 'vyhodna-alela-se-siri' },
-    { say: 'Nemoc se umí schovat. Přenašečů bývá stokrát víc než nemocných.', terms: [['prenasec', 'přenašeč']], covers: [4], see: 'proc-se-recesivni-nemoci-drzi' },
+    { say: 'Nemoc se umí schovat. Přenašečů je i stokrát víc než nemocných.', terms: [['prenasec', 'přenašeč']], covers: [4], see: 'proc-se-recesivni-nemoci-drzi' },
   ],
   Stage,
 };

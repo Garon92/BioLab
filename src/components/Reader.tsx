@@ -1,6 +1,7 @@
 import { createContext, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { getChapter, neighbours, type ChapterId } from '@/content/chapters';
 import { lessonBanner } from '@/content/covers';
+import { hasFilm } from '@/films';
 import { useMediaQuery } from '@/lib/hooks';
 import { chapterHref } from '@/lib/route';
 import { ChapterSources } from './ChapterSources';
@@ -62,6 +63,7 @@ function Outline({ store, chapter }: { store: SectionNavStore; chapter: ChapterI
 
   return (
     <div className="bl-outline" ref={root} onKeyDown={onKeyDown}>
+      {hasFilm(chapter) && <a className="bl-outline__film" href={chapterHref(chapter)}><Icon name="play" size={17} />Film</a>}
       {narrow && (
         <button ref={trigger} className="bl-outline__trigger" type="button" aria-expanded={open}
           aria-label={`Obsah kapitoly – ${getChapter(chapter).title}`} onClick={() => {

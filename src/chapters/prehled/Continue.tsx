@@ -19,7 +19,7 @@ export function WelcomeBack() {
   return (
     <p className={s.welcome}>
       <span>
-        Přečteno {done} z {total} {plural(total, 'kapitoly', 'kapitol', 'kapitol')}.
+        Hotovo {done} z {total} {plural(total, 'kapitoly', 'kapitol', 'kapitol')}.
       </span>
       {next ? (
         <a href={chapterHref(next.id)} className={s.welcomeLink}>
@@ -27,7 +27,7 @@ export function WelcomeBack() {
         </a>
       ) : (
         <a href={chapterHref('slovnicek')} className={s.welcomeLink}>
-          Máš přečteno všechno – zopakuj si pojmy ve slovníčku →
+          Máš hotovo všechno. Zopakuj si pojmy ve slovníčku →
         </a>
       )}
     </p>

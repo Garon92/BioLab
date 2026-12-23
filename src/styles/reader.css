@@ -27,6 +27,22 @@
   max-height: calc(100dvh - var(--topbar-h) - 48px - env(safe-area-inset-top, 0px));
 }
 
+/* zpátky k filmu: na počítači nad obsahem, na telefonu vpravo v liště */
+.bl-outline__film {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: .95rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
 .bl-outline__tabs {
   display: flex;
   gap: 22px;
@@ -183,9 +199,23 @@
     top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
     background: var(--bg);
     box-shadow: 0 1px 0 var(--line);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .bl-outline__film {
+    order: 1;
+    flex: none;
+    gap: 5px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 13px 0 9px;
+    border-radius: 99px;
+    font-size: .88rem;
   }
   .bl-outline__trigger {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 10px;

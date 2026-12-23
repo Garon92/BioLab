@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
 import type { ChapterMeta } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
-import type { FilmDef } from '@/films';
+import type { FilmDef, FilmScene } from '@/films';
 import { usePersistentState } from '@/lib/hooks';
 import { randomSeed } from '@/lib/random';
 import { chapterHref, openChapter } from '@/lib/route';
@@ -11,10 +11,16 @@ import { Term } from './Term';
 
 /** Jak dlouho obraz při přehrávání zůstane: čas na větu i na pohyb v obraze. */
 export const sceneMs = (say: string) => 2400 + say.split(/\s+/).length * 380;
+/** Jak dlouho trvá celý film. */
+export const filmMs = (scenes: readonly FilmScene[]) => scenes.reduce((ms, { say }) => ms + sceneMs(say), 0);
 
 /** Přehrávání přejde i do dalšího filmu: jednou po „Další film“, nebo pořád po „Pustit všechny filmy“. */
 let carry: 'once' | 'all' | null = null;
-export const playAllFilms = () => { carry = 'all'; };
+const newTab = (e: MouseEvent) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+/** Klepnutí na odkaz film rovnou rozjede, */
+export const playFilm = (e: MouseEvent) => { if (!newTab(e)) carry = 'once'; };
+/** … nebo i všechny další po něm. */
+export const playAllFilms = (e: MouseEvent) => { if (!newTab(e)) carry = 'all'; };
 
 function useCzechVoice(): SpeechSynthesisVoice | null {
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
@@ -34,12 +40,18 @@ function useCzechVoice(): SpeechSynthesisVoice | null {
 
 interface Saved { chapter: string; i: number; seed: number; taps: number[] }
 
+/** Kde čtenář film opustil přes „Chci vědět víc“. Odkaz „Film“ z textu ho vrátí na stejný obraz. */
+let paused: Saved | null = null;
+
 /** Film kapitoly: obrazy s jednou větou. Klepnutí na obraz, šipky i přejetí prstem jdou dál. */
 export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: FilmDef; next: ChapterMeta | null; onEnd: () => void }) {
   const { scenes, Stage } = film;
   const last = scenes.length; // za posledním obrazem je karta s dalším filmem
   // po návratu z textu kapitoly film pokračuje tam, kde skončil
-  const [saved] = useState<Saved | null>(() => (history.state?.film?.chapter === meta.id ? history.state.film : null));
+  const [saved] = useState<Saved | null>(() => {
+    const own: Saved | null = history.state?.film ?? (carry === null ? paused : null);
+    return own?.chapter === meta.id ? own : null;
+  });
   const [seed] = useState(() => saved?.seed ?? randomSeed());
   const [i, setI] = useState(() => Math.min(saved?.i ?? 0, last));
   const [taps, setTaps] = useState<number[]>(() => saved?.taps ?? scenes.map(() => 0));
@@ -155,7 +167,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
         {i === last && next && (
           <a className="bl-film__next" href={chapterHref(next.id)} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}
             onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              if (newTab(e)) return;
               e.preventDefault();
               openNext(playing);
             }}>
@@ -201,7 +213,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
         </Button>
         <Button iconOnly icon="arrowRight" aria-label="Další obraz" disabled={i === last} onClick={() => go(i + 1)} />
         <Button icon="volume" pressed={loud} onClick={() => setLoud(!loud)} data-hidden={!voice || undefined}>Nahlas</Button>
-        <a className="bl-btn bl-film__more" href={chapterHref(meta.id, scene?.see ?? '')}
+        <a className="bl-btn bl-film__more" href={chapterHref(meta.id, scene?.see ?? '')} onClick={() => { paused = { chapter: meta.id, i, seed, taps }; }}
           onPointerEnter={() => void meta.load().catch(() => {})} onFocus={() => void meta.load().catch(() => {})}>
           Chci vědět víc<Icon name="arrowDown" size={17} />
         </a>

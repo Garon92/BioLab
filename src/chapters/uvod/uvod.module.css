@@ -59,7 +59,7 @@
   margin-top: 26px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -80,10 +80,13 @@
 }
 
 .actions a:focus-visible { outline-color: white; }
-.primary { color: #043530; background: var(--mint); }
+.actions .primary { color: #043530; background: var(--mint); padding-left: 13px; }
+.actions .secondary { color: #fff; border-color: #ffffff59; }
 .progress {
   display: grid;
   gap: 7px;
+  width: 104px;
+  margin-left: 12px;
   color: #daefec;
   font-weight: 510;
   font-size: .805rem;
@@ -222,6 +225,7 @@
 
 .art {
   display: block;
+  position: relative;
   background: var(--surface-2);
   aspect-ratio: 2.45;
   overflow: hidden;
@@ -234,6 +238,22 @@
   object-fit: cover;
   transition: transform var(--dur-3) var(--ease-out);
 }
+
+/* trojúhelník = film, který tě čeká; fajfka = už jsi ho viděl(a) */
+.play {
+  position: absolute;
+  left: 13px;
+  bottom: 13px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #03222bcc;
+  color: #fff;
+  transition: background var(--dur-1);
+}
+.play[data-done] { background: var(--accent); color: var(--accent-ink); }
 
 .card :global(.bl-bookmark) {
   position: absolute;
@@ -270,8 +290,7 @@
   margin-bottom: 5px;
 }
 
-.number span { opacity: .75; }
-.number svg { color: var(--accent); }
+.number span { opacity: .8; }
 
 .gallery[data-view="list"] { gap: 12px; }
 [data-view="list"] .link {
@@ -314,7 +333,9 @@
 .empty a svg { color: inherit; }
 
 @media (hover: hover) {
-  .primary:hover { background: #9af9df; }
+  .actions .primary:hover { background: #9af9df; }
+  .actions .secondary:hover { background: #ffffff1f; }
+  .link:hover .play { background: var(--accent); color: var(--accent-ink); }
   .filter select:hover { border-color: var(--line-strong); }
   .views button:hover { color: var(--accent); }
   .card:has(.link:hover) {
@@ -338,10 +359,17 @@
   .copy { padding: 26px 22px; }
   .copy h1 { font-size: clamp(1.95rem, 8.3cqw, 2.5rem); }
   .lead { max-width: 23em; font-size: .9375rem; }
-  .actions { margin-top: 20px; gap: 14px; }
+  .actions { margin-top: 20px; gap: 10px; }
   .actions a { padding-inline: 12px; font-size: .8125rem; }
-  .gallery { gap: 16px; }
-  .gallery[data-view="grid"] { grid-template-columns: minmax(0, 1fr); }
+  /* na telefonu dva obrázky vedle sebe: všechny filmy jsou na pár přejetí prstem */
+  .gallery[data-view="grid"] { gap: 12px; }
+  [data-view="grid"] .art { aspect-ratio: 1.5; }
+  [data-view="grid"] .description { padding: 11px 12px 14px; }
+  [data-view="grid"] .description h3 { font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; }
+  [data-view="grid"] .number { margin-bottom: 2px; }
+  [data-view="grid"] .number span { display: none; }
+  [data-view="grid"] .play { left: 9px; bottom: 9px; width: 34px; height: 34px; }
+  [data-view="grid"] .card :global(.bl-bookmark) { top: 7px; right: 7px; }
   .toolbar { gap: 8px; margin-bottom: 14px; }
   .hero ~ .toolbar { margin-top: 26px; }
   .heading { gap: 7px; }
@@ -370,9 +398,8 @@
   .hero::after { background: linear-gradient(35deg, #001f28 40%, transparent 75%); }
   .copy h1 { margin-block: 10px; }
   .lead { max-width: none; }
-  .progress { font-size: .725rem; }
-  .actions a { flex: 1 1 auto; white-space: nowrap; gap: 6px; padding-inline: 8px; }
-  .actions svg { width: 16px; }
+  .progress { font-size: .8rem; width: 100%; margin: 4px 0 0; }
+  .actions a { flex: 1 1 auto; white-space: nowrap; gap: 6px; font-size: .9rem; }
 }
 
 @container (max-width: 345px) {

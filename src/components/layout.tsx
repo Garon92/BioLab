@@ -1,11 +1,14 @@
 import { useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { getChapter, getPart, type ChapterId } from '@/content/chapters';
 import { lessonBanner } from '@/content/covers';
+import { hasFilm } from '@/films';
 import { chapterHref } from '@/lib/route';
 import { ChapterSources } from './ChapterSources';
 import { CurrentSection, Reader, Pager } from './Reader';
 import { SectionVisibleContext } from '@/lib/sectionVisibility';
 import { FeatureHeading } from './Figure';
+import { playFilm } from './Film';
+import { Icon } from './Icon';
 import { BookmarkButton } from './Bookmarks';
 import { ChapterIdContext, ShellContext, consumeTitleFocus, slugify } from './sectionNav';
 
@@ -17,6 +20,7 @@ export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HT
   return (
     <header className="bl-chapter__head" data-illustrated={!!banner}>
       {banner && <img className="bl-chapter__cover" src={banner} alt="" />}
+      {hasFilm(id) && <a className="bl-chapter__film" href={chapterHref(id)} onClick={playFilm}><Icon name="play" size={17} />Pustit film</a>}
       {meta.number !== null && <BookmarkButton chapter={meta} />}
       {meta.number !== null && (
         <p className="bl-eyebrow">

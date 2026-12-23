@@ -88,11 +88,11 @@ function Stage({ i, taps }: StageProps) {
 const film: FilmDef = {
   scenes: [
     { say: 'Tvoje tělo je ze 30 bilionů buněk.', see: 'zoom-z-tela-az-k-pismenum' },
-    { say: 'Skoro každá má jádro a v něm DNA.', terms: [['dna', 'DNA']], covers: [1, 4], see: 'zoom-z-tela-az-k-pismenum' },
+    { say: 'V jádře buňky je DNA.', terms: [['dna', 'DNA']], covers: [1, 4], see: 'zoom-z-tela-az-k-pismenum' },
     { say: 'Natažená by měřila dva metry. Víc než ty.', covers: [1], see: 'kolik-dna-se-vejde-do-jadra' },
     { say: 'Vejde se tam, protože se navíjí.', terms: [['nukleozom', 'nukleozomy'], ['chromozom', 'chromozom']], covers: [2], see: 'kolik-dna-se-vejde-do-jadra' },
     { say: 'Tvar X má chromozom, jen když se buňka dělí.', terms: [['chromatida', 'chromatidy']], covers: [3], see: 'zoom-z-tela-az-k-pismenum' },
-    { say: 'Všechny buňky mají stejné geny, jen čtou jiné.', act: 'Jiné buňky', covers: [4], see: 'kazda-bunka-ma-stejnou-knihovnu' },
+    { say: 'Buňky mají stejné geny, jen čtou jiné.', act: 'Jiné buňky', covers: [4], see: 'kazda-bunka-ma-stejnou-knihovnu' },
     { say: 'Recepty na bílkoviny jsou jen kousek DNA.', terms: [['bilkovina', 'bílkoviny']], covers: [5], see: 'kazda-bunka-ma-stejnou-knihovnu' },
   ],
   Stage,
