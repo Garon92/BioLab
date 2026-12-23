@@ -167,7 +167,7 @@
 .f-bob { animation: film-bob 3.2s var(--d, 0ms) ease-in-out infinite alternate; }
 .f-pulse { animation: film-pulse 1.5s var(--d, 0ms) ease-in-out infinite alternate; }
 /* sloupec grafu, který se po klepnutí plynule přeměří */
-.f-bar { transition: y .6s var(--ease-out), height .6s var(--ease-out); }
+.f-bar { transition: x .6s var(--ease-out), y .6s var(--ease-out), width .6s var(--ease-out), height .6s var(--ease-out), fill .5s; }
 .f-from { animation: film-from 1s var(--d, 0ms) cubic-bezier(.35, .75, .25, 1) both; }
 .f-grow { animation: film-grow 1.6s var(--d, 0ms) var(--ease-out) both; }
 /* co se ukáže a zase zmizí (chyba před opravou); bez animací je vidět jen výsledek */
@@ -175,6 +175,8 @@
 .f-spin { animation: film-spin 9s linear infinite; }
 .f-tail { animation: film-tail .5s linear infinite alternate; }
 .f-swim { animation: film-swim 6.3s linear infinite; }
+/* nůžky: každé ostří se otáčí o --snip na svou stranu */
+.f-snip { animation: film-snip .55s ease-in-out infinite alternate; }
 .f-roll { animation: film-roll 3s linear infinite; }
 @keyframes film-pop { from { opacity: 0; transform: scale(.3); } }
 @keyframes film-from { from { transform: translate(var(--fx), var(--fy)); } }
@@ -188,6 +190,7 @@
 @keyframes film-spin { to { transform: rotate(360deg); } }
 @keyframes film-tail { from { transform: scaleY(-1); } to { transform: scaleY(1); } }
 @keyframes film-swim { from { transform: translateX(-40px); } to { transform: translateX(330px); } }
+@keyframes film-snip { from { transform: rotate(var(--snip)); } to { transform: rotate(0deg); } }
 @keyframes film-roll { to { transform: translateX(var(--turn)); } }
 
 @media (prefers-reduced-motion: reduce) {

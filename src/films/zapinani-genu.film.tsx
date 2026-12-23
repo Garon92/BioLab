@@ -118,7 +118,7 @@ const film: FilmDef = {
     { say: 'Na signál umí buňka gen zapnout během minut.', covers: [2], see: 'jak-se-gen-zapina' },
     { say: 'Zabalení vydrží roky a zdědí ho i nové buňky.', terms: [['methylace-dna', 'chemické značky']], covers: [2], see: 'jak-se-gen-zapina' },
     { say: 'Jestli v dospělosti strávíš mléko, rozhoduje hlavně jediné písmeno.', act: 'Změnit písmeno', terms: [['laktaza', 'laktáza']], covers: [3], see: 'skutecny-vypinac-traveni-mleka' },
-    { say: 'Většina DNA nejsou recepty. Jsou v ní ale i vypínače.', terms: [['zesilovac', 'vypínače']], covers: [4], see: 'jak-se-gen-zapina' },
+    { say: 'Většina DNA není recept. Jsou v ní ale i vypínače genů.', terms: [['zesilovac', 'vypínače']], covers: [4], see: 'jak-se-gen-zapina' },
   ],
   Stage,
 };

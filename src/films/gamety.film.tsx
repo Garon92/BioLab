@@ -1,17 +1,7 @@
-import { A, Arrow, Cell, DAD, MOM, P, Person, Rod, S, Sperm, SpermBig, T, Tag, seq } from './kit';
+import { A, Arrow, Cell, DAD, Mito, MOM, P, Person, Rod, S, Sperm, SpermBig, T, Tag, seq } from './kit';
 import type { FilmDef, StageProps } from './types';
 
 const YELLOW = 'var(--film-light)';
-
-/** Mitochondrie: fazolka se záhyby. */
-function Mito({ x, y, r = 0, d }: { x: number; y: number; r?: number; d: number }) {
-  return (
-    <P x={x} y={y} r={r} cls="f-pop" d={d}>
-      <rect x={-15} y={-8} width={30} height={16} rx={8} fill="#f3a05a" stroke="#c9702a" strokeWidth={2} />
-      <path d="M-9-4v6M-3 5v-6M3-4v6M9 5v-6" stroke="#c9702a" strokeWidth={2} strokeLinecap="round" />
-    </P>
-  );
-}
 
 const Set23 = ({ x, last }: { x: number; last: 'X' | 'XY' }) => (
   <g transform={`translate(${x} 0)`}>

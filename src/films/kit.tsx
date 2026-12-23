@@ -146,9 +146,10 @@ export function Person({ who = 'x', long = who === 'f', c = 'var(--film-cloth)',
 const BUST = 'M-31 38v-9a23 23 0 0 1 23-23h16a23 23 0 0 1 23 23v9a5 5 0 0 1-5 5h-52a5 5 0 0 1-5-5z';
 
 /** Celá postava od hlavy k patě, vysoká h jednotek, stojí na [0, 0]. */
-export function Body({ h = 120, c = 'var(--film-cloth)', hair = 'var(--film-hair)' }: { h?: number; c?: string; hair?: string }) {
+export function Body({ h = 120, c = 'var(--film-cloth)', hair = 'var(--film-hair)', long }: { h?: number; c?: string; hair?: string; long?: boolean }) {
   return (
     <g transform={`scale(${h / 120})`}>
+      {long && <path d="M-14.5-107a14.5 13 0 0 1 29 0v15a5 5 0 0 1-5 5h-19a5 5 0 0 1-5-5z" fill={hair} />}
       <path d="M-9-52h18v48a4 4 0 0 1-4 4h-1a3 3 0 0 1-3-3v-26h-2v26a3 3 0 0 1-3 3h-1a4 4 0 0 1-4-4z" fill="var(--ink-2)" />
       <path d="M-19-84a10 10 0 0 1 10-10h18a10 10 0 0 1 10 10v28a4 4 0 0 1-8 0v-22v32h-22v-32v22a4 4 0 0 1-8 0z" fill={c} />
       <circle cy={-107} r={12} fill="var(--film-skin)" />
@@ -333,6 +334,16 @@ export function Blood({ sickle, s = 1, x = 0, y = 0 }: { sickle?: boolean; s?: n
         ? <path d="M-19 9C-14-14 14-14 19 9C9-1-9-1-19 9z" fill="var(--film-blood)" stroke="var(--film-blood)" strokeWidth={5} strokeLinejoin="round" />
         : <><circle r={17} fill="var(--film-blood)" /><circle r={8} fill="var(--film-blood-in)" /></>}
     </g>
+  );
+}
+
+/** Mitochondrie: fazolka se záhyby. */
+export function Mito({ x = 0, y = 0, r = 0, s = 1, d }: { x?: number; y?: number; r?: number; s?: number; d?: number }) {
+  return (
+    <P x={x} y={y} r={r} s={s} cls={d === undefined ? undefined : 'f-pop'} d={d}>
+      <rect x={-15} y={-8} width={30} height={16} rx={8} fill="#f3a05a" stroke="#c9702a" strokeWidth={2} />
+      <path d="M-9-4v6M-3 5v-6M3-4v6M9 5v-6" stroke="#c9702a" strokeWidth={2} strokeLinecap="round" />
+    </P>
   );
 }
 

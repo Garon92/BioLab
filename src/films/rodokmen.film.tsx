@@ -26,11 +26,9 @@ const AT: readonly (readonly [number, number])[] = [
 ];
 const WIRE = 'M150 74H250M200 74V115M118 115H282M118 115V156M200 115V156M282 115V156M56 156H118M87 156V238M44 197H130M44 197V238M130 197V238M282 156H344M313 156V238M270 197H356M270 197V238M356 197V238';
 type Fam = readonly [sex: string, state: string];
-const RECESSIVE: readonly Fam[] = [['mfmfmmffmmfmf', '.sccccc.c..c.'], ['mfmfmmffmfmff', 'cc..scc...scs']];
+const RECESSIVE: readonly Fam[] = [['mfmfmmffmmfmf', '.scccc.sc...c'], ['mfmfmmffmfmff', 'cc..scc...scs']];
 const DOMINANT: readonly Fam[] = [['mffmffmfmmfmf', '.s.s.s.s.s.s.'], ['mfmfmmffmffmm', 's...ss....ss.']];
 const X_LINKED: readonly Fam[] = [['mfmfmfmmfmfmm', 's..c.c.s..cs.'], ['mfmfmmffmmfmf', '.c.cs...ss...']];
-// u recesivní rodiny musí být přenašeči oba rodiče nemocného dítěte
-const FIRST: Fam = ['mfmfmmffmmfmf', '.sccc..sc...c'];
 
 function Tree({ fam, hint }: { fam: Fam; hint?: boolean }) {
   return (
@@ -43,7 +41,7 @@ function Tree({ fam, hint }: { fam: Fam; hint?: boolean }) {
 
 const QUIZ = [
   [RECESSIVE[1], 'nejspíš recesivní'], [X_LINKED[1], 'nejspíš na chromozomu X'], [DOMINANT[1], 'nejspíš dominantní'],
-  [FIRST, 'nejspíš recesivní'], [DOMINANT[0], 'nejspíš dominantní'], [X_LINKED[0], 'nejspíš na chromozomu X'],
+  [RECESSIVE[0], 'nejspíš recesivní'], [DOMINANT[0], 'nejspíš dominantní'], [X_LINKED[0], 'nejspíš na chromozomu X'],
 ] as const;
 
 function Stage({ i, taps, seed }: StageProps) {
@@ -62,7 +60,7 @@ function Stage({ i, taps, seed }: StageProps) {
         <P x={56} y={106} cls="f-fade" d={1500}><T s={14}>přenašeč</T></P><P x={348} y={106} cls="f-fade" d={1500}><T s={14}>přenašečka</T></P>
         <T x={200} y={268} s={14}>nemocné dítě zdravých rodičů</T>
       </S>
-      <S i={i} at="2"><Tree fam={FIRST} hint /><P x={200} y={280} cls="f-fade" d={1500}><T s={14}>babička ji má, její děti ne, vnučka zase ano</T></P></S>
+      <S i={i} at="2"><Tree fam={RECESSIVE[0]} hint /><P x={200} y={280} cls="f-fade" d={1500}><T s={14}>babička ji má, její děti ne, vnučka zase ano</T></P></S>
       <S i={i} at="3"><Tree fam={DOMINANT[0]} /><P x={200} y={280} cls="f-fade" d={900}><T s={14}>každý nemocný má nemocného rodiče</T></P></S>
       <S i={i} at="4"><Tree fam={X_LINKED[0]} hint /><P x={200} y={280} cls="f-fade" d={1500}><T s={14}>přenášejí ji dcery, nemocní jsou jejich synové</T></P></S>
       <S i={i} at="5">
