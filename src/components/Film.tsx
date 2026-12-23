@@ -14,13 +14,13 @@ export const sceneMs = (say: string) => 2400 + say.split(/\s+/).length * 380;
 /** Jak dlouho trvá celý film. */
 export const filmMs = (scenes: readonly FilmScene[]) => scenes.reduce((ms, { say }) => ms + sceneMs(say), 0);
 
-/** Přehrávání přejde i do dalšího filmu: jednou po „Další film“, nebo pořád po „Pustit všechny filmy“. */
-let carry: 'once' | 'all' | null = null;
+/** Jak se má otevřít další film: rozjet hned (play) a po něm sám i všechny další (all). chapter null = kterýkoli film. */
+let start: { chapter: string | null; play: boolean; all: boolean } | null = null;
 const newTab = (e: MouseEvent) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 /** Klepnutí na odkaz film rovnou rozjede, */
-export const playFilm = (e: MouseEvent) => { if (!newTab(e)) carry = 'once'; };
+export const playFilm = (e: MouseEvent) => { if (!newTab(e)) start = { chapter: null, play: true, all: false }; };
 /** … nebo i všechny další po něm. */
-export const playAllFilms = (e: MouseEvent) => { if (!newTab(e)) carry = 'all'; };
+export const playAllFilms = (e: MouseEvent) => { if (!newTab(e)) start = { chapter: null, play: true, all: true }; };
 
 function useCzechVoice(): SpeechSynthesisVoice | null {
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
@@ -47,16 +47,18 @@ let paused: Saved | null = null;
 export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: FilmDef; next: ChapterMeta | null; onEnd: () => void }) {
   const { scenes, Stage } = film;
   const last = scenes.length; // za posledním obrazem je karta s dalším filmem
+  const [{ play, all }] = useState(() => (start && (start.chapter ?? meta.id) === meta.id ? start : { play: false, all: false }));
+  // „Všechny za sebou“ platí i po odskoku do textu téhle kapitoly, ale ne pro film, který si čtenář otevře sám
+  useEffect(() => { start = all ? { chapter: meta.id, play: false, all } : null; }, [all, meta.id]);
   // po návratu z textu kapitoly film pokračuje tam, kde skončil
   const [saved] = useState<Saved | null>(() => {
-    const own: Saved | null = history.state?.film ?? (carry === null ? paused : null);
+    const own: Saved | null = history.state?.film ?? (play ? null : paused);
     return own?.chapter === meta.id ? own : null;
   });
   const [seed] = useState(() => saved?.seed ?? randomSeed());
   const [i, setI] = useState(() => Math.min(saved?.i ?? 0, last));
   const [taps, setTaps] = useState<number[]>(() => saved?.taps ?? scenes.map(() => 0));
-  const [playing, setPlaying] = useState(() => carry !== null && !saved);
-  useEffect(() => { if (carry === 'once') carry = null; }, []);
+  const [playing, setPlaying] = useState(play && !saved);
   const [loud, setLoud] = usePersistentState('biolab.loud', false);
   const voice = useCzechVoice();
   const scene = scenes[i];
@@ -71,15 +73,13 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
 
   const go = useCallback((to: number) => {
     setPlaying(false);
-    carry = null;
     setI(Math.max(0, Math.min(last, to)));
   }, [last]);
 
-  const openNext = useCallback((keepPlaying: boolean) => {
-    if (!next) carry = null;
-    else if (keepPlaying && carry === null) carry = 'once';
+  const openNext = useCallback(() => {
+    start = next && { chapter: next.id, play: playing, all };
     openChapter(next?.id ?? 'uvod');
-  }, [next]);
+  }, [all, next, playing]);
 
   const finish = useRef(onEnd);
   finish.current = onEnd;
@@ -92,10 +92,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
     let timer = 0;
     const forward = () => {
       if (i < last) setI(i + 1);
-      else {
-        setPlaying(false);
-        if (carry === 'all' && next) openNext(true);
-      }
+      else if (all && next) openNext();
     };
     const speaking = loud && voice && i < last;
     if (speaking) {
@@ -115,7 +112,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
     }
     if (playing) timer = window.setTimeout(forward, i < last ? sceneMs(say) : 2600);
     return () => window.clearTimeout(timer);
-  }, [i, last, loud, next, openNext, playing, say, voice]);
+  }, [all, i, last, loud, next, openNext, playing, say, voice]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -130,6 +127,8 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
     return () => window.removeEventListener('keydown', onKey);
   }, [go, i]);
 
+  // kdo si otevře vysvětlivku, potřebuje na ni čas
+  const hold = () => setPlaying(false);
   const from = useRef<number | null>(null);
   const press = (e: PointerEvent) => { from.current = e.button === 0 ? e.clientX : null; };
   const release = (e: PointerEvent) => {
@@ -140,6 +139,8 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
     else if (dx > 40) go(i - 1);
   };
 
+  // na závěrečné kartě už se nic nehýbe, leda že sama pustí další film
+  const running = playing && (i < last || (all && next !== null));
   const stage = useMemo(() => <Stage i={Math.min(i, last - 1)} taps={taps} seed={seed} />, [Stage, i, last, taps, seed]);
 
   return (
@@ -164,7 +165,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
         )}
         <div className="bl-film__terms">
           {scene?.terms?.map(([id, label]) => (
-            <span key={id} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}><Term id={id}>{label}</Term></span>
+            <span key={id} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()} onClick={hold} onFocus={hold}><Term id={id}>{label}</Term></span>
           ))}
         </div>
         {i === last && (
@@ -172,7 +173,7 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
             onClick={(e) => {
               if (newTab(e)) return;
               e.preventDefault();
-              openNext(playing);
+              openNext();
             }}>
             {next && chapterCover(next.id) && <img src={chapterCover(next.id)} alt="" width="612" height="247" />}
             <span>{next ? 'Další film' : 'Tohle byl poslední film'}</span>
@@ -194,7 +195,6 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
             <Button key={k} icon="flask" data-on={k === i || undefined} tabIndex={k === i ? undefined : -1} aria-hidden={k !== i || undefined}
               onClick={() => {
                 setPlaying(false);
-                carry = null;
                 setTaps((all) => all.map((n, at) => (at === k ? n + 1 : n)));
               }}>
               {s.act}
@@ -203,16 +203,16 @@ export function Film({ meta, film, next, onEnd }: { meta: ChapterMeta; film: Fil
         </div>
         <div className="bl-film__controls">
           <Button iconOnly icon="arrowLeft" aria-label="Předchozí obraz" disabled={i === 0} onClick={() => go(i - 1)} />
-          <Button className="bl-film__play" variant="primary" icon={playing ? 'pause' : i === last ? 'restart' : 'play'} reserve={['Přehrát', 'Pauza', 'Znovu']}
+          <Button className="bl-film__play" variant="primary" icon={running ? 'pause' : i === last ? 'restart' : 'play'} reserve={['Přehrát', 'Pauza', 'Znovu']}
             onClick={() => {
-              if (playing) return go(i);
+              if (running) return setPlaying(false);
               if (i === last) {
                 setI(0);
                 setTaps(scenes.map(() => 0));
               }
               setPlaying(true);
             }}>
-            {playing ? 'Pauza' : i === last ? 'Znovu' : 'Přehrát'}
+            {running ? 'Pauza' : i === last ? 'Znovu' : 'Přehrát'}
           </Button>
           <Button iconOnly icon="arrowRight" aria-label="Další obraz" disabled={i === last} onClick={() => go(i + 1)} />
         </div>

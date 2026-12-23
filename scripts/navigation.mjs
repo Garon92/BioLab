@@ -17,9 +17,14 @@ try {
   const bookmarks = page.locator('main .bl-bookmark');
   const progress = page.getByRole('progressbar', { name: 'Hotové kapitoly' });
   const search = page.getByRole('combobox', { name: 'Hledat kapitoly a pojmy' });
+  // Rozbalená kapitola se pod čtenářem ještě chvíli natahuje, proto se End opakuje.
   const scrollToEnd = async () => {
-    await page.keyboard.press('End');
-    await page.waitForFunction(() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1);
+    for (let k = 0; k < 60; k++) {
+      await page.keyboard.press('End');
+      await page.waitForTimeout(100);
+      if (await page.evaluate(() => window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1)) return;
+    }
+    throw new Error(`Konec stránky ${page.url()} nejde dosáhnout`);
   };
   /** Právě ukázaný obraz filmu: „Obraz 3 z 7“ */
   const picture = () => page.locator('.bl-film__bars [aria-current]').getAttribute('aria-label');
@@ -125,7 +130,7 @@ try {
   await topics.getByText('Co je DNA', { exact: true }).click();
   await topics.getByRole('link', { name: /Od člověka k DNA/ }).click();
   await chapter('meritko');
-  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  await menu.and(page.locator('[aria-expanded="false"]')).waitFor();
   await menu.click();
   await topics.locator('details[open] [href$="/meritko/"][aria-current="page"]').waitFor();
   await button('Zavřít menu').click();
@@ -167,19 +172,50 @@ try {
   assert.deepEqual(errors, []);
   console.log('ok  Adresy kapitol, staré odkazy, Zpět, Vpřed a obnovení');
 
-  // Přehrávání: hodiny stránky jdou rychleji, takže film doběhne hned a po něm začne další.
+  // Přehrávání: hodiny stránky jdou rychleji, takže film doběhne hned.
   const player = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 664 } });
   player.setDefaultTimeout(10000);
   await player.clock.install();
+  const press = (name) => player.getByRole('button', { name, exact: true }).click();
+  const opened = async (id) => {
+    await player.waitForURL(pageUrl(id));
+    await player.locator('.bl-film__stage').waitFor();
+  };
+  const at = () => player.evaluate(() => document.querySelector('.bl-film__bars [aria-current]')?.getAttribute('aria-label') ?? 'závěr');
+  const run = async (until) => {
+    for (let k = 0; k < 60 && !(await until()); k++) await player.clock.runFor(1500);
+  };
+  const left = (id) => async () => player.url() !== pageUrl(id);
   await player.goto(`${base}/`);
   await player.getByRole('link', { name: 'Všechny za sebou' }).click();
-  await player.waitForURL(pageUrl('meritko'));
-  await player.locator('.bl-film__stage').waitFor();
-  const film = async () => new URL(player.url()).pathname.split('/').at(-2);
-  for (let step = 0; step < 40 && (await film()) === 'meritko'; step++) await player.clock.runFor(1500);
-  await player.waitForURL(pageUrl('dvousroubovice'));
+  await opened('meritko');
+  // pauza ani odskok do textu řadu filmů nezruší
+  await press('Pauza');
+  const still = await at();
+  await player.clock.runFor(20000);
+  assert.equal(await at(), still);
+  await player.getByRole('link', { name: 'Chci vědět víc' }).click();
+  await player.locator('.bl-outline__film').click();
+  await opened('meritko');
+  assert.equal(await at(), still);
+  await press('Přehrát');
+  await run(left('meritko'));
+  await opened('dvousroubovice');
   await player.getByRole('button', { name: 'Pauza', exact: true }).waitFor();
-  console.log('ok  Filmy se přehrají jeden za druhým');
+  // film, který si čtenář pustí sám, na konci počká na klepnutí a další se zase rozjede
+  await player.goto(`${base}/`);
+  await player.locator('main a[href$="/meioza/"]').click();
+  await opened('meioza');
+  await run(async () => (await at()) === 'závěr');
+  await player.clock.runFor(20000);
+  await player.getByRole('button', { name: 'Znovu', exact: true }).waitFor();
+  await player.locator('.bl-film__next').click();
+  await opened('gamety');
+  // klepnutí na pojem film zastaví, ať je čas bublinu přečíst
+  await player.getByRole('button', { name: 'Pauza', exact: true }).waitFor();
+  await player.locator('.bl-film__terms .bl-term').first().click();
+  await player.getByRole('button', { name: 'Přehrát', exact: true }).waitFor();
+  console.log('ok  Filmy se přehrají jeden za druhým a počkají, když si čtenář něco čte');
 } finally {
   await browser.close();
 }
