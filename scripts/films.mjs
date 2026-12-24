@@ -61,10 +61,10 @@ async function walk({ seconds, scenes }) {
   };
   for (const b of document.querySelectorAll('.bl-film__bar .bl-btn')) if (spills(b)) problems.add(`tlačítko „${b.ariaLabel || b.textContent}“ přetéká`);
 
-  // titulky: jedna věta = jeden titulek a žádné dva najednou
+  // titulky: jedna věta = jeden titulek a žádné dva najednou; poslední přibude, až když soubor dorazí celý (readyState 2)
   $('[aria-label="Titulky"]').click();
   const track = video.textTracks[0];
-  if (await until(() => track.cues?.length, 8000)) {
+  if (await until(() => $('.bl-film__video track').readyState > 1, 8000) && track.cues?.length) {
     const cues = [...track.cues];
     const said = scenes.flatMap((s) => s.say).join('|');
     if (cues.map((c) => c.text).join('|') !== said) problems.add('titulky se liší od textu filmu');
