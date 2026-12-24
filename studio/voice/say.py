@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf, torch
 from pocket_tts import TTSModel
 sys.path.insert(0, str(Path(__file__).parent))
-from hear import check
+from hear import listen
 
 a = argparse.ArgumentParser(); a.add_argument('filmy', nargs='+'); a.add_argument('--pokusu', type=int, default=5); a.add_argument('--jen', default=''); a.add_argument('--jinak', action='append', default=[])
 a = a.parse_args()
@@ -44,11 +44,12 @@ for film in a.filmy:
         best = None
         for k in range(a.pokusu):
             torch.manual_seed(11 + k * 97)
-            y = other.get(key, text); y = trim(lead_in(y) if k % 2 else m.generate_audio(voice, y).numpy()); tmp = D / '_pokus.wav'; sf.write(tmp, y, R)
-            wrong, heard = check(tmp, text); pace = len(re.sub(r'\W', '', text)) / (len(y) / R)
+            y = other.get(key, text); y = trim(lead_in(y) if k % 2 else m.generate_audio(voice, y).numpy()); tmp = D / f'_pokus-{os.getpid()}.wav'; sf.write(tmp, y, R)
+            wrong, heard, at = listen(tmp, text); pace = len(re.sub(r'\W', '', text)) / (len(y) / R)
             score = wrong * 10 + max(0, pace - 16) * .3 + max(0, 9 - pace) * .3
-            if best is None or score < best[0]: best = (score, y, wrong, heard)
+            if best is None or score < best[0]: best = (score, y, wrong, heard, at)
             if score == 0: break
-        _, y, wrong, heard = best; sf.write(D / f'{key}.wav', y, R); (D / '_pokus.wav').unlink()
-        done[key] = {'text': text, 'chyb': round(wrong, 2), 'slyset': heard, 'delka': round(len(y) / R, 2)}; log.write_text(json.dumps(done, ensure_ascii=False, indent=1))
+        _, y, wrong, heard, at = best; sf.write(D / f'{key}.wav', y, R); tmp.unlink()
+        done = json.loads(log.read_text()) if log.exists() else {}  # mezitím mohl zapisovat i někdo jiný
+        done[key] = {'text': text, 'chyb': round(wrong, 2), 'slyset': heard, 'delka': round(len(y) / R, 2), 'slova': at}; log.write_text(json.dumps(done, ensure_ascii=False, indent=1))
         print(f"{film} {key} · {len(y) / R:.1f} s · {'v pořádku' if not wrong else f'POZOR, slyšet je: {heard}'}", flush=True)

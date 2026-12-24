@@ -2,7 +2,7 @@
   { "id": "verze", "after": 0.9, "say": ["Mezi lidmi koluje víc verzí stejného genu."] },
   { "id": "mala", "after": 0.9, "say": ["V malé skupině o nich rozhoduje náhoda.", "Jedna verze může i úplně zmizet."] },
   { "id": "velka", "after": 0.9, "say": ["Ve velké skupině se náhody vyrovnají."] },
-  { "id": "vyhoda", "after": 0.9, "say": ["Když verze pomáhá přežít, má ji v další generaci víc dětí.", "A tak se šíří."] },
+  { "id": "vyhoda", "after": 0.9, "say": ["Když verze pomáhá přežít, zdědí ji víc dětí.", "A tak se šíří."] },
   { "id": "rychlost", "after": 0.9, "say": ["Rychle to jde, když pomáhá už jedna kopie.", "Když musí být dvě, trvá to dlouho."] },
   { "id": "skryta", "after": 0.9, "say": ["Nemoc se umí schovat.", "U cystické fibrózy je zdravých přenašečů asi stokrát víc než nemocných."] }
 ]

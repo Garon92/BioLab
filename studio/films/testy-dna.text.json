@@ -5,5 +5,5 @@
   { "id": "placenta", "after": 0.9, "say": ["Test z krve těhotné čte DNA placenty, ne přímo miminka."] },
   { "id": "puvod", "after": 0.9, "say": ["Odkud jsou tvoji předci, je jen odhad.", "Jiná firma ti dá jiná procenta."] },
   { "id": "rodina", "after": 0.9, "say": ["Tvoje DNA prozradí něco i o tvé rodině."] },
-  { "id": "lekar", "after": 0.9, "say": ["A když vyjde něco vážného, poradí lékař genetik."] }
+  { "id": "lekar", "after": 0.9, "say": ["A když se najde něco vážného, poradí lékař genetik."] }
 ]

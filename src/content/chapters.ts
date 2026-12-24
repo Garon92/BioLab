@@ -61,7 +61,7 @@ const ALL_CHAPTERS: readonly ChapterMeta[] = [
     number: null,
     part: 'uvod',
     title: 'Přehled',
-    lead: 'Co máš po mámě a co po tátovi? Uvidíš to ve 22 krátkých filmech. Dohromady mají 14 minut.',
+    lead: 'Co máš po mámě a co po tátovi? Uvidíš to ve 22 krátkých filmech. Dohromady mají 15 minut.',
     summary: 'Jak se dědí DNA',
     load: () => import('../chapters/uvod'),
   },

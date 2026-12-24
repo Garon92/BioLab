@@ -2,11 +2,11 @@ import * as THREE from 'three';
 import { film } from '../film.js';
 import { duo, machine, mito } from '../kit/bio.js';
 import { egg, sperm } from '../kit/cell.js';
-import { KIN, chromosome } from '../kit/chromosome.js';
-import { pop, stream } from '../kit/fx.js';
+import { chromosome } from '../kit/chromosome.js';
+import { pop } from '../kit/fx.js';
 import { FAMILY, person } from '../kit/person.js';
 import { rng } from '../kit/random.js';
-import { V, clamp, mix, smooth } from '../kit/shapes.js';
+import { V, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
 import { dna } from '../kit/strand.js';
 import { gear } from '../kit/props.js';
@@ -68,12 +68,13 @@ export default film(text, {
 
   /** Továrna na spermie */
   tovarna(cue, len) {
-    const s = stage('coral', { reach: 9, blur: 0.09, seed: 5 }), hopper = machine('#8a63e8', { size: 1.05, seed: 3 }), gears = [gear(0.62, '#ffb21f'), gear(0.45, '#23b5d8', 8)], belt = box(8.6, 0.24, 1.3, '#5b6480', 0.1), rolls = Array.from({ length: 6 }, (_, i) => { const m = lathe([[0, -0.68], [0.24, -0.68], [0.28, -0.6], [0.28, 0.6], [0.24, 0.68], [0, 0.68]], '#cfd7e2', 24); m.rotation.x = Math.PI / 2; m.position.set(-2.6 + i * 1.45, -1.95, 0.2); s.add(m); return m; }), run = Array.from({ length: 7 }, (_, i) => { const m = sperm({ size: 0.62, seed: i }); s.add(m); return m; }), men = [{ ...FAMILY.dite, top: '#35c46a' }, FAMILY.tata, FAMILY.deda].map((o) => { const p = person(o); s.add(p); return p; }), pub = cue('puberty'), old = cue('stari'), mil = cue('miliony');
-    hopper.position.set(-2.95, -0.35, 0.1); gears[0].position.set(-2.5, 0.55, 0.95); gears[1].position.set(-1.7, 0.02, 0.98); belt.position.set(1.1, -1.55, 0.2); s.add(hopper, ...gears, belt); s.hear(0.2, 'zip', -0.4, 0.7).hear(pub, 'lup', 0.4).hear(cue('az'), 'lup', 0.4).hear(old, 'lup', 0.4).hear(mil, 'kousky').hear(mil + 0.3, 'kousky', 0.4);
+    const s = stage('coral', { reach: 9, blur: 0.09, seed: 5 }), hopper = machine('#8a63e8', { size: 1.05, seed: 3 }), gears = [gear(0.62, '#ffb21f'), gear(0.45, '#23b5d8', 8)], belt = box(8.6, 0.24, 1.3, '#5b6480', 0.1), front = box(8.4, 1.7, 0.2, '#aab3c8', 0.1), rolls = Array.from({ length: 6 }, (_, i) => { const m = lathe([[0, -0.68], [0.24, -0.68], [0.28, -0.6], [0.28, 0.6], [0.24, 0.68], [0, 0.68]], '#cfd7e2', 24); m.rotation.x = Math.PI / 2; m.position.set(-2.6 + i * 1.45, -1.95, 0.2); s.add(m); return m; }), run = Array.from({ length: 7 }, (_, i) => { const m = sperm({ size: 0.62, seed: i }); s.add(m); return m; }), men = [{ ...FAMILY.dite, top: '#35c46a' }, FAMILY.tata, FAMILY.deda].map((o) => { const p = person(o); s.add(p); return p; }), pub = cue('puberty'), grown = cue('az'), old = cue('stari'), mil = cue('miliony');
+    hopper.position.set(-2.95, -0.35, 0.1); gears[0].position.set(-2.5, 0.55, 0.95); gears[1].position.set(-1.7, 0.02, 0.98); belt.position.set(1.1, -1.55, 0.2); front.position.set(1.2, -2.5, -0.35); s.add(hopper, ...gears, belt, front); s.hear(0.2, 'zip', -0.4, 0.7).hear(pub, 'lup', 0.4).hear(grown, 'lup', 0.4).hear(old, 'lup', 0.4).hear(mil, 'kousky').hear(mil + 0.3, 'kousky', 0.4);
     return s.shot((t) => {
       const v = 1.25 + 1.6 * smooth(mil - 0.4, mil + 0.3, t), d = 1.25 * t + 1.6 * Math.max(0, t - mil); gears[0].rotation.z = -t * 1.8; gears[1].rotation.z = t * 2.5; hopper.scale.set(1 + 0.03 * Math.sin(t * 9), 1 - 0.03 * Math.sin(t * 9), 1); rolls.forEach((m) => { m.rotation.y = d * 3.4; });
       run.forEach((m, i) => { const x = ((d + i * 1.36) % 9.52) - 2.6; m.userData.swim(t * 0.8 + i + 0 * v); m.position.set(x, -1.12 + 0.05 * Math.sin(t * 5 + i * 2), 0.75); m.scale.setScalar(1.0 * smooth(-2.6, -1.9, x)); m.rotation.y = -0.1; m.rotation.z = 0.12; });
-      const mid = (pub + old) / 2 + 0.15; men.forEach((p, i) => { const at = [pub - 0.3, mid - 0.2, old - 0.2][i], to = [mid - 0.2, old - 0.2, 99][i], k = pop(t, at, 0.6) * (1 - smooth(to - 0.12, to + 0.05, t)); p.scale.setScalar(Math.max(1e-4, 0.92 * k * (i ? 1 : 0.9))); p.position.set(1.7, 0.85, -1.1); p.visible = k > 0.01; alive(p, t, i, { x: -0.3, y: -0.4 }); });
+      // kluk, táta a děda zůstanou stát vedle sebe: pás jede celý život
+      men.forEach((p, i) => { const k = pop(t, [pub - 0.45, grown - 0.2, old - 0.1][i], 0.7); p.scale.setScalar(Math.max(1e-4, [0.62, 0.78, 0.78][i] * k)); p.position.set([-0.35, 1.75, 3.95][i], [0.35, 0.75, 0.75][i], -1.1); p.visible = k > 0.01; alive(p, t, i, { x: -0.3, y: -0.4 }); });
       return [mix(11.8, 12.6, t / len), mix(-7, 6, t / len), 4, [0.1, 0.05, 0]];
     });
   },

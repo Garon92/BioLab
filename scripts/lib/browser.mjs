@@ -23,7 +23,8 @@ export const allPages = [...registry.matchAll(/^\s+id: '([a-z-]+)',$/gm)].map((m
 export const pageUrl = (id, root = base) => (id === 'uvod' ? `${root}/` : `${root}/${id}/`);
 
 /** Stránky, které se otevřou filmem: mapa dědičnosti a číslované kapitoly. */
-export const filmPages = allPages.filter((id) => existsSync(new URL(`../../src/films/${id}.film.tsx`, import.meta.url)));
+export const films = JSON.parse(readFileSync(new URL('../../src/films/filmy.json', import.meta.url), 'utf8'));
+export const filmPages = allPages.filter((id) => id in films);
 
 /** Celý text kapitoly s ukázkami. Stránky bez filmu jinou podobu nemají. */
 export const textUrl = (id, root = base) => pageUrl(id, root) + (filmPages.includes(id) ? '?text' : '');
@@ -85,17 +86,19 @@ export async function pool(items, limit, run) {
   return results;
 }
 
-/** Sbírá chyby a varování z konzole i pády skriptů. */
-export function collectErrors(page) {
+/** Sbírá chyby a varování z konzole i pády skriptů. Soubor, u kterého je nestažení v pořádku, pozná `mayFail(adresa)`. */
+export function collectErrors(page, mayFail = () => false) {
   const errors = [];
   page.on('console', (m) => {
     if (m.type() !== 'error' && m.type() !== 'warning') return;
     if (/You have Reduced Motion enabled/.test(m.text())) return;
+    const missing = /^Failed to load resource/.test(m.text()) ? m.location().url : '';
+    if (missing && mayFail(missing)) return;
     // Playwright takhle hlásí, že offline kopii zakázal (viz launch)
     if (/Service Worker registration blocked by Playwright/.test(m.text())) return;
     // stroj bez grafické karty (GitHub) u 3D scén hlásí poznámku ovladače o výkonu – s aplikací nesouvisí
     if (/GL Driver Message .*GPU stall due to ReadPixels/.test(m.text())) return;
-    errors.push(`[${m.type()}] ${m.text()}`.slice(0, 300));
+    errors.push(`[${m.type()}] ${m.text()} ${missing}`.trim().slice(0, 300));
   });
   page.on('pageerror', (e) => errors.push(`[pageerror] ${e.message}`.slice(0, 300)));
   return errors;

@@ -10,7 +10,7 @@ import { rng } from '../kit/random.js';
 import { V, ball, clamp, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
 import { RISE, dna, letters } from '../kit/strand.js';
-import { box, clay, clock, glyph, orb, tile } from '../kit/things.js';
+import { box, clock, glyph, orb, tile } from '../kit/things.js';
 import { bubble, gloss, many, worker } from '../kit/toys.js';
 import text from './puvod-mutaci.text.json';
 

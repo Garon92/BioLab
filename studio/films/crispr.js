@@ -7,19 +7,15 @@ import { FAMILY, person } from '../kit/person.js';
 import { V, clamp, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
 import { RISE, dna, letters } from '../kit/strand.js';
-import { arrow, box, bulb, clay, glyph, orb } from '../kit/things.js';
+import { arrow, box, bulb, clay, orb } from '../kit/things.js';
 import { bubble, eyesOn, scissors } from '../kit/toys.js';
 import text from './crispr.text.json';
 
 const BLUE = ['#2f8cf5', '#23b5e8'], HOT = '#e01f3d', GOLD = '#ffc21f';
 const paint = (d, i, c, k = 0) => { d.userData.A.userData.paint(i, c ?? d.userData.seq[i], k); d.userData.B.userData.paint(i, c ?? d.userData.other[i], k); };
-/** DNA ze dvou půlek, které se umí rozestoupit; gap = mezera, sag = jak moc konce poklesnou */
-const split = (d, at, gap, phase, extra = {}) => { const c = (d.userData.n - 1) / 2; d.userData.pose({ phase, path: (i) => { const s = i < at ? -1 : 1, far = Math.max(0, 1 - Math.abs(i - at) / 6); return V((i - c) * RISE + s * gap, -0.35 * gap * far * far, 0); }, pivot: c, show: (x) => (gap > 0.02 && Math.abs(x - at) < 0.75 ? 0 : 1), ...extra }); };
 /** Průvodce: malá oranžová kulička s očima a čepičkou */
 const guide = (r = 0.42) => { const g = new THREE.Group(), cap = clay('#e01f3d'); g.add(orb(r, '#ff9a1f', {}, 22), orb(r * 0.86, cap, { at: [0, r * 0.5, -0.02], scale: [1.08, 0.62, 1.05] }, 18), box(r * 1.1, r * 0.14, r * 0.7, cap, 0.04, { at: [0, r * 0.52, r * 0.82] })); g.userData.eyes = eyesOn(g, 0.02 * r, 0.9 * r, 1.4 * r); return g; };
 const blink = (l, t, s = 0) => l.forEach((e) => { e.scale.y = (t + s) % 2.6 < 0.12 ? 0.1 : 1; });
-/** Dvě poloviny DNA: levá a pravá, každá vlastní model, ať se mohou rozestoupit */
-const halves = (n, seed) => { const seq = letters(n, seed), g = new THREE.Group(), d = dna({ n, seq, colors: BLUE }); g.add(d); g.userData = { d, seq, n }; return g; };
 
 export default film(text, {
   /** Nůžky přestřihnou DNA */
@@ -37,7 +33,7 @@ export default film(text, {
   /** Slepeno s chybou, žárovka zhasne */
   slepeni(cue, len) {
     const s = stage('sky', { reach: 9, blur: 0.09, seed: 3 }), n = 12, L = dna({ n, seq: letters(n, 5), colors: BLUE }), R = dna({ n, seq: letters(n, 9), colors: BLUE }), whole = dna({ n: 24, seq: letters(n, 5) + letters(n, 9), colors: BLUE }), l = bulb({ size: 1.6 }), glue = cue('slepi'), err = cue('chybou'), off = cue('fungovat') - 0.2, blob = new THREE.Group(); blob.add(orb(0.34, HOT, { at: [0, 0.3, 0.2] }, 16), orb(0.26, HOT, { at: [0.1, -0.25, 0.3] }, 14), orb(0.22, HOT, { at: [-0.12, -0.02, 0.42] }, 12)); s.add(L, R, whole, l, blob); s.hear(glue - 0.4, 'svist').hear(glue + 0.05, 'zblunk').hear(err, 'chyba').hear(off, 'cvak').hear(off + 0.1, 'zblunk', 0, 0.6);
-    return s.shot((t) => { const k = smooth(glue - 0.55, glue + 0.05, t), g = mix(0.75, 0.02, k) + 0.12 * bell(t, glue + 0.12, 0.07), half = (n * RISE) / 2; [L, R].forEach((d, i) => { const S = i ? 1 : -1; d.position.set(S * (half * 0.82 + g), -1.15 - 0.06 * (1 - k), 0); d.rotation.z = S * -0.1 * (1 - k); d.scale.setScalar(0.82); d.userData.pose({ phase: 0.18 * t + (i ? (Math.PI / 4) * n : 0) }); d.visible = t < glue + 0.18; }); whole.visible = t >= glue + 0.18; whole.position.set(0, -1.15, 0); whole.scale.setScalar(0.82); whole.userData.pose({ phase: 0.18 * t + (Math.PI / 4) * 6 }); const e = pop(t, err - 0.25, 0.6); blob.position.set(0, -1.15, 0.35); blob.scale.setScalar(Math.max(1e-4, e * (1 + 0.06 * Math.sin(t * 6)))); blob.visible = t > err - 0.26; blob.rotation.z = 0.2 * Math.sin(t * 2); const v = 1 - smooth(off - 0.05, off + 0.12, t), flick = t > err && t < off ? 0.55 + 0.45 * Math.sign(Math.sin(t * 23)) : 1; l.position.set(0, 0.15, -0.2); l.scale.setScalar(1.6 * pop(t, 0.05, 0.7)); l.userData.on(v * flick * (0.95 + 0.05 * Math.sin(t * 7))); return [mix(10.8, 10, t / len), mix(-6, 6, t / len), 3, [0, 0, 0]]; });
+    return s.shot((t) => { const k = smooth(glue - 0.55, glue + 0.05, t), g = mix(0.75, 0, k), half = (n * RISE) / 2; [L, R].forEach((d, i) => { const S = i ? 1 : -1; d.position.set(S * (half * 0.82 + g), -1.15 - 0.06 * (1 - k), 0); d.rotation.z = S * -0.1 * (1 - k); d.scale.setScalar(0.82); d.userData.pose({ phase: 0.18 * t + (i ? (Math.PI / 4) * n : 0) }); d.visible = t < glue + 0.06; }); whole.visible = t >= glue + 0.06; whole.position.set(0, -1.15, 0); whole.scale.set(0.82, 0.82 * (1 + 0.09 * bell(t, glue + 0.17, 0.07)), 0.82); whole.userData.pose({ phase: 0.18 * t + (Math.PI / 4) * 6 }); const e = pop(t, err - 0.25, 0.6); blob.position.set(0, -1.15, 0.35); blob.scale.setScalar(Math.max(1e-4, e * (1 + 0.06 * Math.sin(t * 6)))); blob.visible = t > err - 0.26; blob.rotation.z = 0.2 * Math.sin(t * 2); const v = 1 - smooth(off - 0.05, off + 0.12, t), flick = t > err && t < off ? 1 - 0.85 * smooth(-0.1, 0.7, Math.sin((t - err) * Math.PI * 3.6)) : 1; l.position.set(0, 0.15, -0.2); l.scale.setScalar(1.6 * pop(t, 0.05, 0.7)); l.userData.on(v * flick * (0.95 + 0.05 * Math.sin(t * 7))); return [mix(10.8, 10, t / len), mix(-6, 6, t / len), 3, [0, 0, 0]]; });
   },
 
   /** Oprava podle předlohy */
@@ -68,4 +64,3 @@ export default film(text, {
       ball4.position.set(-3.1, 0.1 + 0.06 * Math.sin(t * 1.6), 0); ball4.scale.setScalar(Math.max(1e-4, 1.1 * pop(t, em - 0.3, 0.8))); ball4.visible = t > em - 0.32; ball4.rotation.y = 0.4 * Math.sin(t * 0.9); fam.forEach((p, i) => { const at = kids - 0.4 + i * 0.16, P = [[1.75, 0.0], [3.75, -0.05]][i]; p.position.set(P[0], P[1] - 0.4, -0.2 * i); p.scale.setScalar(Math.max(1e-4, [0.88, 0.86][i] * pop(t, at, 0.7))); p.visible = t > at; alive(p, t, i, { x: -0.5, y: 0.1, lift: 0.6 }); const m = marks[i]; m.position.set(P[0], P[1] - 0.4 - [1.42, 1.4][i], 0.85 - 0.2 * i); m.scale.setScalar(Math.max(1e-4, pop(t, at + 0.25, 0.5))); m.visible = t > at + 0.24; }); gos.forEach((r, i) => { const at = kids - 0.45 + i * 0.3; r.position.set(-1.6, 0.1, 0.4); r.scale.setScalar(Math.max(1e-4, 2.0 * pop(t, at, 0.5))); r.visible = i === 0 && t > at; }); void g; const k = pop(t, ban - 0.12, 0.6); sign.position.set(-0.62, 0.08, 2.2); sign.scale.setScalar(Math.max(1e-4, 1.25 * k)); sign.visible = t > ban - 0.13; sign.rotation.set(0, 0.25 * Math.sin(t * 1.6), 0.05 * Math.sin(t * 3)); return [mix(12.4, 12, t / len), mix(-5, 5, t / len), 3, [mix(0, 0.45, a), 0, 0]]; });
   },
 });
-void split; void halves; void glyph;

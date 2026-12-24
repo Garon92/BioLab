@@ -8,13 +8,14 @@ test DNA, jak se alely šíří celou populací, jak fungují genové nůžky CR
 
 Aplikace běží na **https://garon92.github.io/BioLab/**.
 
-Každá kapitola se otevře jako krátký film: pohyblivý obraz, jedna věta a často něco na vyzkoušení. Klepnutí na obraz
-jde dál, **▶** film pustí. Kde prohlížeč umí česky, přečte věty nahlas. Všech 22 filmů má dohromady 14 minut a na
-[úvodní stránce](https://garon92.github.io/BioLab/) jdou pustit za sebou. Celý koloběh od rodičů k dítěti
-ukáže [film o koloběhu dědičnosti](https://garon92.github.io/BioLab/prehled/) za půl minuty.
+Každá kapitola se otevře jako krátký 3D film, který všechno řekne nahlas, takže není potřeba nic číst. Všech 22 filmů
+má dohromady 15 minut a na [úvodní stránce](https://garon92.github.io/BioLab/) jdou pustit za sebou. Celý koloběh od
+rodičů k dítěti ukáže [film o koloběhu dědičnosti](https://garon92.github.io/BioLab/prehled/) za minutu. Kdo nemůže
+poslouchat, zapne si titulky.
 
 Podrobnosti, ukázky k ovládání, shrnutí a kvíz jsou za tlačítkem **Chci vědět víc**. Otevře kapitolu
-u oddílu, který patří k právě ukázanému obrazu, a tlačítko **Film** vrátí zpátky.
+u oddílu, který patří k právě ukázanému obrazu, a tlačítko **Film** vrátí zpátky. **Zkus si to** pustí rovnou ukázku,
+ve které si vysvětlenou věc vyzkoušíš.
 
 Záložka na kartě nebo u nadpisu přidá kapitolu mezi
 [uložené](https://garon92.github.io/BioLab/ulozene/). Záložky, postup a vzhled si pamatuje tento prohlížeč.
@@ -50,7 +51,7 @@ Další příkazy:
 | `npm run check` | všechny kontroly v prohlížeči najednou nad složkou `dist/` (nejdřív `npm run build`); `-- --browser webkit` je pustí v jádru Safari, `-- poskakovani` jen jednu |
 | `npm run test:nav` | hledání, záložky, pokrok a mobilní nabídka |
 | `npm run test:lessons` | přepínání oddílů, ukázky, návrat na místo, kvíz a slovníček |
-| `npm run films` | projde každý obraz všech filmů na telefonu (i malém a naležato) a na počítači: jestli se vejdou na obrazovku, ovládání stojí a popisky se nepřekrývají |
+| `npm run films` | projde všechny filmy na telefonu (i malém a naležato) a na počítači: jestli se video stáhne, titulky sedí, obrazy jdou přeskakovat, film se s ovládáním vejde na obrazovku a odkazy vedou na správné místo |
 | `npm run sweep` | projde všechny kapitoly na počítači, tabletu, mobilu a v tmavém režimu a nahlásí chyby v konzoli a přetečení |
 | `npm run jumps` | klepne na každé tlačítko a změří, jestli zůstalo pod prstem; `-- --zoom` totéž ve zvětšeném okně |
 | `npm run fuzz` | v každé kapitole proklikne tlačítka a posuvníky a hlídá chyby (`-- --mobile` pro telefon) |
@@ -74,13 +75,15 @@ běží i v jiné podsložce; veřejná adresa pro náhledy a mapu webu je v `sr
 src/
   App.tsx              rozvržení, pokrok ve čtení, přepínání motivu
   lib/route.ts         adresy kapitol (/BioLab/crispr/, v jednosouborové verzi #crispr) a přechody mezi nimi
-  films/               filmy kapitol: <id>.film.tsx má věty a jeviště, kit.tsx postavy, buňky a chromozomy pro kreslení
+  films/               filmy kapitol: filmy.json (co a kdy se v nich říká, vyrábí ho studio) a scenes.ts (kam se z nich jde dál)
   chapters/<id>/       texty kapitol s ukázkami (každá ve vlastní složce)
   components/          sdílené prvky: Figure, StepPlayer, ChromosomeGlyph, BarChart, Term…
   lib/genetics/        model DNA, genetického kódu, chromozomů, meiózy a dědičnosti (+ testy)
   content/             registr kapitol, slovníček pojmů, ověřená čísla se zdroji
   lib/typography.ts    česká typografie (pevné mezery za předložkami, u čísel a jednotek) pro celý text
   styles/              designové tokeny (světlý a tmavý motiv) a základní styly
+public/filmy/          hotové filmy: video, titulky a úvodní obrázek
+studio/                kde filmy vznikají: 3D modely, záběry, hlas a zvuky (návod je ve studio/README.md)
 docs/CHAPTER_GUIDE.md  pravidla pro psaní kapitol
 scripts/build/         dokončení buildu: stránka pro každou kapitolu, mapa webu a offline kopie aplikace (service worker)
 scripts/og/            obrázky pro náhled odkazu (render.mjs) a ikony na plochu (icons.mjs)

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np, soundfile as sf
 from scipy.signal import butter, resample_poly, sosfiltfilt
 sys.path.insert(0, str(Path(__file__).parent))
-from hear import align, canon, words
+from hear import align, canon, listen
 
 R, LEAD, BETWEEN, QUESTION = 44100, 1.0, .32, .42
 root = Path(__file__).resolve().parent.parent
@@ -16,18 +16,20 @@ hp = butter(2, 75, 'high', fs=R, output='sos')
 for film in sys.argv[1:]:
     takes = root / 'out' / film / 'vety'
     text = json.loads((root / 'films' / f'{film}.text.json').read_text())
+    log = takes / 'vety.json'; said = json.loads(log.read_text()) if log.exists() else {}
     t, parts, scenes, rough = LEAD, [], [], 0
     for s in text:
         start, heard = t, []
         for j, line in enumerate(s['say']):
-            f = takes / f"{s['id']}-{j}.wav"
+            f = takes / f"{s['id']}-{j}.wav"; take = said.get(f.stem, {})
+            at = take['slova'] if take.get('text') == line and 'slova' in take else listen(f, line)[2]
             a, r = sf.read(f, dtype='float64'); g = np.gcd(r, R)
             a = resample_poly(a, R // g, r // g) if r != R else a
             a = sosfiltfilt(hp, a); a *= 10 ** ((-20 - 10 * np.log10(np.mean(a[np.abs(a) > .01] ** 2) + 1e-9)) / 20)  # stejně hlasité věty
             k = int(.012 * R); a[:k] *= np.linspace(0, 1, k); a[-k:] *= np.linspace(1, 0, k)
             L, w = len(a) / R, line.split()
             # časy slov z přepisu; slova, která přepis napsal jinak, dostanou místo mezi sousedy
-            mine = [(i, c) for i, x in enumerate(w) for c in canon(x)]; theirs = [(c, g0, g1) for x, g0, g1 in words(f) for c in canon(x)]
+            mine = [(i, c) for i, x in enumerate(w) for c in canon(x)]; theirs = [(c, g0, g1) for x, g0, g1 in at for c in canon(x)]
             c = np.cumsum([0] + [len(x) + 1.4 for x in w]); known = {0: .05, len(w): L - .05}; ends = {}
             for i, j in align([x[1] for x in mine], [x[0] for x in theirs])[0]:
                 if mine[i][1] == theirs[j][0]: known[mine[i][0]] = min(known.get(mine[i][0], 99) if mine[i][0] else 99, theirs[j][1]); ends[mine[i][0]] = theirs[j][2]

@@ -4,11 +4,11 @@ import { chromosome, pulse } from '../kit/chromosome.js';
 import { pop } from '../kit/fx.js';
 import { glow } from '../kit/materials.js';
 import { FAMILY, person } from '../kit/person.js';
-import { coin, dye, pawnGeo } from '../kit/props.js';
+import { coin, pawnGeo } from '../kit/props.js';
 import { rng } from '../kit/random.js';
-import { V, clamp, mix, smooth } from '../kit/shapes.js';
+import { clamp, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
-import { box, clay, glyph, lathe, orb } from '../kit/things.js';
+import { box, glyph, lathe, orb } from '../kit/things.js';
 import { eyesOn, gloss, many, plaster } from '../kit/toys.js';
 import text from './krizeni.text.json';
 

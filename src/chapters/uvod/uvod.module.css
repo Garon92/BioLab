@@ -386,6 +386,9 @@
   [data-view="list"] .card :global(.bl-bookmark) { right: 8px; }
 }
 
+.credit { margin: 28px 0 0; color: var(--ink-3); font-size: .82rem; text-align: center; }
+.credit a { color: inherit; }
+
 @container (max-width: 500px) {
   .hero { border-radius: 16px; }
   .copy { padding: 115px 20px 20px; }
@@ -417,6 +420,6 @@
 
 @media print {
   .hero, .hero h1, .hero h1 span, .lead { background: none; color: black; }
-  .helix, .hero::after, .filter, .views, .actions, .card button { display: none; }
+  .helix, .hero::after, .filter, .views, .actions, .card button, .credit { display: none; }
   .gallery .card { break-inside: avoid; }
 }

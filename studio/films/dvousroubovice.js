@@ -1,10 +1,10 @@
 import { film } from '../film.js';
 import { machine } from '../kit/bio.js';
-import { motes, pop, stream } from '../kit/fx.js';
+import { pop, stream } from '../kit/fx.js';
 import { FAMILY, person } from '../kit/person.js';
 import { V, clamp, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
-import { RISE, dna } from '../kit/strand.js';
+import { dna } from '../kit/strand.js';
 import { car, plug, tile } from '../kit/things.js';
 import text from './dvousroubovice.text.json';
 

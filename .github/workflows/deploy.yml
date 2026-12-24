@@ -33,6 +33,8 @@ jobs:
           name: dist
           path: dist
           retention-days: 7
+          # skoro všechno jsou videa a ta už zmenšit nejdou
+          compression-level: 0
 
   browser:
     name: ${{ matrix.checks }} (${{ matrix.browser }})

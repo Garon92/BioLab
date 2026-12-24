@@ -20,7 +20,7 @@ export function ChapterHead({ id, titleRef }: { id: ChapterId; titleRef?: Ref<HT
   return (
     <header className="bl-chapter__head" data-illustrated={!!banner}>
       {banner && <img className="bl-chapter__cover" src={banner} alt="" />}
-      {hasFilm(id) && <a className="bl-chapter__film" href={chapterHref(id)} onClick={playFilm}><Icon name="play" size={17} />Pustit film</a>}
+      {hasFilm(id) && <a className="bl-chapter__film" href={chapterHref(id)} onClick={(e) => playFilm(e, id)}><Icon name="play" size={17} />Pustit film</a>}
       {meta.number !== null && <BookmarkButton chapter={meta} />}
       {meta.number !== null && (
         <p className="bl-eyebrow">

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Projde filmy kapitol obraz po obraze na telefonu (i malém a naležato) a na počítači a zkusí v nich každé tlačítko pokusu.
- * Hlásí chyby z konzole, ovládání, které mezi obrazy uskočí, film, který se i s ovládáním nevejde na obrazovku,
- * popisky mimo obraz nebo přes sebe a „Chci vědět víc“, které neotevře správný oddíl.
+ * Projde filmy kapitol na telefonu (i malém a naležato) a na počítači.
+ * Hlásí chyby z konzole, video, které se nestáhne nebo má jinou délku, obraz, na který nejde přeskočit, titulky,
+ * které nesedí s textem, film, který se s ovládáním nevejde na obrazovku, ovládání, které mezi obrazy uskočí,
+ * závěrečnou kartu, která přeteče, a „Chci vědět víc“ nebo „Zkus si to“, které neotevřou správné místo.
  * Aplikace musí běžet na http://localhost:5188 (npm run dev) nebo na adrese v BIOLAB_URL.
  *
  * Použití:
@@ -11,13 +12,13 @@
  *   node scripts/films.mjs --modes telefon
  *   BIOLAB_BROWSER=webkit node scripts/films.mjs   v jádru Safari
  */
-import { collectErrors, filmPages, jobs, launch, pageUrl, pickPages, pool } from './lib/browser.mjs';
+import { collectErrors, filmPages, films, jobs, launch, pageUrl, pickPages, pool } from './lib/browser.mjs';
 
 const phone = { isMobile: true, hasTouch: true, reducedMotion: 'reduce' };
 const MODES = {
   // tolik místa zbývá pod lištami Safari na běžném a na nejmenším iPhonu, který se ještě prodává použitý
   telefon: { ...phone, viewport: { width: 390, height: 664 } },
-  'maly-telefon': { ...phone, viewport: { width: 375, height: 553 }, colorScheme: 'dark' },
+  'maly-telefon': { ...phone, viewport: { width: 320, height: 553 }, colorScheme: 'dark' },
   nalezato: { ...phone, viewport: { width: 844, height: 340 } },
   pocitac: { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' },
 };
@@ -26,70 +27,71 @@ const at = args.indexOf('--modes');
 const modes = at < 0 ? Object.keys(MODES) : args.splice(at, 2)[1].split(',');
 const ids = args.length ? pickPages(args).filter((id) => filmPages.includes(id)) : filmPages;
 
-/** Běží v prohlížeči: projde film od začátku do konce a vrátí, co je špatně, a kam vede „Chci vědět víc“ u obrazů. */
-async function walk() {
+/** Běží v prohlížeči: přeskáče film od začátku do konce a vrátí, co je špatně, a kam vede „Chci vědět víc“ u obrazů. */
+async function walk({ seconds, scenes }) {
   const $ = (selector) => document.querySelector(selector);
-  const stage = $('.bl-film__stage');
+  const video = $('.bl-film__video');
   const next = $('[aria-label="Další obraz"]');
-  const more = $('.bl-film__more');
+  const more = $('.bl-film__more > :last-child');
   const bars = [...document.querySelectorAll('.bl-film__bars button')];
   const problems = new Set();
-  const settle = async () => {
-    for (let k = 0; k < 2; k++) await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+  const frame = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+  const until = async (ok, ms) => {
+    for (const end = performance.now() + ms; !ok() && performance.now() < end;) await frame();
+    return ok();
   };
+  if (Math.abs(video.duration - seconds) > 0.4) problems.add(`video trvá ${video.duration.toFixed(1)} s, web čeká ${seconds} s`);
+  if (video.videoWidth !== 1920) problems.add(`video je široké ${video.videoWidth} px`);
 
-  // popisky, které přečnívají z obrazu nebo leží přes jiný popisek
-  const shown = (t) => {
-    for (let e = t; e !== stage; e = e.parentElement) if (Number(getComputedStyle(e).opacity) < 0.2) return false;
-    return !t.closest('[clip-path]'); // co je oříznuté záměrně (běžící pás písmen), se nepočítá
-  };
-  const labels = () => {
-    const m = stage.getScreenCTM();
-    const all = [...stage.querySelectorAll('text')].filter(shown).map((t) => {
-      const r = t.getBoundingClientRect();
-      return { text: t.textContent, x: (r.left - m.e) / m.a, y: (r.top - m.f) / m.d, r: (r.right - m.e) / m.a, b: (r.bottom - m.f) / m.d };
-    });
-    const bad = all.filter((l) => l.x < -2 || l.r > 402 || l.y < -1 || l.b > 302).map((l) => `popisek „${l.text}“ přečnívá z obrazu`);
-    all.forEach((a, i) => {
-      for (const b of all.slice(i + 1)) {
-        // písmena bází se smějí dotýkat, celé popisky ne
-        if (a.text.length < 2 && b.text.length < 2) continue;
-        if (Math.min(a.r, b.r) - Math.max(a.x, b.x) > 2 && Math.min(a.b, b.b) - Math.max(a.y, b.y) > 4) bad.push(`popisky „${a.text}“ a „${b.text}“ leží přes sebe`);
-      }
-    });
-    return bad;
-  };
-
-  const places = () => [...document.querySelectorAll('.bl-film__screen, .bl-film__act, .bl-film__controls > *, .bl-film__more')]
+  const places = () => [...document.querySelectorAll('.bl-film__screen, .bl-film__sound > *, .bl-film__controls > *, .bl-film__more > *')]
     .map((e) => e.getBoundingClientRect()).map((r) => `${Math.round(r.left)}/${Math.round(r.top)}`).join(' ');
   const start = places();
-  const inspect = async (name) => {
-    await settle();
-    for (const label of labels()) problems.add(`${name}: ${label}`);
+  const steady = (name) => {
     const now = places();
     if (now !== start) problems.add(`${name}: ovládání uskočilo\n         ${start}\n         ${now}`);
   };
-
   const over = Math.round($('.bl-film__bar').getBoundingClientRect().bottom + scrollY - innerHeight);
   if (over > 0) problems.add(`ovládání je ${over} px pod okrajem obrazovky`);
   const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
   if (wide > 1) problems.add(`stránka přetéká o ${wide} px do strany`);
-  const links = [];
-  for (let i = 0; i < bars.length; i++) {
-    if (i) next.click();
-    await inspect(`obraz ${i + 1}`);
-    if (!bars[i].hasAttribute('aria-current')) problems.add(`obraz ${i + 1} se neukázal`);
+  // obsah karty nebo tlačítka přes jeho okraj (dotyková plocha tlačítek přesahuje schválně)
+  const spills = (e) => {
+    const box = e.getBoundingClientRect();
+    return [...e.querySelectorAll('*')].filter((c) => c.parentElement.getBoundingClientRect().width > 1).map((c) => c.getBoundingClientRect()).some((r) => r.width > 1 && (r.left < box.left - 1 || r.right > box.right + 1 || r.top < box.top - 1 || r.bottom > box.bottom + 1));
+  };
+  for (const b of document.querySelectorAll('.bl-film__bar .bl-btn')) if (spills(b)) problems.add(`tlačítko „${b.ariaLabel || b.textContent}“ přetéká`);
+
+  // titulky: jedna věta = jeden titulek a žádné dva najednou
+  $('[aria-label="Titulky"]').click();
+  const track = video.textTracks[0];
+  if (await until(() => track.cues?.length, 8000)) {
+    const cues = [...track.cues];
+    const said = scenes.flatMap((s) => s.say).join('|');
+    if (cues.map((c) => c.text).join('|') !== said) problems.add('titulky se liší od textu filmu');
+    cues.forEach((c, k) => { if (k && c.startTime < cues[k - 1].endTime - 0.35) problems.add(`titulek „${c.text}“ začíná, než skončí předchozí`); });
+  } else problems.add('titulky se nenačetly');
+  if (track.mode !== 'showing') problems.add('titulky se po zapnutí neukázaly');
+  $('[aria-label="Titulky"]').click();
+
+  const links = [more.href];
+  for (let i = 1; i < bars.length; i++) {
+    next.click();
+    if (!(await until(() => bars[i].hasAttribute('aria-current'), 3000))) problems.add(`obraz ${i + 1} se neukázal`);
+    if (Math.abs(video.currentTime - scenes[i].at) > 0.2) problems.add(`obraz ${i + 1} skočil na ${video.currentTime.toFixed(1)} s místo ${scenes[i].at} s`);
+    steady(`obraz ${i + 1}`);
     links.push(more.href);
-    const act = $('.bl-film__act [data-on]');
-    for (let tap = 1; act && tap <= 4; tap++) {
-      act.click();
-      await inspect(`obraz ${i + 1} po ${tap}. klepnutí`);
-    }
   }
+  if (!(await until(() => !video.seeking && video.readyState >= 2, 12000))) problems.add('video se po přeskočení nenačetlo');
   next.click();
-  await inspect('závěr');
+  await until(() => $('.bl-film__end'), 3000);
+  steady('závěr');
+  const screen = $('.bl-film__screen').getBoundingClientRect();
+  for (const tile of document.querySelectorAll('.bl-film__tile')) {
+    const r = tile.getBoundingClientRect();
+    if (r.top < screen.top || r.bottom > screen.bottom || r.left < screen.left || r.right > screen.right || spills(tile)) problems.add(`karta „${tile.innerText.trim()}“ se do obrazu nevejde`);
+  }
   $('[aria-label="Předchozí obraz"]').click();
-  await settle();
+  await frame();
   return { problems: [...problems], links };
 }
 
@@ -101,9 +103,22 @@ async function watch(id, mode) {
   page.setDefaultTimeout(30000);
   const errors = collectErrors(page);
   await page.goto(pageUrl(id));
-  await page.locator('.bl-film__stage').waitFor();
+  const video = page.locator('.bl-film__video');
+  await video.waitFor();
   await page.evaluate(() => document.fonts.ready);
-  const { problems, links } = await page.evaluate(walk);
+  await page.waitForFunction(() => { const v = document.querySelector('.bl-film__video'); return v.readyState >= 1 || v.error; });
+  const broken = await video.evaluate((v) => v.error && `video se nestáhlo: ${v.error.message}`);
+  if (broken) {
+    await context.close();
+    return [broken];
+  }
+  // velké tlačítko film rozjede, klepnutí do obrazu ho zastaví
+  await page.getByRole('button', { name: 'Přehrát film' }).click();
+  await page.waitForFunction(() => document.querySelector('.bl-film__video').currentTime > 0.4);
+  await page.locator('.bl-film__host').click({ position: { x: 20, y: 20 } });
+  await page.waitForFunction(() => document.querySelector('.bl-film__video').paused);
+  await page.getByRole('button', { name: 'Obraz 1 ' }).click();
+  const { problems, links } = await page.evaluate(walk, films[id]);
 
   const sections = links.map((href) => `${id}--${new URL(href).searchParams.get('text')}`);
   const target = sections[sections.length - 1];
@@ -114,13 +129,15 @@ async function watch(id, mode) {
     const top = document.getElementById(s)?.getBoundingClientRect().top;
     return top > 0 && top < Math.max(200, innerHeight / 3);
   }, target, { timeout: 8000 }).catch(() => problems.push(`oddíl ${target} není po „Chci vědět víc“ nahoře na obrazovce`));
-  // z lišty s obsahem zpátky na stejný obraz (mapa dědičnosti obsah nemá)
-  if (id !== 'prehled') {
-    await page.locator('.bl-outline__film').click();
-    const last = page.getByRole('button', { name: `Obraz ${links.length} z ${links.length}` });
-    await last.waitFor();
-    if (!(await last.getAttribute('aria-current'))) problems.push('odkaz „Film“ v textu nevede na obraz, kde čtenář skončil');
-  }
+  // z lišty s obsahem zpátky na stejné místo filmu (mapa dědičnosti obsah nemá)
+  if (id === 'prehled') await page.goBack();
+  else await page.locator('.bl-outline__film').click();
+  const last = page.getByRole('button', { name: `Obraz ${links.length} z ${links.length}` });
+  await last.waitFor();
+  if (!(await last.getAttribute('aria-current'))) problems.push('návrat z textu nevede na místo, kde čtenář film opustil');
+  // „Zkus si to“ otevře rovnou zvětšenou ukázku, ne odstavce
+  await page.getByRole('link', { name: 'Zkus si to' }).first().click();
+  await page.locator('dialog.bl-viewer[open] .bl-figure').waitFor({ timeout: 8000 }).catch(() => problems.push('„Zkus si to“ neotevřelo ukázku'));
   await context.close();
   return [...problems, ...new Set(errors)];
 }

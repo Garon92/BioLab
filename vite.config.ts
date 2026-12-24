@@ -16,6 +16,8 @@ export default defineConfig(({ mode }) => {
   const single = mode === 'single';
   return {
     base: './',
+    // jeden soubor si filmy a ikony pouští z webu, do složky vedle něj nepatří
+    publicDir: single ? false : 'public',
     plugins: [react(), ...(single ? [withoutSiteFiles, viteSingleFile()] : [])],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

@@ -41,7 +41,7 @@ export function tile(letter, { size = 1 } = {}) {
 /** Autíčko na hraní, jede ve směru +x */
 export function car(color = '#f0455a') {
   const g = group(box(1.5, 0.42, 0.8, color, 0.18, { at: [0, 0.32, 0] }), box(0.82, 0.4, 0.68, C(color).lerp(C('#ffffff'), 0.12), 0.17, { at: [-0.08, 0.66, 0] }), box(0.5, 0.24, 0.7, '#cfeaff', 0.08, { at: [-0.06, 0.68, 0] }), orb(0.08, '#fff3b8', { at: [0.72, 0.36, 0.24] }, 8), orb(0.08, '#fff3b8', { at: [0.72, 0.36, -0.24] }, 8));
-  g.userData.wheels = [[0.45, 0.4], [-0.45, 0.4], [0.45, -0.4], [-0.45, -0.4]].map(([x, z]) => { const w = group(lathe([[0, -0.09], [0.15, -0.09], [0.2, -0.05], [0.2, 0.05], [0.15, 0.09], [0, 0.09]], '#39404e', 24), orb(0.09, '#e9eef5', { scale: [1, 1.25, 1] }, 8)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.18, z); g.add(w); return w; });
+  g.userData.wheels = [[0.45, 0.4], [-0.45, 0.4], [0.45, -0.4], [-0.45, -0.4]].map(([x, z]) => { const w = group(lathe([[0, -0.09], [0.15, -0.09], [0.2, -0.05], [0.2, 0.05], [0.15, 0.09], [0, 0.09]], '#39404e', 24), orb(0.09, '#e9eef5', { scale: [1, 1.25, 1] }, 8), ...[0, 1, 2, 3, 4].flatMap((k) => [1, -1].map((side) => orb(0.024, '#aab6c6', { at: [0.137 * Math.cos(k * 1.2566), 0.086 * side, 0.137 * Math.sin(k * 1.2566)] }, 6)))); w.rotation.x = Math.PI / 2; w.position.set(x, 0.18, z); g.add(w); return w; });
   return g;
 }
 

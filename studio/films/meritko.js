@@ -1,14 +1,14 @@
 import * as THREE from 'three';
 import { film } from '../film.js';
-import { nucleus, redcell, spool, xchrom } from '../kit/bio.js';
+import { redcell, spool, xchrom } from '../kit/bio.js';
 import { cell } from '../kit/cell.js';
-import { pop, stream } from '../kit/fx.js';
+import { pop } from '../kit/fx.js';
 import { membrane, organic } from '../kit/materials.js';
 import { FAMILY, person } from '../kit/person.js';
 import { rng } from '../kit/random.js';
-import { V, ball, clamp, mesh, mix, smooth } from '../kit/shapes.js';
+import { V, ball, mesh, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
-import { Hose, dna, letters } from '../kit/strand.js';
+import { Hose, dna } from '../kit/strand.js';
 import { box, clock, orb, rod, wire } from '../kit/things.js';
 import { book, cells, door, floor, gloss, many, ruler, wound } from '../kit/toys.js';
 import text from './meritko.text.json';

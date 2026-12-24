@@ -4,6 +4,7 @@ import { V, ball, clamp, group, mesh, mix, popcorn, sculpt, smooth, tube } from 
 import { box, clay, glassy, glyph, lathe, orb, rod, steel, wire } from './things.js';
 import { redcell } from './bio.js';
 import { dye, puffy } from './props.js';
+import { FAMILY, person } from './person.js';
 
 const C = (c) => new THREE.Color(c), TAU = Math.PI * 2;
 
@@ -75,3 +76,17 @@ export function blood({ radius = 1, seed = 1, n = 9, color } = {}) {
   g.add(body); g.userData = { body, M, show(a = 0, b = 0, r = 0) { [[M.a, a], [M.b, b], [M.r, r]].forEach(([l, k]) => l.forEach((h, i) => { const v = clamp(k * 1.6 - (i % 6) * 0.1) * radius; h.visible = v > 0.01; h.scale.setScalar(Math.max(1e-3, v)); })); } }; g.userData.show(0, 0, 0); return g;
 }
 export { V, dye, glow, glyph, popcorn, tube };
+
+/** Celé miminko: bříško v dupačkách, pokrčené ručičky a nožičky; ožívá přes alive() jako ostatní postavy */
+export function kojenec() {
+  const p = person(FAMILY.mimi), u = p.userData, skin = FAMILY.mimi.skin, suit = organic({ color: '#8fd0ff', deep: '#3f86bd', glow: '#e8f7ff', bump: 0.03, scale: 16, cavity: 0.2, rim: 0.5, roughness: 0.8, clearcoat: 0, sheen: 0.6, sheenRoughness: 0.6 });
+  p.children.forEach((c) => { c.visible = c === u.head; });
+  u.body = group(
+    mesh(sculpt(ball(1, 36), (q) => 0.14 * smooth(0.4, -0.8, q.y)), suit, { at: [0, -1.7, -0.12], scale: [0.78, 0.96, 0.7] }),
+    ...[-1, 1].flatMap((s) => [
+      wire([[s * 0.46, -1.16, 0], [s * 0.96, -1.44, 0.24], [s * 0.74, -1.72, 0.66], [s * 0.42, -1.56, 0.84]], 0.2, suit), orb(0.2, skin, { at: [s * 0.3, -1.5, 0.9] }, 14),
+      wire([[s * 0.38, -2.3, 0], [s * 0.96, -2.3, 0.52], [s * 0.8, -2.72, 0.74], [s * 0.44, -2.88, 0.62]], 0.27, suit), orb(0.25, suit, { at: [s * 0.36, -2.92, 0.76], scale: [0.95, 0.8, 1.25] }, 14),
+    ]),
+  );
+  p.add(u.body); return p;
+}

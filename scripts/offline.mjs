@@ -24,15 +24,18 @@ try {
   });
   await assert.rejects(fetch(base), 'Server měl být vypnutý');
 
-  const errors = collectErrors(page);
+  // filmy v offline kopii nejsou, jejich stránka to jen oznámí
+  const isFilm = (url) => url.startsWith(`${base}/filmy/`);
+  const errors = collectErrors(page, isFilm);
   page.on('requestfailed', (request) => {
     const reason = request.failure()?.errorText ?? '';
     // přechod na další stránku smí přerušit obrázky, které se ještě načítaly
-    if (!/abort|cancel/i.test(reason)) errors.push(`nestaženo: ${request.url().replace(base, '')} (${reason})`);
+    if (!/abort|cancel/i.test(reason) && !isFilm(request.url())) errors.push(`nestaženo: ${request.url().replace(base, '')} (${reason})`);
   });
   for (const id of filmPages) {
     await page.goto(pageUrl(id, base));
-    await page.locator('.bl-film__stage').waitFor();
+    await page.getByText('Film se nestáhl').waitFor();
+    await page.getByRole('link', { name: 'Chci vědět víc' }).waitFor();
   }
   for (const id of allPages) {
     await page.goto(textUrl(id, base));
@@ -48,7 +51,7 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('main img')].every((img) => img.complete && img.naturalWidth > 0));
   assert.ok(await page.evaluate(async () => (await document.fonts.load('16px "Inter Variable"', 'ěščřž')).length > 0), 'Chybí písmo');
   assert.deepEqual(errors, []);
-  console.log(`ok  ${filmPages.length} filmů a ${allPages.length} stránek se otevřelo s vypnutým serverem`);
+  console.log(`ok  ${filmPages.length} stránek s filmem to oznámilo a ${allPages.length} textů se otevřelo s vypnutým serverem`);
 } finally {
   await browser.close();
 }

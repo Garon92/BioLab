@@ -1,22 +1,12 @@
-/* Film kapitoly: jedna obrazovka, obraz a pod ním jedna věta. Kreslí ho components/Film.tsx, jeviště films/*.film.tsx. */
-:root {
-  --film-skin: #f3cfb3;
-  --film-hair: #6b4b38;
-  --film-cloth: #7d93a3;
-  --film-grey: #b9c5cd;
-  --film-blood: #d8434b;
-  --film-blood-in: #b52f38;
-  --film-light: #ffc531;
+/* Film kapitoly: video s komentářem a ovládání na jedné obrazovce. Kreslí ho components/Film.tsx, videa vznikají ve studio/. */
+/* na nízké obrazovce se zmenší jen video a sloupec s ním; --film-rest je místo pro nadpis a ovládání */
+.bl-chapter--film {
+  --film-rest: 218px;
+  --stage-h: min(540px, calc((100vw - 24px) * .5625), max(180px, calc(100dvh - var(--topbar-h) - env(safe-area-inset-top, 0px) - var(--film-rest))));
+  width: min(100%, max(660px, calc(var(--stage-h) * 16 / 9)));
+  margin-inline: auto;
+  gap: 0;
 }
-
-@media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --film-skin: #e3b896; --film-hair: #8d6449; --film-cloth: #7f97a8; --film-grey: #587080; --film-blood: #e0525a; --film-blood-in: #a92e38; --film-light: #ffcd4a; }
-}
-@media screen {
-  :root[data-theme="dark"] { --film-skin: #e3b896; --film-hair: #8d6449; --film-cloth: #7f97a8; --film-grey: #587080; --film-blood: #e0525a; --film-blood-in: #a92e38; --film-light: #ffcd4a; }
-}
-
-.bl-chapter--film { width: 100%; max-width: 960px; margin-inline: auto; gap: 0; }
 
 .bl-film-head {
   display: grid;
@@ -33,166 +23,151 @@
   .bl-film-head .bl-bookmark { grid-column: 3; grid-row: 1; align-self: center; }
 }
 
-/* nadpis, obraz, věta i ovládání se vejdou na jednu obrazovku: když je nízká, zmenší se jen obraz */
-.bl-film-page {
-  --stage-h: min(560px, calc((100vw - 24px) * .76));
-  display: flex;
-  flex-direction: column;
-  max-height: max(calc(100dvh - var(--topbar-h) - env(safe-area-inset-top, 0px) - var(--film-pad)), 440px);
-  --film-pad: 52px;
-}
-.bl-film-head { flex: none; }
-.bl-film {
-  flex: 0 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.bl-film > * { flex: none; }
-.bl-film--empty { flex-basis: calc(var(--stage-h) + 210px); border-radius: 22px; background: var(--surface); }
-
-.bl-film__bars { display: flex; gap: 5px; }
-.bl-film__bars button { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-.bl-film__bars i {
-  display: block;
+.bl-film { display: flex; flex-direction: column; gap: 10px; }
+.bl-film__screen {
   position: relative;
-  overflow: hidden;
-  height: 5px;
-  border-radius: 3px;
-  background: var(--line-strong);
-}
-.bl-film__bars [data-done] i, .bl-film__bars [aria-current] i { background: var(--accent); }
-.bl-film__bars [aria-current] i[data-run] { background: var(--line-strong); }
-.bl-film__bars i[data-run]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform-origin: 0 50%;
-  animation: film-run var(--ms) linear both;
-}
-@keyframes film-run { from { transform: scaleX(0); } }
-
-.bl-film > .bl-film__screen {
-  position: relative;
-  container-type: size;
-  flex: 0 1 var(--stage-h);
-  min-height: 0;
+  align-self: center;
+  width: min(100%, calc(var(--stage-h) * 16 / 9));
+  aspect-ratio: 16 / 9;
   border-radius: 22px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
+  /* barva, než se ukáže první obrázek */
+  background: linear-gradient(160deg, #d9e8ee, #c9d6e6);
+  box-shadow: var(--shadow-2);
   overflow: hidden;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: pan-y;
 }
-.bl-film__stage { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--font-diagram); transition: opacity var(--dur-2); }
-.bl-film__screen[data-end] { cursor: default; }
-.bl-film__screen[data-end] .bl-film__stage { opacity: .16; }
+.bl-film__host, .bl-film__video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-film__host { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bl-film__video { display: block; object-fit: contain; }
+.bl-film__video::cue { background: rgb(12 20 24 / .8); color: #fff; font: 600 clamp(15px, calc(var(--stage-h) * .048), 30px)/1.35 var(--font-diagram); }
 
-.bl-film__terms {
-  position: absolute;
-  inset: clamp(4px, 3.2cqh, 10px) 12px auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-  pointer-events: none;
-}
-.bl-film__terms > span {
-  pointer-events: auto;
-  padding: 2px 11px;
-  border-radius: 99px;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  /* v nízkém obraze menší štítek, ať nezakryje kresbu */
-  font-size: clamp(.75rem, 4.7cqh, .84rem);
-  font-weight: 620;
-  animation: film-fade .4s .5s both;
-}
-
-/* čtení nahlas: jen když prohlížeč umí česky */
-.bl-film__loud {
-  position: absolute;
-  z-index: 1;
-  top: 5px;
-  right: 5px;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink-3);
-}
-.bl-film__loud[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-
-.bl-film__next {
+/* velké tlačítko: není co hledat */
+.bl-film__big {
   position: absolute;
   inset: 0;
   margin: auto;
-  width: min(380px, 82%);
+  width: fit-content;
   height: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  animation: film-pop .3s var(--ease-out) both;
+}
+.bl-film__big svg {
+  display: block;
+  box-sizing: border-box;
+  width: clamp(72px, calc(var(--stage-h) * .23), 112px);
+  height: auto;
+  padding: 5%;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .94);
+  color: #0a6d72;
+  box-shadow: 0 6px 26px rgb(12 30 40 / .32);
+  transition: transform .18s var(--ease-out);
+}
+@media (hover: hover) { .bl-film__big:hover svg { transform: scale(1.06); } }
+.bl-film__big:active svg { transform: scale(.96); }
+.bl-film__big:focus-visible { outline: none; }
+.bl-film__big:focus-visible svg { outline: 3px solid var(--accent); outline-offset: 3px; }
+.bl-film__length {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 11px;
+  border-radius: 99px;
+  background: rgb(12 20 24 / .72);
+  color: #fff;
+  font: 640 .9rem/1.45 var(--font-diagram);
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-film__wait {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 58px;
+  height: 58px;
+  border: 6px solid rgb(255 255 255 / .55);
+  border-top-color: #0a6d72;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: film-spin .9s linear infinite, film-fade .2s .5s both;
+}
+
+/* konec filmu: vyzkoušet, nebo jít na další */
+.bl-film__end, .bl-film__failed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 3%, 24px);
+  padding: 3%;
+  background: rgb(12 20 24 / .42);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: film-fade .35s both;
+}
+.bl-film__tile {
+  position: relative;
+  flex: 0 1 300px;
   display: grid;
-  gap: 3px;
-  padding: 12px 12px 14px;
-  border-radius: 18px;
+  gap: clamp(6px, 1.4vw, 11px);
+  padding: clamp(7px, 1.4vw, 12px);
+  padding-bottom: clamp(10px, 1.7vw, 15px);
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), var(--shadow-2);
+  box-shadow: var(--shadow-2);
   color: var(--ink);
-  text-decoration: none;
   text-align: center;
+  text-decoration: none;
+  overflow: hidden;
   animation: film-pop .45s var(--ease-out) both;
 }
-.bl-film__next img { width: 100%; height: auto; max-height: clamp(60px, 22dvh, 180px); object-fit: cover; border-radius: 11px; margin-bottom: 7px; }
-.bl-film__next span { font-size: .86rem; color: var(--ink-3); }
-.bl-film__next strong { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 1.14rem; line-height: 1.25; }
-.bl-film__next svg { flex: none; color: var(--accent); }
+.bl-film__tile + .bl-film__tile { animation-delay: .1s; }
+.bl-film__art { position: relative; aspect-ratio: 612 / 300; border-radius: 12px; background: var(--accent-soft); overflow: hidden; }
+.bl-film__art img { width: 100%; height: 100%; object-fit: cover; }
+/* stejný odznak mají náhledovky na úvodní stránce */
+.bl-film__art svg { position: absolute; left: 6%; bottom: 10%; box-sizing: content-box; width: clamp(15px, 9px + 1.2vw, 21px); height: auto; aspect-ratio: 1; padding: clamp(6px, 4px + .5vw, 9px); border-radius: 50%; background: #03222bcc; color: #fff; }
+.bl-film__tile strong { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 2.4em; font-size: clamp(.95rem, .8rem + .6vw, 1.16rem); line-height: 1.2; }
+.bl-film__tile strong svg { flex: none; color: var(--accent); }
+/* „Všechny za sebou“: proužek ukazuje, kdy se další film pustí sám */
+.bl-film__tile[data-soon]::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--accent); transform-origin: 0 50%; animation: film-run 2.6s linear both; }
+.bl-film__failed { flex-direction: column; color: #fff; text-align: center; font-weight: 600; }
+.bl-film__failed p { margin: 0; max-width: 24em; }
 
-.bl-film__say { display: grid; place-items: center; }
-.bl-film__say p {
-  grid-area: 1 / 1;
-  margin: 0;
-  max-width: 34em;
-  font-family: var(--font-diagram);
-  font-size: clamp(1.3rem, 1.02rem + 1.35vw, 1.75rem);
-  font-weight: 640;
-  line-height: 1.24;
-  letter-spacing: -.012em;
-  text-align: center;
-  text-wrap: balance;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .3s, visibility 0s .3s;
-}
-.bl-film__say [data-on] { opacity: 1; visibility: visible; transition: opacity .35s .12s; }
+.bl-film__bars { display: flex; gap: 5px; }
+.bl-film__bars button { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.bl-film__bars i { display: block; height: 7px; border-radius: 4px; background: var(--line-strong); overflow: hidden; }
+.bl-film__bars b { display: block; height: 100%; background: var(--accent); transform: scaleX(var(--part)); transform-origin: 0 50%; }
+.bl-film__bars [aria-current] b { transition: transform .28s linear; }
 
-/* telefon: pokus nad ovládáním. Počítač: vše v jednom řádku, ovládání přesně uprostřed */
-.bl-film__bar { display: grid; grid-template-columns: auto auto; gap: 8px; justify-content: center; }
-.bl-film__bar .bl-btn { min-height: 44px; min-width: 44px; border-radius: 13px; font-size: .95rem; }
-.bl-film__act { grid-column: 1 / -1; display: grid; place-items: center; min-height: 44px; }
-.bl-film__bar .bl-film__act > * { grid-area: 1 / 1; padding-inline: 18px; border-radius: 99px; border-color: var(--accent); color: var(--accent-strong); }
-.bl-film__act > :not([data-on]) { visibility: hidden; }
-
-.bl-film__controls { display: flex; gap: 8px; }
-.bl-film__more { text-decoration: none; }
+/* telefon: přehrávání a zvuk v jednom řádku, pod ním co dál. Počítač: vše v jednom řádku, přehrávání přesně uprostřed */
+.bl-film__bar { display: grid; grid-template: "play sound" "more more" / auto auto; justify-content: space-between; gap: 10px 8px; }
+.bl-film__bar .bl-btn { min-height: 44px; min-width: 44px; border-radius: 13px; font-size: .95rem; text-decoration: none; }
+.bl-film__controls, .bl-film__sound, .bl-film__more { display: flex; gap: 8px; }
+.bl-film__controls { grid-area: play; }
+.bl-film__sound { grid-area: sound; }
+.bl-film__sound [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.bl-film__more { grid-area: more; }
+.bl-film__more > * { flex: 1; justify-content: center; }
+.bl-film__more > :first-child { border-color: var(--accent); color: var(--accent-strong); }
 @media (min-width: 800px) {
-  .bl-film__bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; }
-  .bl-film__act { grid-column: 1; justify-self: end; justify-items: end; }
-  .bl-film__more { justify-self: start; }
+  .bl-film__bar { grid-template: "sound play more" / minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
+  .bl-film__more { justify-self: end; }
+  .bl-film__more > * { flex: none; padding-inline: 14px; }
 }
 
 .bl-chapter--film .bl-pager { margin-top: 34px; }
 
+@media (max-width: 799px) { .bl-chapter--film { --film-rest: 262px; } }
 @media (max-width: 560px) {
-  .bl-film-page { --film-pad: 28px; }
-  .bl-film { gap: 8px; }
-  .bl-film-head { margin-bottom: 4px; }
-  .bl-film__bar .bl-btn { padding-inline: 13px; }
+  .bl-film { gap: 9px; }
+  .bl-film-head { margin-bottom: 8px; }
+  .bl-film__screen { border-radius: 16px; }
+  .bl-film__bar .bl-btn { padding-inline: 12px; }
 }
 /* na telefonu stačí značky ▶ ⏸ ↻, popisek zůstává pro čtečku */
 @media (max-width: 560px), (orientation: landscape) and (max-height: 500px) {
@@ -200,77 +175,63 @@
   .bl-film__play { width: 62px; }
 }
 @media (max-width: 350px) {
-  .bl-film__bar, .bl-film__controls { gap: 6px; }
-  .bl-film__play { width: 52px; }
-  .bl-film__more { font-size: .9rem; }
-  .bl-film__more svg { display: none; }
+  .bl-film__tile strong { font-size: .88rem; }
+  .bl-film__tile strong svg { display: none; }
+  .bl-film__bar .bl-btn { min-width: 40px; }
+  .bl-film__controls, .bl-film__sound { gap: 5px; }
+  .bl-film__play { width: 50px; }
 }
 
-/* telefon naležato: obraz vlevo, věta a ovládání vpravo */
+/* telefon naležato: video vlevo přes celou výšku, nadpis a ovládání vpravo */
 @media screen and (orientation: landscape) and (max-height: 500px) {
-  .bl-film-page { max-height: none; }
-  .bl-film-head { margin-bottom: 6px; }
-  .bl-film-head .bl-eyebrow { display: none; }
-  .bl-film-head h1 { font-size: 1.1rem; }
-  .bl-film {
-    display: grid;
-    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 8px 18px;
-    height: max(calc(100dvh - var(--topbar-h) - env(safe-area-inset-top, 0px) - 74px), 210px);
+  .bl-chapter--film {
+    --stage-h: min(calc((100vw - 300px) * .5625), max(180px, calc(100dvh - var(--topbar-h) - env(safe-area-inset-top, 0px) - 30px)));
+    position: relative;
+    width: 100%;
   }
-  .bl-film > .bl-film__screen { grid-area: 1 / 1 / -1 / 2; }
-  .bl-film > :not(.bl-film__screen, .visually-hidden) { grid-column: 2; }
-  .bl-film__say p { font-size: 1.2rem; }
-  .bl-film__bar { grid-template-columns: auto auto; gap: 8px; }
-  .bl-film__act { grid-column: 1 / -1; justify-self: center; }
+  .bl-film-head { position: absolute; inset: 0 0 auto calc(var(--stage-h) * 16 / 9 + 14px); grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 44px; margin: 0; }
+  .bl-film-head .bl-eyebrow { display: none; }
+  .bl-film-head h1 { grid-column: 1; font-size: 1.05rem; }
+  .bl-film-head .bl-bookmark { grid-column: 2; }
+  .bl-film { display: grid; grid-template: 44px auto auto 1fr / calc(var(--stage-h) * 16 / 9) minmax(0, 1fr); gap: 4px 14px; }
+  .bl-film__screen { grid-area: 1 / 1 / -1 / 2; }
+  .bl-film__bars { grid-area: 2 / 2; }
+  .bl-film__bar { grid-area: 3 / 2; grid-template: "play" "sound" "more" / minmax(0, 1fr); justify-items: center; }
+  .bl-film__more { flex-wrap: wrap; width: 100%; }
 }
 
-/* — jeviště — */
-.f-a { transition: transform .95s cubic-bezier(.35, .75, .25, 1), opacity .55s; will-change: transform; }
-.f-c { transition: fill .55s, opacity .55s; }
-.f-x { transition: transform .9s .35s cubic-bezier(.35, .75, .25, 1), opacity .3s; }
-[data-on="false"] * { animation: none !important; }
+/* na celou obrazovku jde video i s ovládáním */
+:root:fullscreen:has(.bl-film) { overflow: hidden; }
+:root:fullscreen .bl-film {
+  --stage-h: min(calc((100vw - 24px) * .5625), calc(100dvh - 118px));
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding: 12px max(12px, calc((100vw - (100dvh - 118px) * 16 / 9) / 2));
+  background: #0c1418;
+}
+:root:fullscreen .bl-film__bars i { background: rgb(255 255 255 / .28); }
+@media (max-width: 799px) and (orientation: portrait) { :root:fullscreen .bl-film { padding-inline: 12px; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  /* telefon naležato: jen video, ovládání zůstane na normální stránce */
+  :root:fullscreen .bl-film { --stage-h: 100dvh; padding: 0; }
+  :root:fullscreen .bl-film__screen { border-radius: 0; }
+  :root:fullscreen .bl-film > :not(.bl-film__screen, .visually-hidden) { display: none; }
+}
 
-.f-pop { animation: film-pop .5s var(--d, 0ms) cubic-bezier(.3, 1.5, .5, 1) both; }
-.f-rise { animation: film-rise .6s var(--d, 0ms) var(--ease-out) both; }
-.f-fade { animation: film-fade .6s var(--d, 0ms) both; }
-.f-draw > path, path.f-draw { stroke-dasharray: 1; animation: film-draw .8s var(--d, 0ms) var(--ease-in-out) both; }
-.f-bob { animation: film-bob 3.2s var(--d, 0ms) ease-in-out infinite alternate; }
-.f-pulse { animation: film-pulse 1.5s var(--d, 0ms) ease-in-out infinite alternate; }
-/* sloupec grafu, který se po klepnutí plynule přeměří */
-.f-bar { transition: x .6s var(--ease-out), y .6s var(--ease-out), width .6s var(--ease-out), height .6s var(--ease-out), fill .5s; }
-.f-from { animation: film-from 1s var(--d, 0ms) cubic-bezier(.35, .75, .25, 1) both; }
-.f-grow { animation: film-grow 1.6s var(--d, 0ms) var(--ease-out) both; }
-/* co se ukáže a zase zmizí (chyba před opravou); bez animací je vidět jen výsledek */
-.f-gone { opacity: 0; animation: film-gone 1.7s var(--d, 0ms) both; }
-.f-spin { animation: film-spin 9s linear infinite; }
-.f-tail { animation: film-tail .5s linear infinite alternate; }
-.f-swim { animation: film-swim 6.3s linear infinite; }
-/* nůžky: každé ostří se otáčí o --snip na svou stranu */
-.f-snip { animation: film-snip .55s ease-in-out infinite alternate; }
-.f-roll { animation: film-roll 3s linear infinite; }
-@keyframes film-pop { from { opacity: 0; transform: scale(.3); } }
-@keyframes film-from { from { transform: translate(var(--fx), var(--fy)); } }
-@keyframes film-grow { from { opacity: 0; transform: scale(.05, .4); } }
-@keyframes film-gone { 0% { opacity: 0; } 12%, 78% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes film-rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes film-pop { from { opacity: 0; transform: scale(.7); } }
 @keyframes film-fade { from { opacity: 0; } }
-@keyframes film-draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } to { stroke-dashoffset: 0; } }
-@keyframes film-bob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
-@keyframes film-pulse { from { transform: scale(.94); } to { transform: scale(1.06); } }
+@keyframes film-run { from { transform: scaleX(0); } }
 @keyframes film-spin { to { transform: rotate(360deg); } }
-@keyframes film-tail { from { transform: scaleY(-1); } to { transform: scaleY(1); } }
-@keyframes film-swim { from { transform: translateX(-40px); } to { transform: translateX(330px); } }
-@keyframes film-snip { from { transform: rotate(var(--snip)); } to { transform: rotate(0deg); } }
-@keyframes film-roll { to { transform: translateX(var(--turn)); } }
-
 @media (prefers-reduced-motion: reduce) {
-  .f-a, .f-c, .f-x, .f-bar, .bl-film__say p { transition: none; }
-  .bl-film *, .bl-film *::after { animation: none !important; }
+  .bl-film__big, .bl-film__tile, .bl-film__end { animation: none; }
+  .bl-film__bars [aria-current] b { transition: none; }
 }
 
 /* na papír jde film jako seznam vět */
 @media print {
-  .bl-film__bars, .bl-film__bar, .bl-film__say, .bl-film__terms, .bl-film__loud, .bl-chapter__film { display: none; }
+  .bl-film__screen, .bl-film__bars, .bl-film__bar, .bl-chapter__film { display: none; }
   .bl-film__script { position: static !important; width: auto !important; height: auto !important; clip: auto !important; clip-path: none !important; overflow: visible !important; white-space: normal !important; }
 }

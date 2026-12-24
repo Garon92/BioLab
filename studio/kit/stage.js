@@ -43,10 +43,10 @@ export function stage(pal, { fov = 26, blur = 0.11, reach = 7, seed = 1, n = 30,
   return s;
 }
 
-/** Postavička žije: mrká, dýchá, jemně se kývá; gaze = kam se dívá (x, y, lift obočí, tilt náklon) */
+/** Postavička žije: mrká, dýchá, jemně se kývá; gaze = kam se dívá (x, y, lift obočí, tilt náklon, sad smutná pusa) */
 export function alive(p, t, seed, gaze = {}, nod = 0) {
   const u = p.userData;
-  u.look({ x: gaze.x ?? 0, y: gaze.y ?? 0, blink: gaze.shut ?? blinks(t, seed), lift: gaze.lift ?? 0 });
+  u.look({ x: gaze.x ?? 0, y: gaze.y ?? 0, blink: gaze.shut ?? blinks(t, seed), lift: gaze.lift ?? 0, sad: gaze.sad ?? 0 });
   u.head.rotation.set(0.03 * Math.sin(t * 1.1 + seed * 2) + nod, (gaze.x ?? 0) * 0.22 + 0.03 * Math.sin(t * 0.8 + seed), 0.035 * Math.sin(t * 0.9 + seed * 3) + (gaze.tilt ?? 0));
   u.torso.scale.set(1 + 0.008 * Math.sin(t * 2 + seed), 1, 1 + 0.014 * Math.sin(t * 2 + seed));
 }

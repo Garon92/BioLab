@@ -54,12 +54,8 @@ def errors(want, got):
     return min(align(a, b)[1], align([''.join(a)], [''.join(b)])[1]) / len(a)
 
 
-def check(path, text):
-    s, _ = model().transcribe(load(path), language='cs', beam_size=3, condition_on_previous_text=False)
+def listen(path, text):
+    """Přepis zvuku: podíl chyb proti předloze, co je slyšet a kdy zazní která slova"""
+    s = list(model().transcribe(load(path), language='cs', beam_size=3, word_timestamps=True, condition_on_previous_text=False)[0])
     heard = ' '.join(x.text for x in s).strip()
-    return errors(text, heard), heard
-
-
-def words(path):
-    s, _ = model().transcribe(load(path), language='cs', beam_size=3, word_timestamps=True, condition_on_previous_text=False)
-    return [(w.word.strip(), round(w.start, 2), round(w.end, 2)) for x in s for w in x.words]
+    return errors(text, heard), heard, [(w.word.strip(), round(w.start, 2), round(w.end, 2)) for x in s for w in x.words]

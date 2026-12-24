@@ -1,8 +1,12 @@
-import { createContext, useContext, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 
 /** Pokud oddíl začíná ukázkou, má výklad i panel jeden společný nadpis. */
 export const FeatureHeading = createContext<ReactNode>(null);
+
+/** Oddíl, jehož ukázka se má po otevření textu rovnou zvětšit: „Zkus si to“ po filmu nabídne pokus, ne odstavce. */
+let wanted: string | null = null;
+export const openDemo = (section: string) => { wanted = section; };
 
 /**
  * Interaktivní panel („pracovní stůl“): hlavička s názvem a akcemi, scéna, ovládání, legenda, popisek.
@@ -47,6 +51,12 @@ export function Figure({
   const toggle = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (!wanted || panel.current?.closest('.bl-section')?.id !== wanted) return;
+    wanted = null;
+    setExpanded(true);
+  }, []);
 
   // V dialogu necháme stejný panel včetně stavu ovladačů, plátna i rozehrané animace.
   // Původní místo drží výšku, takže při návratu neodskočí zbytek stránky.

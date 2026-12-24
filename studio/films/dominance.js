@@ -4,7 +4,7 @@ import { redcell } from '../kit/bio.js';
 import { pop, stream } from '../kit/fx.js';
 import { glow } from '../kit/materials.js';
 import { FAMILY, person } from '../kit/person.js';
-import { apple, crown, dye, flower, gear, smoke, sun } from '../kit/props.js';
+import { apple, crown, flower, gear, smoke, sun } from '../kit/props.js';
 import { V, clamp, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
 import { box, bulb, clay, glyph, orb, rod } from '../kit/things.js';

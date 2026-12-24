@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { BookmarkButton, useBookmarks } from '@/components/Bookmarks';
-import { playAllFilms, playFilm } from '@/components/Film';
+import { playFilm } from '@/components/Film';
 import { consumeTitleFocus, ReadChaptersContext } from '@/components/sectionNav';
 import { getChapter, getPart, NUMBERED, PARTS } from '@/content/chapters';
 import { chapterCover } from '@/content/covers';
@@ -27,10 +27,10 @@ function Hero() {
         <h1 tabIndex={-1} data-chapter-title>Jak se dědí <span>DNA</span></h1>
         <p className={s.lead}>{getChapter('uvod').lead}</p>
         <div className={s.actions}>
-          <a className={s.primary} href={chapterHref(target.id)} title={target.title} onClick={playFilm}>
-            <Icon name="play" size={20} />{intro ? 'Dědičnost za půl minuty' : `Pustit ${target.number}. film`}
+          <a className={s.primary} href={chapterHref(target.id)} title={target.title} onClick={(e) => playFilm(e, target.id)}>
+            <Icon name="play" size={20} />{intro ? 'Dědičnost za minutu' : `Pustit ${target.number}. film`}
           </a>
-          <a className={s.secondary} href={chapterHref(upcoming.id)} onClick={playAllFilms}>
+          <a className={s.secondary} href={chapterHref(upcoming.id)} onClick={(e) => playFilm(e, upcoming.id, true)}>
             {done && next ? 'Zbylé za sebou' : 'Všechny za sebou'}
           </a>
           <div className={s.progress}>
@@ -102,7 +102,7 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
         <ul className={s.gallery} data-view={view}>
           {chapters.map((c) => (
             <li className={s.card} key={c.id}>
-              <a href={chapterHref(c.id)} className={s.link} onClick={playFilm}>
+              <a href={chapterHref(c.id)} className={s.link} onClick={(e) => playFilm(e, c.id)}>
                 <span className={s.art}>
                   <img src={chapterCover(c.id)} alt="" loading="lazy" width="612" height="247" />
                   <span className={s.play} data-done={read.has(c.id) || undefined}>
@@ -129,6 +129,13 @@ function Library({ savedOnly = false }: { savedOnly?: boolean }) {
         </div>
       )}
       {!savedOnly && <Offline />}
+      {!savedOnly && (
+        <p className={s.credit}>
+          Filmy čte počítačový hlas <a href="https://huggingface.co/vvolhejn/pocket-tts-czech">Pocket TTS Czech</a> (
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.cs">CC BY 4.0</a>), naučený na korpusu{' '}
+          <a href="https://huggingface.co/datasets/ufal/parczech4speech-unsegmented">ParCzech4Speech</a> z&nbsp;ÚFAL UK.
+        </p>
+      )}
     </article>
   );
 }

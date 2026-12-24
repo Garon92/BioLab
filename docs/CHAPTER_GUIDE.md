@@ -11,27 +11,26 @@ funguje: chromozomy a šroubovice, co jde do vajíčka a do spermie, jak se spoj
 mutace, co je dominance a recesivita – a všechno, co s tím souvisí. Statický text mu nestačí:
 pointy se mají „rozsvítit“ díky animaci a vlastnímu zkoušení.
 
-Každá kapitola se proto otevře jako **film** (viz níž). Za tlačítkem „Chci vědět víc“ je její text, který stojí na
+Každá kapitola se proto otevře jako **mluvený 3D film** (viz níž). Za tlačítkem „Chci vědět víc“ je její text, který stojí na
 **interaktivních panelech**: jdou ovládat (krokovat, přehrát, měnit parametry, klikat) a věty kolem jsou jen
 krátký doprovod.
 
-## Film kapitoly (`src/films/<id>.film.tsx`)
+## Film kapitoly (`studio/films/<id>`)
 
 Film je první, co čtenář uvidí, a pro mnohé i jediné. Musí stačit sám: kdo ho dokouká, zná každý bod Shrnutí.
+Je to minutové 3D video, které **všechno řekne nahlas**. Kdo nerad čte, nečte nic; dívají se i děti.
 
-- **6 až 8 obrazů, u každého jedna věta** (nejvýš 14 slov a 72 znaků, končí tečkou nebo otazníkem). Věta je mluvená,
-  bez odborných slov; odborný název dostane štítek z `terms: [[id ze slovníčku, text štítku]]`.
-- `covers` říká, které body Shrnutí obraz ukazuje (od 1). Když bod přidáš nebo zrušíš, uprav i film.
-- `see` je oddíl kapitoly s podrobnostmi: konec jeho id za `<id>--`. Po přejmenování oddílu ho změň taky.
-- `act` je tlačítko, kterým jde s obrazem něco udělat („Další dítě“, „Změnit jídlo“). Aspoň jedno v každém filmu.
-  Kolikrát ho čtenář stiskl, dostane jeviště v `taps[i]`. Náhodu ber z `createRng(seed + …)`, ne z `Math.random()`.
-- Jeviště má `viewBox="0 0 400 300"`. Horních 34 jednotek nech volných pro štítky pojmů. Písmo popisků aspoň 13,
-  popisky co nejkratší a jen tam, kde bez nich obraz nedává smysl.
-- Kresli ze stavebnice `kit.tsx`: `A` (věc, která se mezi obrazy přesouvá), `S` (co patří jen do některých obrazů),
-  `P` (co přijde s animací `f-pop`, `f-rise`, `f-draw`…), `Person`, `Cell`, `Rod`, `Xrod`, `Helix`, `Strand`, `Sperm`…
-  Barvy jsou všude stejné: `MOM` růžová od mámy, `DAD` modrá od táty, `MGF` a `PGM` prarodiče.
-- Pohyb má něco říkat (co odkud kam jde, co se změnilo). Bez animací (`prefers-reduced-motion`) musí být vidět výsledek.
-- Obraz, věta i ovládání se vejdou na jednu obrazovku telefonu a mezi obrazy ani po klepnutí na pokus se nic neposune.
+- **5 až 9 záběrů, u každého jedna až tři krátké věty** (nejvýš 18 slov). Věta je mluvená, bez odborných slov nebo
+  s okamžitým vysvětlením („Gen je recept na jednu bílkovinu“). Přirovnání ber ze života dítěte: stavebnice, kniha
+  receptů, nafukovací balónek.
+- Obraz ukazuje přesně to, co hlas právě říká: věc se objeví, když zazní její jméno. Písmena a čísla v obraze jen tam,
+  kde jsou sama látkou (A, T, X, Y, krevní skupiny). Žádné popisky, které by se musely číst.
+- Styl drží náhledovky kapitol: lesklé 3D modely, světlé barevné pozadí, měkké světlo. Barvy jsou všude stejné:
+  růžová a teplé od mámy, modrá a studené od táty.
+- V `src/films/scenes.ts` má každý záběr oddíl kapitoly s podrobnostmi (konec jeho id za `<id>--`) a čísla bodů
+  Shrnutí, které ukazuje. Když bod přidáš, zrušíš nebo přejmenuješ oddíl, uprav i film. `demo` je oddíl s ukázkou,
+  kterou otevře „Zkus si to“.
+- Jak film natočit, namluvit a dostat na web, popisuje [studio/README.md](../studio/README.md).
 
 Hlídá to `src/films/films.test.ts` a `node scripts/films.mjs <id>`. Úvodní stránka uvádí celkovou délku filmů; když se
 změní, test napíše, jaká má být.

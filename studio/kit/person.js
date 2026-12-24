@@ -175,8 +175,9 @@ export function person({ style, hair = '#5a3420', skin = '#f3b896', eyes = '#3d8
 
   root.userData = {
     head, eyes: eyeGroups, brows: browRig, mouth, torso, arms,
-    /** x, y = kam se dívá (−1…1), blink 0…1, lift = zvednuté obočí */
-    look({ x = 0, y = 0, blink = 0, lift = 0 } = {}) {
+    /** x, y = kam se dívá (−1…1), blink 0…1, lift = zvednuté obočí, sad = smutná pusa 0…1 */
+    look({ x = 0, y = 0, blink = 0, lift = 0, sad = 0 } = {}) {
+      const lipY = -0.43 - 0.043 * smile, turn = mix(1, -0.85, sad); mouth.scale.y = turn; mouth.position.set(0, lipY * (1 - turn) - 0.015 * sad, 0.035 * sad);
       eyeGroups.forEach(({ bulb, cover }) => { bulb.rotation.set(-y * 0.4, x * 0.45, 0); cover.rotation.x = mix(-0.86 - y * 0.12, 0.42, blink); });
       browRig.forEach((b) => { b.position.y = lift * 0.07 - blink * 0.02; });
     },

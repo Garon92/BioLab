@@ -93,8 +93,14 @@ try {
   await page.locator('main header').getByRole('link', { name: 'Pustit 2. film' }).click();
   await chapter('dvousroubovice');
   await button('Pauza').click();
-  // klepnutí na obraz jde dál, šipky oběma směry, na konci čeká další film
-  await page.locator('.bl-film__stage').click();
+  // klepnutí na obraz film pustí a zastaví, šipky přeskakují oběma směry, na konci čeká další film
+  const screen = page.locator('.bl-film__host');
+  await screen.click({ position: { x: 30, y: 30 } });
+  await button('Pauza').waitFor();
+  await screen.click({ position: { x: 30, y: 30 } });
+  await button('Přehrát').waitFor();
+  await showing(/^Obraz 1 /);
+  await page.keyboard.press('ArrowRight');
   await showing(/^Obraz 2 /);
   await page.keyboard.press('ArrowRight');
   await showing(/^Obraz 3 /);
@@ -172,50 +178,54 @@ try {
   assert.deepEqual(errors, []);
   console.log('ok  Adresy kapitol, staré odkazy, Zpět, Vpřed a obnovení');
 
-  // Přehrávání: hodiny stránky jdou rychleji, takže film doběhne hned.
+  // Přehrávání: video běží šestnáctkrát rychleji, takže film skončí za pár vteřin.
   const player = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 664 } });
-  player.setDefaultTimeout(10000);
-  await player.clock.install();
+  player.setDefaultTimeout(20000);
+  await player.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function fast() {
+      this.defaultPlaybackRate = this.playbackRate = 16;
+      return play.call(this);
+    };
+  });
   const press = (name) => player.getByRole('button', { name, exact: true }).click();
   const opened = async (id) => {
     await player.waitForURL(pageUrl(id));
-    await player.locator('.bl-film__stage').waitFor();
+    await player.locator('.bl-film__video').waitFor();
   };
   const at = () => player.evaluate(() => document.querySelector('.bl-film__bars [aria-current]')?.getAttribute('aria-label') ?? 'závěr');
-  const run = async (until) => {
-    for (let k = 0; k < 60 && !(await until()); k++) await player.clock.runFor(1500);
-  };
-  const left = (id) => async () => player.url() !== pageUrl(id);
   await player.goto(`${base}/`);
   await player.getByRole('link', { name: 'Všechny za sebou' }).click();
   await opened('meritko');
   // pauza ani odskok do textu řadu filmů nezruší
   await press('Pauza');
   const still = await at();
-  await player.clock.runFor(20000);
+  await player.waitForTimeout(1500);
   assert.equal(await at(), still);
   await player.getByRole('link', { name: 'Chci vědět víc' }).click();
   await player.locator('.bl-outline__film').click();
   await opened('meritko');
   assert.equal(await at(), still);
   await press('Přehrát');
-  await run(left('meritko'));
   await opened('dvousroubovice');
   await player.getByRole('button', { name: 'Pauza', exact: true }).waitFor();
   // film, který si čtenář pustí sám, na konci počká na klepnutí a další se zase rozjede
   await player.goto(`${base}/`);
   await player.locator('main a[href$="/meioza/"]').click();
   await opened('meioza');
-  await run(async () => (await at()) === 'závěr');
-  await player.clock.runFor(20000);
   await player.getByRole('button', { name: 'Znovu', exact: true }).waitFor();
+  await player.waitForTimeout(4000);
+  assert.equal(player.url(), pageUrl('meioza'));
   await player.locator('.bl-film__next').click();
   await opened('gamety');
-  // klepnutí na pojem film zastaví, ať je čas bublinu přečíst
   await player.getByRole('button', { name: 'Pauza', exact: true }).waitFor();
-  await player.locator('.bl-film__terms .bl-term').first().click();
-  await player.getByRole('button', { name: 'Přehrát', exact: true }).waitFor();
-  console.log('ok  Filmy se přehrají jeden za druhým a počkají, když si čtenář něco čte');
+  // ztlumený film mluví titulky a pamatuje si to i pro další
+  await press('Ztlumit');
+  assert.deepEqual(await player.locator('.bl-film__video').evaluate((v) => [v.muted, v.textTracks[0].mode]), [true, 'showing']);
+  await player.reload();
+  await opened('gamety');
+  assert.deepEqual(await player.locator('.bl-film__video').evaluate((v) => [v.muted, v.textTracks[0].mode]), [true, 'showing']);
+  console.log('ok  Filmy se přehrají jeden za druhým, počkají po odskoku do textu a ztlumené mluví titulky');
 } finally {
   await browser.close();
 }

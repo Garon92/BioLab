@@ -80,6 +80,8 @@ async function page(request) {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(ROOT)) return;
+  // videa v offline kopii nejsou a prohlížeč si je stahuje po kouskách: ať si je řídí sám
+  if (request.url.startsWith(`${ROOT}filmy/`)) return;
   if (request.mode === 'navigate') event.respondWith(page(request));
   else if (request.url.startsWith(ASSETS)) event.respondWith(saved(request.url).then((hit) => hit ?? fetch(request)));
   else event.respondWith(fetch(request).catch(async () => (await saved(request.url)) ?? Response.error()));

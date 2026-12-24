@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { film } from '../film.js';
-import { mito, xchrom } from '../kit/bio.js';
+import { mito } from '../kit/bio.js';
 import { egg } from '../kit/cell.js';
 import { traveller } from '../kit/division.js';
 import { pop, stream } from '../kit/fx.js';
 import { cat, donut } from '../kit/more.js';
 import { FAMILY, person } from '../kit/person.js';
 import { dye, lens } from '../kit/props.js';
-import { V, ball, clamp, mix, smooth } from '../kit/shapes.js';
+import { V, ball, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
 import { dna, letters } from '../kit/strand.js';
 import { arrow, bulb, glyph, orb } from '../kit/things.js';

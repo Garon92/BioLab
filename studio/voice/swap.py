@@ -21,6 +21,8 @@ for key in keys:
     a, r = sf.read(root / 'out' / film / 'vety' / f'{key}.wav', dtype='float64'); g = np.gcd(r, R); a = resample_poly(a, R // g, r // g)
     a = sosfiltfilt(butter(2, 75, 'high', fs=R, output='sos'), a); a *= 10 ** ((-20 - 10 * np.log10(np.mean(a[np.abs(a) > .01] ** 2) + 1e-9)) / 20)
     k = int(.012 * R); a[:k] *= np.linspace(0, 1, k); a[-k:] *= np.linspace(1, 0, k)
+    if not n:  # první věta záběru smí začít o chlup dřív, ještě do střihu
+        start -= min(.2, max(0, len(a) / R - (stop - start)))
     i, j = int(start * R), int(stop * R)
     if len(a) > j - i: sys.exit(f'{key}: nová věta je o {(len(a) - j + i) / R:.2f} s delší, než kolik má místa')
     y[i:j] = 0; y[i:i + len(a)] = a

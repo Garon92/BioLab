@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { film } from '../film.js';
 import { machine, redcell } from '../kit/bio.js';
-import { chromosome, pulse } from '../kit/chromosome.js';
+import { chromosome } from '../kit/chromosome.js';
 import { pop } from '../kit/fx.js';
 import { glow } from '../kit/materials.js';
 import { FAMILY, person } from '../kit/person.js';
@@ -9,7 +9,7 @@ import { butterfly, dye } from '../kit/props.js';
 import { ball, clamp, mix, smooth } from '../kit/shapes.js';
 import { alive, bell, stage } from '../kit/stage.js';
 import { RISE, dna, letters } from '../kit/strand.js';
-import { box, clay, orb, tile } from '../kit/things.js';
+import { box, orb, tile } from '../kit/things.js';
 import { eyesOn, gloss, many } from '../kit/toys.js';
 import text from './mutace.text.json';
 

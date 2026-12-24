@@ -1,0 +1,291 @@
+import type { ChapterId } from '@/content/chapters';
+
+/** Oddíl kapitoly s podrobnostmi (konec jeho id za „kapitola--“) a body shrnutí, které obraz ukazuje (od 1). */
+type SceneLink = readonly [see: string, ...covers: number[]];
+
+/**
+ * Kam vede „Chci vědět víc“ z každého obrazu a kam „Zkus si to“ po filmu. Test hlídá, že oddíly existují
+ * a že žádný bod shrnutí nezůstal bez obrazu. Texty a časy obrazů jsou ve filmy.json.
+ */
+export const LINKS: Partial<Record<ChapterId, { demo: string; scenes: Record<string, SceneLink> }>> = {
+  prehled: {
+    demo: 'sleduj-jednu-alelu',
+    scenes: {
+      rodina: ['od-rodicu-k-diteti'],
+      bunka: ['od-rodicu-k-diteti'],
+      dna: ['od-rodicu-k-diteti'],
+      par: ['od-rodicu-k-diteti'],
+      vymena: ['ctyri-hlavni-myslenky'],
+      vajicko: ['od-rodicu-k-diteti'],
+      spermie: ['od-rodicu-k-diteti'],
+      spojeni: ['od-rodicu-k-diteti'],
+      sourozenci: ['sleduj-jednu-alelu'],
+    },
+  },
+  meritko: {
+    demo: 'zoom-z-tela-az-k-pismenum',
+    scenes: {
+      telo: ['zoom-z-tela-az-k-pismenum'],
+      jadro: ['zoom-z-tela-az-k-pismenum', 1, 4],
+      delka: ['kolik-dna-se-vejde-do-jadra', 1],
+      navijeni: ['kolik-dna-se-vejde-do-jadra', 2],
+      ixko: ['zoom-z-tela-az-k-pismenum', 3],
+      stejne: ['kazda-bunka-ma-stejnou-knihovnu', 4],
+      recepty: ['kazda-bunka-ma-stejnou-knihovnu', 5],
+    },
+  },
+  dvousroubovice: {
+    demo: 'postav-druhe-vlakno',
+    scenes: {
+      zebrik: ['zebrik-stoceny-do-sroubovice', 1],
+      pismena: ['z-ceho-je-vlakno', 1],
+      pary: ['proc-a-jen-s-t-a-g-jen-s-c', 2],
+      smer: ['z-ceho-je-vlakno', 3],
+      druhe: ['postav-druhe-vlakno', 4],
+      oprava: ['informace-ulozena-dvakrat', 4],
+      navod: ['informace-ulozena-dvakrat'],
+    },
+  },
+  chromozomy: {
+    demo: '23-paru-chromozomu',
+    scenes: {
+      kusy: ['23-paru-chromozomu', 1],
+      pary: ['23-paru-chromozomu', 1],
+      molekula: ['z-ceho-se-chromozom-sklada', 2],
+      kopie: ['z-ceho-se-chromozom-sklada', 2],
+      gen: ['gen-alela-lokus', 3],
+      verze: ['gen-alela-lokus', 3],
+      vysledek: ['gen-alela-lokus', 4],
+    },
+  },
+  replikace: {
+    demo: 'replikacni-vidlicka',
+    scenes: {
+      opis: ['replikacni-vidlicka'],
+      zip: ['replikacni-vidlicka', 1],
+      pismena: ['replikacni-vidlicka', 1],
+      smer: ['replikacni-vidlicka', 1, 2],
+      dve: ['pul-stareho-pul-noveho', 3],
+      kontrola: ['kolik-chyb-by-vzniklo', 4],
+      mista: ['proc-tolik-pocatku-replikace', 5],
+    },
+  },
+  bilkoviny: {
+    demo: 'preklad-ribozom-cte-po-trojicich',
+    scenes: {
+      recept: ['z-genu-bilkovina-z-bilkoviny-vlastnost', 1],
+      opis: ['prepis-z-dna-do-mrna', 1],
+      strih: ['prepis-z-dna-do-mrna', 1],
+      ribozom: ['preklad-ribozom-cte-po-trojicich', 2],
+      retizek: ['od-bilkoviny-k-vlastnosti', 5],
+      preklep: ['geneticky-kod', 3],
+      posun: ['geneticky-kod', 4],
+      krvinka: ['od-bilkoviny-k-vlastnosti', 5],
+    },
+  },
+  'zapinani-genu': {
+    demo: 'jak-se-gen-zapina',
+    scenes: {
+      svetla: ['jak-se-gen-zapina', 1],
+      vypinac: ['jak-se-gen-zapina', 1],
+      daleko: ['jak-se-gen-zapina', 1, 4],
+      baleni: ['jak-se-gen-zapina', 1],
+      signal: ['jak-se-gen-zapina', 2],
+      pamet: ['jak-se-gen-zapina', 2],
+      mleko: ['skutecny-vypinac-traveni-mleka', 3],
+      vetsina: ['jak-se-gen-zapina', 4],
+    },
+  },
+  'mitoza-meioza': {
+    demo: 'dve-deleni-vedle-sebe',
+    scenes: {
+      dva: ['dve-deleni-vedle-sebe'],
+      mitoza: ['dve-deleni-vedle-sebe', 1],
+      koleno: ['mitoza-a-meioza-v-kostce', 1],
+      meioza: ['dve-deleni-vedle-sebe', 2],
+      poradi: ['mitoza-a-meioza-v-kostce', 3],
+      vysledek: ['mitoza-a-meioza-v-kostce', 2],
+      smes: ['kolik-ruznych-gamet-muze-vzniknout', 4],
+    },
+  },
+  meioza: {
+    demo: 'meioticka-laborator',
+    scenes: {
+      zacatek: ['meioticka-laborator'],
+      kopie: ['meioticka-laborator', 1],
+      vymena: ['meioticka-laborator', 2],
+      cara: ['meioticka-laborator', 3],
+      prvni: ['tovarna-na-gamety', 4],
+      druhe: ['tovarna-na-gamety', 1, 4],
+      original: ['jak-je-to-u-cloveka', 3],
+    },
+  },
+  gamety: {
+    demo: 'obr-a-trpaslik',
+    scenes: {
+      obr: ['obr-a-trpaslik', 2],
+      pulka: ['co-si-kazda-bunka-nese', 1],
+      zasoby: ['co-si-kazda-bunka-nese', 2],
+      cekani: ['vajicka-od-narozeni-spermie-porad-nove', 3],
+      tovarna: ['vajicka-od-narozeni-spermie-porad-nove', 4],
+      ctyri: ['ctyri-spermie-nebo-jedno-vajicko', 5],
+      vek: ['vajicka-od-narozeni-spermie-porad-nove', 4],
+    },
+  },
+  oplozeni: {
+    demo: 'poskladej-dite',
+    scenes: {
+      zavod: ['cesta-k-vajicku-a-oplozeni'],
+      setkani: ['cesta-k-vajicku-a-oplozeni', 1, 3],
+      kluk: ['kluk-nebo-holka', 2],
+      prarodice: ['poskladej-dite', 3],
+      sourozenci: ['tisic-deti', 4],
+      mitochondrie: ['co-dite-dostane-od-koho', 5],
+      ypsilon: ['co-dite-dostane-od-koho', 5],
+    },
+  },
+  mutace: {
+    demo: 'zmen-bazi-sleduj-bilkovinu',
+    scenes: {
+      zmena: ['zmen-bazi-sleduj-bilkovinu', 1],
+      pismeno: ['zmen-bazi-sleduj-bilkovinu', 2],
+      posun: ['zmen-bazi-sleduj-bilkovinu', 2],
+      kus: ['kdyz-se-pohnou-cele-kusy-chromozomu', 1],
+      srpek: ['od-jedne-baze-k-nemocne-krvince', 3],
+      opravy: ['dna-se-kazi-porad-a-porad-se-opravuje', 4],
+      vetsina: ['vetsina-mutaci-nic-nedela', 5],
+    },
+  },
+  'puvod-mutaci': {
+    demo: 'telo-nebo-zarodecna-linie',
+    scenes: {
+      opis: ['telo-nebo-zarodecna-linie', 1],
+      slunce: ['telo-nebo-zarodecna-linie', 2],
+      kde: ['telo-nebo-zarodecna-linie', 4],
+      nove: ['nove-mutace-a-vek-rodicu', 1, 4],
+      navic: ['chromozom-navic-nebo-chybi', 3],
+      down: ['chromozom-navic-nebo-chybi', 3],
+      vek: ['proc-zalezi-na-veku-matky', 3],
+    },
+  },
+  rakovina: {
+    demo: 'jak-klon-bunek-preroste-ostatni',
+    scenes: {
+      jedna: ['jak-klon-bunek-preroste-ostatni', 1],
+      nestaci: ['jak-klon-bunek-preroste-ostatni', 2],
+      vic: ['jak-klon-bunek-preroste-ostatni', 1, 2],
+      plyn: ['plyn-a-brzdy', 3],
+      brzda: ['dva-zasahy-do-jednoho-genu', 3],
+      dedi: ['kdyz-se-sklon-dedi', 4],
+      pomoc: ['mutace-z-prostredi', 5],
+    },
+  },
+  dominance: {
+    demo: 'bunecna-tovarna',
+    scenes: {
+      kopie: ['bunecna-tovarna', 1],
+      zaloha: ['bunecna-tovarna', 2],
+      recesivni: ['bunecna-tovarna', 2],
+      dominantni: ['bunecna-tovarna', 3],
+      mezi: ['genotyp-a-fenotyp', 3],
+      obe: ['genotyp-a-fenotyp', 4],
+      omyl: ['co-dominance-nerika', 5],
+      mnoho: ['vetsina-vlastnosti-je-polygenni', 5],
+    },
+  },
+  krizeni: {
+    demo: 'punnettuv-ctverec',
+    scenes: {
+      mince: ['punnettuv-ctverec', 1],
+      ctverec: ['punnettuv-ctverec', 2],
+      prenaseci: ['punnettuv-ctverec', 2],
+      pamet: ['narodi-se-100-deti', 3],
+      rodiny: ['narodi-se-100-deti', 3],
+      syn: ['punnettuv-ctverec', 4],
+      soused: ['dva-geny-nezavislost-a-vazba', 5],
+    },
+  },
+  rodokmen: {
+    demo: 'urci-typ-dedicnosti',
+    scenes: {
+      mapa: ['postav-si-rodinu-pres-ctyri-generace', 1],
+      prenasec: ['postav-si-rodinu-pres-ctyri-generace', 1],
+      preskok: ['tri-typicke-vzorce', 2],
+      kazda: ['tri-typicke-vzorce', 3],
+      kluci: ['tri-typicke-vzorce', 4],
+      pribuzni: ['pribuzenske-snatky', 5],
+      detektiv: ['urci-typ-dedicnosti', 2, 3, 4],
+      odpoved: ['urci-typ-dedicnosti', 2],
+    },
+  },
+  'krevni-skupiny': {
+    demo: 'po-kom-mam-krevni-skupinu',
+    scenes: {
+      znacky: ['kdo-muze-darovat-komu', 1],
+      plus: ['kdo-muze-darovat-komu', 1],
+      napadne: ['kdo-muze-darovat-komu', 1],
+      darce: ['kdo-muze-darovat-komu', 2],
+      plazma: ['kdo-muze-darovat-komu', 3],
+      dedi: ['po-kom-mam-krevni-skupinu', 4],
+      injekce: ['rh-faktor-a-tehotenstvi', 5],
+    },
+  },
+  zajimavosti: {
+    demo: 'inaktivace-x-kazda-zena-je-mozaika',
+    scenes: {
+      mitochondrie: ['mitochondrie-od-mamy-chromozom-y-od-taty', 1],
+      ypsilon: ['mitochondrie-od-mamy-chromozom-y-od-taty', 1],
+      kocka: ['inaktivace-x-kazda-zena-je-mozaika', 2],
+      mozaika: ['inaktivace-x-kazda-zena-je-mozaika', 2],
+      dvojcata: ['dvojcata', 3],
+      puleni: ['kolik-dna-sdilis-s-pribuznymi', 4],
+      otisk: ['imprinting-a-epigenetika', 5],
+    },
+  },
+  populace: {
+    demo: 'nahoda-v-male-populaci',
+    scenes: {
+      verze: ['nahoda-v-male-populaci', 1],
+      mala: ['nahoda-v-male-populaci', 1],
+      velka: ['nahoda-v-male-populaci', 1],
+      vyhoda: ['vyhodna-alela-se-siri', 2],
+      rychlost: ['vyhodna-alela-se-siri', 3],
+      skryta: ['proc-se-recesivni-nemoci-drzi', 4],
+    },
+  },
+  'geny-a-prostredi': {
+    demo: 'nemoc-z-genu-kterou-leci-jidlo',
+    scenes: {
+      dort: ['nemoc-z-genu-kterou-leci-jidlo'],
+      dieta: ['nemoc-z-genu-kterou-leci-jidlo', 1],
+      kapka: ['nemoc-z-genu-kterou-leci-jidlo', 1],
+      dedivost: ['dedivost-kolik-rozdilu-jde-na-vrub-genum', 2],
+      kvetinace: ['dedivost-kolik-rozdilu-jde-na-vrub-genum', 3],
+      vyska: ['vyska-velmi-dediva-a-presto-rostla', 4],
+    },
+  },
+  'testy-dna': {
+    demo: 'cip-exom-nebo-cely-genom',
+    scenes: {
+      druhy: ['cip-exom-nebo-cely-genom', 1],
+      nenajde: ['cip-exom-nebo-cely-genom', 1],
+      screening: ['test-z-krve-tehotne-zeny', 2],
+      placenta: ['test-z-krve-tehotne-zeny', 2],
+      puvod: ['puvod-skore-a-prenaseci-a-kde-maji-testy-meze', 3],
+      rodina: ['puvod-skore-a-prenaseci-a-kde-maji-testy-meze', 4],
+      lekar: ['puvod-skore-a-prenaseci-a-kde-maji-testy-meze', 4],
+    },
+  },
+  crispr: {
+    demo: 'lecba-ktera-uz-funguje',
+    scenes: {
+      nuzky: ['genove-nuzky', 1],
+      pruvodce: ['genove-nuzky', 1],
+      slepeni: ['genove-nuzky', 2],
+      predloha: ['genove-nuzky', 2],
+      lek: ['lecba-ktera-uz-funguje', 3],
+      cesta: ['lecba-ktera-uz-funguje', 4],
+      embryo: ['kde-jsou-hranice', 5],
+    },
+  },
+};

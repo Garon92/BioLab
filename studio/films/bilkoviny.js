@@ -1,13 +1,12 @@
 import * as THREE from 'three';
 import { film } from '../film.js';
-import { BEADS, beads, machine, redcell, ribosome } from '../kit/bio.js';
+import { BEADS, beads, redcell, ribosome } from '../kit/bio.js';
 import { cell } from '../kit/cell.js';
 import { pop, stream } from '../kit/fx.js';
 import { membrane, organic } from '../kit/materials.js';
-import { FAMILY, person } from '../kit/person.js';
 import { rng } from '../kit/random.js';
 import { V, ball, clamp, mesh, mix, smooth } from '../kit/shapes.js';
-import { alive, bell, stage } from '../kit/stage.js';
+import { bell, stage } from '../kit/stage.js';
 import { glyph, orb, rod } from '../kit/things.js';
 import { book, chefHat, helmet, padlock, scissors, strip } from '../kit/toys.js';
 import text from './bilkoviny.text.json';

@@ -99,6 +99,15 @@ write('404.html', `<!doctype html>
 </html>
 `);
 
+// ───────── filmy ─────────
+
+// adresa filmu obsahuje otisk souborů: kdyby neseděl, čtenářům by zůstala uložená stará verze
+for (const [id, { v }] of Object.entries(JSON.parse(readFileSync(new URL('../../src/films/filmy.json', import.meta.url), 'utf8')))) {
+  const hash = createHash('sha256');
+  for (const type of ['mp4', 'vtt', 'jpg']) hash.update(read(`filmy/${id}.${type}`));
+  if (hash.digest('hex').slice(0, 8) !== v) throw new Error(`Film ${id} v public/filmy/ neodpovídá src/films/filmy.json. Srovná to node studio/na-web.mjs ${id}`);
+}
+
 // ───────── offline kopie ─────────
 
 /** Písma, která čeština (a řecká písmena u globinů) nepotřebuje. */

@@ -10,8 +10,8 @@ import text from './rodokmen.text.json';
 
 const RED = '#e01f3d';
 const seed = (r = 0.13) => { const g = new THREE.Group(), h = glow('#ff6a7c', 0.8); h.scale.setScalar(5); const m = orb(r, RED, {}, 14); m.material.userData.u.uPulse.value = 0.6; m.add(h); g.add(m); return g; };
-/** Kulička jede po lomené čáře */
-const along = (m, pts, k) => { const n = pts.length - 1, u = clamp(k) * n, i = Math.min(n - 1, Math.floor(u)), f = u - i, [a, b] = [pts[i], pts[i + 1]]; m.position.set(mix(a[0], b[0], f), mix(a[1], b[1], f), 0.32); m.visible = k > 0.001 && k < 0.999; };
+/** Kulička jede po lomené čáře, na začátku se rozsvítí a na konci zhasne */
+const along = (m, pts, k) => { const n = pts.length - 1, u = clamp(k) * n, i = Math.min(n - 1, Math.floor(u)), f = u - i, [a, b] = [pts[i], pts[i + 1]]; m.position.set(mix(a[0], b[0], f), mix(a[1], b[1], f), 0.32); m.visible = k > 0.001 && k < 0.999; const e = smooth(0, 0.1, k) * (1 - smooth(0.88, 1, k)); m.scale.setScalar(0.3 + 0.7 * e); m.children[0].children[0].scale.setScalar(0.001 + 5 * e); };
 /** Rodiče a děti: x rodičů, x dětí, výšky */
 const family = (P, C, y0, y1, a = 0.1, b = 0.6) => ({ people: [...P.map(([x, sex], i) => ({ x, y: y0, sex, at: a + i * 0.12 })), ...C.map(([x, sex], i) => ({ x, y: y1, sex, at: b + 0.25 + i * 0.12 }))], lines: (() => { const mid = (P[0][0] + P[1][0]) / 2, h = (y0 + y1) / 2, xs = C.map((c) => c[0]), L = Math.min(mid, ...xs), R = Math.max(mid, ...xs); return [[P[0][0], y0, P[1][0], y0, a + 0.1], [mid, y0, mid, h, b - 0.1], ...(R - L > 0.01 ? [[mid, h, L, h, b], [mid, h, R, h, b]] : []), ...xs.map((x) => [x, h, x, y1, b + 0.2])]; })() });
 /** Tři generace: prarodiče, rodiče, děti */
