@@ -1,0 +1,9 @@
+[
+  { "id": "druhy", "after": 0.9, "say": ["Testy DNA nečtou všechny stejně.", "Jeden přečte jen vybraná místa, jiný skoro všechno."] },
+  { "id": "nenajde", "after": 0.9, "say": ["Co test nepřečte, to nenajde.", "Když nic nenašel, neznamená to, že tam nic není."] },
+  { "id": "screening", "after": 0.9, "say": ["Screening jen ukáže, koho je potřeba vyšetřit znovu."] },
+  { "id": "placenta", "after": 0.9, "say": ["Test z krve těhotné čte DNA placenty, ne přímo miminka."] },
+  { "id": "puvod", "after": 0.9, "say": ["Odkud jsou tvoji předci, je jen odhad.", "Jiná firma ti dá jiná procenta."] },
+  { "id": "rodina", "after": 0.9, "say": ["Tvoje DNA prozradí něco i o tvé rodině."] },
+  { "id": "lekar", "after": 0.9, "say": ["A když vyjde něco vážného, poradí lékař genetik."] }
+]

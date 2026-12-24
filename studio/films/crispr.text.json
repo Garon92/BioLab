@@ -1,0 +1,9 @@
+[
+  { "id": "nuzky", "after": 0.9, "say": ["Krispr jsou nůžky na DNA."] },
+  { "id": "pruvodce", "after": 0.9, "say": ["Na správné místo je dovede malý průvodce."] },
+  { "id": "slepeni", "after": 0.9, "say": ["Buňka střih zase slepí, většinou s malou chybou.", "Gen tím přestane fungovat."] },
+  { "id": "predloha", "after": 0.9, "say": ["Vzácněji ho opraví přesně podle předlohy."] },
+  { "id": "lek", "after": 0.9, "say": ["První lék pomáhá lidem, kterým se krvinky kroutí do srpku.", "Znovu jim zapne hemoglobin, který měli jako miminka."] },
+  { "id": "cesta", "after": 0.9, "say": ["U něj se buňky upravují v laboratoři.", "Novější léky doputují krví rovnou do jater."] },
+  { "id": "embryo", "after": 0.9, "say": ["Změna v těle skončí s tebou.", "Změnu v embryu by zdědily i děti, a proto je v Evropě zakázaná."] }
+]

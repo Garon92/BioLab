@@ -1,0 +1,9 @@
+[
+  { "id": "opis", "after": 0.9, "say": ["Než se buňka rozdělí, musí si opsat celou DNA."] },
+  { "id": "zip", "after": 0.9, "say": ["Nejdřív ji rozepne jako zip."] },
+  { "id": "pismena", "after": 0.9, "say": ["Ke každé půlce přibudou chybějící písmena.", "Á k té, gé k cé."] },
+  { "id": "smer", "after": 0.9, "say": ["Kopírovací stroj ale umí jen jedním směrem.", "Jedna půlka proto roste plynule a druhá po kouscích, které se pak slepí."] },
+  { "id": "dve", "after": 0.9, "say": ["Z jedné DNA jsou dvě stejné.", "Každá má půlku starou a půlku novou."] },
+  { "id": "kontrola", "after": 0.9, "say": ["Stroj po sobě text hned kontroluje.", "Nakonec zbude asi jedna chyba na miliardu písmen."] },
+  { "id": "mista", "after": 0.9, "say": ["Aby to netrvalo věčně, začne se na tisících míst najednou.", "Za osm hodin je hotovo."] }
+]

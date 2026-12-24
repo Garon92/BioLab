@@ -1,0 +1,9 @@
+[
+  { "id": "mitochondrie", "after": 0.9, "say": ["Mitochondrie máš jen po mámě.", "Ona po své mámě, a tak pořád dál."] },
+  { "id": "ypsilon", "after": 0.9, "say": ["Chromozom ypsilon jde jen z táty na syna."] },
+  { "id": "kocka", "after": 0.9, "say": ["Víš, proč má tahle kočka rezavé a černé fleky?", "Každá její buňka vypnula jeden ze dvou chromozomů iks."] },
+  { "id": "mozaika", "after": 0.9, "say": ["Stejná mozaika je i každá žena.", "Jen to na ní není vidět."] },
+  { "id": "dvojcata", "after": 0.9, "say": ["Dvojčata z jednoho vajíčka mají skoro stejnou DNA.", "Ze dvou vajíček jsou jako jiní sourozenci."] },
+  { "id": "puleni", "after": 0.9, "say": ["S každou generací se společná DNA zhruba půlí.", "Děda čtvrtina, praděda osmina."] },
+  { "id": "otisk", "after": 0.9, "say": ["A pár genů si pamatuje, od koho přišly.", "Funguje jen kopie od mámy, nebo jen ta od táty."] }
+]

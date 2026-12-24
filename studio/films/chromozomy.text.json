@@ -1,0 +1,9 @@
+[
+  { "id": "kusy", "after": 0.9, "say": ["Tvoje DNA není v jednom kuse.", "Je rozdělená na čtyřicet šest chromozomů."] },
+  { "id": "pary", "after": 0.9, "say": ["Tvoří dvacet tři párů.", "V každém páru je jeden od mámy a jeden od táty."] },
+  { "id": "molekula", "after": 0.9, "say": ["Každý chromozom je jediná dlouhá nit DNA, pečlivě smotaná."] },
+  { "id": "kopie", "after": 0.9, "say": ["Než se buňka rozdělí, každý se zkopíruje.", "Obě kopie se drží spolu, a proto vypadá jako písmeno iks."] },
+  { "id": "gen", "after": 0.9, "say": ["Na chromozomu leží geny, každý na svém místě.", "Jako domy v ulici."] },
+  { "id": "verze", "after": 0.9, "say": ["Na stejném místě druhého chromozomu je ten samý gen.", "Může ale mít trochu jinou verzi."] },
+  { "id": "vysledek", "after": 0.9, "say": ["Jednu verzi máš od mámy a jednu od táty.", "Teprve obě dohromady rozhodnou, co je na tobě vidět."] }
+]

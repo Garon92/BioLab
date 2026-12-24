@@ -1,0 +1,9 @@
+[
+  { "id": "zmena", "after": 0.9, "say": ["Mutace je změna v DNA, která už zůstane."] },
+  { "id": "pismeno", "after": 0.9, "say": ["Někdy se zamění jediné písmeno.", "Smysl se změní, nebo taky vůbec ne."] },
+  { "id": "posun", "after": 0.9, "say": ["Horší je, když písmeno přibude nebo zmizí.", "Čte se po třech, a tak se rozsype všechno za ním."] },
+  { "id": "kus", "after": 0.9, "say": ["A někdy se pohne celý kus chromozomu."] },
+  { "id": "srpek", "after": 0.9, "say": ["Tady stačilo jediné písmeno.", "Kdo ho má od mámy i od táty, tomu se krvinky kroutí do srpku."] },
+  { "id": "opravy", "after": 0.9, "say": ["DNA se kazí pořád.", "Buňka ji opraví desetitisíckrát za den."] },
+  { "id": "vetsina", "after": 0.9, "say": ["Většina mutací neudělá nic.", "Některé škodí a jen vzácně některá pomůže.", "Díky nim se ale život mění."] }
+]

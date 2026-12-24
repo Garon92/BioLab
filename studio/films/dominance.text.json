@@ -1,0 +1,10 @@
+[
+  { "id": "kopie", "after": 0.9, "say": ["Od každého genu máš dvě kopie.", "Jednu od mámy a jednu od táty.", "Buňka čte obě."] },
+  { "id": "zaloha", "after": 0.9, "say": ["Když se jedna pokazí, druhá to většinou zvládne sama."] },
+  { "id": "recesivni", "after": 0.9, "say": ["Nemoc se ukáže, až když nefunguje ani jedna.", "Takové verzi říkáme recesivní."] },
+  { "id": "dominantni", "after": 0.9, "say": ["Někdy ale pokažená kopie škodí sama.", "Pak stačí jediná a říkáme, že je dominantní."] },
+  { "id": "mezi", "after": 0.9, "say": ["Jindy vyjde něco mezi.", "Z červeného a bílého kvítku je růžový."] },
+  { "id": "obe", "after": 0.9, "say": ["A někdy jsou vidět obě najednou.", "Třeba u krevní skupiny á bé."] },
+  { "id": "omyl", "after": 0.9, "say": ["Dominantní neznamená lepší ani častější.", "Znamená jen, že je vidět."] },
+  { "id": "mnoho", "after": 0.9, "say": ["Většinu toho, jak vypadáš, stejně řídí spousta genů a k tomu prostředí."] }
+]

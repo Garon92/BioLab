@@ -1,0 +1,9 @@
+[
+  { "id": "zacatek", "after": 0.9, "say": ["Takhle vzniká spermie nebo vajíčko.", "Na začátku je od každého chromozomu dvojice: jeden od mámy, druhý od táty."] },
+  { "id": "kopie", "after": 0.9, "say": ["Nejdřív se každý zkopíruje."] },
+  { "id": "vymena", "after": 0.9, "say": ["Dvojice se k sobě přitiskne a prohodí si kousky."] },
+  { "id": "cara", "after": 0.9, "say": ["Pak se páry postaví na čáru.", "Kdo bude vlevo a kdo vpravo, rozhodne náhoda."] },
+  { "id": "prvni", "after": 0.9, "say": ["První dělení od sebe oddělí páry."] },
+  { "id": "druhe", "after": 0.9, "say": ["Druhé dělení oddělí kopie.", "Z jedné buňky jsou čtyři a každá má chromozomů jen půlku."] },
+  { "id": "original", "after": 0.9, "say": ["Možností, jak se to zamíchá, jsou miliony.", "Proto je každá spermie i každé vajíčko originál."] }
+]

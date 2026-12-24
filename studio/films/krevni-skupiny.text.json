@@ -1,0 +1,9 @@
+[
+  { "id": "znacky", "after": 0.9, "say": ["Krvinky mají na povrchu značky.", "Á, bé, obě, nebo žádnou.", "To je krevní skupina."] },
+  { "id": "plus", "after": 0.9, "say": ["Plus znamená, že máš ještě značku er há.", "Mínus, že ti chybí."] },
+  { "id": "napadne", "after": 0.9, "say": ["Značku, kterou tělo nezná, napadne.", "Proto při transfuzi na skupině záleží."] },
+  { "id": "darce", "after": 0.9, "say": ["Krvinky nula mínus může dostat kdokoli.", "Kdo má á bé plus, přijme krvinky od každého."] },
+  { "id": "plazma", "after": 0.9, "say": ["U krevní plazmy je to obráceně."] },
+  { "id": "dedi", "after": 0.9, "say": ["Skupinu máš od obou rodičů.", "Nula se přitom umí schovat, a tak můžeš mít jinou než oni."] },
+  { "id": "injekce", "after": 0.9, "say": ["Když má máma mínus a miminko plus, dostane injekci.", "Ta ochrání další dítě."] }
+]

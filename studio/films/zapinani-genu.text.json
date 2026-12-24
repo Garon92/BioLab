@@ -1,0 +1,10 @@
+[
+  { "id": "svetla", "after": 0.9, "say": ["V oku i v kůži je stejná DNA.", "Každá buňka má ale rozsvícené jiné geny."] },
+  { "id": "vypinac", "after": 0.9, "say": ["Každý gen má vypínač.", "Zapne ho bílkovina, která na něj sedne."] },
+  { "id": "daleko", "after": 0.9, "say": ["Některé vypínače leží daleko.", "DNA se ohne a vypínač se genu dotkne."] },
+  { "id": "baleni", "after": 0.9, "say": ["Co je pevně zabalené, to se číst nedá."] },
+  { "id": "signal", "after": 0.9, "say": ["Když přijde signál, třeba hormon, gen se zapne během pár minut."] },
+  { "id": "pamet", "after": 0.9, "say": ["Zabalení ale vydrží roky.", "Proto z jaterní buňky vznikne zase jaterní."] },
+  { "id": "mleko", "after": 0.9, "say": ["Jestli v dospělosti strávíš mléko, rozhoduje hlavně jediné písmeno ve vypínači."] },
+  { "id": "vetsina", "after": 0.9, "say": ["Většina DNA nejsou recepty.", "Jsou v ní ale i ty vypínače."] }
+]

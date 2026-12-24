@@ -1,0 +1,9 @@
+[
+  { "id": "zavod", "after": 0.9, "say": ["Na cestu vyrazí miliony spermií.", "Do vajíčka se dostane jediná."] },
+  { "id": "setkani", "after": 0.9, "say": ["Půlka návodu od mámy se potká s půlkou od táty.", "Vznikla první buňka nového člověka."] },
+  { "id": "kluk", "after": 0.9, "say": ["Kluk, nebo holka?", "Vajíčko nese vždycky chromozom iks.", "Spermie nese iks, nebo ypsilon, a tím to rozhodne."] },
+  { "id": "prarodice", "after": 0.9, "say": ["Od každého prarodiče máš asi čtvrtinu DNA.", "Přesně to ale skoro nikdy nevyjde."] },
+  { "id": "sourozenci", "after": 0.9, "say": ["Se sourozencem máte společnou asi polovinu.", "S jedním víc, s druhým míň."] },
+  { "id": "mitochondrie", "after": 0.9, "say": ["Mitochondrie, malé elektrárny, dává jenom máma."] },
+  { "id": "ypsilon", "after": 0.9, "say": ["Chromozom ypsilon dává jenom táta, a to synovi."] }
+]

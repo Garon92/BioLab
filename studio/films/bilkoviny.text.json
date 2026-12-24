@@ -1,0 +1,10 @@
+[
+  { "id": "recept", "after": 0.9, "say": ["Gen je recept.", "A buňka je kuchyně, která podle něj vyrábí bílkoviny."] },
+  { "id": "opis", "after": 0.9, "say": ["Kuchařka zůstává zamčená v jádře.", "Buňka si proto recept nejdřív opíše."] },
+  { "id": "strih", "after": 0.9, "say": ["Z opisu vystřihne, co nepotřebuje, a pošle ho ven."] },
+  { "id": "ribozom", "after": 0.9, "say": ["Venku ho čte ribozom, vždycky po třech písmenech.", "Každá trojice znamená jeden dílek."] },
+  { "id": "retizek", "after": 0.9, "say": ["Dílky se navlékají jako korálky.", "Hotový řetízek se složí a jde do práce."] },
+  { "id": "preklep", "after": 0.9, "say": ["A co když je v receptu překlep?", "Jiná trojice může znamenat stejný dílek, a pak se nestane nic."] },
+  { "id": "posun", "after": 0.9, "say": ["Když ale písmeno vypadne, trojice se posunou a zbytek nedává smysl."] },
+  { "id": "krvinka", "after": 0.9, "say": ["Někdy stačí jediné písmeno.", "Kulatá krvinka se pak může zkroutit do srpku."] }
+]

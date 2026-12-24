@@ -1,0 +1,11 @@
+[
+  { "id": "rodina", "after": 0.9, "say": ["Máš oči po mámě, nebo nos po tátovi?", "Ukážu ti, jak se to dědí."] },
+  { "id": "bunka", "after": 0.9, "say": ["Celé tvoje tělo je z malinkých buněk.", "A skoro v každé se schovává návod, jak tě postavit."] },
+  { "id": "dna", "after": 1.1, "say": ["Ten návod se jmenuje DNA.", "Je to tenounká a dlouhatánská nit.", "Aby se do buňky vešla, je smotaná do balíčků.", "Říkáme jim chromozomy."] },
+  { "id": "par", "after": 0.9, "say": ["Každý chromozom má máma dvakrát.", "Jeden dostala od své mámy, druhý od svého táty."] },
+  { "id": "vymena", "after": 0.9, "say": ["Než vznikne vajíčko, oba si prohodí kousky.", "Jako když si kamarádi vymění kostičky."] },
+  { "id": "vajicko", "after": 1.7, "say": ["A do vajíčka jde z každé dvojice jenom jeden.", "Který z nich?", "To je náhoda."] },
+  { "id": "spermie", "after": 1.2, "say": ["U táty to funguje stejně.", "Jen místo vajíčka vznikne spermie."] },
+  { "id": "spojeni", "after": 1.5, "say": ["Když se spermie s vajíčkem spojí, jsou chromozomy zase ve dvojici.", "Jeden od mámy a jeden od táty.", "A tak začal tvůj příběh."] },
+  { "id": "sourozenci", "after": 1.6, "say": ["A co tvoji sourozenci?", "Pro každého se losuje znovu.", "Proto jsou si podobní, ale ne stejní."] }
+]

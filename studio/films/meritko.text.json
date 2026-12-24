@@ -1,0 +1,9 @@
+[
+  { "id": "telo", "after": 0.9, "say": ["Tvoje tělo je z třiceti bilionů buněk.", "Kdyby je někdo počítal po jedné za vteřinu, trvalo by mu to skoro milion let."] },
+  { "id": "jadro", "after": 0.9, "say": ["Uprostřed buňky je jádro.", "A v něm leží DNA."] },
+  { "id": "delka", "after": 0.9, "say": ["Kdyby se z jediné buňky natáhla, měřila by dva metry.", "To je víc, než jsou vysoké dveře."] },
+  { "id": "navijeni", "after": 0.9, "say": ["Jak se tam vejde?", "Navine se na malinké cívky a cívky se složí do smyček."] },
+  { "id": "ixko", "after": 0.9, "say": ["Než se buňka rozdělí, sbalí se DNA ještě víc.", "Teprve tehdy vypadá jako písmeno iks."] },
+  { "id": "stejne", "after": 0.9, "say": ["V kůži, v oku i v mozku je ten samý návod.", "Každá buňka si z něj ale čte jiné stránky.", "Výjimkou jsou červené krvinky.", "Ty jádro nemají, aby unesly víc kyslíku."] },
+  { "id": "recepty", "after": 0.9, "say": ["Recepty na bílkoviny jsou z celé DNA jen malý kousek.", "Asi jedno až dvě písmena ze sta."] }
+]

@@ -1,0 +1,9 @@
+[
+  { "id": "opis", "after": 0.9, "say": ["Buňka při každém dělení opisuje miliardy písmen.", "Občas se přepíše."] },
+  { "id": "slunce", "after": 0.9, "say": ["DNA poškozuje i slunce a kouř.", "Buňka skoro všechno opraví, ale něco jí uteče."] },
+  { "id": "kde", "after": 0.9, "say": ["Záleží na tom, kde se to stane.", "Změna v kůži zůstane jen u tebe.", "Změna ve vajíčku nebo ve spermii přejde na dítě."] },
+  { "id": "nove", "after": 0.9, "say": ["Každé dítě má asi šedesát až sedmdesát úplně nových změn.", "Většina je od táty a skoro žádná nevadí."] },
+  { "id": "navic", "after": 0.9, "say": ["Někdy se chromozomy špatně rozejdou a jeden je navíc."] },
+  { "id": "down", "after": 0.9, "say": ["Dítě se třemi chromozomy číslo dvacet jedna má Downův syndrom."] },
+  { "id": "vek", "after": 0.9, "say": ["Vajíčka čekají desítky let.", "Proto tohle riziko roste s věkem mámy."] }
+]

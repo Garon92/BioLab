@@ -1,0 +1,9 @@
+[
+  { "id": "obr", "after": 0.9, "say": ["Vajíčko je obr.", "Patří k největším buňkám v těle.", "Spermie je proti němu trpaslík s ocáskem."] },
+  { "id": "pulka", "after": 0.9, "say": ["Obě ale nesou stejně důležitý náklad.", "Každá polovinu návodu na nového člověka, dvacet tři chromozomů."] },
+  { "id": "zasoby", "after": 0.9, "say": ["Vajíčko k tomu přibalí zásoby a mitochondrie, malé elektrárny.", "Spermie nese skoro jen DNA."] },
+  { "id": "cekani", "after": 0.9, "say": ["Holčička má základy všech svých vajíček ještě dřív, než se narodí.", "Pak čekají dlouhé roky, až na ně přijde řada."] },
+  { "id": "tovarna", "after": 0.9, "say": ["Spermie se naopak vyrábějí pořád.", "Od puberty až do stáří, miliony každý den."] },
+  { "id": "ctyri", "after": 0.9, "say": ["Z jedné buňky vzniknou čtyři spermie.", "Vajíčko ale jen jedno, protože si nechá všechny zásoby."] },
+  { "id": "vek", "after": 0.9, "say": ["Při každém kopírování se může vloudit chybička.", "Proto starší táta předá dětem víc nových změn v DNA."] }
+]

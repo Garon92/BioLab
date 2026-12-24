@@ -1,0 +1,9 @@
+[
+  { "id": "dva", "after": 0.9, "say": ["Buňky se umějí dělit dvěma způsoby."] },
+  { "id": "mitoza", "after": 0.9, "say": ["První je mitóza.", "Z jedné buňky jsou dvě stejné."] },
+  { "id": "koleno", "after": 0.9, "say": ["Díky ní rosteš a hojí se ti odřená kolena."] },
+  { "id": "meioza", "after": 0.9, "say": ["Druhá je meióza.", "Buňka se rozdělí dvakrát po sobě a chromozomů bude jen polovina."] },
+  { "id": "poradi", "after": 0.9, "say": ["Nejdřív se rozejdou páry.", "Potom se rozdělí i kopie."] },
+  { "id": "vysledek", "after": 0.9, "say": ["U muže vzniknou čtyři spermie.", "U ženy jedno velké vajíčko a pár drobků, které zmizí."] },
+  { "id": "smes", "after": 0.9, "say": ["A pokaždé vyjde jiná směs od mámy a od táty.", "Proto nejsou dvě spermie stejné."] }
+]

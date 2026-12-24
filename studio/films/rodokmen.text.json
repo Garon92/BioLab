@@ -1,0 +1,9 @@
+[
+  { "id": "mapa", "after": 0.9, "say": ["Rodokmen je mapa rodiny.", "Kolečko je žena, čtvereček muž a vybarvený má nemoc, kterou hledáme."] },
+  { "id": "prenasec", "after": 0.9, "say": ["Přenašeč na ní vidět není.", "Je zdravý, ale chybu může předat dál."] },
+  { "id": "preskok", "after": 0.9, "say": ["Nemoc přeskočila generaci?", "Nejspíš je recesivní."] },
+  { "id": "kazda", "after": 0.9, "say": ["Je v každé generaci?", "Nejspíš je dominantní."] },
+  { "id": "kluci", "after": 0.9, "say": ["Mají ji hlavně kluci a přišla přes mámu?", "Bývá na chromozomu iks."] },
+  { "id": "pribuzni", "after": 0.9, "say": ["Příbuzní v sobě často nosí stejné skryté chyby.", "Proto je u jejich dětí riziko větší."] },
+  { "id": "detektiv", "after": 0.9, "say": ["A teď je řada na tobě.", "Zkus poznat, jak se dědí nemoc v téhle rodině."] }
+]
