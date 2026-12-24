@@ -1,9 +1,9 @@
 [
-  { "id": "mince", "after": 0.9, "say": ["Každý rodič má od genu dvě verze.", "Dítěti dá jednu, jako když hodí mincí."] },
+  { "id": "mince", "after": 0.9, "say": ["Rodič má od každého genu dvě verze.", "Dítěti dá jednu, jako když hodí mincí."] },
   { "id": "ctverec", "after": 0.9, "say": ["Dva rodiče, dvě mince, čtyři možnosti.", "Každá má stejnou šanci."] },
   { "id": "prenaseci", "after": 0.9, "say": ["Vezmi dva zdravé rodiče, kteří v sobě nesou stejnou skrytou chybu.", "V průměru onemocní jedno dítě ze čtyř."] },
   { "id": "pamet", "after": 0.9, "say": ["Mince si nic nepamatuje.", "U každého dítěte se hází znovu."] },
-  { "id": "rodiny", "after": 0.9, "say": ["V jedné rodině proto může vyjít cokoli.", "Teprve v tisíci rodinách je to skoro přesně čtvrtina."] },
+  { "id": "rodiny", "after": 0.9, "say": ["V jedné rodině proto může padnout cokoli.", "Teprve v tisíci rodinách je to skoro přesně čtvrtina."] },
   { "id": "syn", "after": 0.9, "say": ["Syn má jen jeden chromozom iks, a to od mámy.", "Chybu na něm proto nemá co zakrýt."] },
   { "id": "soused", "after": 0.9, "say": ["A geny, které leží blízko sebe, cestují většinou spolu."] }
 ]

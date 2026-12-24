@@ -5,5 +5,5 @@
   { "id": "meioza", "after": 0.9, "say": ["Druhá je meióza.", "Buňka se rozdělí dvakrát po sobě a chromozomů bude jen polovina."] },
   { "id": "poradi", "after": 0.9, "say": ["Nejdřív se rozejdou páry.", "Potom se rozdělí i kopie."] },
   { "id": "vysledek", "after": 0.9, "say": ["U muže vzniknou čtyři spermie.", "U ženy jedno velké vajíčko a pár drobků, které zmizí."] },
-  { "id": "smes", "after": 0.9, "say": ["A pokaždé vyjde jiná směs od mámy a od táty.", "Proto nejsou dvě spermie stejné."] }
+  { "id": "smes", "after": 0.9, "say": ["A pokaždé vznikne jiná směs od mámy a od táty.", "Proto nejsou dvě spermie stejné."] }
 ]
