@@ -41,7 +41,7 @@ export default film(text, {
     const s = stage('mint', { reach: 8, blur: 0.1, seed: 2 }), R = 1.95, c = duo({ radius: R }), set = SET.map((o) => traveller(o)), two = cue('dve'), same = cue('stejne'); s.add(c, ...set);
     s.hear(0.75, 'lup').hear(two - 0.75, 'svist', 0, 0.7).hear(two + 0.3, 'zblunk').hear(same, 'cink');
     return s.shot((t) => {
-      const k = t < two - 0.9 ? 2 * smooth(0.35, two - 0.9, t) ** 1 : 2 + 2 * clamp((t - two + 0.9) / 1.7); mitosis(set, k, t, R * 0.8); const sp = smooth(2.55, 4, k); c.userData.split(sp);
+      const k = t < two - 0.9 ? 2 * smooth(0.35, two - 0.9, t) ** 1 : 2 + 2 * clamp((t - two + 0.9) / 1.7); mitosis(set, k, t, R * 0.8); const sp = smooth(2, 3.7, k); c.userData.split(sp);
       set.forEach((m) => m.userData.pulse(0.55 * bell(t, same + 0.3, 0.4))); return [mix(9.8, 12, sp), mix(-6, 6, t / len), 3, [0, 0, 0]];
     });
   },
@@ -65,7 +65,7 @@ export default film(text, {
     s.hear(0.9, 'lup').hear(twice, 'zblunk', -0.2).hear(po + 0.2, 'zblunk', 0.2).hear(half, 'cink');
     return s.shot((t) => {
       const copy = smooth(0.3, 1.2, t), line = smooth(1.0, twice - 0.35, t), k = smooth(twice - 0.35, twice + 0.55, t), k2 = smooth(po - 0.1, po + 0.95, t), d = R * 1.12;
-      big.userData.split(k); big.visible = k2 < 0.001; small.forEach((m, i) => { m.visible = k2 > 0.001; m.userData.split(k2); m.rotation.z = Math.PI / 2; m.position.x = (i ? 1 : -1) * d; });
+      big.userData.split(smooth(twice - 0.55, twice + 0.45, t)); big.visible = k2 < 0.001; small.forEach((m, i) => { m.visible = k2 > 0.001; m.userData.split(k2); m.rotation.z = Math.PI / 2; m.position.x = (i ? 1 : -1) * d; });
       set.forEach((c, i) => { const [x, y, a] = REST[i], left = c.userData.mum ? -1 : 1, py = c.userData.pair ? -0.62 : 0.5, q = c.userData.pair ? 0.42 : -0.3; const Y = mix(mix(y * R * 0.72, py, line), c.userData.pair ? 0.1 : 0.1, 0) * (1 - k2); c.userData.pose({ x: mix(x * R * 0.72, left * mix(0.36, d + q * left * 0.9 * (1 - k2), k), line), y: Y + (c.userData.pair ? -0.22 : 0.2) * k2, z: 0.1 * (i - 1.5), turn: mix(mix(a, 0, line), Math.PI / 2 * (c.userData.pair ? 1 : 1), k) + 0.05 * Math.sin(t * 1.6 + i), open: copy * (1 - k2), apart: k2 * R * 0.89, axis: Math.PI / 2, lead: smooth(0, 0.4, k2) * (1 - 0.8 * smooth(0.6, 1, k2)) }); c.userData.pulse(0.5 * bell(t, half + 0.3, 0.4)); });
       return [mix(9.4, 13.4, smooth(twice - 0.3, po + 0.8, t)), mix(-6, 6, t / len), 3, [0, 0, 0]];
     });

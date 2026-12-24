@@ -24,6 +24,17 @@ def trim(y):
     return y[max(0, loud[0] - pad):loud[-1] + pad] if len(loud) else y
 
 
+def lead_in(text):
+    """První slabika bývá slabá. Hlas se proto rozjede na slově „Ano.“ a to se v pauze za ním odstřihne."""
+    y = m.generate_audio(voice, f'Ano. {text}').numpy(); w = int(.02 * R)
+    loud = [np.abs(y[i:i + w]).mean() > .006 for i in range(0, len(y) - w, w)]
+    start = next((i for i, x in enumerate(loud) if x), 0); quiet = 0
+    for i in range(start + 6, min(len(loud), start + 60)):
+        if loud[i] and quiet >= 5: return y[(i - 2) * w:]
+        quiet = 0 if loud[i] else quiet + 1
+    return y
+
+
 for film in a.filmy:
     D = root / 'out' / film / 'vety'; D.mkdir(parents=True, exist_ok=True)
     log = D / 'vety.json'; done = json.loads(log.read_text()) if log.exists() else {}
@@ -33,7 +44,7 @@ for film in a.filmy:
         best = None
         for k in range(a.pokusu):
             torch.manual_seed(11 + k * 97)
-            y = trim(m.generate_audio(voice, other.get(key, text)).numpy()); tmp = D / '_pokus.wav'; sf.write(tmp, y, R)
+            y = other.get(key, text); y = trim(lead_in(y) if k % 2 else m.generate_audio(voice, y).numpy()); tmp = D / '_pokus.wav'; sf.write(tmp, y, R)
             wrong, heard = check(tmp, text); pace = len(re.sub(r'\W', '', text)) / (len(y) / R)
             score = wrong * 10 + max(0, pace - 16) * .3 + max(0, 9 - pace) * .3
             if best is None or score < best[0]: best = (score, y, wrong, heard)

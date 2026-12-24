@@ -58,8 +58,17 @@ export function redcell({ radius = 1, detail = 26, color = '#e3202f', seed = 1 }
 
 /**
  * Buňka, která se umí rozdělit jako na náhledovce „Mitóza a meióza“: u.split(0) = koule, 1 = dvě buňky. Dělí se podél x.
- * u.centers = středy obou polovin, u.r = jejich poloměr.
+ * u.centers = středy obou polovin, u.r = jejich poloměr. Objem zůstává stejný: buňka se protáhne a zaškrtí, nenafoukne se.
  */
+const swell = (f, reach) => {
+  let v = 0;
+  for (let i = 0, st = reach / 60; i < 60; i++) {
+    const x = (i + 0.5) * st; if (f(x, 0, 0) >= 0) continue;
+    let lo = 0, hi = reach; for (let j = 0; j < 22; j++) { const y = (lo + hi) / 2; if (f(x, y, 0) < 0) lo = y; else hi = y; }
+    v += lo * lo * st;
+  }
+  return Math.cbrt(1.5 * v);
+};
 export function duo({ radius = 2, color = '#7fe0d2', edge = '#e9fffb', detail = 26, seed = 1 } = {}) {
   const g = new THREE.Group(), u = { r: radius, centers: [V(), V()] };
   const mats = [membrane({ color, edge, base: 0.12, strength: 0.42, power: 1.6, scale: 0.9, ripple: 0.24, side: THREE.BackSide, gloss: 0.15 }), membrane({ color, edge, base: 0.03, strength: 1.0, power: 1.9, scale: 0.8, ripple: 0.4 })];
@@ -70,7 +79,8 @@ export function duo({ radius = 2, color = '#7fe0d2', edge = '#e9fffb', detail = 
     const f = (x, y, z) => { const a = Math.hypot(x + d, y, z) - r, b = Math.hypot(x - d, y, z) - r, h = clamp(0.5 + (0.5 * (b - a)) / soft); return mix(b, a, h) - soft * h * (1 - h) * (k > 0.001 ? 1 : 0); };
     // hrdlo mezi půlkami
     let neck = 0; for (let y = 0, st = radius / 24; y < radius * 1.2; y += st) if (f(0, y, 0) < 0) neck = y; if (f(0, 0, 0) >= 0) neck = 0;
-    u.r = r; u.neck = neck; u.centers[0].set(-d, 0, 0); u.centers[1].set(d, 0, 0);
+    const size = radius / swell(f, d + r + soft);
+    u.r = r * size; u.neck = neck * size; u.centers[0].set(-d * size, 0, 0); u.centers[1].set(d * size, 0, 0);
     sides.forEach(({ geo, all, cut }, i) => {
       const s = i ? 1 : -1, cx = s * d, P = geo.attributes.position.array, N = geo.attributes.normal.array;
       for (let j = 0; j < dirs.length; j += 3) {
@@ -78,7 +88,7 @@ export function duo({ radius = 2, color = '#7fe0d2', edge = '#e9fffb', detail = 
         for (let n = 0; n < 6; n++) q -= f(cx + x * q, y * q, z * q) * 0.95;
         let px = cx + x * q, py = y * q, pz = z * q;
         cut[j / 3] = px * s < 0 ? 1 : 0; if (cut[j / 3]) { const l = Math.hypot(y, z) || 1; px = 0; py = (y / l) * neck; pz = (z / l) * neck; }
-        const wob = 1 + 0.018 * noise3(px * 0.9 + seed, py * 0.9, pz * 0.9), a = Math.hypot(px + d, py, pz) || 1, b = Math.hypot(px - d, py, pz) || 1, h = clamp(0.5 + (0.5 * (b - a)) / soft);
+        const wob = size * (1 + 0.018 * noise3(px * size * 0.9 + seed, py * size * 0.9, pz * size * 0.9)), a = Math.hypot(px + d, py, pz) || 1, b = Math.hypot(px - d, py, pz) || 1, h = clamp(0.5 + (0.5 * (b - a)) / soft);
         P[j] = px * wob; P[j + 1] = py * wob; P[j + 2] = pz * wob;
         const nx = h * (px + d) / a + (1 - h) * (px - d) / b, ny = py * (h / a + (1 - h) / b), nz = pz * (h / a + (1 - h) / b), l = Math.hypot(nx, ny, nz) || 1; N[j] = nx / l; N[j + 1] = ny / l; N[j + 2] = nz / l;
       }

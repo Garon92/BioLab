@@ -36,7 +36,7 @@ export default film(text, {
     return s.shot((t) => {
       const out = smooth(all - 0.6, all + 0.1, t); b.scale.setScalar(Math.max(1e-4, pop(t, 0.02, 0.8) * (1 - out) * (1 + 0.04 * bell(t, chg + 0.1, 0.15)))); b.visible = out < 0.99; b.rotation.z = 0.05 * Math.sin(t * 1.7); b.userData.hits(smooth(chg - 0.1, chg + 0.15, t)); blink(b.userData.eyes, t, 1);
       ps.forEach((p, i) => { const x = (i - 2.5) * 1.6, y = i % 2 ? -1.25 : -0.55, z = i % 2 ? 0.7 : -0.6, k = pop(t, all - 0.25 + i * 0.09, 0.7); p.visible = t > all - 0.3; p.position.set(x, y, z); p.scale.setScalar(Math.max(1e-4, 0.78 * k)); alive(p, t, i, { x: 0.25 * Math.sin(t + i), y: -0.25 * smooth(every - 0.5, every, t), lift: 0.4 }); const m = dots[i]; m.position.set(x + (i % 3 - 1) * 0.3, y - 1.13 + 0.06 * (i % 2), z + 0.7); m.scale.setScalar(Math.max(1e-4, pop(t, every - 0.7 + i * 0.13, 0.5))); m.visible = t > every - 0.72 + i * 0.13; });
-      return [mix(9.4, 12.2, out), mix(-6, 6, t / len), 3, [0, mix(0, -0.25, out), 0]];
+      return [mix(9.4, 13.1, out), mix(-6, 6, t / len), 3, [mix(0, 0.1, out), mix(0, -0.15, out), 0]];
     });
   },
 

@@ -21,10 +21,11 @@ run('-ss', opt('obrazek', '2.2'), '-i', out, '-frames:v', '1', '-q:v', '3', '-vf
 
 // titulky: jedna věta = jeden titulek
 const { scenes } = JSON.parse(readFileSync(`${dir}casy.json`, 'utf8')), text = JSON.parse(readFileSync(new URL(`./films/${film}.text.json`, import.meta.url), 'utf8'));
+const written = JSON.parse(readFileSync(new URL('./films/titulky.json', import.meta.url), 'utf8')), asWritten = (line) => written.reduce((l, [said, print]) => l.replaceAll(said, print), line); // „á, té“ se čte, „A, T“ se píše
 const clock = (t) => new Date(t * 1000).toISOString().slice(11, 23);
 writeFileSync(out.replace(/\.mp4$/, '.vtt'), `WEBVTT\n\n${text.flatMap(({ id, say }) => {
   const { words } = scenes.find((s) => s.id === id);
   let at = 0;
-  return say.map((line) => { const n = line.split(' ').length, [first, last] = [words[at], words[(at += n) - 1]]; return `${clock(Math.max(0, first[1] - 0.05))} --> ${clock(last[2] + 0.25)}\n${line}\n`; });
+  return say.map((line) => { const n = line.split(' ').length, [first, last] = [words[at], words[(at += n) - 1]]; return `${clock(Math.max(0, first[1] - 0.05))} --> ${clock(last[2] + 0.25)}\n${asWritten(line)}\n`; });
 }).join('\n')}`);
 console.log(`${out} · ${duration.toFixed(1)} s · ${(statSync(out).size / 1e6).toFixed(1)} MB`);

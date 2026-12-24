@@ -68,7 +68,7 @@ export default film(text, {
   prvni(cue, len) {
     const s = stage('lilac', { reach: 9, blur: 0.1, seed: 5 }), R = 2.2, c = duo({ radius: R, ...CELL }), set = SWAPPED.map((o) => traveller({ ...o, length: o.length * 1.15 }, { radius: 0.18, detail: 0.65 })), go = cue('oddeli'), pull = threads(s, 4); s.add(c, ...set); s.hear(go - 0.2, 'svist', 0, 0.8).hear(go + 0.6, 'zblunk');
     return s.shot((t) => {
-      const k = smooth(go - 0.45, go + 0.85, t), sp = smooth(go - 0.1, go + 1.05, t); c.userData.split(sp);
+      const k = smooth(go - 0.45, go + 0.85, t), sp = smooth(go - 0.55, go + 0.85, t); c.userData.split(sp);
       set.forEach((x, i) => { const left = x.userData.mum === (x.userData.pair === 0) ? -1 : 1, y = x.userData.pair ? -0.72 : 0.52, px = left * mix(0.44, R * 1.12 - 0.25, k); x.userData.pose({ x: px, y: y * mix(1, 0.8, k), z: 0.1 * (i % 2), turn: 0.05 * Math.sin(t * 1.6 + i), open: 1 }); pull(i, V(left * mix(R * 0.9, R * 1.85, sp), 0, 0), V(px, y * mix(1, 0.8, k), 0), smooth(0.1, 0.8, t)); });
       return [mix(10.4, 12.6, k), mix(-6, 6, t / len), 3, [0, 0, 0]];
     });
@@ -79,7 +79,7 @@ export default film(text, {
     const s = stage('lilac', { reach: 9, blur: 0.1, seed: 6 }), R = 1.55, d = 2.35, two = [0, 1].map((i) => { const c = duo({ radius: R, ...CELL }); c.rotation.z = Math.PI / 2; c.position.x = i ? d : -d; s.add(c); return c; }), set = SWAPPED.map((o) => traveller({ ...o, length: o.length * 0.95 }, { radius: 0.155, detail: 0.6 })), go = cue('kopie'), four = cue('ctyri'), half = cue('pulku'); s.add(...set);
     s.hear(go - 0.2, 'svist', 0, 0.8).hear(go + 0.5, 'zblunk', -0.4).hear(go + 0.62, 'zblunk', 0.4).hear(four, 'lup').hear(half, 'cink');
     return s.shot((t) => {
-      const k = smooth(go - 0.35, go + 0.9, t); two.forEach((c, i) => { c.userData.split(smooth(go - 0.1, go + 1.0, t)); c.position.y = 0.04 * Math.sin(t * 1.4 + i); });
+      const k = smooth(go - 0.35, go + 0.9, t); two.forEach((c, i) => { c.userData.split(smooth(go - 0.45, go + 0.85, t)); c.position.y = 0.04 * Math.sin(t * 1.4 + i); });
       set.forEach((x, i) => { const left = x.userData.mum === (x.userData.pair === 0) ? -1 : 1, p = x.userData.pair; x.userData.pose({ x: left * d + (p ? 0.45 : -0.32) * (1 - 0.0 * k), y: (p ? -0.12 : 0.1) * 1, z: 0.12 * (i % 2), turn: Math.PI / 2 * k + 0.05 * Math.sin(t * 1.6 + i), open: 1 - k, apart: k * R * 0.89 * 1.02, axis: Math.PI / 2, lead: smooth(0, 0.4, k) * (1 - 0.8 * smooth(0.6, 1, k)) }); x.userData.pulse(0.45 * bell(t, half + 0.25, 0.4)); });
       set.forEach((x) => { const p = x.userData.pair, left = x.userData.mum === (p === 0) ? -1 : 1; x.position.x = left * d + mix(p ? 0.45 : -0.32, 0, k); x.position.y = mix(p ? -0.12 : 0.1, p ? -0.24 : 0.2, k); });
       return [mix(11, 14.2, k), mix(-6, 6, t / len), 3, [0, 0, 0]];
