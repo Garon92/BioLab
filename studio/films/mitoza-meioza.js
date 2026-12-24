@@ -32,7 +32,7 @@ export default film(text, {
       const k = smooth(go - 0.45, go + 0.55, t), k2 = smooth(go + 0.55, go + 1.35, t); a.userData.split(k); b.userData.split(k); a.position.set(-3.1, 0.05 * Math.sin(t * 1.4), 0); b.position.set(3.0, 0, 0); b.visible = k2 < 0.001;
       cores[0].position.copy(a.userData.centers[0]).add(a.position); cores[1].position.copy(a.userData.centers[1]).add(a.position);
       c.forEach((d, i) => { const p = b.userData.centers[i]; d.visible = k2 > 0.001; d.userData.split(k2); d.rotation.z = Math.PI / 2; d.position.set(3.0 + p.x, 0, 0); [0, 1].forEach((j) => { const y = d.userData.centers[j].x; cores[2 + i * 2 + j].position.set(3.0 + p.x, y, 0); cores[2 + i * 2 + j].scale.setScalar(mix(1, 0.72, k2)); }); });
-      return [mix(12, 12.8, t / len), mix(-6, 6, t / len), 3, [0, 0, 0]];
+      return [mix(12.4, 13.4, t / len), mix(-5, 5, t / len), 3, [0, 0, 0]];
     });
   },
 
