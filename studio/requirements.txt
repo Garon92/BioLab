@@ -1,0 +1,6 @@
+pocket-tts
+faster-whisper
+soundfile
+scipy
+imageio-ffmpeg
+huggingface_hub

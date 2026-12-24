@@ -3,11 +3,12 @@
  * Natočí film: vykreslí snímky v Chromu s grafickou kartou a pošle je rovnou do ffmpegu.
  *   node studio/render.mjs prehled --hlas prehled --size 1280x720 --samples 40
  * Točí po kouscích do studio/out/<film>/<velikost>/; hotové kousky přeskočí, takže jde kdykoli přerušit a navázat.
- * Potřebuje běžící npm run dev a proměnnou FFMPEG s cestou k ffmpegu.
+ * Točí ze zmrazené kopie studia, takže se vedle smí dál upravovat. Proměnná FFMPEG = cesta k ffmpegu.
  */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
-import { base, launch } from '../scripts/lib/browser.mjs';
+import { launch } from '../scripts/lib/browser.mjs';
+import { serveFilm } from './bundle.mjs';
 
 const film = process.argv[2];
 const opt = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
@@ -17,10 +18,10 @@ const ffmpeg = process.env.FFMPEG ?? 'ffmpeg';
 const out = new URL(`./out/${film}/${size}/`, import.meta.url).pathname;
 mkdirSync(out, { recursive: true });
 
-const browser = await launch();
+const site = await serveFilm(film), browser = await launch();
 const page = await browser.newPage();
 page.on('pageerror', (e) => { console.error('CHYBA', e.message); process.exitCode = 1; });
-await page.goto(`${base}/studio/index.html?film=${film}&size=${size}&nahraj&hlas=${voice}`);
+await page.goto(`${site.url}&size=${size}&nahraj&hlas=${voice}`);
 await page.waitForFunction(() => window.studio, null, { timeout: 60000 });
 const { duration, fps } = await page.evaluate(() => ({ duration: window.studio.film.duration, fps: window.studio.film.fps }));
 const frames = Math.round(duration * fps), chunk = Math.round(step * fps), count = Math.ceil(frames / chunk);
@@ -45,3 +46,4 @@ for (let c = 0; c < count; c++) {
   console.log(`kus ${c + 1}/${count} · ${((Date.now() - started) / done).toFixed(0)} ms na snímek`);
 }
 await browser.close();
+site.close();

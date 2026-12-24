@@ -1,6 +1,6 @@
 [
   { "id": "zebrik", "after": 0.9, "say": ["DNA vypadá jako žebřík.", "Jen ho někdo zatočil do spirály."] },
-  { "id": "pismena", "after": 0.9, "say": ["Příčky jsou ze čtyř dílků.", "Říkáme jim písmena: á, té, gé a cé."] },
+  { "id": "pismena", "after": 0.9, "say": ["Příčky jsou poskládané ze čtyř druhů dílků.", "Říkáme jim písmena: á, té, gé a cé."] },
   { "id": "pary", "after": 0.9, "say": ["Á pasuje jen k té.", "Gé pasuje jen k cé.", "Proto je žebřík všude stejně široký."] },
   { "id": "smer", "after": 0.9, "say": ["Postranice běží proti sobě.", "Jako dva jízdní pruhy na silnici."] },
   { "id": "druhe", "after": 0.9, "say": ["Když znáš jednu půlku, dopočítáš i druhou.", "Takže je návod uložený dvakrát."] },

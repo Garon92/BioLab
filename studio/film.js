@@ -21,6 +21,13 @@ export function guessTiming(text, { lead = 1, between = 0.32 } = {}) {
   return { scenes, total: t };
 }
 
+/** Film = text a záběry. S parametrem hlas se řídí namluvenými časy, jinak odhadem z délky slov. */
+export const film = (text, shots) => async ({ query }) => {
+  let timing = guessTiming(text);
+  if (query.get('hlas')) try { timing = await (await fetch(`/studio/out/${query.get('hlas')}/casy.json`)).json(); } catch { console.info('hlas ještě není, časy jsou odhad'); }
+  return compose({ timing, shots });
+};
+
 /**
  * Složí film ze záběrů podle časů hlasu. Střihy se prolnou.
  * @param shots { id: (cue, trvání) => Set3D }; set.play(t) dostává čas od začátku záběru

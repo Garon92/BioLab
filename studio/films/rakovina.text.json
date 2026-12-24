@@ -1,7 +1,7 @@
 [
   { "id": "jedna", "after": 0.9, "say": ["Rakovina začíná v jediné buňce."] },
   { "id": "nestaci", "after": 0.9, "say": ["Jedna změna v DNA na ni nestačí.", "Takové buňky má v těle skoro každý."] },
-  { "id": "vic", "after": 0.9, "say": ["Zlé je, až když se jich v jedné linii buněk sejde víc.", "Pak se množí a nic je nezastaví."] },
+  { "id": "vic", "after": 0.9, "say": ["Zlé je, až když se jich v jedné linii buněk sejde víc.", "Takové buňky se pak množí, i když nemají."] },
   { "id": "plyn", "after": 0.9, "say": ["Některé geny fungují jako plyn.", "Stačí, když se zasekne jediná kopie."] },
   { "id": "brzda", "after": 0.9, "say": ["Jiné jsou brzda.", "Ta selže, až když se pokazí obě kopie."] },
   { "id": "dedi", "after": 0.9, "say": ["Zdědit se dá jedna pokažená brzda.", "Samotný nádor ne."] },

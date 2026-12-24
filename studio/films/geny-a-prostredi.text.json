@@ -3,6 +3,6 @@
   { "id": "dieta", "after": 0.9, "say": ["Tohle dítě neumí zpracovat jednu složku jídla.", "S běžným jídlem by mu to ublížilo, s dietou vyroste zdravé."] },
   { "id": "kapka", "after": 0.9, "say": ["Proto se každému miminku po narození vezme kapka krve."] },
   { "id": "dedivost", "after": 0.9, "say": ["Možná uslyšíš slovo dědivost.", "Říká, proč se lidé mezi sebou liší, ne kolik procent tebe je z genů."] },
-  { "id": "zahony", "after": 0.9, "say": ["Zasadíme stejná semínka do dobré a do špatné půdy.", "Rozdíl mezi záhony udělá jen půda."] },
+  { "id": "kvetinace", "after": 0.9, "say": ["Zasadíme stejná semínka do dobré a do špatné půdy.", "Rozdíl mezi květináči udělá jen půda."] },
   { "id": "vyska", "after": 0.9, "say": ["Výška se dědí hodně.", "A přesto Češi za sto let pořádně vyrostli."] }
 ]

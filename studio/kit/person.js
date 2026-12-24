@@ -104,6 +104,12 @@ const STYLES = {
     scalp({ ...o, part: 0, line: (az) => mix(0.46, -0.02, smooth(0.5, 1.35, az)) - 0.5 * smooth(1.45, 2.6, az), thick: (d) => 0.19 + 0.05 * smooth(0.3, 1, d.y) }),
     mesh(sculpt(ball(0.4, 24), (p) => 0.03 * Math.sin(Math.atan2(p.x, p.z) * 9 + p.y * 9)), hairMat(o.color), { at: [0, 1.36, -0.15] }),
   ],
+  /** miminko: chomáček na temeni */
+  mimi: (o) => [
+    lock([[0.02, 0.98, 0.22], [0.1, 1.2, 0.3], [0.02, 1.32, 0.46], [-0.12, 1.24, 0.52]], 0.1, o.color, { flat: 0.6, tip: 0.1 }),
+    lock([[-0.05, 0.98, 0.18], [-0.16, 1.16, 0.2], [-0.3, 1.2, 0.3]], 0.08, o.color, { flat: 0.6, tip: 0.1 }),
+    lock([[0.1, 0.98, 0.16], [0.24, 1.12, 0.18], [0.36, 1.12, 0.28]], 0.07, o.color, { flat: 0.6, tip: 0.1 }),
+  ],
   /** děda: vlasy jen kolem uší */
   deda: (o) => [
     scalp({ ...o, part: 0, grooves: 30, top: 0.52, line: (az) => mix(0.7, -0.08, smooth(0.85, 1.45, az)) - 0.4 * smooth(1.5, 2.6, az), thick: () => 0.2 }),
@@ -193,6 +199,7 @@ export const FAMILY = {
   tata: { style: 'tata', hair: '#33211a', skin: '#e9a883', eyes: '#8a4310', nose: 1.95, top: '#3f7fd6', w: 1.04, body: 1.12 },
   dite: { style: 'kluk', hair: '#7a3b1c', skin: '#f3b492', eyes: '#17a563', nose: 1.55, top: '#ffb42e', w: 1.02, body: 0.8, eyeSize: 1.12 },
   sestra: { style: 'holka', hair: '#c4622a', skin: '#f6bd9e', eyes: '#8a4310', nose: 0.95, top: '#8a63e8', w: 1.0, body: 0.76, eyeSize: 1.12 },
+  mimi: { style: 'mimi', hair: '#a8652c', skin: '#fac7ab', eyes: '#3f7fd6', nose: 0.85, top: '#9fd8ff', w: 1.08, body: 0.62, eyeSize: 1.22, brows: '#c98f63' },
   babicka: { style: 'babicka', hair: '#d9d6de', skin: '#f4bea2', eyes: '#1fa06a', nose: 1.1, top: '#f0468f', w: 0.97, body: 0.92, glasses: true, brows: '#a8a2ae' },
   deda: { style: 'deda', hair: '#e4e2e8', skin: '#efb18f', eyes: '#4a7fc0', nose: 1.7, top: '#ff9a1f', w: 1.04, body: 1.05, moustache: '#e4e2e8', brows: '#c9c5cf' },
 };

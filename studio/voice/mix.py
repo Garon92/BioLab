@@ -56,7 +56,29 @@ def notes(seq, gap, vel=.6):
     return y
 
 
+def row(*parts):
+    """Krátké zvuky za sebou: (kdy, zvuk)"""
+    y = np.zeros(max(int(at * R) + len(p) for at, p in parts))
+    for at, p in parts:
+        a = int(at * R); y[a:a + len(p)] += p
+    return y
+
+
+def hiss(length, lo, hi):
+    n = rand.standard_normal(int(length * R)); t = np.linspace(0, 1, len(n))
+    return sosfilt(butter(2, [lo, hi], 'band', fs=R, output='sos'), n) * np.minimum(1, t / .08) * (1 - t) ** 2
+
+
+def engine(length=1.1):
+    t = np.arange(int(length * R)) / R; u = t / length
+    return sum(np.sin(2 * np.pi * k * (92 * t + 26 * t ** 2)) / k ** 1.5 for k in (1, 2, 3, 4)) * (.6 + .4 * np.sin(2 * np.pi * 17 * t)) * np.sin(np.pi * u) ** 1.2
+
+
 FX = {
+    'cvak': lambda: row((0, .5 * sweep(1900, 1200, .035, .008)), (.012, .9 * sweep(520, 360, .1, .03))), 'auto': lambda: .16 * engine(), 'chyba': lambda: .7 * notes([67, 61], .17, .5),
+    'mince': lambda: .22 * sweep(3150, 3140, .8, .2) + .12 * sweep(4720, 4710, .8, .13), 'kostka': lambda: row(*((at, g * sweep(900 + 260 * i, 520, .05, .012)) for i, (at, g) in enumerate(((0, .8), (.09, .6), (.19, .7), (.26, .4), (.31, .3))))),
+    'strih': lambda: row((0, .5 * hiss(.09, 2200, 6800)), (.13, .7 * hiss(.07, 2600, 7600)), (.17, .4 * sweep(2600, 1900, .04, .01))), 'zip': lambda: row(*((i * .045, (.16 + .008 * i) * sweep(620 + 55 * i, 500 + 40 * i, .05, .014)) for i in range(18))),
+    'tikot': lambda: row(*((i * .24, .3 * sweep((1500, 1150)[i % 2], (900, 760)[i % 2], .05, .012)) for i in range(5))), 'bublani': lambda: row(*((at, .4 * sweep(f, f * 2.1, .13, .045)) for at, f in ((0, 300), (.1, 410), (.21, 350), (.29, 520), (.41, 440)))),
     'jiskry': lambda: .5 * notes([84, 88, 91, 96, 100], .075, .45), 'lup': lambda: .55 * sweep(330, 760, .16, .05), 'svist': lambda: .5 * whoosh(1.1),
     'tik': lambda: .32 * sweep(1500, 900, .05, .012), 'cink': lambda: .8 * notes([79, 84, 88], .06, .7), 'zblunk': lambda: .8 * sweep(760, 170, .24, .09),
     'kousky': lambda: .5 * np.concatenate([sweep(420, 620, .07, .03), np.zeros(int(.05 * R)), sweep(620, 840, .09, .035)]), 'rozkvet': lambda: .7 * notes([72, 76, 79, 84, 88, 91], .11, .6),
