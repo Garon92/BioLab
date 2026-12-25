@@ -1,5 +1,5 @@
 import type { ChapterId } from '@/content/chapters';
-import { SITE_URL } from '@/content/pages';
+import { FILES_URL } from '@/content/pages';
 import { ROOT } from '@/lib/route';
 import data from './filmy.json';
 import { LINKS } from './scenes';
@@ -42,6 +42,6 @@ export const FILMS: Partial<Record<ChapterId, FilmDef>> = Object.fromEntries(
 export const hasFilm = (id: ChapterId): boolean => id in FILMS;
 
 /** Videa leží vedle stránek webu. Verze v jednom souboru je nemá kde mít, pouští je z webu. */
-const HOME = import.meta.env.MODE === 'single' ? SITE_URL : ROOT;
+const HOME = import.meta.env.MODE === 'single' ? FILES_URL : ROOT;
 /** Film (mp4), jeho titulky (vtt) nebo úvodní obrázek (jpg). Otisk v adrese vymění starou uloženou kopii za novou. */
 export const filmFile = (id: ChapterId, type: 'mp4' | 'vtt' | 'jpg'): string => `${HOME}filmy/${id}.${type}?v=${RECORDED[id]?.v}`;

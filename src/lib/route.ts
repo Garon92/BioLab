@@ -1,5 +1,5 @@
 /**
- * Adresy kapitol. Na webu má každá kapitola vlastní stránku (/BioLab/crispr/), takže má vlastní náhled odkazu
+ * Adresy kapitol. Na webu má každá kapitola vlastní stránku (/biolab/crispr/), takže má vlastní náhled odkazu
  * a najdou ji vyhledávače. Jednosouborová verze další stránky nemá, tam zůstává #crispr. Staré odkazy s #
  * fungují všude.
  */
@@ -23,7 +23,7 @@ export function chapterIdFromHash(hash: string): string {
   return raw.trim().toLowerCase().replace(/^\/+/, '').split(/[/?&#\s]/)[0];
 }
 
-/** Kořen webu z adresy libovolné jeho stránky: /BioLab/ pro /BioLab/, /BioLab/index.html i /BioLab/crispr/. */
+/** Kořen webu z adresy libovolné jeho stránky: /biolab/ pro /biolab/, /biolab/index.html i /biolab/crispr/. */
 export function siteRoot(pathname: string): string {
   const parts = pathname.split('/');
   const endsWithChapter = () => isChapterId(parts[parts.length - 1].toLowerCase());

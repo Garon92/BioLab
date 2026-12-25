@@ -6,11 +6,12 @@ s crossing-overem, spermiím a vajíčkům, oplození, dominanci a recesivitě, 
 rodokmenům, mutacím a rakovině – a nakonec k tomu, jak se geny zapínají, co s nimi dělá prostředí, co přečte
 test DNA, jak se alely šíří celou populací, jak fungují genové nůžky CRISPR a proč nejde dát krev komukoli. Každá kapitola stojí na animacích a věcech, které si můžeš sám vyzkoušet.
 
-Aplikace běží na **https://garon92.github.io/BioLab/**.
+Aplikace běží na **https://garon.cz/biolab/**. Garon.cz ji bere z GitHub Pages (https://garon92.github.io/BioLab/),
+nová verze je tam hned po nasazení.
 
 Každá kapitola se otevře jako krátký 3D film, který všechno řekne nahlas, takže není potřeba nic číst. Všech 22 filmů
-má dohromady 15 minut a na [úvodní stránce](https://garon92.github.io/BioLab/) jdou pustit za sebou. Celý koloběh od
-rodičů k dítěti ukáže [film o koloběhu dědičnosti](https://garon92.github.io/BioLab/prehled/) za minutu. Kdo nemůže
+má dohromady 15 minut a na [úvodní stránce](https://garon.cz/biolab/) jdou pustit za sebou. Celý koloběh od
+rodičů k dítěti ukáže [film o koloběhu dědičnosti](https://garon.cz/biolab/prehled/) za minutu. Kdo nemůže
 poslouchat, zapne si titulky.
 
 Podrobnosti, ukázky k ovládání, shrnutí a kvíz jsou za tlačítkem **Chci vědět víc**. Otevře kapitolu
@@ -18,7 +19,7 @@ u oddílu, který patří k právě ukázanému obrazu, a tlačítko **Film** vr
 ve které si vysvětlenou věc vyzkoušíš.
 
 Záložka na kartě nebo u nadpisu přidá kapitolu mezi
-[uložené](https://garon92.github.io/BioLab/ulozene/). Záložky, postup a vzhled si pamatuje tento prohlížeč.
+[uložené](https://garon.cz/biolab/ulozene/). Záložky, postup a vzhled si pamatuje tento prohlížeč.
 Klávesami **Ctrl+K** nebo **⌘K** prohledáš kapitoly i slovníček.
 
 Text kapitoly se otevírá po částech. V **Obsahu** si vybereš oddíl, shrnutí nebo kvíz.
@@ -65,7 +66,7 @@ Každý push do větve `main` spustí GitHub Actions (`.github/workflows/deploy.
 a kontroly v prohlížeči v Chromu i v jádru Safari. Teprve když všechno projde, nasadí se složka `dist/`
 na GitHub Pages. Když něco neprojde, na webu zůstane předchozí verze.
 
-Každá kapitola má vlastní adresu (třeba [/BioLab/crispr/](https://garon92.github.io/BioLab/crispr/)) s vlastním titulkem
+Každá kapitola má vlastní adresu (třeba [/biolab/crispr/](https://garon.cz/biolab/crispr/)) s vlastním titulkem
 a náhledem odkazu. Starší odkazy ve tvaru `#crispr` fungují dál. Cesty k souborům jsou relativní, takže aplikace
 běží i v jiné podsložce; veřejná adresa pro náhledy a mapu webu je v `src/content/pages.ts`.
 
@@ -74,7 +75,7 @@ běží i v jiné podsložce; veřejná adresa pro náhledy a mapu webu je v `sr
 ```
 src/
   App.tsx              rozvržení, pokrok ve čtení, přepínání motivu
-  lib/route.ts         adresy kapitol (/BioLab/crispr/, v jednosouborové verzi #crispr) a přechody mezi nimi
+  lib/route.ts         adresy kapitol (/biolab/crispr/, v jednosouborové verzi #crispr) a přechody mezi nimi
   films/               filmy kapitol: filmy.json (co a kdy se v nich říká, vyrábí ho studio) a scenes.ts (kam se z nich jde dál)
   chapters/<id>/       texty kapitol s ukázkami (každá ve vlastní složce)
   components/          sdílené prvky: Figure, StepPlayer, ChromosomeGlyph, BarChart, Term…

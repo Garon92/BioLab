@@ -82,8 +82,7 @@ ${pages.map((url) => `  <url><loc>${url}</loc></url>`).join('\n')}
 `);
 
 // GitHub Pages ji ukáže u neznámé adresy (velká písmena, překlep). Aplikace si z části za # kapitolu dohledá,
-// a když žádná nesedí, otevře přehled.
-const root = new URL(SITE_URL).pathname;
+// a když žádná nesedí, otevře přehled. Kořen webu je první složka adresy: /BioLab/ na GitHub Pages, /biolab/ na garon.cz.
 write('404.html', `<!doctype html>
 <html lang="cs">
   <head>
@@ -91,10 +90,13 @@ write('404.html', `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Stránka nenalezena · BioLab</title>
-    <script>location.replace('${root}#' + location.pathname.slice(${root.length}));</script>
+    <script>
+      const [, web, ...page] = location.pathname.split('/');
+      location.replace('/' + web + '/#' + page.join('/'));
+    </script>
   </head>
   <body>
-    <p>Tahle stránka v BioLabu není. <a href="${root}">Otevřít přehled kapitol</a></p>
+    <p>Tahle stránka v BioLabu není. <a href="${SITE_URL}">Otevřít přehled kapitol</a></p>
   </body>
 </html>
 `);

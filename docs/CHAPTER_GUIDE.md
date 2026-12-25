@@ -201,7 +201,7 @@ změní, test napíše, jaká má být.
   `components.css` (barva Highlight) – vybraný stav proto vždy označ těmito atributy. Fokus
   kreslený jen stínem (`outline: none` + `box-shadow`) musí v tomhle režimu dostat obrys.
 - Odkazy jen na kapitoly: `<ChapterLink to="meioza">`, nebo `href={chapterHref('meioza')}` z `@/lib/route`. Adresu
-  nepiš ručně, na webu je to `/BioLab/meioza/`, v jednosouborové verzi `#meioza`. Kotvy uvnitř stránky nepoužívej.
+  nepiš ručně, na webu je to `/biolab/meioza/`, v jednosouborové verzi `#meioza`. Kotvy uvnitř stránky nepoužívej.
 - Nová nebo přejmenovaná kapitola potřebuje obrázek pro náhled odkazu: `node scripts/og/render.mjs <id>`. Bez něj build
   skončí chybou.
 - `Reader` sestaví obsah z oddílů a seznam ukázek z panelů `Figure`. Dlouhý název oddílu zkrať
